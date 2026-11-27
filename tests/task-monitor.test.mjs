@@ -273,6 +273,41 @@ test("duplicate log pages are ignored without losing terminal status", async () 
   await client.close();
 });
 
+// A file may shrink after the first-line probe and before the actual page request.
+test("terminal log drain recovers truncation racing with pagination", async () => {
+  const { client, task, fixture } = taskFixture();
+  fixture.lines = ["old first", "old second"];
+  let rotated = false;
+  fixture.onStatus = () => {
+    if (fixture.statusReads === 1) {
+      return nativeTaskStatus(fixtureUpid);
+    }
+    return nativeTaskStatus(fixtureUpid, "stopped", "OK");
+  };
+  fixture.onLogs = (options) => {
+    const { start, limit } = options.parameters;
+    if (start === 2 && !rotated) {
+      rotated = true;
+      fixture.lines = ["new first"];
+      return { data: [], total: 1 };
+    }
+    return {
+      data: fixture.lines
+        .map((t, index) => ({ n: index + 1, t }))
+        .slice(start, start + limit),
+      total: fixture.lines.length,
+    };
+  };
+  const events = await collectEvents(task.watch({ interval: 1 }));
+  assert.deepEqual(
+    events.filter((event) => event.type === "log").map((event) => event.data.t),
+    ["old first", "old second", "new first"],
+  );
+  assert.equal(events.filter((event) => event.type === "log-reset").length, 1);
+  assert.equal(events.at(-1).type, "terminal");
+  await client.close();
+});
+
 // A newly requested faster observer must not wait for a much slower sleep to expire.
 test("fast observers wake a slower shared polling cadence", async () => {
   const { client, task, fixture } = taskFixture();

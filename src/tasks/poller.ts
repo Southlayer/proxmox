@@ -98,9 +98,7 @@ export class TaskPoller {
         this.anchor !== undefined &&
         anchor !== this.anchor)
     ) {
-      this.offset = 0;
-      this.anchor = undefined;
-      this.emit({ type: "log-reset", data: 0 });
+      this.resetLogs();
     }
   }
   /** Drains bounded pages, continuing to EOF before emitting any terminal event. */
@@ -113,6 +111,15 @@ export class TaskPoller {
         limit: LOG_PAGE_SIZE,
         signal: this.signal,
       });
+      // Rotation can happen after the prefix probe but before this page is read.
+      if (
+        !page.unavailable &&
+        page.total !== undefined &&
+        page.total < this.offset
+      ) {
+        this.resetLogs();
+        continue;
+      }
       if (page.unavailable) {
         this.emit({ type: "logs-unavailable" });
       }
@@ -138,6 +145,12 @@ export class TaskPoller {
       // Fast local transports must still give consumers/event-loop work a turn between pages.
       await yieldToLoop(undefined, { signal: this.signal });
     }
+  }
+  /** Starts a new observed log generation without silently treating old offsets as EOF. */
+  private resetLogs(): void {
+    this.offset = 0;
+    this.anchor = undefined;
+    this.emit({ type: "log-reset", data: 0 });
   }
   /** Advances the cursor exactly once per contiguous line, suppressing duplicate deliveries. */
   private consumeLines(lines: readonly TaskLogLine[]): void {
