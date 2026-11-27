@@ -178,6 +178,36 @@ test("QEMU response boundaries accept native RAM property strings and reject mis
   await client.close();
 });
 
+test("operation handles reuse shared task polling and pre-aborted operations never dispatch", async () => {
+  const { client, calls, state, vm } = fixture();
+  const first = await vm.start();
+  const second = await vm.start();
+  state.responses = [
+    { ...first.info, status: "stopped", exitstatus: "OK" },
+    { data: [], total: 0 },
+  ];
+  const completed = await Promise.all([
+    first.wait({ interval: 1 }),
+    second.wait({ interval: 1 }),
+  ]);
+  assert.ok(completed.every((status) => status.state === "succeeded"));
+  assert.equal(
+    calls.filter(
+      (call) => call.method === "GET" && call.path.at(-1) === "status",
+    ).length,
+    1,
+  );
+  const count = calls.length;
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(vm.start({ signal: controller.signal }), {
+    code: "cancelled",
+    outcomeUnknown: false,
+  });
+  assert.equal(calls.length, count);
+  await client.close();
+});
+
 test("disk attach/import use vacant desired slots and SHA1 digests, preserving null versus UPID", async () => {
   const { client, calls, state, vm, upid } = fixture();
   const disk = vm.disks.get("scsi0");

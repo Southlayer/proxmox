@@ -2,6 +2,12 @@
 
 ## 0.1.0 — private development
 
+- QEMU/KVM: lazy VM discovery/handles, create/clone/template/migration/deletion,
+  power management, active/desired/pending configuration, digest guards, disks,
+  NICs and snapshots using shared native task handles.
+- Pure VMConfigBuilder with defensive snapshots, explicit units and shared native
+  device serializers. Added /qemu exports and source-verified transfer phase parsers.
+
 - Infrastructure Core: typed cluster discovery/version/VMID checks and lazy node
   information, status and CPU hardware access.
 - Existing task handles, native history filters, bounded log pagination and
@@ -10,7 +16,7 @@
   universal percentages or live Proxmox compatibility claims.
 
 - Strict package foundation and initial HTTPS/client/auth implementation.
-- Guest provisioning APIs remain deferred; the package stays private.
+- Cloud-Init and later resource families remain deferred; the package stays private.
 - Hardened TLS, runtime validation, safe paths and unknown write outcome reporting.
 - Added specific error subclasses and independent cancellation of shared login waiters.
 - Split authentication into credential and session modules; added declaration-level

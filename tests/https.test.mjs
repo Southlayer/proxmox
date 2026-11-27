@@ -5,7 +5,13 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { HttpsTransport } from "../dist/index.js";
+import {
+  HttpsTransport,
+  ProxmoxClient,
+  auth,
+  VMConfigBuilder,
+  disk,
+} from "../dist/index.js";
 import {
   ProxmoxError,
   ProxmoxResponseError,
@@ -111,13 +117,63 @@ async function respondToTestRequest(incomingRequest, response) {
 }
 
 /** Starts a local HTTPS server with explicit owned-pool teardown in the test. */
-async function startTestServer() {
+async function startTestServer(handler = respondToTestRequest) {
   const certificate = createTestCertificate();
-  const server = createServer(certificate, respondToTestRequest);
+  const server = createServer(certificate, handler);
   await new Promise((resolve) => server.listen(0, "localhost", resolve));
   const endpoint = `https://localhost:${server.address().port}`;
   return { server, endpoint, ca: certificate.cert.toString("utf8") };
 }
+
+test("QEMU compounds, digests and UPIDs survive real HTTPS form encoding", async () => {
+  const calls = [];
+  /** Captures local fixture requests without retaining credentials or invoking actual PVE operations. */
+  async function respond(request, response) {
+    let body = "";
+    for await (const chunk of request) {
+      body += chunk;
+    }
+    calls.push({
+      url: request.url,
+      method: request.method,
+      parameters: new URLSearchParams(body),
+      csrf: request.headers.csrfpreventiontoken,
+    });
+    const upid = "UPID:pve01:00000001:00000001:65000000:qmcreate:100:sdk@pve:";
+    response.end(JSON.stringify({ data: upid }));
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const client = new ProxmoxClient({
+    endpoint,
+    ca,
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture-only" }),
+  });
+  try {
+    const config = new VMConfigBuilder()
+      .name("web-01")
+      .disk(disk.scsi(0, { storage: "local-lvm", size: "20G", discard: true }))
+      .bootOrder("scsi0")
+      .build();
+    assert.equal(
+      (await client.nodes.get("pve01").qemu.create(100, config)).node,
+      "pve01",
+    );
+    assert.equal(calls[0].url, "/api2/json/nodes/pve01/qemu");
+    assert.equal(calls[0].method, "POST");
+    assert.equal(calls[0].parameters.get("scsi0"), "local-lvm:20,discard=on");
+    assert.equal(calls[0].parameters.get("boot"), "order=scsi0");
+    assert.equal(calls[0].csrf, undefined);
+    await client.nodes
+      .get("pve01")
+      .qemu.get(100)
+      .configure({ description: "notes &= + é" }, { digest: "a".repeat(40) });
+    assert.equal(calls[1].parameters.get("description"), "notes &= + é");
+    assert.equal(calls[1].parameters.get("digest"), "a".repeat(40));
+  } finally {
+    await client.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
 
 /** Verifies immediate overload rejection and close cleanup. */
 async function verifyRequestCapacity(endpoint, ca) {

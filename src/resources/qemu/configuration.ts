@@ -236,6 +236,8 @@ export class VMConfigurationResource {
   }
   /**
    * Applies configuration once via the native asynchronous API. May hotplug/allocate storage.
+   * @param config - Typed native fields or builder snapshot; no automatic remote merge.
+   * @param options - Expected configuration digest and local cancellation signal.
    * @returns null for synchronous completion, otherwise a shared task handle; no reboot is performed.
    * @throws {ProxmoxError} For validation, permission, digest conflict or unknown submitted outcome.
    */

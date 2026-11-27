@@ -67,8 +67,10 @@ concurrency, so task polling may encounter local capacity pressure.
 
 ## Operation-specific progress
 
-Percentage defaults to null, even on success. No bundled operation percentages
-are claimed before verified operation-specific log fixtures exist. A pure
+Percentage defaults to null, even on success. Source-verified opt-in QEMU parsers
+are documented in [QEMU operation progress](qemu.md#operation-progress). Native
+per-volume percentages appear as phasePercent, not aggregate percent; rounded
+migration RAM totals cannot yield trustworthy overall progress or ETA. A pure
 TaskProgressParser can be supplied per observer or one-shot progress() call.
 It receives task identity, status and one bounded page of recent log evidence.
 Parsers must understand operation phases and must not confuse per-disk/VM progress

@@ -1,84 +1,76 @@
 # Implementation status
 
-Phase 3: QEMU/KVM Management is in progress. The package remains private at 0.1.0.
+Phase 3 QEMU/KVM implementation and local contract verification are complete.
+Phase 4 Cloud-Init is paused for review. The package stays private at 0.1.0.
 
-## Phase 3 plan
+## Completed functionality
 
-1. Typed lazy QEMU discovery, VM lifecycle and configuration contracts.
-2. Pure configuration builder, unit helpers and authoritative compound serializers.
-3. Explicit disk/interface management and snapshots using the existing task system.
-4. Evidence-based QEMU progress parsers, package consumers and complete quality checks.
-
-Slices 1–3 are implemented: lazy VM discovery/lifecycle/config access, pure
-configuration builder, disk operations, NIC management and snapshots. Operation
-parsers now expose reliable transfer phase percentages without inventing aggregate
-clone/migration progress. 72 mock/local tests pass
-on Node 24; final dual-runtime/package verification follows the remaining slices.
-
-Source authority: qemu-server revision `2f13e34784c5e0fee0df5d7e9669e732f57ef359`.
-Official API viewer and administration pages again returned HTTP 403. Live
-disposable-VM lifecycle, storage and migration tests are unavailable; no live
-compatibility claim will be made. No runtime dependency is planned.
-
-## Completed APIs
-
-- Cluster: typed version, quorum/member status, ACL-filtered resources, QEMU/LXC
-  discovery, fresh guest lookup, next VMID and native availability assertion.
-  Availability is a point-in-time check, not an atomic reservation.
-- Nodes: lazy collection and synchronous handles, discovery entries, explicit
-  host status, CPU model/core/socket/thread information, native uptime and
-  utilization units. Additional kernel/boot/rootfs/load/swap data remains raw.
-- Tasks: strict UPIDs (including nine-digit process-start fields), serializable
-  references, native status/result/exit evidence, recent cluster history,
-  filtered/paginated node history, bounded logs and explicit remote cancellation.
-- Monitoring: lazy async iterators and wait, one shared sequential poller per
-  active client/UPID, independent deadlines/abort/return, terminal log drain,
-  duplicate suppression, observable truncation/reset, finite transient GET
-  retries, bounded queues and subscriber capacity, and serial optional callbacks.
-- Progress: extensible pure evidence parsers; percentages remain null by default.
-  Invalid parsers degrade to unknown, and failed tasks cannot report success.
-- Package: root and /tasks exports, native ESM/CommonJS class identity, strict
-  TypeScript consumers, bundled IntelliSense, barrel indexes and zero mandatory
-  runtime dependencies. No dependency was added during Phase 2.
+- Foundation: client-owned verified TLS, token/password/ticket authentication,
+  typed errors, runtime validation, cancellation, bounded transport and raw API.
+- Infrastructure: typed cluster/node status and discovery, VMID checks, strict
+  UPIDs, serializable references, task history/logs and explicit remote cancellation.
+- Monitoring: shared sequential polling, bounded observers, independent
+  cancellation/deadlines, incremental logs/terminal drain and extension parsers.
+- QEMU: lazy node collections/VM handles, fresh cluster-wide VM lookup, node lists,
+  create, clone, template conversion, migration and deletion, plus all seven power
+  operations. Operations returning UPIDs reuse the same client task registry.
+- Config: current/desired/pending reads, null-or-UPID POST updates, digests,
+  selective pending reversion and field removal; no automatic reboot.
+- Builder: typed CPU/RAM/balloon/NUMA/firmware/machine/boot/disk/NIC/agent/tags/
+  startup config, explicit native scalar escape hatch, reusable presets and
+  defensive snapshots. Pool placement is a verified creation/clone option.
+- Disks: attach, detach, explicit destructive remove, additive/absolute grow-only
+  resize, storage move and remote import-from. Attach/import/NIC add use a vacant
+  desired slot and digest guard; no unsafe overwrite fallback.
+- NICs and snapshots: complete NIC add/update/remove, snapshot tree/config reads,
+  creation, rollback and deletion. Native hotplug and RAM rollback behavior is
+  documented rather than hidden.
+- Progress: opt-in QEMU clone/disk-copy/import/migration parsers. Reliable
+  per-volume phasePercent is separate from aggregate percent; migration
+  retransmission and multi-volume totals remain unknown.
+- Packaging: root, /tasks and /qemu exports, JavaScript ESM/CommonJS class identity
+  and strict TypeScript consumers. No mandatory runtime dependencies were added.
 
 ## Verification
 
-56 automated tests use mocked transport data and local HTTPS fixtures, including
-UPID contracts, zero/false/absent fields, malformed responses, lazy handles,
-pagination, references, terminal outcomes, concurrent observers, independent
-deadlines, callback cancellation, queue overflow, finite retries and cursor reset
-when truncation races with terminal log pagination.
+75 automated tests pass on Node.js 24.13.0 and 26.13.1. Tests use injected mock
+contracts and local HTTPS fixtures, including actual form encoding, custom CA/
+hostname enforcement, shutdown, task sharing, cancellation, malformed responses,
+configuration snapshots, units, native compounds, destructive-operation choices
+and source-derived progress evidence.
 
-Final verification covers Node 24.13.0 and 26.13.1: typecheck, build, all tests,
-documentation guard, formatting, installed tarball JavaScript ESM/CommonJS and
-strict TypeScript ESM/CommonJS consumers, /tasks import/class identity and lazy
-resource construction. Reproducible npm installation, dependency audit and pack
-inspection were also run. No live PVE integration or performance benchmark is
-claimed.
+Both runtimes passed typecheck, build, complete tests, documentation guard,
+formatting and fresh installed-tarball JavaScript ESM/CommonJS and strict
+TypeScript ESM/CommonJS consumers, including /qemu imports/types/class identity.
+Reproducible npm installation and dependency audits passed with zero reported
+vulnerabilities. Package inspection excludes AGENTS.md and private files.
 
-## Contracts and remaining limitations
+Runnable examples: examples/qemu.mjs only reads explicitly configured deployment
+state; examples/vm-config.mjs builds configuration entirely locally. The latter
+was executed locally. No example contacted a live cluster during verification.
 
-Exact upstream revisions, endpoints, permissions and response semantics are
-recorded in compatibility.md. API viewer/admin pages returned 403; pinned
-Proxmox upstream source was used. No PVE release or storage backend is certified
-through live tests.
+## Contract provenance and limitations
 
-Discovery is ACL-filtered and migration can stale a saved node snapshot.
-Hardware access covers CPU metadata/status, not PCI or disk management.
-Cluster task history is recent and upstream-filtered; node history provides
-native filters. DELETE acceptance does not prove task termination or a cancelled
-state. Unknown/unavailable task evidence is never reported as success.
+Exact revisions, endpoint/response/permission tables and parser sources are in
+compatibility.md. QEMU authority is qemu-server revision
+2f13e34784c5e0fee0df5d7e9669e732f57ef359 (a development schema with PVE 9.2-era
+behavior). Official API viewer/admin pages returned HTTP 403. There is no
+live-certified PVE version, storage backend or migration configuration.
 
-Task log APIs have no generation identifier. Rotation with an unchanged first
-line and no observed total decrease cannot be proven; native placeholder text
-can collide with a genuine first line. Data-only injected transports lack native
-totals. Late observers receive current status/future lines, not historical replay.
-See tasks.md for limits, reset, overflow, callback and parser behavior.
+Disposable VM lifecycle, storage, snapshot and migration integration gates are
+**not verified**: no authorized integration cluster was available. Local tests
+do not establish production compatibility. Performance budgets were not measured.
+Typed options intentionally cover a deliberate subset; native config/raw access
+remain available. CPU/machine/storage support is server-dependent. Imports are
+remote PVE paths/volumes, not host uploads. Absolute remote paths are trusted
+application input. NIC updates replace entire fields. VM handles can stale after
+migration, and discovery remains ACL-filtered.
 
-No bundled operation-specific percentage claims exist until their log contracts
-and phase semantics are verified. MFA response/interactive SSO remain foundation
-limitations. QEMU/LXC provisioning, storage, Cloud-Init, guest execution, SDN,
-backups and advanced operations remain later phases.
+Aggregate progress and ETAs are unknown unless reliable evidence exists. Existing
+task log generation/reset/late-subscriber limits remain documented in tasks.md.
+MFA/interactive SSO remain unimplemented. Storage administration, LXC, Cloud-Init,
+guest execution, SDN, backups and advanced resource families remain later phases.
 
-AGENTS.md remains local and ignored, is not tracked or packaged, and was not
-modified. No production operation, package publication, push or release occurred.
+AGENTS.md remains locally available, ignored, untracked and excluded from npm.
+Unrelated .idea/ content was preserved. No push, publication, tag, remote operation
+or history rewrite occurred. Phase 4 requires explicit review approval.

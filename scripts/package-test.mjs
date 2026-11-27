@@ -37,12 +37,19 @@ writeFileSync(
 import { createRequire } from 'node:module';
 import { ProxmoxClient, auth, ProxmoxError, ProxmoxValidationError, ProxmoxTask, ProxmoxTaskFailureError } from '@southlayer/proxmox';
 import * as tasks from '@southlayer/proxmox/tasks';
+import * as qemu from '@southlayer/proxmox/qemu';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
 assert.equal(commonjs.ProxmoxValidationError, ProxmoxValidationError);
 assert.equal(tasks.ProxmoxTask, ProxmoxTask);
 assert.equal(tasks.ProxmoxTaskFailureError, ProxmoxTaskFailureError);
+assert.equal(qemu.VMConfigBuilder, commonjs.VMConfigBuilder);
+assert.equal(qemu.VirtualMachine, commonjs.VirtualMachine);
+const config = new qemu.VMConfigBuilder().cpu(qemu.cpu.host(2)).memory(qemu.memory.gib(2))
+  .disk(qemu.disk.scsi(0, {storage:'local-lvm', size:'20G'})).interface(qemu.nic.virtio(0, {firewall:false})).build();
+assert.equal(config.scsi0, 'local-lvm:20');
+assert.equal(config.net0, 'virtio,firewall=0');
 let requests = 0;
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -59,6 +66,11 @@ const node = client.nodes.get('pve01');
 const task = client.tasks.fromUPID('UPID:pve01:00000001:00000001:65000000:vzdump:100:sdk@pve:');
 assert.equal(task instanceof ProxmoxTask, true);
 assert.equal(node.name, 'pve01');
+assert.equal(node.qemu.get(100) instanceof qemu.VirtualMachine, true);
+void node.qemu.get(100).disks.get('scsi0');
+void node.qemu.get(100).interfaces.get(0);
+void node.qemu.get(100).snapshots.get('before-update');
+void client.qemu;
 assert.equal(client.cluster, client.cluster);
 const watch = task.watch();
 await watch.return();
@@ -75,6 +87,9 @@ writeFileSync(
   `const assert = require('node:assert/strict');
 const { ProxmoxClient, auth, ProxmoxTask } = require('@southlayer/proxmox');
 assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
+const qemu = require('@southlayer/proxmox/qemu');
+assert.equal(qemu.VMConfigBuilder, require('@southlayer/proxmox').VMConfigBuilder);
+assert.equal(new qemu.VMConfigBuilder().memory(qemu.memory.gib(1)).build().memory, 1024);
 if (typeof ProxmoxClient !== 'function' || !auth.token) {
   throw Error('Missing exports');
 }
@@ -84,6 +99,7 @@ writeFileSync(
   join(directory, "consumer.mts"),
   `import { ProxmoxClient, auth, ProxmoxValidationError, type Transport, type ApiPath, type NodeStatus, type ProxmoxVersion, type ClusterResource } from '@southlayer/proxmox';
 import { type TaskEvent, type TaskStatus, ProxmoxTask } from '@southlayer/proxmox/tasks';
+import { VMConfigBuilder, cpu, disk, nic, memory, type VMConfig, type VirtualMachine, qemuCloneProgress } from '@southlayer/proxmox/qemu';
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -93,12 +109,24 @@ const response: Promise<unknown> = client.raw.get(path);
 const version: Promise<ProxmoxVersion> = client.version();
 const nodeStatus: Promise<NodeStatus> = client.nodes.get('pve01').status();
 const resources: Promise<ClusterResource[]> = client.cluster.guests();
+const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gib(8))
+  .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
+const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
+const update: Promise<ProxmoxTask | null> = vm.configure(config);
+const create: Promise<ProxmoxTask> = client.nodes.get('pve01').qemu.create(101, config, {pool:'dev'});
+const resize: Promise<ProxmoxTask> = vm.disks.get('scsi0').resize({mode:'grow',size:'1G'});
+// @ts-expect-error Unknown NIC models must not silently bypass the typed API.
+nic.virtio(0, {model:'imaginary'});
+// @ts-expect-error Destructive disk removal requires explicit consent.
+vm.disks.get('scsi0').remove({destroy:false});
 const task: ProxmoxTask = client.tasks.fromUPID('UPID:pve01:00000001:00000001:65000000:vzdump:100:sdk@pve:');
 const status: Promise<TaskStatus> = task.status();
 const events: AsyncIterableIterator<TaskEvent> = task.watch({ interval: 2000, timeoutMs: 300000 });
 const finished: Promise<TaskStatus> = task.wait({
+  parser: qemuCloneProgress,
   onProgress(progress) {
     const percent: number | null = progress.percent;
+    const phase: number | undefined = progress.phasePercent;
   }
 });
 // This is a compile-only consumer; no request runs.
@@ -109,6 +137,8 @@ writeFileSync(
   join(directory, "consumer.cts"),
   `import sdk = require('@southlayer/proxmox');
 import tasks = require('@southlayer/proxmox/tasks');
+import qemu = require('@southlayer/proxmox/qemu');
+const config: qemu.VMConfig = new qemu.VMConfigBuilder().memory(qemu.memory.gib(1)).build();
 const authentication: sdk.Authentication = sdk.auth.token({ id: 'sdk@pve!fixture', secret: 'fixture' });
 const path: sdk.ApiPath = ['version'];
 const taskType: typeof sdk.ProxmoxTask = tasks.ProxmoxTask;
@@ -157,6 +187,12 @@ const taskDeclarations = readFileSync(
 );
 assert.ok(taskDeclarations.includes("@param options"));
 assert.ok(taskDeclarations.includes("AsyncIterableIterator<TaskEvent>"));
+const builderDeclarations = readFileSync(
+  join(installedRoot, "dist/resources/qemu/builder.d.ts"),
+  "utf8",
+);
+assert.ok(builderDeclarations.includes("@example"));
+assert.ok(builderDeclarations.includes("defensive snapshot"));
 console.log(
   `Packed ESM, CommonJS and TypeScript consumers passed in ${directory}`,
 );

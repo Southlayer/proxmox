@@ -104,6 +104,10 @@ export class VMDisk {
   /**
    * Extends volume size using native PUT /resize and returns its real UPID.
    * Upstream rejects shrinking. No partition or filesystem resizing is performed.
+   * @param resize - Explicit additive or absolute capacity, with positive size units.
+   * @param options - Digest guard and local request cancellation.
+   * @returns Native resize task; local timeout/cancellation does not stop the remote resize.
+   * @throws {ProxmoxError} For invalid input, permission/storage errors or unknown write outcome.
    */
   resize(
     resize: ResizeDiskOptions,
@@ -157,6 +161,10 @@ export class VMDisk {
    * Imports from a remote PVE volume/path into a vacant slot via import-from.
    * Absolute paths are trusted deployment inputs; do not accept tenant-supplied paths.
    * No SDK-host file I/O/upload occurs. The source must not be modified during import.
+   * @param source - Remote source volume/path and target storage/format.
+   * @param options - Digest guard and local cancellation.
+   * @returns null on synchronous completion, otherwise a native configuration task.
+   * @throws {ProxmoxError} For occupied slots, missing digest, import rejection or unknown submission outcome.
    */
   async import(
     source: ImportDiskOptions,

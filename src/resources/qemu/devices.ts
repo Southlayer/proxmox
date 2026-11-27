@@ -12,6 +12,33 @@ import type {
   NetworkInterfaceConfig,
 } from "./device-types.js";
 
+/** Native NIC property schema kept separate from validation and serialization workflows. */
+const NETWORK_RULES = {
+  model: [
+    "virtio",
+    "e1000",
+    "e1000e",
+    "e1000-82540em",
+    "e1000-82544gc",
+    "e1000-82545em",
+    "i82551",
+    "i82557b",
+    "i82559er",
+    "ne2k_isa",
+    "ne2k_pci",
+    "pcnet",
+    "rtl8139",
+    "vmxnet3",
+  ],
+  bridge: "string",
+  mac: "string",
+  tag: "integer",
+  firewall: "boolean",
+  mtu: "integer",
+  queues: "integer",
+  linkDown: "boolean",
+} as const;
+
 /**
  * Validates property atoms before comma/equals joining. Compound escaping is not universal in PVE;
  * reject delimiters rather than silently introducing additional options.
@@ -88,31 +115,7 @@ export function serializeNetwork(config: NetworkInterfaceConfig): string {
   if (Object.hasOwn(config, "signal")) {
     throwValidationError("parameters", "format");
   }
-  const values = operationParameters(rest, {
-    model: [
-      "virtio",
-      "e1000",
-      "e1000e",
-      "e1000-82540em",
-      "e1000-82544gc",
-      "e1000-82545em",
-      "i82551",
-      "i82557b",
-      "i82559er",
-      "ne2k_isa",
-      "ne2k_pci",
-      "pcnet",
-      "rtl8139",
-      "vmxnet3",
-    ],
-    bridge: "string",
-    mac: "string",
-    tag: "integer",
-    firewall: "boolean",
-    mtu: "integer",
-    queues: "integer",
-    linkDown: "boolean",
-  });
+  const values = operationParameters(rest, NETWORK_RULES, false);
   if (typeof values.model !== "string") {
     throwValidationError("parameters", "required");
   }

@@ -48,6 +48,9 @@ export const cpu = {
 /**
  * Pure fluent native QEMU config builder. Setters mutate only this builder; build/from
  * defensively snapshot all fields. No I/O, timers, host capability detection or guest reboot.
+ * Setters return this builder for chaining and validate atomically; native compounds
+ * require application validation when passed as ordinary strings.
+ * @throws {ProxmoxValidationError} For invalid units, fields, ranges or native collisions.
  * @example
  * const config = new VMConfigBuilder().name('web-01').cpu(cpu.host(4))
  *   .memory(memory.gib(8)).disk(disk.scsi(0, {storage: 'local-lvm', size: '40G'})).build();
@@ -223,7 +226,11 @@ export class VMConfigBuilder {
     }
     return this.assign({ native: { ...existing, ...value } });
   }
-  /** Returns a defensive snapshot; mutating it never changes this builder or other snapshots. */
+  /**
+   * Returns a defensive snapshot; mutating it never changes this builder or other snapshots.
+   * @returns Validated native configuration, including a separate copied native field map.
+   * @throws {ProxmoxValidationError} If the current configuration is invalid.
+   */
   build(): VMConfig {
     serializeConfig(this.config);
     const result = { ...this.config };

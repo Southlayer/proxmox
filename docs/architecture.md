@@ -1,5 +1,28 @@
 # Architecture decisions
 
+Phase 3 composes lazy QEMU collections/handles with the existing RawApi and shared
+Tasks registry. No second polling system, placement cache or runtime dependency
+was introduced. Configuration POST preserves native null-or-UPID responses;
+active reads send current=1, while desired/pending remain explicit. Pool placement
+is a create/clone option because it is not an ordinary VM config field.
+
+VMConfigBuilder and device value helpers are pure. Native scalar configs are
+snapshotted; disk/NIC compounds have one serializer each. Compact CPU/disk/NIC
+objects avoid a second mutable nested-builder hierarchy. Exact decimal integer
+size parsing prevents silent byte rounding before native GiB allocation encoding.
+Unwrapped native scalar fields cannot collide with typed/control ownership.
+
+Adding disk/NIC slots reads desired config and writes with its digest, failing on
+occupied slots or absent digests. Destructive volume removal needs destroy=true;
+detach never enables force. Storage/backend capabilities and no-shrink checks are
+enforced upstream, without an unsafe fallback. Import-from reads remote PVE
+sources rather than creating an SDK host upload mechanism.
+
+QEMU log parsers expose per-transfer phasePercent separately from aggregate
+percent. Multi-disk counts and RAM retransmission prevent honest total progress;
+parsers retain null instead of fabricating completion or ETA. They remain opt-in
+extensions of the same bounded shared monitor.
+
 Shared task monitoring has four focused pieces: an active-task registry, a
 sequential poller, a bounded observer queue and an iterator that owns local
 deadline/cancellation. Application callbacks never run in the poller. Consumers
