@@ -10,7 +10,9 @@ Phase 3: QEMU/KVM Management is in progress. The package remains private at 0.1.
 4. Evidence-based QEMU progress parsers, package consumers and complete quality checks.
 
 Slices 1–3 are implemented: lazy VM discovery/lifecycle/config access, pure
-configuration builder, disk operations, NIC management and snapshots. 68 mock/local tests pass
+configuration builder, disk operations, NIC management and snapshots. Operation
+parsers now expose reliable transfer phase percentages without inventing aggregate
+clone/migration progress. 72 mock/local tests pass
 on Node 24; final dual-runtime/package verification follows the remaining slices.
 
 Source authority: qemu-server revision `2f13e34784c5e0fee0df5d7e9669e732f57ef359`.

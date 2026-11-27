@@ -2,6 +2,16 @@
 
 ## Phase 3 QEMU contracts
 
+Progress provenance at the same pinned revision: `QemuServer/QemuImage.pm`
+and timestamp formatting from pve-guest-common `17c2695a747051d10641392c3608046046197d13`
+(`src/PVE/AbstractMigrate.pm`).
+prints `transferred X of Y (P%)`; `QemuServer/BlockJob.pm` prints
+`JOB: transferred X of Y (P%) in DURATION`; `QemuMigrate.pm` prints
+`migration active/device, transferred X of Y VM-state, SPEED/s`. Copy percentages
+are per volume, exposed as phasePercent only; migration totals may include
+retransmission, so percentages/ETA are unknown. Source-derived sanitized fixtures
+test these formats; no live clone/move/import/migration log capture was run.
+
 Disk/NIC writes share POST /nodes/{node}/qemu/{vmid}/config (null or UPID),
 requiring VM.Config.Disk or VM.Config.Network, plus relevant storage/SDN ACLs.
 Attach/add/import use a prior GET config + digest. Import is the verified

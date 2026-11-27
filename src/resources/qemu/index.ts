@@ -1,4 +1,10 @@
 export { Qemu, ClusterQemu } from "./collection.js";
+export {
+  qemuCloneProgress,
+  qemuDiskMoveProgress,
+  qemuDiskImportProgress,
+  qemuMigrationProgress,
+} from "./progress.js";
 export { VMConfigBuilder, cpu } from "./builder.js";
 export { VMDisks, VMDisk } from "./disks.js";
 export type {

@@ -80,6 +80,19 @@ to create/clone options, not configuration updates.
 Tests use mock contracts/local TLS fixtures. No live PVE lifecycle, storage backend
 or migration compatibility is certified.
 
+## Operation progress
+
+Optional `/qemu` parsers are `qemuCloneProgress`, `qemuDiskMoveProgress`,
+`qemuDiskImportProgress`, and `qemuMigrationProgress`. Pass one explicitly to
+`task.wait({parser: qemuCloneProgress})` or watch/progress. They use the existing
+shared polling system and bounded log pages, with no automatic extra pollers.
+Per-volume copy messages expose `phase:'disk-copy'` and `phasePercent`, leaving
+overall `percent:null`: several disks, final config and cleanup can remain.
+Migration memory logs expose a phase only; retransmitted RAM and rounded log
+totals cannot yield reliable overall percentages, byte counts or ETA. No evidence
+or an unsupported format means unknown, including older/HA/storage-specific logs.
+Fixtures derive from pinned source formats and are not live operation captures.
+
 ## Disks, NICs and snapshots
 
 `vm.disks.get('scsi0')` and `vm.interfaces.get(0)` create inert handles.

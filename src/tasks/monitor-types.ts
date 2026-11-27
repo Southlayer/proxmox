@@ -13,6 +13,8 @@ export interface TaskProgress {
   status: TaskState;
   /** Reliable percentage, 0–100, or null. */
   percent: number | null;
+  /** Reliable percentage of the named transfer phase only; never an aggregate operation percentage. */
+  phasePercent?: number | undefined;
   /** Evidence origin; no universal percentage is invented. */
   source: "api" | "log" | "estimated" | "unknown";
   /** Operation-specific phase, if the parser can establish it. */

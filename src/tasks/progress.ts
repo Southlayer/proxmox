@@ -45,7 +45,14 @@ export function parseTaskProgress(
       typeof result.source !== "string" ||
       !["api", "log", "estimated", "unknown"].includes(result.source) ||
       (result.phase !== undefined &&
-        (typeof result.phase !== "string" || result.phase.length > 512))
+        (typeof result.phase !== "string" || result.phase.length > 512)) ||
+      (result.phasePercent !== undefined &&
+        (typeof result.phasePercent !== "number" ||
+          !Number.isFinite(result.phasePercent) ||
+          result.phasePercent < 0 ||
+          result.phasePercent > 100 ||
+          typeof result.phase !== "string" ||
+          result.source === "unknown"))
     ) {
       return unknown;
     }
@@ -66,6 +73,9 @@ export function parseTaskProgress(
       percent: result.percent,
       source,
       phase: result.phase,
+      ...(result.phasePercent !== undefined
+        ? { phasePercent: result.phasePercent }
+        : {}),
     };
   } catch {
     return unknown;
