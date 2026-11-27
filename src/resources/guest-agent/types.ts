@@ -27,6 +27,18 @@ export interface GuestOSInfo extends GuestRecord {
   version?: string | undefined;
   /** Native kernel release. */
   kernelRelease?: string | undefined;
+  /** Human-readable OS release. */
+  prettyName?: string | undefined;
+  /** Machine-readable OS version. */
+  versionId?: string | undefined;
+  /** Native kernel version. */
+  kernelVersion?: string | undefined;
+  /** Guest machine architecture. */
+  machine?: string | undefined;
+  /** OS variant display name. */
+  variant?: string | undefined;
+  /** Machine-readable OS variant. */
+  variantId?: string | undefined;
 }
 /** Guest-reported hostname with future native fields retained. */
 export interface GuestHostname extends GuestRecord {

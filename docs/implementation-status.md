@@ -7,20 +7,16 @@ the repository's existing MIT license.
 
 ## Approved work plan
 
-Cloud-Init ownership guard committed as 10d3412. Initial lazy Guest Agent
-information slice is implemented with mock contracts. Phase 5 remains in progress:
-readiness/process monitoring, files, administration and the milestone checkpoint
-are still required. Phase 6 has not started.
+Cloud-Init ownership guard committed as 10d3412. Phase 5 implementation now
+includes typed information, explicit readiness, direct PID process execution and
+monitoring, bounded text/binary files and explicit administration. Native array
+encoding is additive; process output is not Base64-decoded twice. Guest IP fields
+use node:net validation. No dependency, network installation or implicit polling.
 
-The information slice has 104 passing tests on Node 24/26, including the existing
-suite. Typecheck/build, documentation, formatting, installed tarball consumers and
-audits pass. This is a slice checkpoint, not the Phase 5 completion checkpoint.
-
-1. Guard native Cloud-Init writes against existing custom ownership with digest-protected explicit replacement.
-2. Phase 5: lazy verified Guest Agent reads, explicit readiness/process polling, bounded files and administration.
-3. Verify/commit the Phase 5 checkpoint on Node 24/26 before any networking implementation.
-4. Phase 6: pinned released SDN, IPAM, host networking and scoped firewall slices; explicit shared apply only.
-5. Verify/commit Phase 6 and pause before Phase 7. No runtime dependencies or live infrastructure access planned.
+The Phase 5 checkpoint runs all checks independently on Node 24/26 before Phase 6.
+Live Proxmox/guest integration and benchmarks remain unavailable, not passed.
+Phase 6 follows with verified SDN/IPAM, host networking and scoped firewall slices.
+Phase 7 remains unapproved.
 
 ## Resolved Phase 3 findings
 
@@ -68,7 +64,7 @@ audits pass. This is a slice checkpoint, not the Phase 5 completion checkpoint.
 
 ## Verification
 
-99 automated tests pass on Node.js 24.13.0 and 26.13.1. Both runtimes passed
+120 automated tests pass on Node.js 24.13.0 and 26.13.1. Both runtimes passed
 typecheck/build, full tests, documentation guard, formatting, installed-tarball
 JavaScript ESM/CommonJS and strict TypeScript ESM/CommonJS consumers, and
 dependency audits (zero reported vulnerabilities). Reproducible npm installation
@@ -109,7 +105,7 @@ Password/custom-user-data combinations are rejected instead of silently losing
 credentials. Unsupported native formats and arbitrary YAML are not fabricated.
 
 Existing task log generation/reset/late-subscriber limits remain in tasks.md.
-Foundation MFA/interactive SSO remain unimplemented. Phase 5 and later roadmap
+Foundation MFA/interactive SSO remain unimplemented. Phases 5 and 6 are approved; later roadmap
 resources require explicit approval.
 
 AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated

@@ -1,4 +1,25 @@
-import { ProxmoxResponseError } from "../../errors.js";
+import {
+  ProxmoxError,
+  ProxmoxResponseError,
+  throwValidationError,
+} from "../../errors.js";
+import { GuestFiles } from "./files.js";
+import { GuestProcess, validateGuestPid } from "./process.js";
+import type { GuestProcessStatus, GuestProcessWaitOptions } from "./process.js";
+import { pollGuest } from "./polling.js";
+import type { GuestWaitOptions } from "./polling.js";
+import {
+  guestUser,
+  guestTimezone,
+  guestDisk,
+  onlineResource,
+} from "./information.js";
+import type {
+  GuestUser,
+  GuestTimezone,
+  GuestDisk,
+  GuestOnlineResource,
+} from "./information.js";
 import { responseObject, responseArray, textField } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { operationParameters, vmPath } from "../qemu/requests.js";
@@ -18,14 +39,230 @@ import type {
 } from "./types.js";
 
 /**
- * Lazy native QEMU Guest Agent information. No installation, polling, guest command
+ * Lazy native QEMU Guest Agent resources. No installation, polling, guest command
  * execution or VM start is implicit. Permissions depend on the verified native command.
  * Transport errors retain safe codes; ambiguous API failures are not mislabeled as
  * unavailable, stopped or unsupported without reliable evidence.
  */
 export class GuestAgent {
+  private filesResource?: GuestFiles;
   /** Retains the existing VM scope without network activity or background tasks. */
   constructor(private readonly scope: VmScope) {}
+  /** Lazy guest-only file API; constructing it performs no I/O. */
+  get files(): GuestFiles {
+    return (this.filesResource ??= new GuestFiles(this.scope));
+  }
+  /** Explicit readiness polling. Only transient ping failures are retried, never permission failures. */
+  async waitUntilReady(options: GuestWaitOptions = {}): Promise<void> {
+    for await (const ready of pollGuest(
+      async (signal) => {
+        try {
+          await this.ping({ signal });
+          return true;
+        } catch (error) {
+          if (signal.aborted || !isTransientReadinessError(error)) {
+            throw error;
+          }
+          return false;
+        }
+      },
+      (ready) => ready,
+      options,
+      this.scope.tasks().closeSignal,
+    )) {
+      if (ready) {
+        return;
+      }
+    }
+  }
+  /** Restores a guest PID handle without verifying liveness; guest restart/PID reuse can invalidate it. */
+  fromPID(pid: number): GuestProcess {
+    return new GuestProcess(this.scope, pid);
+  }
+  /**
+   * Starts a guest executable with literal arguments; no shell, retry, UPID or host execution.
+   * @param executable - Guest executable path/name, never interpreted by the SDK host.
+   * @param args - Literal guest arguments; shell execution requires an explicit shell executable.
+   * @param options - Local request cancellation. An ambiguous submission must be reconciled.
+   * @returns A lazy process handle from the direct native pid response.
+   */
+  async spawn(
+    executable: string,
+    args: readonly string[] = [],
+    options: ReadOptions = {},
+  ): Promise<GuestProcess> {
+    operationParameters(options, {});
+    if (
+      typeof executable !== "string" ||
+      executable.length === 0 ||
+      !Array.isArray(args)
+    ) {
+      throwValidationError("parameters", "type");
+    }
+    const command = [executable, ...args];
+    if (
+      command.length > 1024 ||
+      command.some(
+        (part) =>
+          typeof part !== "string" ||
+          part.includes("\0") ||
+          !part.isWellFormed(),
+      ) ||
+      command.reduce((size, part) => size + Buffer.byteLength(part), 0) >
+        16 * 1024
+    ) {
+      throwValidationError("parameters", "range");
+    }
+    const result = await this.scope.raw.post(
+      vmPath(this.scope, "agent", "exec"),
+      { ...options, parameters: { command } },
+    );
+    try {
+      const pid = responseObject(result).pid;
+      if (typeof pid !== "number") {
+        throw new ProxmoxResponseError(true);
+      }
+      validateGuestPid(pid);
+      return this.fromPID(pid);
+    } catch {
+      throw new ProxmoxResponseError(true);
+    }
+  }
+  /** Starts once then explicitly monitors a guest PID; abort/timeout never kill remote execution. */
+  async exec(
+    executable: string,
+    args: readonly string[] = [],
+    options: GuestProcessWaitOptions = {},
+  ): Promise<GuestProcessStatus> {
+    operationParameters(options, {
+      intervalMs: "integer",
+      timeoutMs: "integer",
+      throwOnNonZero: "boolean",
+    });
+    const process = await this.spawn(
+      executable,
+      args,
+      options.signal === undefined ? {} : { signal: options.signal },
+    );
+    return process.wait(options);
+  }
+  /** Lists guest sessions with login timestamps in seconds. */
+  async users(options: ReadOptions = {}): Promise<GuestUser[]> {
+    return responseArray(
+      await this.request("GET", "get-users", options),
+      guestUser,
+    );
+  }
+  /** Reads guest timezone and UTC offset in seconds. */
+  async timezone(options: ReadOptions = {}): Promise<GuestTimezone> {
+    return guestTimezone(await this.request("GET", "get-timezone", options));
+  }
+  /** Reads epoch nanoseconds as a JSON number; values beyond 2^53 have native JSON precision loss. */
+  async time(options: ReadOptions = {}): Promise<number> {
+    const result = await this.request("GET", "get-time", options);
+    if (typeof result !== "number" || !Number.isFinite(result)) {
+      throw new ProxmoxResponseError();
+    }
+    return result;
+  }
+  /** Lists guest-visible disks; advanced address/SMART fields remain in raw. */
+  async disks(options: ReadOptions = {}): Promise<GuestDisk[]> {
+    return responseArray(
+      await this.request("GET", "get-disks", options),
+      guestDisk,
+    );
+  }
+  /** Lists guest memory block online/offline state without changing it. */
+  async memoryBlocks(
+    options: ReadOptions = {},
+  ): Promise<GuestOnlineResource[]> {
+    return responseArray(
+      await this.request("GET", "get-memory-blocks", options),
+      (value) => onlineResource(value, "phys-index"),
+    );
+  }
+  /** Reads native memory block size in bytes; does not synthesize unavailable information. */
+  async memoryBlockInfo(options: ReadOptions = {}): Promise<{
+    /** Native block size in bytes. */ size: number;
+    /** Complete native fields. */ raw: Readonly<Record<string, unknown>>;
+  }> {
+    const data = responseObject(
+      await this.request("GET", "get-memory-block-info", options),
+    );
+    if (
+      typeof data.size !== "number" ||
+      !Number.isSafeInteger(data.size) ||
+      data.size < 0
+    ) {
+      throw new ProxmoxResponseError();
+    }
+    return { size: data.size, raw: { ...data } };
+  }
+  /** Lists guest logical processors without enabling or disabling them. */
+  async vcpus(options: ReadOptions = {}): Promise<GuestOnlineResource[]> {
+    return responseArray(
+      await this.request("GET", "get-vcpus", options),
+      (value) => onlineResource(value, "logical-id"),
+    );
+  }
+  /** Explicit filesystem freeze; caller must arrange thaw/recovery even after local cancellation. */
+  async fsFreeze(options: ReadOptions = {}): Promise<unknown> {
+    return this.request("POST", "fsfreeze-freeze", options);
+  }
+  /** Explicitly thaws guest filesystems; never invoked implicitly by other operations. */
+  async fsThaw(options: ReadOptions = {}): Promise<unknown> {
+    return this.request("POST", "fsfreeze-thaw", options);
+  }
+  /** Reads native freeze state using the verified POST endpoint. */
+  async fsFreezeStatus(
+    options: ReadOptions = {},
+  ): Promise<"frozen" | "thawed"> {
+    const value = await this.request("POST", "fsfreeze-status", options);
+    if (value !== "frozen" && value !== "thawed") {
+      throw new ProxmoxResponseError();
+    }
+    return value;
+  }
+  /** Explicitly requests native guest filesystem trim; storage support and privileges are required. */
+  async fsTrim(options: ReadOptions = {}): Promise<unknown> {
+    return this.request("POST", "fstrim", options);
+  }
+  /** Changes a guest user's password explicitly; PVE performs native Base64 encoding, not the SDK. */
+  async setPassword(options: {
+    /** Guest account name. */ username: string;
+    /** Sensitive plaintext or crypt hash. */ password: string;
+    /** True for a supported crypt hash; default false. */ crypted?: boolean;
+    /** Local cancellation only. */ signal?: AbortSignal;
+  }): Promise<void> {
+    const parameters = operationParameters(options, {
+      username: "string",
+      password: "string",
+      crypted: "boolean",
+    });
+    if (
+      typeof options.username !== "string" ||
+      options.username.length === 0 ||
+      options.username.includes("\0") ||
+      typeof options.password !== "string" ||
+      options.password.length < 5 ||
+      options.password.length > 1024 ||
+      options.password.includes("\0")
+    ) {
+      throwValidationError("parameters", "range");
+    }
+    const result = responseObject(
+      await this.scope.raw.post(
+        vmPath(this.scope, "agent", "set-user-password"),
+        {
+          ...(options.signal === undefined ? {} : { signal: options.signal }),
+          parameters,
+        },
+      ),
+    );
+    if (!Object.hasOwn(result, "result")) {
+      throw new ProxmoxResponseError(true);
+    }
+  }
   /**
    * Explicitly probes the agent. Readiness does not imply Cloud-Init/application readiness.
    * @param options - Local cancellation; requires VM.GuestAgent.Audit or Unrestricted.
@@ -87,10 +324,26 @@ export class GuestAgent {
       method === "GET"
         ? await this.scope.raw.get(path, options)
         : await this.scope.raw.post(path, options);
-    const data = responseObject(value);
-    if (!Object.hasOwn(data, "result")) {
-      throw new ProxmoxResponseError();
+    try {
+      const data = responseObject(value);
+      if (!Object.hasOwn(data, "result")) {
+        throw new ProxmoxResponseError(method === "POST");
+      }
+      return data.result;
+    } catch {
+      throw new ProxmoxResponseError(method === "POST");
     }
-    return data.result;
   }
+}
+/** Only explicit ping may retry transient API/transport failures within its bounded deadline. */
+function isTransientReadinessError(error: unknown): boolean {
+  if (!(error instanceof ProxmoxError)) {
+    return false;
+  }
+  return (
+    ["connection", "timeout", "capacity"].includes(error.code) ||
+    (error.code === "api" &&
+      error.status !== undefined &&
+      (error.status === 429 || error.status >= 500))
+  );
 }

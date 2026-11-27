@@ -1,6 +1,6 @@
 # Contract provenance
 
-## Phase 5 initial Guest Agent information slice
+## Phase 5 Guest Agent contracts
 
 PVE command authority: qemu-server `2f13e34784c5e0fee0df5d7e9669e732f57ef359`,
 src/PVE/API2/Qemu/Agent.pm. QGA response authority: QEMU v10.1.0 commit
@@ -21,8 +21,26 @@ Native string arrays use ordered repeated URL-encoded keys, as verified in
 pve-http-server `3d0d58d940d42bce4e5a5020e1f1b776cc437ec5`,
 src/PVE/APIServer/AnyEvent.pm decode_urlencoded. Scalars retain existing encoding.
 
-Only the above Guest Agent methods are implemented at this checkpoint. Further
-Phase 5 operations remain pending; no Phase 6 implementation is claimed.
+Additional verified contracts at the same qemu-server/QEMU revisions (mock tested):
+
+| SDK method                               | Native endpoint                                                        | Response                            | Privileges / limitations                                               |
+| ---------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------- |
+| users/timezone/time                      | GET prefix/get-users,get-timezone,get-time                             | result array/object/nanoseconds     | Audit or Unrestricted; JSON timestamp precision limitation             |
+| disks/memoryBlocks/memoryBlockInfo/vcpus | GET prefix/get-disks,get-memory-blocks,get-memory-block-info,get-vcpus | result array/object                 | Audit or Unrestricted; OS dependent                                    |
+| spawn/exec                               | POST prefix/exec                                                       | direct {pid}, no result wrapper     | Unrestricted; command is repeated string array, no shell interpolation |
+| process.status/wait/watch                | GET prefix/exec-status?pid=...                                         | direct status object                | Unrestricted; exited/truncation 0/1, output already decoded by PVE     |
+| files.read/readBinary                    | GET prefix/file-read                                                   | direct content/bytes-read/truncated | FileRead or Unrestricted; decode=0, conservative 512 KiB SDK maximum   |
+| files.write/writeBinary                  | POST prefix/file-write                                                 | null                                | FileWrite or Unrestricted; encode=0, native content 60 KiB/form 64 KiB |
+| setPassword                              | POST prefix/set-user-password                                          | result object                       | Unrestricted; PVE encodes password, length 5–1024                      |
+| fsFreeze/fsThaw/fsTrim                   | POST prefix/fsfreeze-freeze,fsfreeze-thaw,fstrim                       | result native data                  | FileSystemMgmt or Unrestricted; explicit only                          |
+| fsFreezeStatus                           | POST prefix/fsfreeze-status                                            | result frozen/thawed                | Audit, FileSystemMgmt or Unrestricted                                  |
+
+PVE/QemuServer/Agent.pm qemu_exec_status decodes out-data/err-data and normalizes
+booleans to numeric 0/1. Exec and file responses are independently parsed rather
+than unwrapped generically. No set-time, kill, env/cwd or streaming endpoint is
+claimed. Native offset reads exist in this development schema but are deliberately
+not exposed as a fabricated streaming API. Supported schema revisions do not
+certify a released PVE/guest OS combination; authorized integration remains pending.
 
 ## Phase 4 Cloud-Init contracts
 
@@ -171,7 +189,7 @@ certified. Response encoding and auth transport still require live verification.
 
 Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC and
 snapshot contracts are listed in Phase 3 above. Host disk/PCI administration,
-resource pool management, storage administration, LXC, guest agent,
+resource pool management, storage administration, LXC,
 SDN, firewall, backups, access management, console, historical metrics, HA and
 replication remain deferred.
 

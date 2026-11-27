@@ -1,31 +1,106 @@
 # QEMU Guest Agent
 
-The initial information slice exposes inert vm.agent handles and the /guest-agent
-subpath. No installation, polling, VM start or guest command is implicit.
+Lazy `vm.agent` and `@southlayer/proxmox/guest-agent` reuse the authenticated
+transport. Construction performs no I/O. Capabilities are read on demand; optional
+fields remain undefined and unknown fields survive in raw. Agent installation
+and VM starts are never implicit.
 
 ```js
-const agent = client.nodes.get("pve01").qemu.get(103).agent;
-await agent.ping();
-const capabilities = await agent.capabilities();
-const os = await agent.osInfo();
-const hostname = await agent.hostname();
-const interfaces = await agent.networkInterfaces();
-const filesystems = await agent.filesystems();
+const vm = client.nodes.get("pve01").qemu.get(103);
+await vm.agent.waitUntilReady({ intervalMs: 2000, timeoutMs: 120000, signal });
+const os = await vm.agent.osInfo();
+const interfaces = await vm.agent.networkInterfaces();
+const result = await vm.agent.exec("uname", ["-a"], {
+  timeoutMs: 30000,
+  signal,
+});
 ```
 
-Native API results retain their data.result wrapper after HTTP envelope unwrapping.
-Capabilities are read on demand, without a persistent cache. Optional OS/NIC/FS
-properties remain undefined; unknown properties survive through raw. These methods
-require VM.GuestAgent.Audit or VM.GuestAgent.Unrestricted in the pinned schema.
-Older PVE ACLs may differ; no live version/OS is certified.
+Information includes capabilities/version, OS, hostname, time/timezone, sessions,
+NIC addresses, filesystems/disks, memory blocks and vCPUs. OS/agent support varies.
+Epoch time is native nanoseconds represented by a JSON number: precision beyond
+2^53 is already lost; no exact BigInt timestamp is fabricated.
 
-Authentication, permission, connection, cancellation and shutdown errors preserve
-the existing safe hierarchy. Generic API failures cannot reliably distinguish
-an unconfigured agent, stopped VM, unsupported command or unavailable service:
-the transport deliberately omits remote text that can contain secrets. No specific
-cause is fabricated. Ping success establishes communication only, not guest OS,
-application or Cloud-Init initialization.
+## Processes and readiness
 
-This is an incremental Phase 5 slice. Readiness/process monitoring, other guest
-information, files and administrative operations remain unimplemented. Phase 5
-is not complete and Phase 6 must not start until its checkpoint passes.
+`spawn(executable, literalArgs)` returns a GuestProcess with a guest PID, not a
+UPID. `fromPID(pid)` restores a lazy handle, without proving identity. PID reuse,
+guest restarts and native retention can invalidate handles. There is no exposed
+remote termination, streaming, environment or working-directory API. Shell use
+requires explicitly supplying a guest shell, e.g. /bin/sh with its arguments.
+
+`status()`, `watch()` and `wait()` expose native exit code/signal, plaintext stdout/
+stderr and truncation flags. PVE has already decoded process output; the SDK does
+not decode it again. Each output channel is capped at 256 KiB, in addition to the
+transport response cap (default 1 MiB, including JSON escaping). Missing evidence
+is not success. Nonzero exits are returned by default; `throwOnNonZero: true`
+throws a safe ProxmoxGuestProcessError without output or command arguments.
+
+Polling is explicit, sequential and bounded, default interval 2000 ms and deadline
+120000 ms. Each observer owns and releases its timer on completion/exit. Local
+abort, timeout and client shutdown stop observation, **not remote execution**.
+Commands and writes are submitted once. Readiness alone retries transient ping
+connection/timeout/capacity/429/5xx failures within its deadline; authentication,
+permission and malformed-response failures fail promptly. Generic server failures
+cannot reliably distinguish an unconfigured agent, stopped VM, unsupported
+command or unavailable service: remote text is intentionally omitted from errors.
+
+## Files and administration
+
+```js
+const file = await vm.agent.files.read("/etc/hostname", {
+  maxBytes: 4096,
+  signal,
+});
+console.log(file.content, file.truncated);
+const binary = await vm.agent.files.readBinary("C:\\example.bin");
+await vm.agent.files.write("/etc/example.conf", "enabled=true\n", { signal });
+await vm.agent.setPassword({ username: "root", password: newPassword, signal });
+```
+
+Reads return content, bytesRead and optional native truncated. Text requires valid
+UTF-8; binary reads use decode=0 and validate Base64 once. Default read size is
+64 KiB, maximum 512 KiB, deliberately below the native 16 MiB cap so Base64/JSON
+fit the default HTTP budget. A smaller configured HTTP cap can still reject the
+response; it is never bypassed or increased automatically. No SDK chunking or
+streaming is claimed. Paths refer only to the guest, including Windows paths.
+
+Writes explicitly truncate/overwrite the named guest file. Binary input is at
+most 45 KiB; Base64 is at most native 60 KiB, and the complete encoded form must
+fit 64 KiB. Encoding/path overhead can lower the usable input. No append, implicit
+retry, host file access, automatic sensitive-file access or cleanup occurs.
+
+`fsFreeze()`, `fsThaw()`, `fsFreezeStatus()` and `fsTrim()` are explicit native
+operations. **Arrange a thaw/recovery strategy before freezing**; an interrupted
+freeze request may still have executed. Passwords remain body parameters and PVE
+performs password encoding. No secrets, command output or file contents are logged.
+
+Guest Agent privileges can bypass normal guest access controls. Never expose
+these resources directly to untrusted tenants. Audit reads require
+VM.GuestAgent.Audit or Unrestricted; processes/passwords require Unrestricted;
+file reads/writes and filesystem administration have separate native permissions.
+Guest time setting is not exposed by this pinned Proxmox API, despite QGA protocol
+support. No invented endpoint is provided.
+
+## Provisioning verification
+
+```js
+await (await vm.start()).wait();
+await vm.agent.waitUntilReady({ timeoutMs: 120000 });
+const initialized = await vm.agent.exec("cloud-init", ["status", "--wait"], {
+  timeoutMs: 300000,
+});
+if (initialized.exitCode !== 0 || initialized.signal !== undefined) {
+  // Application policy: inspect output securely and distinguish warnings/errors.
+}
+```
+
+Readiness is neither Cloud-Init nor application readiness. Cloud-init versions
+differ in warning/error exit codes; interpret the installed version's contract.
+A timeout leaves remote work running or unknown. Unsupported guest environments
+must use their own provisioning verification. Linux/Cloud-Init is not a runtime
+dependency; Windows functionality depends on installed native agent capabilities.
+
+Contracts are source-pinned and mocked/local-tested, **not live guest-certified**.
+See compatibility.md for revisions and permissions. No production cluster was
+contacted and no performance benchmark was run.

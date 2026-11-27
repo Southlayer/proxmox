@@ -4,8 +4,9 @@
 
 - Guarded existing custom Cloud-Init ownership with explicit digest-protected
   replacement; remote snippets remain application-owned and are never deleted.
-- Added the initial lazy Guest Agent information slice and /guest-agent exports.
-  Phase 5 is incomplete; process, readiness, files and administration remain pending.
+- Completed Guest Agent information, readiness, PID process monitoring, bounded
+  text/binary files and explicit administration with /guest-agent exports.
+- Added repeated native string-array parameters without changing scalar encoding.
 
 - Cloud-Init: verified native configuration, drives, pending/dump/regenerate;
   pure builder, snapshots, static/DHCP/SLAAC, SSH keys, scripts, files, packages,

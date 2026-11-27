@@ -33,3 +33,9 @@ caller-owned and must honor signals to stop their own I/O.
 
 Known gaps: explicit MFA response flow and live Proxmox integration remain
 unverified. No production-readiness or secure-memory-erasure claim is made.
+
+Guest Agent execution/files/passwords bypass normal guest access controls. Never
+expose this SDK directly to untrusted tenants. Guest paths never address SDK-host
+files. File writes explicitly overwrite; freeze requires an application-owned
+thaw/recovery plan. Local monitoring cancellation cannot terminate guest processes.
+Output, file content and arguments are not attached to safe process-failure errors.

@@ -1,8 +1,8 @@
 # PVEKit
 
-The initial Guest Agent information API is available at `vm.agent` and
-`@southlayer/proxmox/guest-agent`: ping, capabilities, OS/hostname, guest interfaces
-and filesystems. Phase 5 process/file/administrative support is still in progress.
+Guest Agent support is available at `vm.agent` and
+`@southlayer/proxmox/guest-agent`: typed information, explicit readiness, guest
+processes, bounded files and administrative operations.
 See [Guest Agent scope](docs/guest-agent.md).
 
 A lightweight, type-safe Proxmox VE SDK for server-side Node.js 24 and 26.
@@ -110,7 +110,7 @@ remains null without reliable evidence. QEMU parsers expose per-copy
 `phasePercent` separately from overall completion; no migration ETA is invented.
 
 CommonJS: `const { ProxmoxClient, auth } = require('@southlayer/proxmox')`.
-Public subpaths are `/qemu`, `/tasks` and `/cloud-init`; unimplemented families are not exported.
+Public subpaths are `/qemu`, `/tasks`, `/cloud-init` and `/guest-agent`; unimplemented families are not exported.
 Raw access accepts decoded path segments or conventional relative API paths:
 `client.raw.get('/nodes/pve01/status', { signal })`. Raw responses are unknown
 and require validation. Native writes are never automatically retried.
@@ -125,7 +125,7 @@ Disk destruction, power resets, snapshot rollback and VM deletion are explicit.
 
 Contracts are pinned to upstream source and tested with mocked responses and
 local HTTPS fixtures. **No live Proxmox release, storage backend or migration
-compatibility is certified.** Guest Agent and subsequent phases await review.
+compatibility is certified.** No live guest compatibility is certified.
 
 See [QEMU usage and limitations](docs/qemu.md),
 [task monitoring](docs/tasks.md), [compatibility](docs/compatibility.md),

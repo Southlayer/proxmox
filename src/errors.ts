@@ -11,7 +11,8 @@ export type ErrorCode =
   | "capacity"
   | "response"
   | "task-failed"
-  | "task-unknown";
+  | "task-unknown"
+  | "guest-process-failed";
 /** Fixed input locations, never derived from sensitive values or remote text. */
 export type ValidationField =
   | "request"

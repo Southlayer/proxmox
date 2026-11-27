@@ -15,3 +15,10 @@ For submitted writes, malformed, oversized or interrupted responses and non-auth
 HTTP failures conservatively indicate outcomeUnknown. Reconcile remote state
 before deciding whether to resubmit. Local pre-dispatch failures have known
 outcomes; cancellation never implicitly cancels remote work.
+
+GuestProcess.wait returns nonzero exits unless throwOnNonZero is requested, which
+throws ProxmoxGuestProcessError (guest-process-failed) with numeric exit evidence
+only. Local timeout/cancellation/shutdown leave the remote process running or
+unknown. Malformed exec submissions preserve outcomeUnknown; reconcile before
+retrying. Generic Guest Agent 5xx errors are not fabricated unavailable/unsupported
+classifications because safe transport errors omit potentially sensitive text.

@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import { ProxmoxResponseError } from "../../errors.js";
 import {
   responseObject,
@@ -43,6 +44,12 @@ export function osInfo(value: unknown): GuestOSInfo {
     name: optionalText(data, "name"),
     version: optionalText(data, "version"),
     kernelRelease: optionalText(data, "kernel-release"),
+    prettyName: optionalText(data, "pretty-name"),
+    versionId: optionalText(data, "version-id"),
+    kernelVersion: optionalText(data, "kernel-version"),
+    machine: optionalText(data, "machine"),
+    variant: optionalText(data, "variant"),
+    variantId: optionalText(data, "variant-id"),
     raw: { ...data },
   };
 }
@@ -51,7 +58,11 @@ function address(value: unknown): GuestIPAddress {
   const data = responseObject(value);
   const family = textField(data, "ip-address-type");
   const prefix = numberField(data, "prefix");
+  const ip = textField(data, "ip-address");
   if (
+    !["ipv4", "ipv6"].includes(family) ||
+    (family === "ipv4" && isIP(ip) !== 4) ||
+    (family === "ipv6" && isIP(ip) !== 6) ||
     !Number.isInteger(prefix) ||
     prefix < 0 ||
     prefix > 128 ||
@@ -61,7 +72,7 @@ function address(value: unknown): GuestIPAddress {
   }
   return {
     family,
-    address: textField(data, "ip-address"),
+    address: ip,
     prefix,
     raw: { ...data },
   };

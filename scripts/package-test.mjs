@@ -117,7 +117,7 @@ writeFileSync(
 import { type TaskEvent, type TaskStatus, ProxmoxTask } from '@southlayer/proxmox/tasks';
 import { VMConfigBuilder, cpu, disk, nic, memory, type VMConfig, type VirtualMachine, qemuCloneProgress } from '@southlayer/proxmox/qemu';
 import { CloudInitBuilder, type CloudInitConfiguration, type SnippetProvider } from '@southlayer/proxmox/cloud-init';
-import { GuestAgent, type GuestOSInfo } from '@southlayer/proxmox/guest-agent';
+import { GuestAgent, GuestProcess, type GuestOSInfo, type GuestProcessStatus, type GuestFileContent } from '@southlayer/proxmox/guest-agent';
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -132,6 +132,9 @@ const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gi
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const agent: GuestAgent = vm.agent;
 const guestOS: Promise<GuestOSInfo> = agent.osInfo();
+const processHandle: GuestProcess = agent.fromPID(42);
+const guestResult: Promise<GuestProcessStatus> = processHandle.wait({timeoutMs:1000,throwOnNonZero:true});
+const guestFile: Promise<GuestFileContent<Uint8Array>> = agent.files.readBinary('/example');
 const update: Promise<ProxmoxTask | null> = vm.configure(config);
 const create: Promise<ProxmoxTask> = client.nodes.get('pve01').qemu.create(101, config, {pool:'dev'});
 const resize: Promise<ProxmoxTask> = vm.disks.get('scsi0').resize({mode:'grow',size:'1G'});

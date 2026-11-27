@@ -63,6 +63,19 @@ test("Guest Agent capabilities and OS fields preserve unknown and absent native 
   assert.equal(os.id, "debian");
   assert.equal(os.version, undefined);
   assert.equal(os.raw.extra, 0);
+  state.result = {
+    "pretty-name": "Debian",
+    "version-id": "13",
+    "kernel-version": "fixture",
+    machine: "x86_64",
+    variant: "Server",
+    "variant-id": "server",
+  };
+  const expanded = await agent.osInfo();
+  assert.equal(expanded.prettyName, "Debian");
+  assert.equal(expanded.versionId, "13");
+  assert.equal(expanded.machine, "x86_64");
+  assert.equal(expanded.variantId, "server");
   state.result = { "host-name": "guest01" };
   assert.equal((await agent.hostname()).hostname, "guest01");
   await client.close();

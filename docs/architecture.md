@@ -1,6 +1,15 @@
+Guest processes remain separate from UPID tasks. A small sequential async polling
+utility shares readiness/process deadline ownership without a universal execution
+framework. Each explicit observer releases its timer; no idle work or process
+termination is implicit. Direct exec/file responses have dedicated validators.
+Proxmox-decoded process output is never decoded again; binary file Base64 is
+validated once. Conservative resource limits remain subordinate to HTTP limits.
+Native array parameters use repeated keys and are defensively snapshotted before
+asynchronous authentication. No mandatory runtime dependency was added.
+
 # Architecture decisions
 
-Initial Guest Agent information handles reuse the VM scope and RawApi. They unwrap
+Guest Agent handles reuse the VM scope and RawApi. Generic information commands unwrap
 the native result envelope at the resource boundary and retain unknown properties
 in typed raw fields. No capability cache, background loop or second transport is
 introduced. Generic remote API failures remain ambiguous rather than parsing
