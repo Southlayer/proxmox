@@ -1,4 +1,5 @@
-import { Session } from "../auth/index.js";
+import { Session } from "../auth/session.js";
+import { validateAuthentication } from "../auth/credentials.js";
 import type { Authentication } from "../auth/index.js";
 import { HttpsTransport } from "./transport.js";
 import type {
@@ -7,11 +8,12 @@ import type {
   RequestOptions,
   Method,
 } from "./transport.js";
-import { ProxmoxError } from "../errors.js";
 import { normalizeApiPath, prepareRequest, parseEndpoint } from "./request.js";
 import type { ApiPath } from "./request.js";
 import { requireRecord } from "./validation.js";
 import { throwValidationError } from "../errors.js";
+import { ProxmoxClosedError, ProxmoxCancellationError } from "../errors.js";
+import { waitForOperation } from "./cancellation.js";
 
 /** Client configuration. */
 export interface ClientOptions extends TransportOptions {
@@ -62,10 +64,12 @@ export class ProxmoxClient {
   private readonly owned: HttpsTransport | undefined;
   private readonly session: Session;
   private closed = false;
+  private readonly stop = new AbortController();
   /** Composes one session and transport. @param options - Trusted deployment settings. */
   constructor(options: ClientOptions) {
     requireRecord(options, "request");
     parseEndpoint(options.endpoint);
+    const authentication = validateAuthentication(options.auth);
     if (
       options.transport !== undefined &&
       (!options.transport || typeof options.transport.request !== "function")
@@ -79,7 +83,7 @@ export class ProxmoxClient {
       this.owned = new HttpsTransport(options);
       this.transport = this.owned;
     }
-    this.session = new Session(structuredClone(options.auth), this.transport);
+    this.session = new Session(authentication, this.transport);
     this.raw = new RawApi(this.send.bind(this));
   }
   /** Returns native version details from GET /version; requires authentication. */
@@ -89,15 +93,36 @@ export class ProxmoxClient {
   /** Aborts owned requests and discards credentials; never cancels remote work. */
   async close(): Promise<void> {
     this.closed = true;
+    this.stop.abort();
     this.session.close();
     this.owned?.close();
   }
   /** Applies authentication once, without retrying rejected requests. */
   private async send(options: RequestOptions): Promise<unknown> {
     if (this.closed) {
-      throw new ProxmoxError("closed", "Client is closed.");
+      throw new ProxmoxClosedError();
+    }
+    if (options.signal?.aborted) {
+      throw new ProxmoxCancellationError();
     }
     const headers = await this.session.headers(options);
-    return this.transport.request(options, headers);
+    // Authentication yields: shutdown or cancellation may have happened in the meantime.
+    if (this.closed) {
+      throw new ProxmoxClosedError();
+    }
+    if (options.signal?.aborted) {
+      throw new ProxmoxCancellationError();
+    }
+    const signal = AbortSignal.any([
+      this.stop.signal,
+      ...(options.signal ? [options.signal] : []),
+    ]);
+    const operation = this.transport.request({ ...options, signal }, headers);
+    return waitForOperation(
+      operation,
+      options.signal,
+      this.stop.signal,
+      options.method !== "GET",
+    );
   }
 }

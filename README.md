@@ -44,7 +44,10 @@ validation, abort and shutdown failures have known local outcomes.
 
 Password sessions: `auth.password({ username: 'sdk@customrealm', password })`.
 Login occurs lazily, refreshes on demand with a one-minute safety skew, and is
-single-flight. Existing sessions use `auth.ticket({ ticket, csrfToken, expiresAt })`;
+single-flight. Cancelling a login waiter does not cancel login needed by other
+callers. Close releases local waiters and prevents later dispatch. Caller-owned
+transports are never closed by the SDK and must honor signals for their cleanup.
+Existing sessions use `auth.ticket({ ticket, csrfToken, expiresAt })`;
 optional `renewAs` explicitly enables ticket renewal. MFA and interactive SSO
 are currently rejected; no challenge ticket is installed as a session.
 

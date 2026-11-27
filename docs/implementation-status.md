@@ -1,5 +1,16 @@
 # Foundation plan
 
+Hardening slice 2: authentication is split into credential configuration and
+private session state, with a barrel-only auth index. Runtime credentials are
+validated and copied; local login waiters can cancel independently. Close
+releases waiters and prevents dispatch after asynchronous auth. Session timing
+uses named constants; zero runtime dependencies are retained.
+
+Slice 2 verification: 28 local/mock tests, typecheck/build, formatting and packed
+ESM/CommonJS/strict TypeScript consumers passed. Tests cover concurrent login,
+independent cancellation, expired tickets/password renewal, MFA rejection,
+credential snapshots, revoked credentials and shutdown with injected transports.
+
 Hardening slice 1 completed: error subclasses preserve base codes, local validation
 diagnostics use fixed identifiers, submitted writes retain unknown outcomes, TLS
 verification is explicit, raw string paths are normalized safely, and credential
