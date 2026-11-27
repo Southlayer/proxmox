@@ -30,5 +30,10 @@ export {
   ProxmoxClosedError,
   ProxmoxCapacityError,
 } from "./errors.js";
-export type { ErrorCode, ValidationField, ValidationReason } from "./errors.js";
+export type {
+  ErrorCode,
+  ValidationField,
+  ValidationReason,
+  ApiValidationField,
+} from "./errors.js";
 export type { ApiPath } from "./core/request.js";

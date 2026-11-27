@@ -14,7 +14,8 @@ import {
   ProxmoxCapacityError,
   throwValidationError,
 } from "../errors.js";
-import { requireRecord } from "./validation.js";
+import { requireRecord, isRecord } from "./validation.js";
+import type { ApiValidationField } from "../errors.js";
 import {
   parseEndpoint,
   prepareRequest,
@@ -72,6 +73,38 @@ const DEFAULT_RESPONSE_BYTES = 1024 * 1024;
 /** Default active request cap. */
 const DEFAULT_CONCURRENCY = 16;
 
+/** Safe parameter names from the pinned ticket schema; unknown server keys are omitted. */
+const SAFE_VALIDATION_FIELDS: readonly ApiValidationField[] = [
+  "username",
+  "realm",
+  "password",
+  "otp",
+  "path",
+  "privs",
+  "new-format",
+  "tfa-challenge",
+];
+
+/**
+ * Retains only known parameter identifiers from upstream validation errors.
+ * @param body - Bounded upstream bytes; values/messages are never copied.
+ * @returns Allowlisted names in deterministic order, or no details for invalid envelopes.
+ */
+function extractValidationFields(body: Buffer): readonly ApiValidationField[] {
+  try {
+    const parsed: unknown = JSON.parse(body.toString("utf8"));
+    if (!isRecord(parsed) || !isRecord(parsed.errors)) {
+      return [];
+    }
+    const errors = parsed.errors;
+    return SAFE_VALIDATION_FIELDS.filter((field) =>
+      Object.hasOwn(errors, field),
+    );
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Validates and copies outbound headers without exposing unsafe native exceptions.
  * @param headers - Header record supplied by authentication or transport callers.
@@ -110,16 +143,21 @@ function prepareHeaders(
  * Classifies HTTP failures conservatively for submitted writes.
  * @param status - Received HTTP status.
  * @param isWrite - A write was submitted.
+ * @param body - Bounded error bytes used only to extract allowlisted identifiers.
  * @returns Safe subclass; ambiguous non-auth failures require reconciliation.
  */
-function classifyHttpError(status: number, isWrite: boolean): ProxmoxError {
+function classifyHttpError(
+  status: number,
+  isWrite: boolean,
+  body: Buffer,
+): ProxmoxError {
   if (status === 401) {
     return new ProxmoxAuthenticationError(status);
   }
   if (status === 403) {
     return new ProxmoxPermissionError(status);
   }
-  return new ProxmoxApiError(status, isWrite);
+  return new ProxmoxApiError(status, isWrite, extractValidationFields(body));
 }
 /**
  * Distinguishes empty success, null data and missing/malformed data envelopes.
@@ -341,7 +379,7 @@ export class HttpsTransport implements Transport {
     const body = await readResponseBody(response, this.limit, isWrite);
     const status = response.statusCode ?? 0;
     if (status < 200 || status >= 300) {
-      throw classifyHttpError(status, isWrite);
+      throw classifyHttpError(status, isWrite, body);
     }
     return parseResponseBody(body, isWrite);
   }

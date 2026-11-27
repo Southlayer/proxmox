@@ -90,7 +90,9 @@ async function respondToTestRequest(incomingRequest, response) {
   const statusMatch = incomingRequest.url.match(/\/status\/(401|403|500)$/);
   if (statusMatch) {
     response.writeHead(Number(statusMatch[1]));
-    response.end('{"errors":{"password":"sensitive-fixture"}}');
+    response.end(
+      '{"errors":{"password":"sensitive-fixture","sensitive-fixture":"unknown field"}}',
+    );
     return;
   }
   let body = "";
@@ -169,6 +171,10 @@ async function verifySafeHttpErrors(transport) {
       (error) => {
         assert.equal(error.code, code);
         assert.equal(error.status, status);
+        if (status === 500) {
+          assert.deepEqual(error.validationFields, ["password"]);
+          assert.ok(Object.isFrozen(error.validationFields));
+        }
         assert.ok(!JSON.stringify(error).includes("sensitive-fixture"));
         return true;
       },

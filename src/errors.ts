@@ -28,6 +28,17 @@ export type ValidationField =
 export type ValidationReason =
   "required" | "type" | "format" | "range" | "sensitive-query";
 
+/** Allowlisted upstream ticket-parameter identifiers, never arbitrary server keys. */
+export type ApiValidationField =
+  | "username"
+  | "realm"
+  | "password"
+  | "otp"
+  | "path"
+  | "privs"
+  | "new-format"
+  | "tfa-challenge";
+
 /** Base SDK failure. Native errors and remote bodies are deliberately omitted. */
 export class ProxmoxError extends Error {
   /**
@@ -86,13 +97,21 @@ export class ProxmoxPermissionError extends ProxmoxError {
 }
 /** Other HTTP failures; status alone does not establish resource semantics. */
 export class ProxmoxApiError extends ProxmoxError {
+  /** Fixed parameter names rejected upstream; values and remote messages are omitted. */
+  public readonly validationFields: readonly ApiValidationField[];
   /**
    * Records an HTTP failure without remote text.
    * @param status - Received status.
    * @param outcomeUnknown - Submitted write may have executed.
+   * @param validationFields - Already allowlisted upstream parameter identifiers.
    */
-  constructor(status: number, outcomeUnknown = false) {
+  constructor(
+    status: number,
+    outcomeUnknown = false,
+    validationFields: readonly ApiValidationField[] = [],
+  ) {
     super("api", "API request rejected.", status, outcomeUnknown);
+    this.validationFields = Object.freeze([...validationFields]);
   }
 }
 /** Missing, malformed or oversized API representation. */
