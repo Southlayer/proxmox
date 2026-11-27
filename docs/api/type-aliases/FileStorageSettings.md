@@ -2,7 +2,7 @@
 
 > **FileStorageSettings** = \{ `path`: `string`; `shared?`: `boolean`; `type`: `"dir"`; \} \| \{ `export`: `string`; `options?`: `string`; `path?`: `string`; `server`: `string`; `type`: `"nfs"`; \} \| \{ `domain?`: `string`; `password?`: `string`; `path?`: `string`; `server`: `string`; `share`: `string`; `smbversion?`: `string`; `type`: `"cifs"`; `username?`: `string`; \} \| \{ `fs-name?`: `string`; `fuse?`: `boolean`; `keyring?`: `string`; `monhost?`: `string`; `path?`: `string`; `type`: `"cephfs"`; `username?`: `string`; \}
 
-Defined in: [src/resources/storage/types.ts:22](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/types.ts#L22)
+Defined in: [src/resources/storage/types.ts:22](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/types.ts#L22)
 
 File-backed storage configuration. Native operations may create directories and mount storage.
 
@@ -30,7 +30,7 @@ Administratively declared shared storage, not replication.
 
 Directory backend.
 
----
+***
 
 ### Type Literal
 
@@ -66,7 +66,7 @@ Trusted NFS server.
 
 NFS backend.
 
----
+***
 
 ### Type Literal
 
@@ -120,7 +120,7 @@ SMB/CIFS backend.
 
 Authentication user.
 
----
+***
 
 ### Type Literal
 

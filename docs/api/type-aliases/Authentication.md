@@ -2,7 +2,7 @@
 
 > **Authentication** = \{ `credentials`: [`TokenCredentials`](../interfaces/TokenCredentials.md); `kind`: `"token"`; \} \| \{ `credentials`: [`PasswordCredentials`](../interfaces/PasswordCredentials.md); `kind`: `"password"`; \} \| \{ `credentials`: [`TicketCredentials`](../interfaces/TicketCredentials.md); `kind`: `"ticket"`; \}
 
-Defined in: [src/auth/credentials.ts:30](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/auth/credentials.ts#L30)
+Defined in: [src/auth/credentials.ts:30](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/auth/credentials.ts#L30)
 
 Authentication strategy; construction never performs network I/O.
 
@@ -24,7 +24,7 @@ Sensitive token configuration.
 
 Strategy discriminator.
 
----
+***
 
 ### Type Literal
 
@@ -42,7 +42,7 @@ Sensitive password configuration.
 
 Strategy discriminator.
 
----
+***
 
 ### Type Literal
 

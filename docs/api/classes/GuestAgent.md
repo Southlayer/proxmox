@@ -1,6 +1,6 @@
 # Class: GuestAgent
 
-Defined in: [src/resources/guest-agent/agent.ts:60](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L60)
+Defined in: [src/resources/guest-agent/agent.ts:60](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L60)
 
 Lazy native QEMU Guest Agent resources. No installation, polling, guest command
 execution or VM start is implicit. Permissions depend on the verified native command.
@@ -13,7 +13,7 @@ unavailable, stopped or unsupported without reliable evidence.
 
 > **new GuestAgent**(`scope`): `GuestAgent`
 
-Defined in: [src/resources/guest-agent/agent.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L85)
+Defined in: [src/resources/guest-agent/agent.ts:85](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L85)
 
 Retains the existing VM scope without network activity or background tasks.
 
@@ -35,7 +35,7 @@ Retains the existing VM scope without network activity or background tasks.
 
 > **get** **files**(): [`GuestFiles`](GuestFiles.md)
 
-Defined in: [src/resources/guest-agent/agent.ts:87](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L87)
+Defined in: [src/resources/guest-agent/agent.ts:87](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L87)
 
 Lazy guest-only file API; constructing it performs no I/O.
 
@@ -49,7 +49,7 @@ Lazy guest-only file API; constructing it performs no I/O.
 
 > **capabilities**(`options?`): `Promise`\<[`GuestCapabilities`](../interfaces/GuestCapabilities.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:317](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L317)
+Defined in: [src/resources/guest-agent/agent.ts:317](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L317)
 
 Reads installed agent version and reported command capabilities; does not cache them.
 
@@ -63,13 +63,13 @@ Reads installed agent version and reported command capabilities; does not cache 
 
 `Promise`\<[`GuestCapabilities`](../interfaces/GuestCapabilities.md)\>
 
----
+***
 
 ### cpuStatistics()
 
 > **cpuStatistics**(`options?`): `Promise`\<[`GuestCPUStatistics`](../interfaces/GuestCPUStatistics.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:62](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L62)
+Defined in: [src/resources/guest-agent/agent.ts:62](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L62)
 
 Reads native cumulative guest CPU milliseconds, not a synthesized utilization rate.
 
@@ -83,13 +83,13 @@ Reads native cumulative guest CPU milliseconds, not a synthesized utilization ra
 
 `Promise`\<[`GuestCPUStatistics`](../interfaces/GuestCPUStatistics.md)[]\>
 
----
+***
 
 ### disks()
 
 > **disks**(`options?`): `Promise`\<[`GuestDisk`](../interfaces/GuestDisk.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:206](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L206)
+Defined in: [src/resources/guest-agent/agent.ts:206](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L206)
 
 Lists guest-visible disks; advanced address/SMART fields remain in raw.
 
@@ -103,13 +103,13 @@ Lists guest-visible disks; advanced address/SMART fields remain in raw.
 
 `Promise`\<[`GuestDisk`](../interfaces/GuestDisk.md)[]\>
 
----
+***
 
 ### diskStatistics()
 
 > **diskStatistics**(`options?`): `Promise`\<[`GuestDiskStatistics`](../interfaces/GuestDiskStatistics.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:71](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L71)
+Defined in: [src/resources/guest-agent/agent.ts:71](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L71)
 
 Reads native guest disk counters; no sector-size, byte-rate or capacity assumption is added.
 
@@ -123,13 +123,13 @@ Reads native guest disk counters; no sector-size, byte-rate or capacity assumpti
 
 `Promise`\<[`GuestDiskStatistics`](../interfaces/GuestDiskStatistics.md)[]\>
 
----
+***
 
 ### exec()
 
 > **exec**(`executable`, `args?`, `options?`): `Promise`\<[`GuestExecutionResult`](../interfaces/GuestExecutionResult.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:175](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L175)
+Defined in: [src/resources/guest-agent/agent.ts:175](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L175)
 
 Starts once and monitors within one overall timeoutMs deadline, including submission; never kills remote execution.
 
@@ -151,13 +151,13 @@ readonly `string`[] = `[]`
 
 `Promise`\<[`GuestExecutionResult`](../interfaces/GuestExecutionResult.md)\>
 
----
+***
 
 ### filesystems()
 
 > **filesystems**(`options?`): `Promise`\<[`GuestFilesystem`](../interfaces/GuestFilesystem.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:341](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L341)
+Defined in: [src/resources/guest-agent/agent.ts:341](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L341)
 
 Lists guest filesystem metadata and optional native byte utilization.
 
@@ -171,13 +171,13 @@ Lists guest filesystem metadata and optional native byte utilization.
 
 `Promise`\<[`GuestFilesystem`](../interfaces/GuestFilesystem.md)[]\>
 
----
+***
 
 ### fromPID()
 
 > **fromPID**(`pid`): [`GuestProcess`](GuestProcess.md)
 
-Defined in: [src/resources/guest-agent/agent.ts:114](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L114)
+Defined in: [src/resources/guest-agent/agent.ts:114](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L114)
 
 Restores a guest PID handle without verifying liveness; guest restart/PID reuse can invalidate it.
 
@@ -191,13 +191,13 @@ Restores a guest PID handle without verifying liveness; guest restart/PID reuse 
 
 [`GuestProcess`](GuestProcess.md)
 
----
+***
 
 ### fsFreeze()
 
 > **fsFreeze**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:246](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L246)
+Defined in: [src/resources/guest-agent/agent.ts:246](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L246)
 
 Explicit filesystem freeze; caller must arrange thaw/recovery even after local cancellation.
 
@@ -211,13 +211,13 @@ Explicit filesystem freeze; caller must arrange thaw/recovery even after local c
 
 `Promise`\<`unknown`\>
 
----
+***
 
 ### fsFreezeStatus()
 
 > **fsFreezeStatus**(`options?`): `Promise`\<`"frozen"` \| `"thawed"`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:254](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L254)
+Defined in: [src/resources/guest-agent/agent.ts:254](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L254)
 
 Reads native freeze state using the verified POST endpoint.
 
@@ -231,13 +231,13 @@ Reads native freeze state using the verified POST endpoint.
 
 `Promise`\<`"frozen"` \| `"thawed"`\>
 
----
+***
 
 ### fsThaw()
 
 > **fsThaw**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:250](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L250)
+Defined in: [src/resources/guest-agent/agent.ts:250](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L250)
 
 Explicitly thaws guest filesystems; never invoked implicitly by other operations.
 
@@ -251,13 +251,13 @@ Explicitly thaws guest filesystems; never invoked implicitly by other operations
 
 `Promise`\<`unknown`\>
 
----
+***
 
 ### fsTrim()
 
 > **fsTrim**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:264](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L264)
+Defined in: [src/resources/guest-agent/agent.ts:264](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L264)
 
 Explicitly requests native guest filesystem trim; storage support and privileges are required.
 
@@ -271,13 +271,13 @@ Explicitly requests native guest filesystem trim; storage support and privileges
 
 `Promise`\<`unknown`\>
 
----
+***
 
 ### hostname()
 
 > **hostname**(`options?`): `Promise`\<[`GuestHostname`](../interfaces/GuestHostname.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:325](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L325)
+Defined in: [src/resources/guest-agent/agent.ts:325](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L325)
 
 Reads the guest-reported hostname without consulting VM naming configuration.
 
@@ -291,13 +291,13 @@ Reads the guest-reported hostname without consulting VM naming configuration.
 
 `Promise`\<[`GuestHostname`](../interfaces/GuestHostname.md)\>
 
----
+***
 
 ### load()
 
 > **load**(`options?`): `Promise`\<[`GuestLoad`](../interfaces/GuestLoad.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:80](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L80)
+Defined in: [src/resources/guest-agent/agent.ts:80](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L80)
 
 Reads native load windows; guest OS and QGA version determine their availability and meaning.
 
@@ -311,13 +311,13 @@ Reads native load windows; guest OS and QGA version determine their availability
 
 `Promise`\<[`GuestLoad`](../interfaces/GuestLoad.md)\>
 
----
+***
 
 ### memoryBlockInfo()
 
 > **memoryBlockInfo**(`options?`): `Promise`\<\{ `raw`: `Readonly`\<`Record`\<`string`, `unknown`\>\>; `size`: `number`; \}\>
 
-Defined in: [src/resources/guest-agent/agent.ts:222](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L222)
+Defined in: [src/resources/guest-agent/agent.ts:222](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L222)
 
 Reads native memory block size in bytes; does not synthesize unavailable information.
 
@@ -331,13 +331,13 @@ Reads native memory block size in bytes; does not synthesize unavailable informa
 
 `Promise`\<\{ `raw`: `Readonly`\<`Record`\<`string`, `unknown`\>\>; `size`: `number`; \}\>
 
----
+***
 
 ### memoryBlocks()
 
 > **memoryBlocks**(`options?`): `Promise`\<[`GuestOnlineResource`](../interfaces/GuestOnlineResource.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:213](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L213)
+Defined in: [src/resources/guest-agent/agent.ts:213](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L213)
 
 Lists guest memory block online/offline state without changing it.
 
@@ -351,13 +351,13 @@ Lists guest memory block online/offline state without changing it.
 
 `Promise`\<[`GuestOnlineResource`](../interfaces/GuestOnlineResource.md)[]\>
 
----
+***
 
 ### networkInterfaces()
 
 > **networkInterfaces**(`options?`): `Promise`\<[`GuestNetworkInterface`](../interfaces/GuestNetworkInterface.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:332](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L332)
+Defined in: [src/resources/guest-agent/agent.ts:332](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L332)
 
 Lists guest NICs and IPv4/IPv6 addresses; no host networking changes occur.
 
@@ -371,13 +371,13 @@ Lists guest NICs and IPv4/IPv6 addresses; no host networking changes occur.
 
 `Promise`\<[`GuestNetworkInterface`](../interfaces/GuestNetworkInterface.md)[]\>
 
----
+***
 
 ### osInfo()
 
 > **osInfo**(`options?`): `Promise`\<[`GuestOSInfo`](../interfaces/GuestOSInfo.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:321](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L321)
+Defined in: [src/resources/guest-agent/agent.ts:321](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L321)
 
 Reads guest OS information, preserving absent and version-specific fields.
 
@@ -391,13 +391,13 @@ Reads guest OS information, preserving absent and version-specific fields.
 
 `Promise`\<[`GuestOSInfo`](../interfaces/GuestOSInfo.md)\>
 
----
+***
 
 ### ping()
 
 > **ping**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:307](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L307)
+Defined in: [src/resources/guest-agent/agent.ts:307](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L307)
 
 Explicitly probes the agent. Readiness does not imply Cloud-Init/application readiness.
 
@@ -419,13 +419,13 @@ When native guest-ping succeeds.
 
 For auth, permissions, unavailable agents or transport failure.
 
----
+***
 
 ### setPassword()
 
 > **setPassword**(`options`): `Promise`\<`void`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:268](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L268)
+Defined in: [src/resources/guest-agent/agent.ts:268](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L268)
 
 Changes a guest user's password explicitly; PVE performs native Base64 encoding, not the SDK.
 
@@ -461,13 +461,13 @@ Guest account name.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### spawn()
 
 > **spawn**(`executable`, `args?`, `options?`): `Promise`\<[`GuestProcess`](GuestProcess.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:124](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L124)
+Defined in: [src/resources/guest-agent/agent.ts:124](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L124)
 
 Starts a guest executable with literal arguments; no shell, retry, UPID or host execution.
 
@@ -497,13 +497,13 @@ Local request cancellation. An ambiguous submission must be reconciled.
 
 A lazy process handle from the direct native pid response.
 
----
+***
 
 ### time()
 
 > **time**(`options?`): `Promise`\<`number`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:198](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L198)
+Defined in: [src/resources/guest-agent/agent.ts:198](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L198)
 
 Reads epoch nanoseconds as a JSON number; values beyond 2^53 have native JSON precision loss.
 
@@ -517,13 +517,13 @@ Reads epoch nanoseconds as a JSON number; values beyond 2^53 have native JSON pr
 
 `Promise`\<`number`\>
 
----
+***
 
 ### timezone()
 
 > **timezone**(`options?`): `Promise`\<[`GuestTimezone`](../interfaces/GuestTimezone.md)\>
 
-Defined in: [src/resources/guest-agent/agent.ts:194](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L194)
+Defined in: [src/resources/guest-agent/agent.ts:194](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L194)
 
 Reads guest timezone and UTC offset in seconds.
 
@@ -537,13 +537,13 @@ Reads guest timezone and UTC offset in seconds.
 
 `Promise`\<[`GuestTimezone`](../interfaces/GuestTimezone.md)\>
 
----
+***
 
 ### users()
 
 > **users**(`options?`): `Promise`\<[`GuestUser`](../interfaces/GuestUser.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:187](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L187)
+Defined in: [src/resources/guest-agent/agent.ts:187](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L187)
 
 Lists guest sessions with login timestamps in seconds.
 
@@ -557,13 +557,13 @@ Lists guest sessions with login timestamps in seconds.
 
 `Promise`\<[`GuestUser`](../interfaces/GuestUser.md)[]\>
 
----
+***
 
 ### vcpus()
 
 > **vcpus**(`options?`): `Promise`\<[`GuestOnlineResource`](../interfaces/GuestOnlineResource.md)[]\>
 
-Defined in: [src/resources/guest-agent/agent.ts:239](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L239)
+Defined in: [src/resources/guest-agent/agent.ts:239](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L239)
 
 Lists guest logical processors without enabling or disabling them.
 
@@ -577,13 +577,13 @@ Lists guest logical processors without enabling or disabling them.
 
 `Promise`\<[`GuestOnlineResource`](../interfaces/GuestOnlineResource.md)[]\>
 
----
+***
 
 ### waitUntilReady()
 
 > **waitUntilReady**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/guest-agent/agent.ts:91](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/agent.ts#L91)
+Defined in: [src/resources/guest-agent/agent.ts:91](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/agent.ts#L91)
 
 Explicit readiness polling. Only transient ping failures are retried, never permission failures.
 

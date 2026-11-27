@@ -1,6 +1,6 @@
 # Class: StorageDefinition
 
-Defined in: [src/resources/storage/definitions.ts:86](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L86)
+Defined in: [src/resources/storage/definitions.ts:86](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L86)
 
 A cluster storage definition; deleting it is different from deleting its volumes.
 
@@ -10,7 +10,7 @@ A cluster storage definition; deleting it is different from deleting its volumes
 
 > **new StorageDefinition**(`raw`, `id`): `StorageDefinition`
 
-Defined in: [src/resources/storage/definitions.ts:88](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L88)
+Defined in: [src/resources/storage/definitions.ts:88](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L88)
 
 Validates identity locally, without connecting or mounting storage.
 
@@ -36,7 +36,7 @@ Native storage ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/storage/definitions.ts:90](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L90)
+Defined in: [src/resources/storage/definitions.ts:90](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L90)
 
 Native storage ID.
 
@@ -46,7 +46,7 @@ Native storage ID.
 
 > **config**(`options?`): `Promise`\<[`StorageDefinitionInfo`](../interfaces/StorageDefinitionInfo.md)\>
 
-Defined in: [src/resources/storage/definitions.ts:95](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L95)
+Defined in: [src/resources/storage/definitions.ts:95](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L95)
 
 Reads native backend settings and digest; requires Datastore.Allocate. Raw data can be sensitive.
 
@@ -60,13 +60,13 @@ Reads native backend settings and digest; requires Datastore.Allocate. Raw data 
 
 `Promise`\<[`StorageDefinitionInfo`](../interfaces/StorageDefinitionInfo.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/storage/definitions.ts:127](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L127)
+Defined in: [src/resources/storage/definitions.ts:127](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L127)
 
 Explicitly unregisters storage and its ACLs through native plugin hooks; never deletes individual volumes.
 
@@ -86,13 +86,13 @@ Optional native digest and local cancellation; removals are not accepted.
 
 Native reference checks can reject deletion; submitted writes are never retried.
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<[`StorageDefinitionInfo`](../interfaces/StorageDefinitionInfo.md) \| `null`\>
 
-Defined in: [src/resources/storage/definitions.ts:106](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L106)
+Defined in: [src/resources/storage/definitions.ts:106](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L106)
 
 Explicitly updates mutable native settings; use disable to enable/disable, never a hidden mount operation.
 

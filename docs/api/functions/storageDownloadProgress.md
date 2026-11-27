@@ -2,7 +2,7 @@
 
 > **storageDownloadProgress**(`context`): `BackupProgressEvidence` \| `null`
 
-Defined in: [src/resources/backups/progress.ts:128](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/progress.ts#L128)
+Defined in: [src/resources/backups/progress.ts:128](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/progress.ts#L128)
 
 Recognizes verified native download/hash/decompression phases; external wget output is not guessed.
 

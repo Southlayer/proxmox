@@ -1,6 +1,6 @@
 # Class: SDNSubnet
 
-Defined in: [src/resources/sdn/subnets.ts:173](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L173)
+Defined in: [src/resources/sdn/subnets.ts:173](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L173)
 
 Lazy subnet handle, including native digest-protected configuration changes.
 
@@ -10,7 +10,7 @@ Lazy subnet handle, including native digest-protected configuration changes.
 
 > **new SDNSubnet**(`scope`, `vnet`, `id`): `SDNSubnet`
 
-Defined in: [src/resources/sdn/subnets.ts:175](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L175)
+Defined in: [src/resources/sdn/subnets.ts:175](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L175)
 
 Keeps local identity; does not reserve addresses or prove remote existence.
 
@@ -40,7 +40,7 @@ Native stored zone-address-prefix identity from list().
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/sdn/subnets.ts:178](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L178)
+Defined in: [src/resources/sdn/subnets.ts:178](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L178)
 
 Native stored zone-address-prefix identity from list().
 
@@ -50,7 +50,7 @@ Native stored zone-address-prefix identity from list().
 
 > **config**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
-Defined in: [src/resources/sdn/subnets.ts:184](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L184)
+Defined in: [src/resources/sdn/subnets.ts:184](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L184)
 
 Reads desired/running/pending subnet data.
 
@@ -64,13 +64,13 @@ Reads desired/running/pending subnet data.
 
 `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/subnets.ts:218](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L218)
+Defined in: [src/resources/sdn/subnets.ts:218](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L218)
 
 Explicitly stages subnet removal; backend allocation effects are native and require coordination.
 
@@ -84,13 +84,13 @@ Explicitly stages subnet removal; backend allocation effects are native and requ
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/subnets.ts:194](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L194)
+Defined in: [src/resources/sdn/subnets.ts:194](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L194)
 
 Updates a subnet with its CIDR supplied for local family/membership validation; CIDR is not rewritten.
 

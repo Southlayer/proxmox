@@ -2,6 +2,6 @@
 
 > **DiskBus** = `"scsi"` \| `"sata"` \| `"ide"` \| `"virtio"`
 
-Defined in: [src/resources/qemu/device-types.ts:4](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/device-types.ts#L4)
+Defined in: [src/resources/qemu/device-types.ts:4](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/device-types.ts#L4)
 
 Supported disk buses and their index limits are validated by the serializer.

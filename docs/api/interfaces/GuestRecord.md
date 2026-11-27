@@ -1,6 +1,6 @@
 # Interface: GuestRecord
 
-Defined in: [src/resources/guest-agent/types.ts:2](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/types.ts#L2)
+Defined in: [src/resources/guest-agent/types.ts:2](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/types.ts#L2)
 
 Native guest record with all unknown/version-specific properties retained.
 
@@ -27,6 +27,6 @@ Native guest record with all unknown/version-specific properties retained.
 
 > **raw**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/guest-agent/types.ts:4](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/types.ts#L4)
+Defined in: [src/resources/guest-agent/types.ts:4](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/types.ts#L4)
 
 Exact native fields; potentially sensitive, never automatically logged.

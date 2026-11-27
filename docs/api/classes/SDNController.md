@@ -1,6 +1,6 @@
 # Class: SDNController
 
-Defined in: [src/resources/sdn/controllers.ts:151](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L151)
+Defined in: [src/resources/sdn/controllers.ts:151](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L151)
 
 Lazy controller handle with explicit native writes.
 
@@ -10,7 +10,7 @@ Lazy controller handle with explicit native writes.
 
 > **new SDNController**(`scope`, `id`): `SDNController`
 
-Defined in: [src/resources/sdn/controllers.ts:153](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L153)
+Defined in: [src/resources/sdn/controllers.ts:153](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L153)
 
 Validates identity without querying remote configuration.
 
@@ -36,7 +36,7 @@ Native controller ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/sdn/controllers.ts:155](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L155)
+Defined in: [src/resources/sdn/controllers.ts:155](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L155)
 
 Native controller ID.
 
@@ -46,7 +46,7 @@ Native controller ID.
 
 > **config**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
-Defined in: [src/resources/sdn/controllers.ts:160](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L160)
+Defined in: [src/resources/sdn/controllers.ts:160](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L160)
 
 Reads native selected-view controller data and digest.
 
@@ -60,13 +60,13 @@ Reads native selected-view controller data and digest.
 
 `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/controllers.ts:183](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L183)
+Defined in: [src/resources/sdn/controllers.ts:183](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L183)
 
 Explicitly stages controller removal; never applies configuration.
 
@@ -80,13 +80,13 @@ Explicitly stages controller removal; never applies configuration.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/controllers.ts:170](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/controllers.ts#L170)
+Defined in: [src/resources/sdn/controllers.ts:170](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/controllers.ts#L170)
 
 Updates verified fields of the specified type; use digest for optimistic concurrency.
 

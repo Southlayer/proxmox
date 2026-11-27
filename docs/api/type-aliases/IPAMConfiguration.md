@@ -2,7 +2,7 @@
 
 > **IPAMConfiguration** = [`IPAMSettings`](IPAMSettings.md) & `object`
 
-Defined in: [src/resources/sdn/ipam.ts:43](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L43)
+Defined in: [src/resources/sdn/ipam.ts:43](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L43)
 
 Native backend settings with an explicit creation identity.
 

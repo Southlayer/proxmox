@@ -1,6 +1,6 @@
 # Class: NodeStorages
 
-Defined in: [src/resources/storage/storage.ts:38](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L38)
+Defined in: [src/resources/storage/storage.ts:38](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L38)
 
 Storage availability on one node, distinct from cluster-wide storage definitions.
 
@@ -10,7 +10,7 @@ Storage availability on one node, distinct from cluster-wide storage definitions
 
 > **new NodeStorages**(`raw`, `node`, `getTasks`): `NodeStorages`
 
-Defined in: [src/resources/storage/storage.ts:40](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L40)
+Defined in: [src/resources/storage/storage.ts:40](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L40)
 
 Retains authenticated node scope without probing devices or mounting storage.
 
@@ -38,7 +38,7 @@ Retains authenticated node scope without probing devices or mounting storage.
 
 > **get**(`id`): [`Storage`](Storage.md)
 
-Defined in: [src/resources/storage/storage.ts:76](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L76)
+Defined in: [src/resources/storage/storage.ts:76](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L76)
 
 Creates an inert node-local storage handle; no capacity query or activation occurs.
 
@@ -52,13 +52,13 @@ Creates an inert node-local storage handle; no capacity query or activation occu
 
 [`Storage`](Storage.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`StorageStatus`](../interfaces/StorageStatus.md)[]\>
 
-Defined in: [src/resources/storage/storage.ts:48](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L48)
+Defined in: [src/resources/storage/storage.ts:48](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L48)
 
 Lists ACL-filtered backend availability once. Native capacity may describe thin logical space.
 

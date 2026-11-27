@@ -2,7 +2,7 @@
 
 > **FirewallRuleUpdate** = [`FirewallRuleMatch`](../interfaces/FirewallRuleMatch.md) & `object`
 
-Defined in: [src/resources/firewall/types.ts:63](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/types.ts#L63)
+Defined in: [src/resources/firewall/types.ts:63](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/types.ts#L63)
 
 Partial rule changes; native field removals are separate controls.
 

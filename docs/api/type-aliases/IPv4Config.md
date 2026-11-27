@@ -2,7 +2,7 @@
 
 > **IPv4Config** = \{ `address`: `string`; `gateway?`: `string`; `mode?`: `never`; \} \| \{ `address?`: `never`; `gateway?`: `never`; `mode`: `"dhcp"`; \}
 
-Defined in: [src/resources/cloud-init/types.ts:4](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/types.ts#L4)
+Defined in: [src/resources/cloud-init/types.ts:4](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/types.ts#L4)
 
 Static CIDR addressing or an explicit native automatic mode; gateways require static addresses.
 
@@ -30,7 +30,7 @@ Optional IPv4 gateway.
 
 Static shape excludes automatic mode.
 
----
+***
 
 ### Type Literal
 

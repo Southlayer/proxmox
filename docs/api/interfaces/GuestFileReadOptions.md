@@ -1,6 +1,6 @@
 # Interface: GuestFileReadOptions
 
-Defined in: [src/resources/guest-agent/files.ts:20](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L20)
+Defined in: [src/resources/guest-agent/files.ts:20](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L20)
 
 One bounded file read; no streaming or repeated/chunked reads are implicit.
 
@@ -14,17 +14,17 @@ One bounded file read; no streaming or repeated/chunked reads are implicit.
 
 > `optional` **maxBytes?**: `number`
 
-Defined in: [src/resources/guest-agent/files.ts:22](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L22)
+Defined in: [src/resources/guest-agent/files.ts:22](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L22)
 
 Maximum guest bytes, 1–524288; default 65536. Transport limit still applies.
 
----
+***
 
 ### signal?
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/shared/data.ts#L7)
+Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/shared/data.ts#L7)
 
 Cancels local I/O without cancelling remote operations.
 

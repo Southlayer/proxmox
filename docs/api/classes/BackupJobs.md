@@ -1,6 +1,6 @@
 # Class: BackupJobs
 
-Defined in: [src/resources/backups/jobs.ts:40](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L40)
+Defined in: [src/resources/backups/jobs.ts:40](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L40)
 
 Cluster-native scheduled backups; no cron process or timers run inside the SDK.
 
@@ -10,7 +10,7 @@ Cluster-native scheduled backups; no cron process or timers run inside the SDK.
 
 > **new BackupJobs**(`scope`): `BackupJobs`
 
-Defined in: [src/resources/backups/jobs.ts:42](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L42)
+Defined in: [src/resources/backups/jobs.ts:42](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L42)
 
 Retains authenticated client dependencies without listing or scheduling work.
 
@@ -30,7 +30,7 @@ Retains authenticated client dependencies without listing or scheduling work.
 
 > **create**(`config`, `options?`): `Promise`\<[`BackupJob`](BackupJob.md)\>
 
-Defined in: [src/resources/backups/jobs.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L58)
+Defined in: [src/resources/backups/jobs.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L58)
 
 Explicitly creates a native schedule; pruning is off unless pruneAfterBackup:true.
 
@@ -50,13 +50,13 @@ Explicitly creates a native schedule; pruning is off unless pruneAfterBackup:tru
 
 A lazy handle for the caller-supplied job ID after the native null acknowledgement.
 
----
+***
 
 ### get()
 
 > **get**(`id`): [`BackupJob`](BackupJob.md)
 
-Defined in: [src/resources/backups/jobs.ts:52](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L52)
+Defined in: [src/resources/backups/jobs.ts:52](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L52)
 
 Creates an inert job handle, without asserting remote existence.
 
@@ -70,13 +70,13 @@ Creates an inert job handle, without asserting remote existence.
 
 [`BackupJob`](BackupJob.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`BackupJobInfo`](../interfaces/BackupJobInfo.md)[]\>
 
-Defined in: [src/resources/backups/jobs.ts:44](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L44)
+Defined in: [src/resources/backups/jobs.ts:44](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L44)
 
 Lists schedules and native next-run information; requires Sys.Audit on /.
 

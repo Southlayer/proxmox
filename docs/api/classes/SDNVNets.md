@@ -1,6 +1,6 @@
 # Class: SDNVNets
 
-Defined in: [src/resources/sdn/vnets.ts:108](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L108)
+Defined in: [src/resources/sdn/vnets.ts:108](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L108)
 
 Cluster-wide VNet discovery and explicit pending configuration mutations.
 
@@ -10,7 +10,7 @@ Cluster-wide VNet discovery and explicit pending configuration mutations.
 
 > **new SDNVNets**(`scope`): `SDNVNets`
 
-Defined in: [src/resources/sdn/vnets.ts:110](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L110)
+Defined in: [src/resources/sdn/vnets.ts:110](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L110)
 
 Shares client access with no implicit discovery.
 
@@ -30,7 +30,7 @@ Shares client access with no implicit discovery.
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/vnets.ts:126](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L126)
+Defined in: [src/resources/sdn/vnets.ts:126](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L126)
 
 Stages a VNet after validating its tag against the zone type; never applies changes.
 
@@ -48,13 +48,13 @@ Stages a VNet after validating its tag against the zone type; never applies chan
 
 `Promise`\<`void`\>
 
----
+***
 
 ### get()
 
 > **get**(`id`): [`SDNVNet`](SDNVNet.md)
 
-Defined in: [src/resources/sdn/vnets.ts:122](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L122)
+Defined in: [src/resources/sdn/vnets.ts:122](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L122)
 
 Creates an inert cluster VNet handle.
 
@@ -68,13 +68,13 @@ Creates an inert cluster VNet handle.
 
 [`SDNVNet`](SDNVNet.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)[]\>
 
-Defined in: [src/resources/sdn/vnets.ts:112](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L112)
+Defined in: [src/resources/sdn/vnets.ts:112](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L112)
 
 Lists native VNet arrays with no fabricated pagination.
 

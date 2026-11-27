@@ -1,6 +1,6 @@
 # Class: SDNAddresses
 
-Defined in: [src/resources/sdn/ipam.ts:243](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L243)
+Defined in: [src/resources/sdn/ipam.ts:243](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L243)
 
 Explicit VNet IP/MAC mappings using verified native mutation endpoints.
 
@@ -10,7 +10,7 @@ Explicit VNet IP/MAC mappings using verified native mutation endpoints.
 
 > **new SDNAddresses**(`scope`, `vnet`): `SDNAddresses`
 
-Defined in: [src/resources/sdn/ipam.ts:245](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L245)
+Defined in: [src/resources/sdn/ipam.ts:245](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L245)
 
 Retains native VNet scope without reading or allocating an IP.
 
@@ -34,7 +34,7 @@ Retains native VNet scope without reading or allocating an IP.
 
 > **assign**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/ipam.ts:252](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L252)
+Defined in: [src/resources/sdn/ipam.ts:252](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L252)
 
 Reserves/assigns an explicit address through native IPAM; no local free-address guess.
 
@@ -62,13 +62,13 @@ Associated MAC.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### release()
 
 > **release**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/ipam.ts:304](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L304)
+Defined in: [src/resources/sdn/ipam.ts:304](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L304)
 
 Explicitly releases an IP/MAC association; never used for automatic cleanup.
 
@@ -96,13 +96,13 @@ Associated MAC.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/ipam.ts:276](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L276)
+Defined in: [src/resources/sdn/ipam.ts:276](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L276)
 
 Explicitly replaces a MAC's native mapping; upstream manages restoration on failure.
 

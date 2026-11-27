@@ -1,6 +1,6 @@
 # Class: Tasks
 
-Defined in: [src/tasks/collection.ts:14](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L14)
+Defined in: [src/tasks/collection.ts:14](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L14)
 
 Existing cluster task access; no background monitoring is started by construction.
 
@@ -10,7 +10,7 @@ Existing cluster task access; no background monitoring is started by constructio
 
 > **new Tasks**(`raw`, `closeSignal?`, `options?`): `Tasks`
 
-Defined in: [src/tasks/collection.ts:25](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L25)
+Defined in: [src/tasks/collection.ts:25](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L25)
 
 Creates inert task access.
 
@@ -44,7 +44,7 @@ Client shutdown; standalone collections own their lifecycle.
 
 > **get** **closeSignal**(): `AbortSignal`
 
-Defined in: [src/tasks/collection.ts:16](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L16)
+Defined in: [src/tasks/collection.ts:16](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L16)
 
 Client shutdown for explicit operation adapters; reading this signal starts no polling.
 
@@ -58,7 +58,7 @@ Client shutdown for explicit operation adapters; reading this signal starts no p
 
 > **forNode**(`node`): [`NodeTasks`](NodeTasks.md)
 
-Defined in: [src/tasks/collection.ts:52](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L52)
+Defined in: [src/tasks/collection.ts:52](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L52)
 
 Creates a node history scope without fetching anything.
 
@@ -72,13 +72,13 @@ Creates a node history scope without fetching anything.
 
 [`NodeTasks`](NodeTasks.md)
 
----
+***
 
 ### fromReference()
 
 > **fromReference**(`reference`): [`ProxmoxTask`](ProxmoxTask.md)
 
-Defined in: [src/tasks/collection.ts:37](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L37)
+Defined in: [src/tasks/collection.ts:37](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L37)
 
 Validates persisted identity and restores an inert handle.
 
@@ -92,13 +92,13 @@ Validates persisted identity and restores an inert handle.
 
 [`ProxmoxTask`](ProxmoxTask.md)
 
----
+***
 
 ### fromUPID()
 
 > **fromUPID**(`upid`): [`ProxmoxTask`](ProxmoxTask.md)
 
-Defined in: [src/tasks/collection.ts:33](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L33)
+Defined in: [src/tasks/collection.ts:33](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L33)
 
 Restores a task without resubmitting work.
 
@@ -114,13 +114,13 @@ Native task identifier.
 
 [`ProxmoxTask`](ProxmoxTask.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`TaskEntry`](../interfaces/TaskEntry.md)[]\>
 
-Defined in: [src/tasks/collection.ts:41](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L41)
+Defined in: [src/tasks/collection.ts:41](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L41)
 
 Lists recent visible cluster tasks; upstream supports no pagination or filters here.
 

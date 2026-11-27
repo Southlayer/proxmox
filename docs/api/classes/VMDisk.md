@@ -1,6 +1,6 @@
 # Class: VMDisk
 
-Defined in: [src/resources/qemu/disks.ts:61](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L61)
+Defined in: [src/resources/qemu/disks.ts:61](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L61)
 
 One VM disk slot. Operations reuse native config/task endpoints and never poll implicitly.
 
@@ -10,7 +10,7 @@ One VM disk slot. Operations reuse native config/task endpoints and never poll i
 
 > **new VMDisk**(`scope`, `id`): `VMDisk`
 
-Defined in: [src/resources/qemu/disks.ts:63](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L63)
+Defined in: [src/resources/qemu/disks.ts:63](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L63)
 
 Creates/validates an inert disk handle, including unused0–255.
 
@@ -36,7 +36,7 @@ Native disk slot name.
 
 > `readonly` **id**: [`ManagedDiskId`](../type-aliases/ManagedDiskId.md)
 
-Defined in: [src/resources/qemu/disks.ts:65](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L65)
+Defined in: [src/resources/qemu/disks.ts:65](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L65)
 
 Native disk slot name.
 
@@ -46,7 +46,7 @@ Native disk slot name.
 
 > **attach**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/disks.ts:79](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L79)
+Defined in: [src/resources/qemu/disks.ts:79](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L79)
 
 Attaches/allocates only in a vacant slot, using a read digest to prevent races.
 
@@ -66,13 +66,13 @@ Attaches/allocates only in a vacant slot, using a read digest to prevent races.
 
 null or a native config task; no automatic reboot or destructive replacement.
 
----
+***
 
 ### detach()
 
 > **detach**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/disks.ts:89](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L89)
+Defined in: [src/resources/qemu/disks.ts:89](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L89)
 
 Detaches an attached disk without force; upstream retains its volume as unused.
 
@@ -86,13 +86,13 @@ Detaches an attached disk without force; upstream retains its volume as unused.
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
----
+***
 
 ### import()
 
 > **import**(`source`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/disks.ts:169](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L169)
+Defined in: [src/resources/qemu/disks.ts:169](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L169)
 
 Imports from a remote PVE volume/path into a vacant slot via import-from.
 Absolute paths are trusted deployment inputs; do not accept tenant-supplied paths.
@@ -122,13 +122,13 @@ null on synchronous completion, otherwise a native configuration task.
 
 For occupied slots, missing digest, import rejection or unknown submission outcome.
 
----
+***
 
 ### move()
 
 > **move**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/disks.ts:135](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L135)
+Defined in: [src/resources/qemu/disks.ts:135](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L135)
 
 Moves to explicit storage; delete=true alone authorizes deleting the source copy.
 
@@ -142,13 +142,13 @@ Moves to explicit storage; delete=true alone authorizes deleting the source copy
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
----
+***
 
 ### remove()
 
 > **remove**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/disks.ts:93](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L93)
+Defined in: [src/resources/qemu/disks.ts:93](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L93)
 
 Explicitly destroys the disk volume using force-delete; never used by detach().
 
@@ -162,13 +162,13 @@ Explicitly destroys the disk volume using force-delete; never used by detach().
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
----
+***
 
 ### resize()
 
 > **resize**(`resize`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/disks.ts:112](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L112)
+Defined in: [src/resources/qemu/disks.ts:112](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L112)
 
 Extends volume size using native PUT /resize and returns its real UPID.
 Upstream rejects shrinking. No partition or filesystem resizing is performed.

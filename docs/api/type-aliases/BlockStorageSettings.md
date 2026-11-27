@@ -2,7 +2,7 @@
 
 > **BlockStorageSettings** = \{ `base?`: `string`; `shared?`: `boolean`; `type`: `"lvm"`; `vgname`: `string`; \} \| \{ `thinpool`: `string`; `type`: `"lvmthin"`; `vgname`: `string`; \} \| \{ `blocksize?`: `string`; `pool`: `string`; `sparse?`: `boolean`; `type`: `"zfspool"`; \} \| \{ `data-pool?`: `string`; `keyring?`: `string`; `krbd?`: `boolean`; `monhost?`: `string`; `namespace?`: `string`; `pool?`: `string`; `type`: `"rbd"`; `username?`: `string`; \} \| \{ `portal`: `string`; `target`: `string`; `type`: `"iscsi"`; \}
 
-Defined in: [src/resources/storage/types.ts:55](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/types.ts#L55)
+Defined in: [src/resources/storage/types.ts:55](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/types.ts#L55)
 
 Block storage configuration. Creation never makes SDK-owned formatting or SSH calls.
 
@@ -36,7 +36,7 @@ Existing LVM volume group.
 
 Volume group name.
 
----
+***
 
 ### Type Literal
 
@@ -60,7 +60,7 @@ Existing LVM thin pool.
 
 Volume group name.
 
----
+***
 
 ### Type Literal
 
@@ -90,7 +90,7 @@ Permit sparse allocation.
 
 Existing ZFS pool.
 
----
+***
 
 ### Type Literal
 
@@ -144,7 +144,7 @@ Ceph RBD backend.
 
 Ceph identity.
 
----
+***
 
 ### Type Literal
 

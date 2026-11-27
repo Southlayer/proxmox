@@ -1,6 +1,6 @@
 # Class: Nodes
 
-Defined in: [src/resources/nodes/nodes.ts:59](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/nodes.ts#L59)
+Defined in: [src/resources/nodes/nodes.ts:59](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/nodes.ts#L59)
 
 Cluster node collection; listing is explicit and handles do not perform I/O.
 
@@ -10,7 +10,7 @@ Cluster node collection; listing is explicit and handles do not perform I/O.
 
 > **new Nodes**(`raw`, `getTasks`): `Nodes`
 
-Defined in: [src/resources/nodes/nodes.ts:65](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/nodes.ts#L65)
+Defined in: [src/resources/nodes/nodes.ts:65](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/nodes.ts#L65)
 
 Creates an inert collection.
 
@@ -38,7 +38,7 @@ Lazy client-local task resolver; never called by listing.
 
 > **get**(`name`): [`Node`](Node.md)
 
-Defined in: [src/resources/nodes/nodes.ts:83](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/nodes.ts#L83)
+Defined in: [src/resources/nodes/nodes.ts:83](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/nodes.ts#L83)
 
 Creates a node-scoped handle synchronously, without validating remote existence.
 
@@ -60,13 +60,13 @@ Small node handle; never cached without bound.
 
 For invalid node names.
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`NodeInfo`](../interfaces/NodeInfo.md)[]\>
 
-Defined in: [src/resources/nodes/nodes.ts:74](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/nodes.ts#L74)
+Defined in: [src/resources/nodes/nodes.ts:74](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/nodes.ts#L74)
 
 Lists nodes; utilization is ACL-sensitive and offline data may be missing.
 

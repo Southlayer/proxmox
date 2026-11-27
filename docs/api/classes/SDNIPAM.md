@@ -1,6 +1,6 @@
 # Class: SDNIPAM
 
-Defined in: [src/resources/sdn/ipam.ts:190](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L190)
+Defined in: [src/resources/sdn/ipam.ts:190](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L190)
 
 One native backend handle, preserving server-side allocation/concurrency semantics.
 
@@ -10,7 +10,7 @@ One native backend handle, preserving server-side allocation/concurrency semanti
 
 > **new SDNIPAM**(`scope`, `id`): `SDNIPAM`
 
-Defined in: [src/resources/sdn/ipam.ts:192](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L192)
+Defined in: [src/resources/sdn/ipam.ts:192](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L192)
 
 Validates local identity, without connecting to the backend.
 
@@ -36,7 +36,7 @@ Native IPAM backend ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/sdn/ipam.ts:194](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L194)
+Defined in: [src/resources/sdn/ipam.ts:194](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L194)
 
 Native IPAM backend ID.
 
@@ -46,7 +46,7 @@ Native IPAM backend ID.
 
 > **allocations**(`options?`): `Promise`\<[`IPAMAllocation`](../interfaces/IPAMAllocation.md)[]\>
 
-Defined in: [src/resources/sdn/ipam.ts:207](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L207)
+Defined in: [src/resources/sdn/ipam.ts:207](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L207)
 
 Lists built-in PVE DHCP-zone allocations only; external backends have no verified status API.
 
@@ -60,13 +60,13 @@ Lists built-in PVE DHCP-zone allocations only; external backends have no verifie
 
 `Promise`\<[`IPAMAllocation`](../interfaces/IPAMAllocation.md)[]\>
 
----
+***
 
 ### config()
 
 > **config**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
-Defined in: [src/resources/sdn/ipam.ts:199](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L199)
+Defined in: [src/resources/sdn/ipam.ts:199](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L199)
 
 Reads native configuration; raw may contain sensitive backend data.
 
@@ -80,13 +80,13 @@ Reads native configuration; raw may contain sensitive backend data.
 
 `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/ipam.ts:231](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L231)
+Defined in: [src/resources/sdn/ipam.ts:231](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L231)
 
 Explicitly removes backend configuration; native reference checks remain authoritative.
 
@@ -100,13 +100,13 @@ Explicitly removes backend configuration; native reference checks remain authori
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/ipam.ts:218](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L218)
+Defined in: [src/resources/sdn/ipam.ts:218](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L218)
 
 Updates verified backend fields with optional digest; never retries or logs backend credentials.
 

@@ -1,6 +1,6 @@
 # Class: CephDaemons\<Kind\>
 
-Defined in: [src/resources/ceph/daemons.ts:92](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L92)
+Defined in: [src/resources/ceph/daemons.ts:92](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L92)
 
 Typed native MON/MGR/MDS collection; conditional creation reflects one actual schema difference.
 
@@ -8,7 +8,7 @@ Typed native MON/MGR/MDS collection; conditional creation reflects one actual sc
 
 ### Kind
 
-`Kind` _extends_ [`CephDaemonType`](../type-aliases/CephDaemonType.md) = [`CephDaemonType`](../type-aliases/CephDaemonType.md)
+`Kind` *extends* [`CephDaemonType`](../type-aliases/CephDaemonType.md) = [`CephDaemonType`](../type-aliases/CephDaemonType.md)
 
 ## Constructors
 
@@ -16,7 +16,7 @@ Typed native MON/MGR/MDS collection; conditional creation reflects one actual sc
 
 > **new CephDaemons**\<`Kind`\>(`scope`, `kind`): `CephDaemons`\<`Kind`\>
 
-Defined in: [src/resources/ceph/daemons.ts:94](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L94)
+Defined in: [src/resources/ceph/daemons.ts:94](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L94)
 
 Validates fixed resource kind without native discovery, timers or daemon changes.
 
@@ -40,7 +40,7 @@ Validates fixed resource kind without native discovery, timers or daemon changes
 
 > **create**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/daemons.ts:115](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L115)
+Defined in: [src/resources/ceph/daemons.ts:115](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L115)
 
 Explicitly creates a daemon on the requesting node; MON creation can natively auto-create the first MGR.
 
@@ -60,13 +60,13 @@ Explicitly creates a daemon on the requesting node; MON creation can natively au
 
 Native task; acknowledgement does not establish healthy quorum or successful failover.
 
----
+***
 
 ### get()
 
 > **get**(`id`): [`CephDaemon`](CephDaemon.md)
 
-Defined in: [src/resources/ceph/daemons.ts:109](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L109)
+Defined in: [src/resources/ceph/daemons.ts:109](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L109)
 
 Returns an inert daemon handle without proving existence or selecting replacement nodes.
 
@@ -80,13 +80,13 @@ Returns an inert daemon handle without proving existence or selecting replacemen
 
 [`CephDaemon`](CephDaemon.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`CephDaemonInfo`](../interfaces/CephDaemonInfo.md)[]\>
 
-Defined in: [src/resources/ceph/daemons.ts:101](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L101)
+Defined in: [src/resources/ceph/daemons.ts:101](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L101)
 
 Lists native cluster-visible/configured daemons; local directory/service flags remain raw evidence.
 

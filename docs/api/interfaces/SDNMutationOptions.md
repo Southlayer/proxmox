@@ -1,6 +1,6 @@
 # Interface: SDNMutationOptions
 
-Defined in: [src/resources/sdn/locking.ts:8](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/locking.ts#L8)
+Defined in: [src/resources/sdn/locking.ts:8](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/locking.ts#L8)
 
 Explicit native lock-aware mutation settings; this token is not an API authentication credential.
 
@@ -19,17 +19,17 @@ Explicit native lock-aware mutation settings; this token is not an API authentic
 
 > `optional` **lockToken?**: `string`
 
-Defined in: [src/resources/sdn/locking.ts:10](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/locking.ts#L10)
+Defined in: [src/resources/sdn/locking.ts:10](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/locking.ts#L10)
 
 Opaque native SDN concurrency token. Keep it out of application logs.
 
----
+***
 
 ### signal?
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/shared/data.ts#L7)
+Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/shared/data.ts#L7)
 
 Cancels local I/O without cancelling remote operations.
 

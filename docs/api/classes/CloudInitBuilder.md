@@ -1,6 +1,6 @@
 # Class: CloudInitBuilder
 
-Defined in: [src/resources/cloud-init/builder.ts:32](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L32)
+Defined in: [src/resources/cloud-init/builder.ts:32](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L32)
 
 Pure mutable fluent builder; build/from return defensive snapshots. Native values
 and custom documents remain separate. Methods never submit operations or start timers.
@@ -9,11 +9,7 @@ Conflicts throw sanitized validation errors; no setter silently merges arbitrary
 ## Example
 
 ```ts
-new CloudInitBuilder()
-  .username("debian")
-  .sshKey(key)
-  .network(0, { ipv4: { mode: "dhcp" } })
-  .build();
+new CloudInitBuilder().username('debian').sshKey(key).network(0,{ipv4:{mode:'dhcp'}}).build();
 ```
 
 ## Constructors
@@ -22,7 +18,7 @@ new CloudInitBuilder()
 
 > **new CloudInitBuilder**(): `CloudInitBuilder`
 
-Defined in: [src/resources/cloud-init/builder.ts:35](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L35)
+Defined in: [src/resources/cloud-init/builder.ts:35](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L35)
 
 Creates an empty builder with no inferred account, network, password or upgrade defaults.
 
@@ -36,7 +32,7 @@ Creates an empty builder with no inferred account, network, password or upgrade 
 
 > **build**(): [`CloudInitConfiguration`](../interfaces/CloudInitConfiguration.md)
 
-Defined in: [src/resources/cloud-init/builder.ts:249](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L249)
+Defined in: [src/resources/cloud-init/builder.ts:249](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L249)
 
 Returns a bounded defensive snapshot without file/network I/O or implicit snippet deployment.
 
@@ -44,13 +40,13 @@ Returns a bounded defensive snapshot without file/network I/O or implicit snippe
 
 [`CloudInitConfiguration`](../interfaces/CloudInitConfiguration.md)
 
----
+***
 
 ### cloudConfig()
 
 > **cloudConfig**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:168](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L168)
+Defined in: [src/resources/cloud-init/builder.ts:168](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L168)
 
 Adds JSON-compatible directives with documented list/conflict policies; never parses YAML.
 
@@ -64,13 +60,13 @@ Adds JSON-compatible directives with documented list/conflict policies; never pa
 
 `this`
 
----
+***
 
 ### custom()
 
 > **custom**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:115](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L115)
+Defined in: [src/resources/cloud-init/builder.ts:115](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L115)
 
 References existing snippets; never deploys or deletes a remote file.
 
@@ -84,13 +80,13 @@ References existing snippets; never deploys or deletes a remote file.
 
 `this`
 
----
+***
 
 ### dns()
 
 > **dns**(`values`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:69](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L69)
+Defined in: [src/resources/cloud-init/builder.ts:69](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L69)
 
 Adds DNS server addresses; duplicate exact addresses are omitted.
 
@@ -104,13 +100,13 @@ readonly `string`[]
 
 `this`
 
----
+***
 
 ### extend()
 
 > **extend**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:216](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L216)
+Defined in: [src/resources/cloud-init/builder.ts:216](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L216)
 
 Extends a preset with conflict detection; arrays/fields follow the same policies as setters.
 Scalars must agree; no unknown recursive merge or implicit override is performed.
@@ -125,13 +121,13 @@ Scalars must agree; no unknown recursive merge or implicit override is performed
 
 `this`
 
----
+***
 
 ### hostname()
 
 > **hostname**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:145](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L145)
+Defined in: [src/resources/cloud-init/builder.ts:145](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L145)
 
 Sets an explicit guest hostname directive without changing VM metadata.
 
@@ -145,13 +141,13 @@ Sets an explicit guest hostname directive without changing VM metadata.
 
 `this`
 
----
+***
 
 ### loadScript()
 
 > **loadScript**(`path`, `options?`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:205](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L205)
+Defined in: [src/resources/cloud-init/builder.ts:205](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L205)
 
 Synchronously reads a trusted regular UTF-8 file up to 256 KiB; do not use in hot server paths.
 
@@ -169,13 +165,13 @@ Synchronously reads a trusted regular UTF-8 file up to 256 KiB; do not use in ho
 
 `this`
 
----
+***
 
 ### loadYaml()
 
 > **loadYaml**(`path`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:209](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L209)
+Defined in: [src/resources/cloud-init/builder.ts:209](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L209)
 
 Synchronously loads a complete opaque YAML document up to 256 KiB; never parses/concatenates it.
 
@@ -189,13 +185,13 @@ Synchronously loads a complete opaque YAML document up to 256 KiB; never parses/
 
 `this`
 
----
+***
 
 ### metaData()
 
 > **metaData**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:160](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L160)
+Defined in: [src/resources/cloud-init/builder.ts:160](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L160)
 
 Sets complete provider-specific metadata; never infers instance IDs.
 
@@ -209,13 +205,13 @@ Sets complete provider-specific metadata; never infers instance IDs.
 
 `this`
 
----
+***
 
 ### network()
 
 > **network**(`index`, `value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:93](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L93)
+Defined in: [src/resources/cloud-init/builder.ts:93](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L93)
 
 Adds one net0–31 addressing definition; incompatible redefinitions are rejected.
 
@@ -233,13 +229,13 @@ Adds one net0–31 addressing definition; incompatible redefinitions are rejecte
 
 `this`
 
----
+***
 
 ### networkData()
 
 > **networkData**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:156](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L156)
+Defined in: [src/resources/cloud-init/builder.ts:156](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L156)
 
 Sets complete opaque network-data; it replaces, rather than merges, generated addressing.
 
@@ -253,13 +249,13 @@ Sets complete opaque network-data; it replaces, rather than merges, generated ad
 
 `this`
 
----
+***
 
 ### packages()
 
 > **packages**(`values`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:119](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L119)
+Defined in: [src/resources/cloud-init/builder.ts:119](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L119)
 
 Adds package names in deterministic first-seen order; packages are installed only inside the guest.
 
@@ -273,13 +269,13 @@ readonly `string`[]
 
 `this`
 
----
+***
 
 ### packageUpdate()
 
 > **packageUpdate**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:134](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L134)
+Defined in: [src/resources/cloud-init/builder.ts:134](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L134)
 
 Requests guest package-index refresh, distinct from upgrading packages.
 
@@ -293,13 +289,13 @@ Requests guest package-index refresh, distinct from upgrading packages.
 
 `this`
 
----
+***
 
 ### password()
 
 > **password**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:47](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L47)
+Defined in: [src/resources/cloud-init/builder.ts:47](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L47)
 
 Stores a sensitive native password/hash; incompatible with custom generated/opaque user-data.
 
@@ -313,13 +309,13 @@ Stores a sensitive native password/hash; incompatible with custom generated/opaq
 
 `this`
 
----
+***
 
 ### runCommand()
 
 > **runCommand**(`command`, ...`args`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:172](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L172)
+Defined in: [src/resources/cloud-init/builder.ts:172](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L172)
 
 Adds a literal executable and argv to the ordered fail-fast guest runner; never evaluates a host shell.
 
@@ -337,13 +333,13 @@ Adds a literal executable and argv to the ordered fail-fast guest runner; never 
 
 `this`
 
----
+***
 
 ### script()
 
 > **script**(`content`, `options?`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:191](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L191)
+Defined in: [src/resources/cloud-init/builder.ts:191](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L191)
 
 Adds encoded guest file data and an ordered invocation; never executes locally.
 
@@ -371,13 +367,13 @@ This builder; existing snapshots remain independent.
 
 For invalid data, size or conflicting configuration.
 
----
+***
 
 ### searchDomains()
 
 > **searchDomains**(`values`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:79](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L79)
+Defined in: [src/resources/cloud-init/builder.ts:79](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L79)
 
 Adds DNS search domains without replacing existing domains.
 
@@ -391,13 +387,13 @@ readonly `string`[]
 
 `this`
 
----
+***
 
 ### sshKey()
 
 > **sshKey**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:51](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L51)
+Defined in: [src/resources/cloud-init/builder.ts:51](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L51)
 
 Appends one decoded OpenSSH public key, deduplicating exact lines.
 
@@ -411,13 +407,13 @@ Appends one decoded OpenSSH public key, deduplicating exact lines.
 
 `this`
 
----
+***
 
 ### sshKeys()
 
 > **sshKeys**(`values`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:55](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L55)
+Defined in: [src/resources/cloud-init/builder.ts:55](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L55)
 
 Appends multiple decoded public keys without mutating the input list.
 
@@ -431,13 +427,13 @@ readonly `string`[]
 
 `this`
 
----
+***
 
 ### timezone()
 
 > **timezone**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:141](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L141)
+Defined in: [src/resources/cloud-init/builder.ts:141](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L141)
 
 Sets a guest timezone directive; guest availability remains server/image-dependent.
 
@@ -451,13 +447,13 @@ Sets a guest timezone directive; guest availability remains server/image-depende
 
 `this`
 
----
+***
 
 ### toMime()
 
 > **toMime**(): `string`
 
-Defined in: [src/resources/cloud-init/builder.ts:275](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L275)
+Defined in: [src/resources/cloud-init/builder.ts:275](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L275)
 
 Exports one complete cloud-config MIME part; boundary generation performs no file/network I/O.
 
@@ -465,13 +461,13 @@ Exports one complete cloud-config MIME part; boundary generation performs no fil
 
 `string`
 
----
+***
 
 ### toProxmox()
 
 > **toProxmox**(): `Readonly`\<`Record`\<`string`, `string` \| `number` \| `boolean` \| readonly `string`[]\>\>
 
-Defined in: [src/resources/cloud-init/builder.ts:253](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L253)
+Defined in: [src/resources/cloud-init/builder.ts:253](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L253)
 
 Exports only native parameters; payload deployment must be explicit and separate.
 
@@ -479,13 +475,13 @@ Exports only native parameters; payload deployment must be explicit and separate
 
 `Readonly`\<`Record`\<`string`, `string` \| `number` \| `boolean` \| readonly `string`[]\>\>
 
----
+***
 
 ### toYaml()
 
 > **toYaml**(): `string`
 
-Defined in: [src/resources/cloud-init/builder.ts:267](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L267)
+Defined in: [src/resources/cloud-init/builder.ts:267](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L267)
 
 Exports generated JSON-compatible YAML or exact opaque YAML; native-only snapshots have no custom user-data.
 
@@ -493,13 +489,13 @@ Exports generated JSON-compatible YAML or exact opaque YAML; native-only snapsho
 
 `string`
 
----
+***
 
 ### type()
 
 > **type**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:107](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L107)
+Defined in: [src/resources/cloud-init/builder.ts:107](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L107)
 
 Selects a verified native datasource image format, not a guest compatibility guarantee.
 
@@ -513,13 +509,13 @@ Selects a verified native datasource image format, not a guest compatibility gua
 
 `this`
 
----
+***
 
 ### upgrade()
 
 > **upgrade**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:111](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L111)
+Defined in: [src/resources/cloud-init/builder.ts:111](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L111)
 
 Controls native package upgrades and preserves the explicit value in generated user-data.
 
@@ -533,13 +529,13 @@ Controls native package upgrades and preserves the explicit value in generated u
 
 `this`
 
----
+***
 
 ### username()
 
 > **username**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:43](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L43)
+Defined in: [src/resources/cloud-init/builder.ts:43](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L43)
 
 Sets the desired guest account; repeated conflicting scalar assignments are rejected.
 
@@ -553,13 +549,13 @@ Sets the desired guest account; repeated conflicting scalar assignments are reje
 
 `this`
 
----
+***
 
 ### vendorData()
 
 > **vendorData**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:164](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L164)
+Defined in: [src/resources/cloud-init/builder.ts:164](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L164)
 
 Sets complete vendor-data; guest/datasource support must be verified by the application.
 
@@ -573,13 +569,13 @@ Sets complete vendor-data; guest/datasource support must be verified by the appl
 
 `this`
 
----
+***
 
 ### writeFile()
 
 > **writeFile**(`path`, `options`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:181](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L181)
+Defined in: [src/resources/cloud-init/builder.ts:181](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L181)
 
 Creates a guest file with explicit permissions using safely encoded write_files data.
 
@@ -597,13 +593,13 @@ Creates a guest file with explicit permissions using safely encoded write_files 
 
 `this`
 
----
+***
 
 ### yaml()
 
 > **yaml**(`value`): `this`
 
-Defined in: [src/resources/cloud-init/builder.ts:152](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L152)
+Defined in: [src/resources/cloud-init/builder.ts:152](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L152)
 
 Accepts opaque complete user YAML without parsing/modification. Cannot combine with
 generated directives or native identity/upgrade fields; use a reviewed parser externally to merge.
@@ -618,13 +614,13 @@ generated directives or native identity/upgrade fields; use a reviewed parser ex
 
 `this`
 
----
+***
 
 ### from()
 
 > `static` **from**(`config`): `CloudInitBuilder`
 
-Defined in: [src/resources/cloud-init/builder.ts:37](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/builder.ts#L37)
+Defined in: [src/resources/cloud-init/builder.ts:37](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/builder.ts#L37)
 
 Reuses a configuration by copying every nested map/list before mutation.
 

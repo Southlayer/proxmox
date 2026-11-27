@@ -1,6 +1,6 @@
 # Class: FirewallIPSets
 
-Defined in: [src/resources/firewall/ipsets.ts:65](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L65)
+Defined in: [src/resources/firewall/ipsets.ts:65](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L65)
 
 Native IP-set collection; available only at datacenter and guest scopes.
 
@@ -10,7 +10,7 @@ Native IP-set collection; available only at datacenter and guest scopes.
 
 > **new FirewallIPSets**(`scope`, `path`): `FirewallIPSets`
 
-Defined in: [src/resources/firewall/ipsets.ts:67](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L67)
+Defined in: [src/resources/firewall/ipsets.ts:67](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L67)
 
 Retains scope-checked native parent path without discovery.
 
@@ -34,7 +34,7 @@ readonly `string`[]
 
 > **create**(`config`, `options?`): `Promise`\<[`FirewallIPSet`](FirewallIPSet.md)\>
 
-Defined in: [src/resources/firewall/ipsets.ts:84](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L84)
+Defined in: [src/resources/firewall/ipsets.ts:84](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L84)
 
 Explicitly creates a native set without adding entries, rules or enablement.
 
@@ -62,13 +62,13 @@ Set name.
 
 `Promise`\<[`FirewallIPSet`](FirewallIPSet.md)\>
 
----
+***
 
 ### get()
 
 > **get**(`name`): [`FirewallIPSet`](FirewallIPSet.md)
 
-Defined in: [src/resources/firewall/ipsets.ts:80](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L80)
+Defined in: [src/resources/firewall/ipsets.ts:80](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L80)
 
 Returns a lazy set handle, validating its native identifier.
 
@@ -82,13 +82,13 @@ Returns a lazy set handle, validating its native identifier.
 
 [`FirewallIPSet`](FirewallIPSet.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`FirewallIPSetInfo`](../interfaces/FirewallIPSetInfo.md)[]\>
 
-Defined in: [src/resources/firewall/ipsets.ts:72](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L72)
+Defined in: [src/resources/firewall/ipsets.ts:72](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L72)
 
 Lists native sets; no independent SDK membership database exists.
 

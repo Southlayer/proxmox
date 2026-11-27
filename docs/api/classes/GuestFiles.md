@@ -1,6 +1,6 @@
 # Class: GuestFiles
 
-Defined in: [src/resources/guest-agent/files.ts:46](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L46)
+Defined in: [src/resources/guest-agent/files.ts:46](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L46)
 
 Guest-only file operations; privileged access must not be exposed to untrusted tenants.
 
@@ -10,7 +10,7 @@ Guest-only file operations; privileged access must not be exposed to untrusted t
 
 > **new GuestFiles**(`scope`): `GuestFiles`
 
-Defined in: [src/resources/guest-agent/files.ts:48](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L48)
+Defined in: [src/resources/guest-agent/files.ts:48](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L48)
 
 Retains the existing scope without network activity.
 
@@ -30,7 +30,7 @@ Retains the existing scope without network activity.
 
 > **read**(`path`, `options?`): `Promise`\<[`GuestFileContent`](../interfaces/GuestFileContent.md)\<`string`\>\>
 
-Defined in: [src/resources/guest-agent/files.ts:50](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L50)
+Defined in: [src/resources/guest-agent/files.ts:50](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L50)
 
 Reads bounded UTF-8 text and native truncation metadata; never reads a local file.
 
@@ -48,13 +48,13 @@ Reads bounded UTF-8 text and native truncation metadata; never reads a local fil
 
 `Promise`\<[`GuestFileContent`](../interfaces/GuestFileContent.md)\<`string`\>\>
 
----
+***
 
 ### readBinary()
 
 > **readBinary**(`path`, `options?`): `Promise`\<[`GuestFileContent`](../interfaces/GuestFileContent.md)\<`Uint8Array`\<`ArrayBufferLike`\>\>\>
 
-Defined in: [src/resources/guest-agent/files.ts:67](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L67)
+Defined in: [src/resources/guest-agent/files.ts:67](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L67)
 
 Reads binary data using decode=0; rejects malformed Base64 instead of losing bytes.
 
@@ -72,13 +72,13 @@ Reads binary data using decode=0; rejects malformed Base64 instead of losing byt
 
 `Promise`\<[`GuestFileContent`](../interfaces/GuestFileContent.md)\<`Uint8Array`\<`ArrayBufferLike`\>\>\>
 
----
+***
 
 ### write()
 
 > **write**(`path`, `content`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/guest-agent/files.ts:107](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L107)
+Defined in: [src/resources/guest-agent/files.ts:107](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L107)
 
 Explicitly overwrites/truncates a guest file with UTF-8 text; never retries writes.
 
@@ -100,13 +100,13 @@ Explicitly overwrites/truncates a guest file with UTF-8 text; never retries writ
 
 `Promise`\<`void`\>
 
----
+***
 
 ### writeBinary()
 
 > **writeBinary**(`path`, `content`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/guest-agent/files.ts:128](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/files.ts#L128)
+Defined in: [src/resources/guest-agent/files.ts:128](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/files.ts#L128)
 
 Explicitly overwrites a guest file with bytes; no append/streaming/host I/O.
 

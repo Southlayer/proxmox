@@ -1,6 +1,6 @@
 # Class: GuestProcess
 
-Defined in: [src/resources/guest-agent/process.ts:40](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L40)
+Defined in: [src/resources/guest-agent/process.ts:40](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L40)
 
 Guest PID handle, unrelated to UPID tasks; PID reuse/restarts can invalidate it.
 
@@ -10,7 +10,7 @@ Guest PID handle, unrelated to UPID tasks; PID reuse/restarts can invalidate it.
 
 > **new GuestProcess**(`scope`, `pid`): `GuestProcess`
 
-Defined in: [src/resources/guest-agent/process.ts:44](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L44)
+Defined in: [src/resources/guest-agent/process.ts:44](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L44)
 
 Creates a lazy handle; does not query or launch a guest process.
 
@@ -36,7 +36,7 @@ Guest process identifier; not a UPID.
 
 > `readonly` **pid**: `number`
 
-Defined in: [src/resources/guest-agent/process.ts:47](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L47)
+Defined in: [src/resources/guest-agent/process.ts:47](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L47)
 
 Guest process identifier; not a UPID.
 
@@ -46,7 +46,7 @@ Guest process identifier; not a UPID.
 
 > **release**(): `void`
 
-Defined in: [src/resources/guest-agent/process.ts:54](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L54)
+Defined in: [src/resources/guest-agent/process.ts:54](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L54)
 
 Releases the shared PID record and invalidates all its local handles; never terminates the guest process.
 
@@ -54,13 +54,13 @@ Releases the shared PID record and invalidates all its local handles; never term
 
 `void`
 
----
+***
 
 ### status()
 
 > **status**(`options?`): `Promise`\<[`GuestProcessStatus`](../interfaces/GuestProcessStatus.md)\>
 
-Defined in: [src/resources/guest-agent/process.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L58)
+Defined in: [src/resources/guest-agent/process.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L58)
 
 Reads direct native status; output is bounded and already decoded by PVE.
 
@@ -74,13 +74,13 @@ Reads direct native status; output is bounded and already decoded by PVE.
 
 `Promise`\<[`GuestProcessStatus`](../interfaces/GuestProcessStatus.md)\>
 
----
+***
 
 ### wait()
 
 > **wait**(`options?`): `Promise`\<[`GuestProcessStatus`](../interfaces/GuestProcessStatus.md)\>
 
-Defined in: [src/resources/guest-agent/process.ts:77](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L77)
+Defined in: [src/resources/guest-agent/process.ts:77](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L77)
 
 Waits locally for exit; default returns nonzero exit codes for caller policy.
 
@@ -102,13 +102,13 @@ Final native exit evidence; missing exit status is not success.
 
 If explicitly requested and exit is nonzero/unknown.
 
----
+***
 
 ### watch()
 
 > **watch**(`options?`): `AsyncGenerator`\<[`GuestProcessStatus`](../interfaces/GuestProcessStatus.md)\>
 
-Defined in: [src/resources/guest-agent/process.ts:63](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/guest-agent/process.ts#L63)
+Defined in: [src/resources/guest-agent/process.ts:63](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/guest-agent/process.ts#L63)
 
 Explicit sequential monitoring; abort/deadline/iterator exit never terminate the process.
 

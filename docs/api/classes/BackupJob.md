@@ -1,6 +1,6 @@
 # Class: BackupJob
 
-Defined in: [src/resources/backups/jobs.ts:74](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L74)
+Defined in: [src/resources/backups/jobs.ts:74](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L74)
 
 One native cluster schedule. It is not a currently running backup task.
 
@@ -10,7 +10,7 @@ One native cluster schedule. It is not a currently running backup task.
 
 > **new BackupJob**(`scope`, `id`): `BackupJob`
 
-Defined in: [src/resources/backups/jobs.ts:76](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L76)
+Defined in: [src/resources/backups/jobs.ts:76](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L76)
 
 Validates a job identity without reading or executing it.
 
@@ -36,7 +36,7 @@ Native job ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/backups/jobs.ts:78](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L78)
+Defined in: [src/resources/backups/jobs.ts:78](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L78)
 
 Native job ID.
 
@@ -46,7 +46,7 @@ Native job ID.
 
 > **config**(`options?`): `Promise`\<[`BackupJobInfo`](../interfaces/BackupJobInfo.md)\>
 
-Defined in: [src/resources/backups/jobs.ts:83](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L83)
+Defined in: [src/resources/backups/jobs.ts:83](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L83)
 
 Reads native configuration; no configuration digest is exposed by this pinned API.
 
@@ -60,13 +60,13 @@ Reads native configuration; no configuration digest is exposed by this pinned AP
 
 `Promise`\<[`BackupJobInfo`](../interfaces/BackupJobInfo.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/backups/jobs.ts:124](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L124)
+Defined in: [src/resources/backups/jobs.ts:124](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L124)
 
 Removes the native schedule only; never cancels tasks or deletes existing backups.
 
@@ -80,13 +80,13 @@ Removes the native schedule only; never cancels tasks or deletes existing backup
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/backups/jobs.ts:90](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/backups/jobs.ts#L90)
+Defined in: [src/resources/backups/jobs.ts:90](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/backups/jobs.ts#L90)
 
 Explicitly changes a schedule or enabled flag; native concurrent updates require application coordination.
 

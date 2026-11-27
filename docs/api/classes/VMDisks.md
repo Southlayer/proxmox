@@ -1,6 +1,6 @@
 # Class: VMDisks
 
-Defined in: [src/resources/qemu/disks.ts:52](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L52)
+Defined in: [src/resources/qemu/disks.ts:52](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L52)
 
 Inert VM disk collection; slot handles contain no remote state/cache.
 
@@ -10,7 +10,7 @@ Inert VM disk collection; slot handles contain no remote state/cache.
 
 > **new VMDisks**(`scope`): `VMDisks`
 
-Defined in: [src/resources/qemu/disks.ts:54](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L54)
+Defined in: [src/resources/qemu/disks.ts:54](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L54)
 
 Creates a local scope without enumerating storage or guest devices.
 
@@ -30,7 +30,7 @@ Creates a local scope without enumerating storage or guest devices.
 
 > **get**(`id`): [`VMDisk`](VMDisk.md)
 
-Defined in: [src/resources/qemu/disks.ts:56](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L56)
+Defined in: [src/resources/qemu/disks.ts:56](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L56)
 
 Creates an attached or unused disk handle without I/O.
 

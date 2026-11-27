@@ -1,6 +1,6 @@
 # Class: VMSnapshots
 
-Defined in: [src/resources/qemu/snapshots.ts:70](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/snapshots.ts#L70)
+Defined in: [src/resources/qemu/snapshots.ts:70](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/snapshots.ts#L70)
 
 Inert snapshot collection, sharing normal API and task lifecycle.
 
@@ -10,7 +10,7 @@ Inert snapshot collection, sharing normal API and task lifecycle.
 
 > **new VMSnapshots**(`scope`): `VMSnapshots`
 
-Defined in: [src/resources/qemu/snapshots.ts:72](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/snapshots.ts#L72)
+Defined in: [src/resources/qemu/snapshots.ts:72](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/snapshots.ts#L72)
 
 Creates a VM scope without listing or checking storage capabilities.
 
@@ -30,7 +30,7 @@ Creates a VM scope without listing or checking storage capabilities.
 
 > **create**(`name`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/snapshots.ts:87](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/snapshots.ts#L87)
+Defined in: [src/resources/qemu/snapshots.ts:87](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/snapshots.ts#L87)
 
 Creates a snapshot task; requires VM.Snapshot and storage snapshot support.
 
@@ -48,13 +48,13 @@ Creates a snapshot task; requires VM.Snapshot and storage snapshot support.
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
----
+***
 
 ### get()
 
 > **get**(`name`): [`VMSnapshot`](VMSnapshot.md)
 
-Defined in: [src/resources/qemu/snapshots.ts:82](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/snapshots.ts#L82)
+Defined in: [src/resources/qemu/snapshots.ts:82](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/snapshots.ts#L82)
 
 Creates an inert real-snapshot handle; current is deliberately rejected.
 
@@ -68,13 +68,13 @@ Creates an inert real-snapshot handle; current is deliberately rejected.
 
 [`VMSnapshot`](VMSnapshot.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`VMSnapshotInfo`](../interfaces/VMSnapshotInfo.md)[]\>
 
-Defined in: [src/resources/qemu/snapshots.ts:74](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/snapshots.ts#L74)
+Defined in: [src/resources/qemu/snapshots.ts:74](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/snapshots.ts#L74)
 
 Lists native snapshot tree entries including the current pseudo-entry; requires VM.Audit.
 

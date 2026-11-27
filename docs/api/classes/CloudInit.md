@@ -1,6 +1,6 @@
 # Class: CloudInit
 
-Defined in: [src/resources/cloud-init/resource.ts:61](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L61)
+Defined in: [src/resources/cloud-init/resource.ts:61](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L61)
 
 Inert native Cloud-Init resource. Configuration acceptance does not prove guest initialization.
 
@@ -10,7 +10,7 @@ Inert native Cloud-Init resource. Configuration acceptance does not prove guest 
 
 > **new CloudInit**(`scope`): `CloudInit`
 
-Defined in: [src/resources/cloud-init/resource.ts:63](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L63)
+Defined in: [src/resources/cloud-init/resource.ts:63](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L63)
 
 Shares VM transport, configuration digest and task lifecycle; performs no I/O.
 
@@ -30,7 +30,7 @@ Shares VM transport, configuration digest and task lifecycle; performs no I/O.
 
 > **attachDrive**(`slot`, `storage`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/cloud-init/resource.ts:188](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L188)
+Defined in: [src/resources/cloud-init/resource.ts:188](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L188)
 
 Allocates/attaches a Cloud-Init drive only to a vacant slot, guarded by the native digest.
 
@@ -52,13 +52,13 @@ Allocates/attaches a Cloud-Init drive only to a vacant slot, guarded by the nati
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
----
+***
 
 ### configure()
 
 > **configure**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/cloud-init/resource.ts:71](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L71)
+Defined in: [src/resources/cloud-init/resource.ts:71](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L71)
 
 Applies decoded native settings without regenerating, booting or restarting a VM.
 
@@ -86,13 +86,13 @@ null for synchronous native completion, otherwise a shared configuration task.
 
 For validation, privileges, digest conflicts or unknown write outcome.
 
----
+***
 
 ### detachDrive()
 
 > **detachDrive**(`slot`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/cloud-init/resource.ts:205](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L205)
+Defined in: [src/resources/cloud-init/resource.ts:205](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L205)
 
 Verifies and detaches a Cloud-Init slot using a digest; rejects unrelated disks and never force-deletes volumes.
 
@@ -110,13 +110,13 @@ Verifies and detaches a Cloud-Init slot using a digest; rejects unrelated disks 
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
----
+***
 
 ### dump()
 
 > **dump**(`type`, `options?`): `Promise`\<`string`\>
 
-Defined in: [src/resources/cloud-init/resource.ts:152](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L152)
+Defined in: [src/resources/cloud-init/resource.ts:152](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L152)
 
 Dumps automatically generated user/network/meta text, not the content of a custom snippet.
 Password masking depends on VM.Config.Cloudinit; metadata may be denied when a password is set.
@@ -135,13 +135,13 @@ Password masking depends on VM.Config.Cloudinit; metadata may be denied when a p
 
 `Promise`\<`string`\>
 
----
+***
 
 ### getConfig()
 
 > **getConfig**(`options?`): `Promise`\<[`CloudInitReadConfiguration`](../interfaces/CloudInitReadConfiguration.md)\>
 
-Defined in: [src/resources/cloud-init/resource.ts:118](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L118)
+Defined in: [src/resources/cloud-init/resource.ts:118](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L118)
 
 Reads active native Cloud-Init fields and digest; password values may be masked by Proxmox.
 
@@ -155,13 +155,13 @@ Reads active native Cloud-Init fields and digest; password values may be masked 
 
 `Promise`\<[`CloudInitReadConfiguration`](../interfaces/CloudInitReadConfiguration.md)\>
 
----
+***
 
 ### pending()
 
 > **pending**(`options?`): `Promise`\<[`CloudInitPendingChange`](../interfaces/CloudInitPendingChange.md)[]\>
 
-Defined in: [src/resources/cloud-init/resource.ts:141](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L141)
+Defined in: [src/resources/cloud-init/resource.ts:141](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L141)
 
 Compares generated image values with pending Cloud-Init values; requires VM.Audit.
 
@@ -175,13 +175,13 @@ Compares generated image values with pending Cloud-Init values; requires VM.Audi
 
 `Promise`\<[`CloudInitPendingChange`](../interfaces/CloudInitPendingChange.md)[]\>
 
----
+***
 
 ### regenerate()
 
 > **regenerate**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/cloud-init/resource.ts:177](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/resource.ts#L177)
+Defined in: [src/resources/cloud-init/resource.ts:177](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/resource.ts#L177)
 
 Regenerates the image synchronously; requires VM.Config.Cloudinit. Returns no UPID.
 Does not re-run Cloud-Init in an initialized guest or prove guest success.

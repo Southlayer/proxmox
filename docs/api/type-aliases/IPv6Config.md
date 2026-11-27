@@ -2,7 +2,7 @@
 
 > **IPv6Config** = \{ `address`: `string`; `gateway?`: `string`; `mode?`: `never`; \} \| \{ `address?`: `never`; `gateway?`: `never`; `mode`: `"auto"` \| `"dhcp"`; \}
 
-Defined in: [src/resources/cloud-init/types.ts:16](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/cloud-init/types.ts#L16)
+Defined in: [src/resources/cloud-init/types.ts:16](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/cloud-init/types.ts#L16)
 
 Native IPv6 addressing; auto is SLAAC, dhcp uses DHCPv6.
 
@@ -30,7 +30,7 @@ Optional IPv6 gateway.
 
 Static shape excludes automatic mode.
 
----
+***
 
 ### Type Literal
 

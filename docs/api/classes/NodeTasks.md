@@ -1,6 +1,6 @@
 # Class: NodeTasks
 
-Defined in: [src/tasks/collection.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L58)
+Defined in: [src/tasks/collection.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L58)
 
 Node task history with native pagination and filters.
 
@@ -10,7 +10,7 @@ Node task history with native pagination and filters.
 
 > **new NodeTasks**(`raw`, `node`): `NodeTasks`
 
-Defined in: [src/tasks/collection.ts:60](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L60)
+Defined in: [src/tasks/collection.ts:60](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L60)
 
 Creates a node scope.
 
@@ -38,7 +38,7 @@ Validated node name.
 
 > **list**(`options?`): `Promise`\<[`TaskEntry`](../interfaces/TaskEntry.md)[]\>
 
-Defined in: [src/tasks/collection.ts:71](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/collection.ts#L71)
+Defined in: [src/tasks/collection.ts:71](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/collection.ts#L71)
 
 Lists visible archived/active tasks; defaults follow the native archive endpoint.
 

@@ -1,6 +1,6 @@
 # Class: RawApi
 
-Defined in: [src/core/client.ts:45](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L45)
+Defined in: [src/core/client.ts:45](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L45)
 
 Native API escape hatch. Responses remain unknown; callers validate endpoint-specific data.
 Path strings are relative to /api2/json and may start with a single slash.
@@ -8,7 +8,7 @@ Path strings are relative to /api2/json and may start with a single slash.
 ## Example
 
 ```ts
-await client.raw.get("/nodes/pve01/status", { signal });
+await client.raw.get('/nodes/pve01/status', { signal });
 ```
 
 ## Constructors
@@ -17,7 +17,7 @@ await client.raw.get("/nodes/pve01/status", { signal });
 
 > **new RawApi**(`send`): `RawApi`
 
-Defined in: [src/core/client.ts:50](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L50)
+Defined in: [src/core/client.ts:50](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L50)
 
 Shares the client's authenticated request workflow; construction performs no I/O.
 
@@ -39,7 +39,7 @@ Callback responsible for authentication, dispatch and lifecycle.
 
 > **delete**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:88](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L88)
+Defined in: [src/core/client.ts:88](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L88)
 
 Explicitly requests a native deletion; potentially destructive, never retried.
 
@@ -67,13 +67,13 @@ Unwrapped response without inventing a uniform deletion result.
 
 Local cancellation does not undo a remote deletion.
 
----
+***
 
 ### get()
 
 > **get**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L58)
+Defined in: [src/core/client.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L58)
 
 Reads native data once. Required privileges depend on the chosen endpoint.
 
@@ -101,13 +101,13 @@ Native unwrapped data; null differs from undefined empty success.
 
 For invalid input, auth, network, timeout or cancellation.
 
----
+***
 
 ### post()
 
 > **post**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:68](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L68)
+Defined in: [src/core/client.ts:68](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L68)
 
 Submits a native write once; may start remote tasks or change configuration.
 
@@ -135,13 +135,13 @@ Native data, including a bare UPID if the endpoint supplies one.
 
 Check outcomeUnknown before deciding whether to resubmit.
 
----
+***
 
 ### put()
 
 > **put**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:78](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L78)
+Defined in: [src/core/client.ts:78](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L78)
 
 Updates native configuration once, without automatic retries.
 

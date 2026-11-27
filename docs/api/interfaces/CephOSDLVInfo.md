@@ -1,6 +1,6 @@
 # Interface: CephOSDLVInfo
 
-Defined in: [src/resources/ceph/osd-types.ts:83](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L83)
+Defined in: [src/resources/ceph/osd-types.ts:99](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L99)
 
 Verified native LVM backing-volume metadata; size is bytes, not a parsed shell value.
 
@@ -10,66 +10,66 @@ Verified native LVM backing-volume metadata; size is bytes, not a parsed shell v
 
 > **createdAt**: `string`
 
-Defined in: [src/resources/ceph/osd-types.ts:89](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L89)
+Defined in: [src/resources/ceph/osd-types.ts:105](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L105)
 
 Native creation timestamp text, not reinterpreted as local timezone.
 
----
+***
 
 ### name
 
 > **name**: `string`
 
-Defined in: [src/resources/ceph/osd-types.ts:84](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L84)
+Defined in: [src/resources/ceph/osd-types.ts:100](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L100)
 
 Native LV name.
 
----
+***
 
 ### path
 
 > **path**: `string`
 
-Defined in: [src/resources/ceph/osd-types.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L85)
+Defined in: [src/resources/ceph/osd-types.ts:101](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L101)
 
 Remote LV path.
 
----
+***
 
 ### raw
 
 > **raw**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/ceph/osd-types.ts:90](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L90)
+Defined in: [src/resources/ceph/osd-types.ts:106](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L106)
 
 Complete native response.
 
----
+***
 
 ### sizeBytes
 
 > **sizeBytes**: `number`
 
-Defined in: [src/resources/ceph/osd-types.ts:88](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L88)
+Defined in: [src/resources/ceph/osd-types.ts:104](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L104)
 
 Native exact LV size in bytes.
 
----
+***
 
 ### uuid
 
 > **uuid**: `string`
 
-Defined in: [src/resources/ceph/osd-types.ts:86](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L86)
+Defined in: [src/resources/ceph/osd-types.ts:102](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L102)
 
 Native LV UUID.
 
----
+***
 
 ### volumeGroup
 
 > **volumeGroup**: `string`
 
-Defined in: [src/resources/ceph/osd-types.ts:87](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L87)
+Defined in: [src/resources/ceph/osd-types.ts:103](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L103)
 
 Native volume-group name.

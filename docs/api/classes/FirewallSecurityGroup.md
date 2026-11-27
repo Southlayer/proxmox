@@ -1,6 +1,6 @@
 # Class: FirewallSecurityGroup
 
-Defined in: [src/resources/firewall/groups.ts:82](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L82)
+Defined in: [src/resources/firewall/groups.ts:82](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L82)
 
 Native shared security group; nested group references are not supported by native group rules.
 
@@ -10,7 +10,7 @@ Native shared security group; nested group references are not supported by nativ
 
 > **new FirewallSecurityGroup**(`scope`, `name`): `FirewallSecurityGroup`
 
-Defined in: [src/resources/firewall/groups.ts:93](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L93)
+Defined in: [src/resources/firewall/groups.ts:93](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L93)
 
 Validates identity without loading group metadata/rules.
 
@@ -36,7 +36,7 @@ Shared group name.
 
 > `readonly` **name**: `string`
 
-Defined in: [src/resources/firewall/groups.ts:95](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L95)
+Defined in: [src/resources/firewall/groups.ts:95](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L95)
 
 Shared group name.
 
@@ -48,7 +48,7 @@ Shared group name.
 
 > **get** **rules**(): [`FirewallRules`](FirewallRules.md)
 
-Defined in: [src/resources/firewall/groups.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L85)
+Defined in: [src/resources/firewall/groups.ts:85](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L85)
 
 Lazily exposes rules at the native group path, without an invented /rules suffix.
 
@@ -62,7 +62,7 @@ Lazily exposes rules at the native group path, without an invented /rules suffix
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/groups.ts:140](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L140)
+Defined in: [src/resources/firewall/groups.ts:140](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L140)
 
 Explicitly deletes a shared group; native reference checks apply and no digest is exposed.
 
@@ -76,13 +76,13 @@ Explicitly deletes a shared group; native reference checks apply and no digest i
 
 `Promise`\<`void`\>
 
----
+***
 
 ### info()
 
 > **info**(`options?`): `Promise`\<[`SecurityGroupInfo`](../interfaces/SecurityGroupInfo.md) \| `undefined`\>
 
-Defined in: [src/resources/firewall/groups.ts:100](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L100)
+Defined in: [src/resources/firewall/groups.ts:100](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L100)
 
 Reads metadata from the native group list; there is no separate metadata GET endpoint.
 
@@ -96,13 +96,13 @@ Reads metadata from the native group list; there is no separate metadata GET end
 
 `Promise`\<[`SecurityGroupInfo`](../interfaces/SecurityGroupInfo.md) \| `undefined`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/groups.ts:108](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/groups.ts#L108)
+Defined in: [src/resources/firewall/groups.ts:108](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/groups.ts#L108)
 
 Explicitly updates a description or renames shared references via native POST rename semantics.
 

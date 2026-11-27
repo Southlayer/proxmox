@@ -1,6 +1,6 @@
 # Interface: DHCPRange
 
-Defined in: [src/resources/sdn/subnets.ts:29](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L29)
+Defined in: [src/resources/sdn/subnets.ts:29](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L29)
 
 One explicit native DHCP pool, within the subnet and inclusive at both ends.
 
@@ -10,16 +10,16 @@ One explicit native DHCP pool, within the subnet and inclusive at both ends.
 
 > **end**: `string`
 
-Defined in: [src/resources/sdn/subnets.ts:33](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L33)
+Defined in: [src/resources/sdn/subnets.ts:33](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L33)
 
 Last allocatable address.
 
----
+***
 
 ### start
 
 > **start**: `string`
 
-Defined in: [src/resources/sdn/subnets.ts:31](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L31)
+Defined in: [src/resources/sdn/subnets.ts:31](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L31)
 
 First allocatable address.

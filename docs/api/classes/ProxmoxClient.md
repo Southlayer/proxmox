@@ -1,6 +1,6 @@
 # Class: ProxmoxClient
 
-Defined in: [src/core/client.ts:120](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L120)
+Defined in: [src/core/client.ts:120](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L120)
 
 Independent cluster client; construction performs no I/O or background polling.
 Close it after use to release owned sockets and credential references.
@@ -8,10 +8,7 @@ Close it after use to release owned sockets and credential references.
 ## Example
 
 ```ts
-const client = new ProxmoxClient({
-  endpoint,
-  auth: auth.token({ id, secret }),
-});
+const client = new ProxmoxClient({ endpoint, auth: auth.token({ id, secret }) });
 try {
   const version = await client.version();
 } finally {
@@ -25,7 +22,7 @@ try {
 
 > **new ProxmoxClient**(`options`): `ProxmoxClient`
 
-Defined in: [src/core/client.ts:197](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L197)
+Defined in: [src/core/client.ts:197](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L197)
 
 Composes one validated credential snapshot and transport.
 
@@ -51,7 +48,7 @@ For malformed JavaScript options or credentials.
 
 > `readonly` **raw**: [`RawApi`](RawApi.md)
 
-Defined in: [src/core/client.ts:153](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L153)
+Defined in: [src/core/client.ts:153](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L153)
 
 Authenticated low-level API; responses remain unknown.
 
@@ -63,7 +60,7 @@ Authenticated low-level API; responses remain unknown.
 
 > **get** **backups**(): [`Backups`](Backups.md)
 
-Defined in: [src/core/client.ts:123](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L123)
+Defined in: [src/core/client.ts:123](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L123)
 
 Lazy native backup schedules; no local scheduler or remote work starts on access.
 
@@ -71,7 +68,7 @@ Lazy native backup schedules; no local scheduler or remote work starts on access
 
 [`Backups`](Backups.md)
 
----
+***
 
 ### cluster
 
@@ -79,7 +76,7 @@ Lazy native backup schedules; no local scheduler or remote work starts on access
 
 > **get** **cluster**(): [`Cluster`](Cluster.md)
 
-Defined in: [src/core/client.ts:188](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L188)
+Defined in: [src/core/client.ts:188](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L188)
 
 Creates a cluster resource lazily without network activity.
 
@@ -87,7 +84,7 @@ Creates a cluster resource lazily without network activity.
 
 [`Cluster`](Cluster.md)
 
----
+***
 
 ### firewall
 
@@ -95,7 +92,7 @@ Creates a cluster resource lazily without network activity.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/core/client.ts:138](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L138)
+Defined in: [src/core/client.ts:138](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L138)
 
 Lazy datacenter firewall; no activation or default policy change is implicit.
 
@@ -103,7 +100,7 @@ Lazy datacenter firewall; no activation or default policy change is implicit.
 
 [`Firewall`](Firewall.md)
 
----
+***
 
 ### nodes
 
@@ -111,7 +108,7 @@ Lazy datacenter firewall; no activation or default policy change is implicit.
 
 > **get** **nodes**(): [`Nodes`](Nodes.md)
 
-Defined in: [src/core/client.ts:182](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L182)
+Defined in: [src/core/client.ts:182](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L182)
 
 Returns the lazy node collection; accessing it performs no I/O.
 
@@ -119,7 +116,7 @@ Returns the lazy node collection; accessing it performs no I/O.
 
 [`Nodes`](Nodes.md)
 
----
+***
 
 ### qemu
 
@@ -127,7 +124,7 @@ Returns the lazy node collection; accessing it performs no I/O.
 
 > **get** **qemu**(): [`ClusterQemu`](ClusterQemu.md)
 
-Defined in: [src/core/client.ts:165](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L165)
+Defined in: [src/core/client.ts:165](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L165)
 
 Returns inert cluster-wide discovery; node placement is fetched only by list/find.
 
@@ -135,7 +132,7 @@ Returns inert cluster-wide discovery; node placement is fetched only by list/fin
 
 [`ClusterQemu`](ClusterQemu.md)
 
----
+***
 
 ### sdn
 
@@ -143,7 +140,7 @@ Returns inert cluster-wide discovery; node placement is fetched only by list/fin
 
 > **get** **sdn**(): [`SDN`](SDN.md)
 
-Defined in: [src/core/client.ts:146](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L146)
+Defined in: [src/core/client.ts:146](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L146)
 
 Returns inert cluster SDN access; mutations never implicitly apply configuration.
 
@@ -151,7 +148,7 @@ Returns inert cluster SDN access; mutations never implicitly apply configuration
 
 [`SDN`](SDN.md)
 
----
+***
 
 ### storage
 
@@ -159,7 +156,7 @@ Returns inert cluster SDN access; mutations never implicitly apply configuration
 
 > **get** **storage**(): [`StorageDefinitions`](StorageDefinitions.md)
 
-Defined in: [src/core/client.ts:132](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L132)
+Defined in: [src/core/client.ts:132](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L132)
 
 Lazy cluster storage definitions; node-local capacity is exposed through node.storage.
 
@@ -167,7 +164,7 @@ Lazy cluster storage definitions; node-local capacity is exposed through node.st
 
 [`StorageDefinitions`](StorageDefinitions.md)
 
----
+***
 
 ### tasks
 
@@ -175,7 +172,7 @@ Lazy cluster storage definitions; node-local capacity is exposed through node.st
 
 > **get** **tasks**(): [`Tasks`](Tasks.md)
 
-Defined in: [src/core/client.ts:173](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L173)
+Defined in: [src/core/client.ts:173](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L173)
 
 Creates inert task access lazily; no task is polled until explicitly requested.
 
@@ -189,7 +186,7 @@ Creates inert task access lazily; no task is polled until explicitly requested.
 
 > **close**(): `Promise`\<`void`\>
 
-Defined in: [src/core/client.ts:235](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L235)
+Defined in: [src/core/client.ts:235](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L235)
 
 Releases local waiters, drops credentials and destroys owned connections.
 Never closes injected transports or cancels remote tasks. Idempotent.
@@ -201,13 +198,13 @@ JavaScript cannot guarantee secure memory erasure.
 
 When local shutdown has been requested; remote work may continue.
 
----
+***
 
 ### version()
 
 > **version**(`options?`): `Promise`\<[`ProxmoxVersion`](../interfaces/ProxmoxVersion.md)\>
 
-Defined in: [src/core/client.ts:226](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/client.ts#L226)
+Defined in: [src/core/client.ts:226](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/client.ts#L226)
 
 Fetches native version details from GET /version; requires authentication.
 

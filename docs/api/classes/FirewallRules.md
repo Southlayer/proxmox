@@ -1,6 +1,6 @@
 # Class: FirewallRules
 
-Defined in: [src/resources/firewall/rules.ts:53](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L53)
+Defined in: [src/resources/firewall/rules.ts:53](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L53)
 
 Scope-aware firewall rules; no implicit activation, policy change or cluster SDN apply.
 
@@ -10,7 +10,7 @@ Scope-aware firewall rules; no implicit activation, policy change or cluster SDN
 
 > **new FirewallRules**(`scope`, `path`, `kind`): `FirewallRules`
 
-Defined in: [src/resources/firewall/rules.ts:55](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L55)
+Defined in: [src/resources/firewall/rules.ts:55](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L55)
 
 Retains native path and capabilities without reading or allocating rule handles.
 
@@ -38,7 +38,7 @@ readonly `string`[]
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/rules.ts:77](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L77)
+Defined in: [src/resources/firewall/rules.ts:77](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L77)
 
 Explicitly prepends a native rule; native omission leaves new rules disabled. No activation is automatic.
 
@@ -56,13 +56,13 @@ Explicitly prepends a native rule; native omission leaves new rules disabled. No
 
 `Promise`\<`void`\>
 
----
+***
 
 ### get()
 
 > **get**(`position`): [`FirewallRule`](FirewallRule.md)
 
-Defined in: [src/resources/firewall/rules.ts:69](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L69)
+Defined in: [src/resources/firewall/rules.ts:69](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L69)
 
 Creates an inert positional handle; concurrent insertion/reordering can stale it.
 
@@ -76,13 +76,13 @@ Creates an inert positional handle; concurrent insertion/reordering can stale it
 
 [`FirewallRule`](FirewallRule.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`FirewallRuleInfo`](../interfaces/FirewallRuleInfo.md)[]\>
 
-Defined in: [src/resources/firewall/rules.ts:61](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L61)
+Defined in: [src/resources/firewall/rules.ts:61](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L61)
 
 Lists native rule arrays including positions/digests; there is no native pagination.
 

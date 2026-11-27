@@ -1,6 +1,6 @@
 # Class: HostNetwork
 
-Defined in: [src/resources/nodes/network.ts:44](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L44)
+Defined in: [src/resources/nodes/network.ts:44](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L44)
 
 Explicit host network management. Applying changes can disconnect the node's management interface.
 
@@ -10,7 +10,7 @@ Explicit host network management. Applying changes can disconnect the node's man
 
 > **new HostNetwork**(`scope`, `node`): `HostNetwork`
 
-Defined in: [src/resources/nodes/network.ts:46](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L46)
+Defined in: [src/resources/nodes/network.ts:46](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L46)
 
 Retains validated node and shared scope without network activity.
 
@@ -34,7 +34,7 @@ Retains validated node and shared scope without network activity.
 
 > **apply**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/nodes/network.ts:102](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L102)
+Defined in: [src/resources/nodes/network.ts:102](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L102)
 
 Explicitly reloads host networking. May disconnect management access; arrange out-of-band recovery.
 
@@ -50,13 +50,13 @@ Explicitly reloads host networking. May disconnect management access; arrange ou
 
 The verified native reload UPID; never an implicit restart on configuration writes.
 
----
+***
 
 ### create()
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/nodes/network.ts:83](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L83)
+Defined in: [src/resources/nodes/network.ts:83](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L83)
 
 Explicitly stages native network configuration; does not reload it or restart networking.
 
@@ -74,13 +74,13 @@ Explicitly stages native network configuration; does not reload it or restart ne
 
 `Promise`\<`void`\>
 
----
+***
 
 ### get()
 
 > **get**(`iface`): [`HostNetworkInterface`](HostNetworkInterface.md)
 
-Defined in: [src/resources/nodes/network.ts:61](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L61)
+Defined in: [src/resources/nodes/network.ts:61](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L61)
 
 Creates a lazy interface handle without proving remote existence.
 
@@ -94,13 +94,13 @@ Creates a lazy interface handle without proving remote existence.
 
 [`HostNetworkInterface`](HostNetworkInterface.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`HostNetworkInfo`](../interfaces/HostNetworkInfo.md)[]\>
 
-Defined in: [src/resources/nodes/network.ts:53](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L53)
+Defined in: [src/resources/nodes/network.ts:53](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L53)
 
 Lists native interfaces; default discovery is ACL filtered and has no fabricated pagination.
 
@@ -114,13 +114,13 @@ Lists native interfaces; default discovery is ACL filtered and has no fabricated
 
 `Promise`\<[`HostNetworkInfo`](../interfaces/HostNetworkInfo.md)[]\>
 
----
+***
 
 ### pending()
 
 > **pending**(`options?`): `Promise`\<[`HostNetworkPending`](../interfaces/HostNetworkPending.md)\>
 
-Defined in: [src/resources/nodes/network.ts:69](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L69)
+Defined in: [src/resources/nodes/network.ts:69](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L69)
 
 Reads desired interfaces plus native changes metadata from the complete response envelope.
 
@@ -134,13 +134,13 @@ Reads desired interfaces plus native changes metadata from the complete response
 
 `Promise`\<[`HostNetworkPending`](../interfaces/HostNetworkPending.md)\>
 
----
+***
 
 ### revertPending()
 
 > **revertPending**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/nodes/network.ts:110](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/nodes/network.ts#L110)
+Defined in: [src/resources/nodes/network.ts:110](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/nodes/network.ts#L110)
 
 Explicitly discards all pending host network changes, including other callers' changes.
 

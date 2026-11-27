@@ -2,7 +2,7 @@
 
 > **qemuCloneProgress**(`context`): `QemuProgressEvidence` \| `null`
 
-Defined in: [src/resources/qemu/progress.ts:55](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/progress.ts#L55)
+Defined in: [src/resources/qemu/progress.ts:55](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/progress.ts#L55)
 
 Parses full-clone disk-copy evidence for qmclone tasks, including linked templates with no progress.
 Does not aggregate disk percentages, infer disk count, or equate a completed copy with clone success.

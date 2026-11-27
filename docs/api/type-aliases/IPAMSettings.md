@@ -2,7 +2,7 @@
 
 > **IPAMSettings** = \{ `type`: `"pve"`; \} \| \{ `fingerprint?`: `string`; `token`: `string`; `type`: `"netbox"`; `url`: `string`; \} \| \{ `fingerprint?`: `string`; `section`: `number`; `token`: `string`; `type`: `"phpipam"`; `url`: `string`; \}
 
-Defined in: [src/resources/sdn/ipam.ts:24](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/ipam.ts#L24)
+Defined in: [src/resources/sdn/ipam.ts:24](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/ipam.ts#L24)
 
 Native backend configuration; credentials are sensitive and never logged.
 
@@ -18,7 +18,7 @@ Native backend configuration; credentials are sensitive and never logged.
 
 Built-in PVE IPAM.
 
----
+***
 
 ### Type Literal
 
@@ -48,7 +48,7 @@ Native NetBox backend.
 
 Trusted backend URL used by PVE, not fetched by the SDK.
 
----
+***
 
 ### Type Literal
 

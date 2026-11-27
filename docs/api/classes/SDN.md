@@ -1,6 +1,6 @@
 # Class: SDN
 
-Defined in: [src/resources/sdn/sdn.ts:33](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L33)
+Defined in: [src/resources/sdn/sdn.ts:33](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L33)
 
 Lazy cluster SDN configuration resources; every apply and rollback is explicit.
 
@@ -10,7 +10,7 @@ Lazy cluster SDN configuration resources; every apply and rollback is explicit.
 
 > **new SDN**(`scope`): `SDN`
 
-Defined in: [src/resources/sdn/sdn.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L85)
+Defined in: [src/resources/sdn/sdn.ts:85](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L85)
 
 Retains existing client access without timers, discovery or extra transport.
 
@@ -32,7 +32,7 @@ Retains existing client access without timers, discovery or extra transport.
 
 > **get** **controllers**(): [`SDNControllers`](SDNControllers.md)
 
-Defined in: [src/resources/sdn/sdn.ts:73](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L73)
+Defined in: [src/resources/sdn/sdn.ts:73](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L73)
 
 Cluster BGP/EVPN controller configuration.
 
@@ -40,7 +40,7 @@ Cluster BGP/EVPN controller configuration.
 
 [`SDNControllers`](SDNControllers.md)
 
----
+***
 
 ### ipams
 
@@ -48,7 +48,7 @@ Cluster BGP/EVPN controller configuration.
 
 > **get** **ipams**(): [`SDNIPAMs`](SDNIPAMs.md)
 
-Defined in: [src/resources/sdn/sdn.ts:81](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L81)
+Defined in: [src/resources/sdn/sdn.ts:81](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L81)
 
 Native backend configuration and built-in allocation discovery.
 
@@ -56,7 +56,7 @@ Native backend configuration and built-in allocation discovery.
 
 [`SDNIPAMs`](SDNIPAMs.md)
 
----
+***
 
 ### vnets
 
@@ -64,7 +64,7 @@ Native backend configuration and built-in allocation discovery.
 
 > **get** **vnets**(): [`SDNVNets`](SDNVNets.md)
 
-Defined in: [src/resources/sdn/sdn.ts:77](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L77)
+Defined in: [src/resources/sdn/sdn.ts:77](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L77)
 
 Cluster VNets, never modeled as belonging to one compute node.
 
@@ -72,7 +72,7 @@ Cluster VNets, never modeled as belonging to one compute node.
 
 [`SDNVNets`](SDNVNets.md)
 
----
+***
 
 ### zones
 
@@ -80,7 +80,7 @@ Cluster VNets, never modeled as belonging to one compute node.
 
 > **get** **zones**(): [`SDNZones`](SDNZones.md)
 
-Defined in: [src/resources/sdn/sdn.ts:69](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L69)
+Defined in: [src/resources/sdn/sdn.ts:69](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L69)
 
 Cluster zone configuration, without implicit discovery.
 
@@ -94,7 +94,7 @@ Cluster zone configuration, without implicit discovery.
 
 > **acquireLock**(`options?`): `Promise`\<[`SDNLock`](SDNLock.md)\>
 
-Defined in: [src/resources/sdn/sdn.ts:42](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L42)
+Defined in: [src/resources/sdn/sdn.ts:42](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L42)
 
 Explicitly acquires the native persisted global SDN lock; no automatic expiry/ownership is fabricated.
 
@@ -108,13 +108,13 @@ Explicitly acquires the native persisted global SDN lock; no automatic expiry/ow
 
 `Promise`\<[`SDNLock`](SDNLock.md)\>
 
----
+***
 
 ### apply()
 
 > **apply**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/sdn/sdn.ts:105](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L105)
+Defined in: [src/resources/sdn/sdn.ts:105](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L105)
 
 Explicitly applies shared cluster SDN configuration, possibly including others' pending changes.
 
@@ -136,13 +136,13 @@ Existing task handle. Native parent success does not certify every node's reload
 
 Unknown submitted outcomes require reconciliation, never automatic retry.
 
----
+***
 
 ### forceReleaseLock()
 
 > **forceReleaseLock**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/sdn.ts:54](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L54)
+Defined in: [src/resources/sdn/sdn.ts:54](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L54)
 
 Explicit administrative recovery: releases a native lock without its token; never automatic.
 
@@ -156,13 +156,13 @@ Explicit administrative recovery: releases a native lock without its token; neve
 
 `Promise`\<`void`\>
 
----
+***
 
 ### fromLockToken()
 
 > **fromLockToken**(`token`): [`SDNLock`](SDNLock.md)
 
-Defined in: [src/resources/sdn/sdn.ts:50](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L50)
+Defined in: [src/resources/sdn/sdn.ts:50](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L50)
 
 Restores a known lock token without acquiring it or checking ownership.
 
@@ -176,13 +176,13 @@ Restores a known lock token without acquiring it or checking ownership.
 
 [`SDNLock`](SDNLock.md)
 
----
+***
 
 ### pending()
 
 > **pending**(`options?`): `Promise`\<[`SDNPending`](../interfaces/SDNPending.md)\>
 
-Defined in: [src/resources/sdn/sdn.ts:90](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L90)
+Defined in: [src/resources/sdn/sdn.ts:90](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L90)
 
 Reads pending zone, VNet and controller views sequentially; subnet views remain VNet-scoped.
 This is not atomic and does not include unrelated fabric/route-map families.
@@ -197,13 +197,13 @@ This is not atomic and does not include unrelated fabric/route-map families.
 
 `Promise`\<[`SDNPending`](../interfaces/SDNPending.md)\>
 
----
+***
 
 ### revertPending()
 
 > **revertPending**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/sdn.ts:116](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L116)
+Defined in: [src/resources/sdn/sdn.ts:116](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L116)
 
 Explicitly discards shared pending configuration via the verified native rollback endpoint.
 
@@ -217,13 +217,13 @@ Explicitly discards shared pending configuration via the verified native rollbac
 
 `Promise`\<`void`\>
 
----
+***
 
 ### status()
 
 > **status**(`node`, `options?`): `Promise`\<`Readonly`\<`Record`\<`string`, `unknown`\>\>[]\>
 
-Defined in: [src/resources/sdn/sdn.ts:127](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L127)
+Defined in: [src/resources/sdn/sdn.ts:127](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L127)
 
 Reads node SDN zone status on demand; no invented routing/BGP operational endpoint.
 
@@ -241,13 +241,13 @@ Reads node SDN zone status on demand; no invented routing/BGP operational endpoi
 
 `Promise`\<`Readonly`\<`Record`\<`string`, `unknown`\>\>[]\>
 
----
+***
 
 ### verifyApply()
 
 > **verifyApply**(`reference`, `options?`): `Promise`\<[`SDNApplyEvidence`](../interfaces/SDNApplyEvidence.md)\>
 
-Defined in: [src/resources/sdn/sdn.ts:35](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/sdn.ts#L35)
+Defined in: [src/resources/sdn/sdn.ts:35](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/sdn.ts#L35)
 
 Explicitly observes parent attempts and current node state; never certifies unpublished worker outcomes.
 

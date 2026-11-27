@@ -1,6 +1,6 @@
 # Class: FirewallAliases
 
-Defined in: [src/resources/firewall/aliases.ts:43](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L43)
+Defined in: [src/resources/firewall/aliases.ts:43](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L43)
 
 Alias list and mutations, available only at datacenter and guest scopes.
 
@@ -10,7 +10,7 @@ Alias list and mutations, available only at datacenter and guest scopes.
 
 > **new FirewallAliases**(`scope`, `path`): `FirewallAliases`
 
-Defined in: [src/resources/firewall/aliases.ts:45](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L45)
+Defined in: [src/resources/firewall/aliases.ts:45](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L45)
 
 Retains an already scope-checked native collection path.
 
@@ -34,7 +34,7 @@ readonly `string`[]
 
 > **create**(`config`, `options?`): `Promise`\<[`FirewallAlias`](FirewallAlias.md)\>
 
-Defined in: [src/resources/firewall/aliases.ts:62](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L62)
+Defined in: [src/resources/firewall/aliases.ts:62](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L62)
 
 Explicitly creates an alias without activating firewall rules or policies.
 
@@ -68,13 +68,13 @@ Native alias name.
 
 `Promise`\<[`FirewallAlias`](FirewallAlias.md)\>
 
----
+***
 
 ### get()
 
 > **get**(`name`): [`FirewallAlias`](FirewallAlias.md)
 
-Defined in: [src/resources/firewall/aliases.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L58)
+Defined in: [src/resources/firewall/aliases.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L58)
 
 Returns an inert alias handle; native existence is checked only on request.
 
@@ -88,13 +88,13 @@ Returns an inert alias handle; native existence is checked only on request.
 
 [`FirewallAlias`](FirewallAlias.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`FirewallAliasInfo`](../interfaces/FirewallAliasInfo.md)[]\>
 
-Defined in: [src/resources/firewall/aliases.ts:50](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L50)
+Defined in: [src/resources/firewall/aliases.ts:50](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L50)
 
 Lists native aliases and optional list digests, with no fabricated pagination.
 

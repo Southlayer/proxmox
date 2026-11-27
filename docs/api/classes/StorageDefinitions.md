@@ -1,6 +1,6 @@
 # Class: StorageDefinitions
 
-Defined in: [src/resources/storage/definitions.ts:45](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L45)
+Defined in: [src/resources/storage/definitions.ts:45](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L45)
 
 Cluster-wide definitions, distinct from node capacity and stored content.
 
@@ -10,7 +10,7 @@ Cluster-wide definitions, distinct from node capacity and stored content.
 
 > **new StorageDefinitions**(`raw`): `StorageDefinitions`
 
-Defined in: [src/resources/storage/definitions.ts:47](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L47)
+Defined in: [src/resources/storage/definitions.ts:47](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L47)
 
 Shares authenticated native access without fetching storage state.
 
@@ -30,7 +30,7 @@ Shares authenticated native access without fetching storage state.
 
 > **create**(`config`, `options?`): `Promise`\<[`StorageDefinitionInfo`](../interfaces/StorageDefinitionInfo.md) \| `null`\>
 
-Defined in: [src/resources/storage/definitions.ts:71](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L71)
+Defined in: [src/resources/storage/definitions.ts:71](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L71)
 
 Explicitly registers storage. Native plugin hooks may mount/activate it and create directories or credentials.
 
@@ -54,13 +54,13 @@ Native generated configuration (potentially sensitive), or null on older servers
 
 No retries; failed activation can leave a definition registered.
 
----
+***
 
 ### get()
 
 > **get**(`id`): [`StorageDefinition`](StorageDefinition.md)
 
-Defined in: [src/resources/storage/definitions.ts:64](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L64)
+Defined in: [src/resources/storage/definitions.ts:64](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L64)
 
 Creates an inert definition handle; does not activate or mount a backend.
 
@@ -74,13 +74,13 @@ Creates an inert definition handle; does not activate or mount a backend.
 
 [`StorageDefinition`](StorageDefinition.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`StorageDefinitionInfo`](../interfaces/StorageDefinitionInfo.md)[]\>
 
-Defined in: [src/resources/storage/definitions.ts:49](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/definitions.ts#L49)
+Defined in: [src/resources/storage/definitions.ts:49](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/definitions.ts#L49)
 
 Lists ACL-filtered definitions; requires Datastore.Audit or AllocateSpace for each result.
 

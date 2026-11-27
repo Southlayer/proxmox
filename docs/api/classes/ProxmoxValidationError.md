@@ -1,6 +1,6 @@
 # Class: ProxmoxValidationError
 
-Defined in: [src/errors.ts:79](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L79)
+Defined in: [src/errors.ts:79](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L79)
 
 Local validation error containing only fixed location/reason identifiers.
 
@@ -14,7 +14,7 @@ Local validation error containing only fixed location/reason identifiers.
 
 > **new ProxmoxValidationError**(`field`, `reason`): `ProxmoxValidationError`
 
-Defined in: [src/errors.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L85)
+Defined in: [src/errors.ts:85](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L85)
 
 Identifies invalid input without retaining its value.
 
@@ -52,13 +52,13 @@ Defined in: node\_modules/@typescript/old/lib/lib.es2022.error.d.ts:24
 
 [`ProxmoxError`](ProxmoxError.md).[`cause`](ProxmoxError.md#cause)
 
----
+***
 
 ### code
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md)
 
-Defined in: [src/errors.ts:60](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L60)
+Defined in: [src/errors.ts:60](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L60)
 
 Stable machine-readable failure category.
 
@@ -66,17 +66,17 @@ Stable machine-readable failure category.
 
 [`ProxmoxError`](ProxmoxError.md).[`code`](ProxmoxError.md#code)
 
----
+***
 
 ### field
 
 > `readonly` **field**: [`ValidationField`](../type-aliases/ValidationField.md)
 
-Defined in: [src/errors.ts:87](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L87)
+Defined in: [src/errors.ts:87](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L87)
 
 Known input location.
 
----
+***
 
 ### message
 
@@ -88,7 +88,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1075
 
 [`ProxmoxError`](ProxmoxError.md).[`message`](ProxmoxError.md#message)
 
----
+***
 
 ### name
 
@@ -100,13 +100,13 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1074
 
 [`ProxmoxError`](ProxmoxError.md).[`name`](ProxmoxError.md#name)
 
----
+***
 
 ### outcomeUnknown
 
 > `readonly` **outcomeUnknown**: `boolean` = `false`
 
-Defined in: [src/errors.ts:65](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L65)
+Defined in: [src/errors.ts:65](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L65)
 
 Submitted write may have taken effect remotely.
 
@@ -114,17 +114,17 @@ Submitted write may have taken effect remotely.
 
 [`ProxmoxError`](ProxmoxError.md).[`outcomeUnknown`](ProxmoxError.md#outcomeunknown)
 
----
+***
 
 ### reason
 
 > `readonly` **reason**: [`ValidationReason`](../type-aliases/ValidationReason.md)
 
-Defined in: [src/errors.ts:89](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L89)
+Defined in: [src/errors.ts:89](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L89)
 
 Fixed diagnostic category.
 
----
+***
 
 ### stack?
 
@@ -136,13 +136,13 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1076
 
 [`ProxmoxError`](ProxmoxError.md).[`stack`](ProxmoxError.md#stack)
 
----
+***
 
 ### status?
 
 > `readonly` `optional` **status?**: `number`
 
-Defined in: [src/errors.ts:63](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/errors.ts#L63)
+Defined in: [src/errors.ts:63](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/errors.ts#L63)
 
 HTTP status, when received.
 
@@ -150,7 +150,7 @@ HTTP status, when received.
 
 [`ProxmoxError`](ProxmoxError.md).[`status`](ProxmoxError.md#status)
 
----
+***
 
 ### stackTraceLimit
 
@@ -187,7 +187,7 @@ a string representing the location in the code at which
 ```js
 const myObject = {};
 Error.captureStackTrace(myObject);
-myObject.stack; // Similar to `new Error().stack`
+myObject.stack;  // Similar to `new Error().stack`
 ```
 
 The first line of the trace will be prefixed with
@@ -242,7 +242,7 @@ a();
 
 [`ProxmoxError`](ProxmoxError.md).[`captureStackTrace`](ProxmoxError.md#capturestacktrace)
 
----
+***
 
 ### prepareStackTrace()
 

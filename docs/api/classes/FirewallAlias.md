@@ -1,6 +1,6 @@
 # Class: FirewallAlias
 
-Defined in: [src/resources/firewall/aliases.ts:86](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L86)
+Defined in: [src/resources/firewall/aliases.ts:86](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L86)
 
 Lazy native alias handle. Rename can affect shared native references and is always explicit.
 
@@ -10,7 +10,7 @@ Lazy native alias handle. Rename can affect shared native references and is alwa
 
 > **new FirewallAlias**(`scope`, `path`): `FirewallAlias`
 
-Defined in: [src/resources/firewall/aliases.ts:88](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L88)
+Defined in: [src/resources/firewall/aliases.ts:88](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L88)
 
 Retains a parent-validated identity without querying it.
 
@@ -34,7 +34,7 @@ readonly `string`[]
 
 > **config**(`options?`): `Promise`\<[`FirewallAliasInfo`](../interfaces/FirewallAliasInfo.md)\>
 
-Defined in: [src/resources/firewall/aliases.ts:93](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L93)
+Defined in: [src/resources/firewall/aliases.ts:93](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L93)
 
 Reads native alias data; raw includes future fields.
 
@@ -48,13 +48,13 @@ Reads native alias data; raw includes future fields.
 
 `Promise`\<[`FirewallAliasInfo`](../interfaces/FirewallAliasInfo.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/aliases.ts:130](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L130)
+Defined in: [src/resources/firewall/aliases.ts:130](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L130)
 
 Explicitly deletes this alias; never performs automatic unrelated cleanup.
 
@@ -68,13 +68,13 @@ Explicitly deletes this alias; never performs automatic unrelated cleanup.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/aliases.ts:98](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/aliases.ts#L98)
+Defined in: [src/resources/firewall/aliases.ts:98](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/aliases.ts#L98)
 
 Updates explicit alias fields or renames it using native digest protection.
 

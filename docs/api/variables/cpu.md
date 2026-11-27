@@ -2,7 +2,7 @@
 
 > `const` **cpu**: `object`
 
-Defined in: [src/resources/qemu/builder.ts:40](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/builder.ts#L40)
+Defined in: [src/resources/qemu/builder.ts:40](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/builder.ts#L40)
 
 Common CPU configurations; pure value helpers without host feature detection.
 

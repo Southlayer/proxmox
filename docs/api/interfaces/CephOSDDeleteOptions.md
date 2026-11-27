@@ -1,6 +1,6 @@
 # Interface: CephOSDDeleteOptions
 
-Defined in: [src/resources/ceph/osd-types.ts:56](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L56)
+Defined in: [src/resources/ceph/osd-types.ts:72](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L72)
 
 Destructive OSD removal, separate from marking out or stopping its daemon.
 
@@ -14,27 +14,27 @@ Destructive OSD removal, separate from marking out or stopping its daemon.
 
 > `optional` **cleanup?**: `boolean`
 
-Defined in: [src/resources/ceph/osd-types.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L58)
+Defined in: [src/resources/ceph/osd-types.ts:74](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L74)
 
 Explicitly allow native LV/device cleanup; default false preserves underlying LVs for inspection.
 
----
+***
 
 ### destroy
 
 > **destroy**: `true`
 
-Defined in: [src/resources/ceph/osd-types.ts:57](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/osd-types.ts#L57)
+Defined in: [src/resources/ceph/osd-types.ts:73](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/osd-types.ts#L73)
 
 Acknowledge irreversible OSD removal and possible data loss.
 
----
+***
 
 ### signal?
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/shared/data.ts#L7)
+Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/shared/data.ts#L7)
 
 Cancels local I/O without cancelling remote operations.
 

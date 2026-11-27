@@ -1,6 +1,6 @@
 # Class: CephFlags
 
-Defined in: [src/resources/ceph/flags.ts:66](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L66)
+Defined in: [src/resources/ceph/flags.ts:66](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L66)
 
 Explicit cluster-scoped flags through verified /cluster/ceph endpoints; no hidden suppression/restoration.
 
@@ -10,7 +10,7 @@ Explicit cluster-scoped flags through verified /cluster/ceph endpoints; no hidde
 
 > **new CephFlags**(`scope`): `CephFlags`
 
-Defined in: [src/resources/ceph/flags.ts:68](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L68)
+Defined in: [src/resources/ceph/flags.ts:68](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L68)
 
 Retains existing authenticated client state without reading or changing flags.
 
@@ -30,7 +30,7 @@ Retains existing authenticated client state without reading or changing flags.
 
 > **list**(`options?`): `Promise`\<[`CephFlagInfo`](../interfaces/CephFlagInfo.md)[]\>
 
-Defined in: [src/resources/ceph/flags.ts:70](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L70)
+Defined in: [src/resources/ceph/flags.ts:70](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L70)
 
 Lists native flag states/descriptions; requires Sys.Audit on /.
 
@@ -44,13 +44,13 @@ Lists native flag states/descriptions; requires Sys.Audit on /.
 
 `Promise`\<[`CephFlagInfo`](../interfaces/CephFlagInfo.md)[]\>
 
----
+***
 
 ### set()
 
 > **set**(`name`, `value`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/ceph/flags.ts:99](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L99)
+Defined in: [src/resources/ceph/flags.ts:99](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L99)
 
 Explicitly sets/clears one flag synchronously; can suppress recovery, I/O, scrubbing or autoscaling.
 
@@ -74,13 +74,13 @@ Explicitly sets/clears one flag synchronously; can suppress recovery, I/O, scrub
 
 Native acknowledgement, not a fabricated task or automatic future restoration.
 
----
+***
 
 ### status()
 
 > **status**(`name`, `options?`): `Promise`\<`boolean`\>
 
-Defined in: [src/resources/ceph/flags.ts:86](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L86)
+Defined in: [src/resources/ceph/flags.ts:86](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L86)
 
 Reads one explicit native flag; no automatic lease or cluster readiness conclusion.
 
@@ -98,13 +98,13 @@ Reads one explicit native flag; no automatic lease or cluster readiness conclusi
 
 `Promise`\<`boolean`\>
 
----
+***
 
 ### update()
 
 > **update**(`changes`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/flags.ts:125](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/flags.ts#L125)
+Defined in: [src/resources/ceph/flags.ts:125](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/flags.ts#L125)
 
 Explicitly changes only supplied flags through the native bulk worker, returning its UPID.
 Native batch changes are not an atomic transaction; partial failures require reconciliation.

@@ -1,6 +1,6 @@
 # Class: VMInterfaces
 
-Defined in: [src/resources/qemu/interfaces.ts:11](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/interfaces.ts#L11)
+Defined in: [src/resources/qemu/interfaces.ts:11](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/interfaces.ts#L11)
 
 Lazy NIC access; creating handles never reads VM configuration.
 
@@ -10,7 +10,7 @@ Lazy NIC access; creating handles never reads VM configuration.
 
 > **new VMInterfaces**(`scope`): `VMInterfaces`
 
-Defined in: [src/resources/qemu/interfaces.ts:13](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/interfaces.ts#L13)
+Defined in: [src/resources/qemu/interfaces.ts:13](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/interfaces.ts#L13)
 
 Creates an inert VM scope.
 
@@ -30,7 +30,7 @@ Creates an inert VM scope.
 
 > **get**(`index`): [`VMNetworkInterface`](VMNetworkInterface.md)
 
-Defined in: [src/resources/qemu/interfaces.ts:15](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/interfaces.ts#L15)
+Defined in: [src/resources/qemu/interfaces.ts:15](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/interfaces.ts#L15)
 
 Returns a validated net0–net31 handle without checking remote existence.
 

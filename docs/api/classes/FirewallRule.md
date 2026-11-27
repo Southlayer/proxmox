@@ -1,6 +1,6 @@
 # Class: FirewallRule
 
-Defined in: [src/resources/firewall/rules.ts:92](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L92)
+Defined in: [src/resources/firewall/rules.ts:92](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L92)
 
 Positional native rule handle; digest protection is strongly recommended for every mutation.
 
@@ -10,7 +10,7 @@ Positional native rule handle; digest protection is strongly recommended for eve
 
 > **new FirewallRule**(`scope`, `path`, `kind`): `FirewallRule`
 
-Defined in: [src/resources/firewall/rules.ts:94](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L94)
+Defined in: [src/resources/firewall/rules.ts:94](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L94)
 
 Retains a validated parent-generated position without reading configuration.
 
@@ -38,7 +38,7 @@ readonly `string`[]
 
 > **config**(`options?`): `Promise`\<[`FirewallRuleInfo`](../interfaces/FirewallRuleInfo.md)\>
 
-Defined in: [src/resources/firewall/rules.ts:100](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L100)
+Defined in: [src/resources/firewall/rules.ts:100](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L100)
 
 Reads native rule details and digest; does not infer rule effectiveness/backend support.
 
@@ -52,13 +52,13 @@ Reads native rule details and digest; does not infer rule effectiveness/backend 
 
 `Promise`\<[`FirewallRuleInfo`](../interfaces/FirewallRuleInfo.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/rules.ts:136](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L136)
+Defined in: [src/resources/firewall/rules.ts:136](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L136)
 
 Explicitly deletes the current positional rule; use its digest to prevent concurrent misidentification.
 
@@ -72,13 +72,13 @@ Explicitly deletes the current positional rule; use its digest to prevent concur
 
 `Promise`\<`void`\>
 
----
+***
 
 ### move()
 
 > **move**(`position`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/rules.ts:121](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L121)
+Defined in: [src/resources/firewall/rules.ts:121](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L121)
 
 Reorders only this rule. Native moveto ignores other fields, so the SDK does not combine updates.
 
@@ -96,13 +96,13 @@ Reorders only this rule. Native moveto ignores other fields, so the SDK does not
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/rules.ts:105](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/rules.ts#L105)
+Defined in: [src/resources/firewall/rules.ts:105](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/rules.ts#L105)
 
 Explicitly changes match/action/enablement fields with optional native digest/removal controls.
 

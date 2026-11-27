@@ -1,6 +1,6 @@
 # Class: FirewallIPSet
 
-Defined in: [src/resources/firewall/ipsets.ts:106](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L106)
+Defined in: [src/resources/firewall/ipsets.ts:106](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L106)
 
 Native IP-set handle; all address additions/deletions are explicit.
 
@@ -10,7 +10,7 @@ Native IP-set handle; all address additions/deletions are explicit.
 
 > **new FirewallIPSet**(`scope`, `path`, `name`): `FirewallIPSet`
 
-Defined in: [src/resources/firewall/ipsets.ts:108](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L108)
+Defined in: [src/resources/firewall/ipsets.ts:108](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L108)
 
 Retains parent and validated name without network activity.
 
@@ -40,7 +40,7 @@ Native IP-set name.
 
 > `readonly` **name**: `string`
 
-Defined in: [src/resources/firewall/ipsets.ts:111](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L111)
+Defined in: [src/resources/firewall/ipsets.ts:111](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L111)
 
 Native IP-set name.
 
@@ -50,7 +50,7 @@ Native IP-set name.
 
 > **add**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/ipsets.ts:124](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L124)
+Defined in: [src/resources/firewall/ipsets.ts:124](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L124)
 
 Adds one explicit address/network/alias. Native creation exposes no entry digest guard.
 
@@ -84,13 +84,13 @@ Native exclusion.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/ipsets.ts:231](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L231)
+Defined in: [src/resources/firewall/ipsets.ts:231](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L231)
 
 Deletes an empty set; force explicitly authorizes deleting its members. No automatic destructive cleanup.
 
@@ -104,13 +104,13 @@ Deletes an empty set; force explicitly authorizes deleting its members. No autom
 
 `Promise`\<`void`\>
 
----
+***
 
 ### entry()
 
 > **entry**(`cidr`, `options?`): `Promise`\<[`FirewallIPSetEntry`](../interfaces/FirewallIPSetEntry.md)\>
 
-Defined in: [src/resources/firewall/ipsets.ts:151](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L151)
+Defined in: [src/resources/firewall/ipsets.ts:151](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L151)
 
 Reads an existing native entry; CIDR is one decoded path segment, encoded once by the transport.
 
@@ -128,13 +128,13 @@ Reads an existing native entry; CIDR is one decoded path segment, encoded once b
 
 `Promise`\<[`FirewallIPSetEntry`](../interfaces/FirewallIPSetEntry.md)\>
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`FirewallIPSetEntry`](../interfaces/FirewallIPSetEntry.md)[]\>
 
-Defined in: [src/resources/firewall/ipsets.ts:116](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L116)
+Defined in: [src/resources/firewall/ipsets.ts:116](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L116)
 
 Lists existing IP/CIDR/alias entries and native digest evidence.
 
@@ -148,13 +148,13 @@ Lists existing IP/CIDR/alias entries and native digest evidence.
 
 `Promise`\<[`FirewallIPSetEntry`](../interfaces/FirewallIPSetEntry.md)[]\>
 
----
+***
 
 ### remove()
 
 > **remove**(`cidr`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/ipsets.ts:189](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L189)
+Defined in: [src/resources/firewall/ipsets.ts:189](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L189)
 
 Explicitly removes one native entry; does not remove its source alias or unrelated entries.
 
@@ -172,13 +172,13 @@ Explicitly removes one native entry; does not remove its source alias or unrelat
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/ipsets.ts:204](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L204)
+Defined in: [src/resources/firewall/ipsets.ts:204](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L204)
 
 Updates set metadata or explicitly renames it via the verified collection POST semantics.
 
@@ -206,13 +206,13 @@ New name, omitted to retain current identity.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### updateEntry()
 
 > **updateEntry**(`cidr`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/firewall/ipsets.ts:162](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/ipsets.ts#L162)
+Defined in: [src/resources/firewall/ipsets.ts:162](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/ipsets.ts#L162)
 
 Explicitly changes entry exclusion/comment with native digest protection.
 

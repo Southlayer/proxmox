@@ -1,6 +1,6 @@
 # Class: ProxmoxTask
 
-Defined in: [src/tasks/task.ts:36](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L36)
+Defined in: [src/tasks/task.ts:36](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L36)
 
 Handle for an existing remote operation; construction never submits or polls work.
 
@@ -10,7 +10,7 @@ Handle for an existing remote operation; construction never submits or polls wor
 
 > **new ProxmoxTask**(`raw`, `upid`, `monitor?`): `ProxmoxTask`
 
-Defined in: [src/tasks/task.ts:46](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L46)
+Defined in: [src/tasks/task.ts:46](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L46)
 
 Creates an inert handle; prefer client.tasks factories for shared lifecycle/polling.
 
@@ -48,7 +48,7 @@ For malformed UPIDs.
 
 > `readonly` **info**: `Readonly`\<[`UpidInfo`](../interfaces/UpidInfo.md)\>
 
-Defined in: [src/tasks/task.ts:38](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L38)
+Defined in: [src/tasks/task.ts:38](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L38)
 
 Immutable metadata derived from the validated UPID.
 
@@ -60,7 +60,7 @@ Immutable metadata derived from the validated UPID.
 
 > **get** **node**(): `string`
 
-Defined in: [src/tasks/task.ts:58](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L58)
+Defined in: [src/tasks/task.ts:58](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L58)
 
 Node executing this task.
 
@@ -68,7 +68,7 @@ Node executing this task.
 
 `string`
 
----
+***
 
 ### upid
 
@@ -76,7 +76,7 @@ Node executing this task.
 
 > **get** **upid**(): `string`
 
-Defined in: [src/tasks/task.ts:54](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L54)
+Defined in: [src/tasks/task.ts:54](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L54)
 
 Native identifier; safe to persist, but includes owner identity.
 
@@ -90,7 +90,7 @@ Native identifier; safe to persist, but includes owner identity.
 
 > **cancel**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/tasks/task.ts:99](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L99)
+Defined in: [src/tasks/task.ts:99](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L99)
 
 Explicitly requests remote cancellation; owner or node Sys.Modify is required.
 
@@ -112,13 +112,13 @@ When the DELETE request is accepted, not when the task has stopped.
 
 Unknown write outcomes require reconciliation; no retry occurs.
 
----
+***
 
 ### logs()
 
 > **logs**(`options?`): `Promise`\<[`TaskLogPage`](../interfaces/TaskLogPage.md)\>
 
-Defined in: [src/tasks/task.ts:85](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L85)
+Defined in: [src/tasks/task.ts:85](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L85)
 
 Reads one bounded log page; log text can contain secrets and is never logged automatically.
 
@@ -136,13 +136,13 @@ Offset, bounded page size and local cancellation.
 
 Native one-based lines and next zero-based offset; total when available.
 
----
+***
 
 ### progress()
 
 > **progress**(`options?`): `Promise`\<[`TaskProgress`](../interfaces/TaskProgress.md)\>
 
-Defined in: [src/tasks/task.ts:191](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L191)
+Defined in: [src/tasks/task.ts:191](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L191)
 
 Reads progress once; log evidence is fetched only when a parser is supplied.
 
@@ -160,13 +160,13 @@ Optional operation-specific parser and bounded log page.
 
 Null percentage unless reliable evidence is supplied.
 
----
+***
 
 ### result()
 
 > **result**(`options?`): `Promise`\<[`TaskStatus`](../interfaces/TaskStatus.md) \| `undefined`\>
 
-Defined in: [src/tasks/task.ts:76](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L76)
+Defined in: [src/tasks/task.ts:76](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L76)
 
 Reads current result evidence; returns undefined while the task is still running.
 
@@ -180,13 +180,13 @@ Reads current result evidence; returns undefined while the task is still running
 
 `Promise`\<[`TaskStatus`](../interfaces/TaskStatus.md) \| `undefined`\>
 
----
+***
 
 ### status()
 
 > **status**(`options?`): `Promise`\<[`TaskStatus`](../interfaces/TaskStatus.md)\>
 
-Defined in: [src/tasks/task.ts:66](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L66)
+Defined in: [src/tasks/task.ts:66](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L66)
 
 Reads task status. Owners can read their tasks; others need node Sys.Audit.
 
@@ -204,13 +204,13 @@ Local cancellation.
 
 Evidence-based state with native exit status retained.
 
----
+***
 
 ### toJSON()
 
 > **toJSON**(): [`TaskReference`](../interfaces/TaskReference.md)
 
-Defined in: [src/tasks/task.ts:109](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L109)
+Defined in: [src/tasks/task.ts:109](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L109)
 
 Returns credential-free identity only, without endpoint/session/log data.
 
@@ -218,13 +218,13 @@ Returns credential-free identity only, without endpoint/session/log data.
 
 [`TaskReference`](../interfaces/TaskReference.md)
 
----
+***
 
 ### wait()
 
 > **wait**(`options?`): `Promise`\<[`TaskStatus`](../interfaces/TaskStatus.md)\>
 
-Defined in: [src/tasks/task.ts:127](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L127)
+Defined in: [src/tasks/task.ts:127](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L127)
 
 Waits for reliable success and terminal log drain; never cancels remote work.
 
@@ -250,13 +250,13 @@ For failed remote execution.
 
 For terminal state without reliable exit evidence.
 
----
+***
 
 ### watch()
 
 > **watch**(`options?`): `AsyncIterableIterator`\<[`TaskEvent`](../type-aliases/TaskEvent.md)\>
 
-Defined in: [src/tasks/task.ts:117](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/tasks/task.ts#L117)
+Defined in: [src/tasks/task.ts:117](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/tasks/task.ts#L117)
 
 Creates an idle iterator; polling starts only on its first next().
 

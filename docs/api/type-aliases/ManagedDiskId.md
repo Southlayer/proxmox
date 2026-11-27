@@ -2,6 +2,6 @@
 
 > **ManagedDiskId** = [`DiskId`](DiskId.md) \| `` `unused${number}` ``
 
-Defined in: [src/resources/qemu/disks.ts:18](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/disks.ts#L18)
+Defined in: [src/resources/qemu/disks.ts:18](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/disks.ts#L18)
 
 Existing attached/unused disk slots; unused entries can only be explicitly removed/moved.

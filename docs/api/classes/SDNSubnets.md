@@ -1,6 +1,6 @@
 # Class: SDNSubnets
 
-Defined in: [src/resources/sdn/subnets.ts:134](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L134)
+Defined in: [src/resources/sdn/subnets.ts:134](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L134)
 
 VNet-scoped subnet configurations; native identity remains zone/CIDR based.
 
@@ -10,7 +10,7 @@ VNet-scoped subnet configurations; native identity remains zone/CIDR based.
 
 > **new SDNSubnets**(`scope`, `vnet`): `SDNSubnets`
 
-Defined in: [src/resources/sdn/subnets.ts:136](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L136)
+Defined in: [src/resources/sdn/subnets.ts:136](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L136)
 
 Retains validated VNet identity without querying it.
 
@@ -34,7 +34,7 @@ Retains validated VNet identity without querying it.
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/subnets.ts:157](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L157)
+Defined in: [src/resources/sdn/subnets.ts:157](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L157)
 
 Explicitly stages one subnet. Native routing/IPAM overlap restrictions remain authoritative.
 
@@ -52,13 +52,13 @@ Explicitly stages one subnet. Native routing/IPAM overlap restrictions remain au
 
 `Promise`\<`void`\>
 
----
+***
 
 ### get()
 
 > **get**(`id`): [`SDNSubnet`](SDNSubnet.md)
 
-Defined in: [src/resources/sdn/subnets.ts:153](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L153)
+Defined in: [src/resources/sdn/subnets.ts:153](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L153)
 
 Restores a handle from a stored native zone-address-prefix ID, without a request.
 
@@ -72,13 +72,13 @@ Restores a handle from a stored native zone-address-prefix ID, without a request
 
 [`SDNSubnet`](SDNSubnet.md)
 
----
+***
 
 ### list()
 
 > **list**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)[]\>
 
-Defined in: [src/resources/sdn/subnets.ts:143](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/subnets.ts#L143)
+Defined in: [src/resources/sdn/subnets.ts:143](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/subnets.ts#L143)
 
 Lists selected native subnet view; no fabricated pagination or reservations.
 

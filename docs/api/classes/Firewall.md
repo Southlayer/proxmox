@@ -1,6 +1,6 @@
 # Class: Firewall
 
-Defined in: [src/resources/firewall/firewall.ts:37](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L37)
+Defined in: [src/resources/firewall/firewall.ts:37](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L37)
 
 Scope-aware native firewall; no activation, apply, guest mutation or background polling is implicit.
 
@@ -10,7 +10,7 @@ Scope-aware native firewall; no activation, apply, guest mutation or background 
 
 > **new Firewall**(`scope`, `path?`, `kind?`): `Firewall`
 
-Defined in: [src/resources/firewall/firewall.ts:87](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L87)
+Defined in: [src/resources/firewall/firewall.ts:87](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L87)
 
 Retains existing authenticated scope and a native resource path without requests.
 
@@ -40,7 +40,7 @@ readonly `string`[] = `...`
 
 > **get** **aliases**(): [`FirewallAliases`](FirewallAliases.md)
 
-Defined in: [src/resources/firewall/firewall.ts:60](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L60)
+Defined in: [src/resources/firewall/firewall.ts:60](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L60)
 
 Native aliases exist at datacenter and VM scopes only.
 
@@ -48,7 +48,7 @@ Native aliases exist at datacenter and VM scopes only.
 
 [`FirewallAliases`](FirewallAliases.md)
 
----
+***
 
 ### ipSets
 
@@ -56,7 +56,7 @@ Native aliases exist at datacenter and VM scopes only.
 
 > **get** **ipSets**(): [`FirewallIPSets`](FirewallIPSets.md)
 
-Defined in: [src/resources/firewall/firewall.ts:70](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L70)
+Defined in: [src/resources/firewall/firewall.ts:70](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L70)
 
 Native IP sets exist at datacenter and VM scopes only, not invented for nodes or VNets.
 
@@ -64,7 +64,7 @@ Native IP sets exist at datacenter and VM scopes only, not invented for nodes or
 
 [`FirewallIPSets`](FirewallIPSets.md)
 
----
+***
 
 ### options
 
@@ -72,7 +72,7 @@ Native IP sets exist at datacenter and VM scopes only, not invented for nodes or
 
 > **get** **options**(): [`FirewallOptions`](FirewallOptions.md)
 
-Defined in: [src/resources/firewall/firewall.ts:52](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L52)
+Defined in: [src/resources/firewall/firewall.ts:52](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L52)
 
 Lazy native options; update never adds activation or default policy fields automatically.
 
@@ -80,7 +80,7 @@ Lazy native options; update never adds activation or default policy fields autom
 
 [`FirewallOptions`](FirewallOptions.md)
 
----
+***
 
 ### rules
 
@@ -88,7 +88,7 @@ Lazy native options; update never adds activation or default policy fields autom
 
 > **get** **rules**(): [`FirewallRules`](FirewallRules.md)
 
-Defined in: [src/resources/firewall/firewall.ts:44](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L44)
+Defined in: [src/resources/firewall/firewall.ts:44](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L44)
 
 Lazy native rules with verified direction/interface restrictions for this scope.
 
@@ -96,7 +96,7 @@ Lazy native rules with verified direction/interface restrictions for this scope.
 
 [`FirewallRules`](FirewallRules.md)
 
----
+***
 
 ### securityGroups
 
@@ -104,7 +104,7 @@ Lazy native rules with verified direction/interface restrictions for this scope.
 
 > **get** **securityGroups**(): [`FirewallSecurityGroups`](FirewallSecurityGroups.md)
 
-Defined in: [src/resources/firewall/firewall.ts:80](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L80)
+Defined in: [src/resources/firewall/firewall.ts:80](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L80)
 
 Native reusable groups are shared datacenter resources, never tenant-isolated SDK objects.
 
@@ -118,7 +118,7 @@ Native reusable groups are shared datacenter resources, never tenant-isolated SD
 
 > **macros**(`options?`): `Promise`\<[`FirewallMacro`](../interfaces/FirewallMacro.md)[]\>
 
-Defined in: [src/resources/firewall/firewall.ts:97](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L97)
+Defined in: [src/resources/firewall/firewall.ts:97](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L97)
 
 Lists native predefined macros on demand; macro selection never activates firewall rules.
 
@@ -132,13 +132,13 @@ Lists native predefined macros on demand; macro selection never activates firewa
 
 `Promise`\<[`FirewallMacro`](../interfaces/FirewallMacro.md)[]\>
 
----
+***
 
 ### references()
 
 > **references**(`options?`): `Promise`\<`Readonly`\<`Record`\<`string`, `unknown`\>\>[]\>
 
-Defined in: [src/resources/firewall/firewall.ts:108](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/firewall/firewall.ts#L108)
+Defined in: [src/resources/firewall/firewall.ts:108](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/firewall/firewall.ts#L108)
 
 Reads native reference discovery, preserving scope-specific alias/IP-set evidence.
 

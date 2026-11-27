@@ -1,6 +1,6 @@
 # Class: SDNVNet
 
-Defined in: [src/resources/sdn/vnets.ts:143](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L143)
+Defined in: [src/resources/sdn/vnets.ts:143](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L143)
 
 Lazy cluster VNet handle; zone node restrictions control deployment placement.
 
@@ -10,7 +10,7 @@ Lazy cluster VNet handle; zone node restrictions control deployment placement.
 
 > **new SDNVNet**(`scope`, `id`): `SDNVNet`
 
-Defined in: [src/resources/sdn/vnets.ts:164](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L164)
+Defined in: [src/resources/sdn/vnets.ts:164](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L164)
 
 Retains local identity without querying zone or node placement.
 
@@ -36,7 +36,7 @@ Native VNet ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/sdn/vnets.ts:166](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L166)
+Defined in: [src/resources/sdn/vnets.ts:166](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L166)
 
 Native VNet ID.
 
@@ -48,7 +48,7 @@ Native VNet ID.
 
 > **get** **addresses**(): [`SDNAddresses`](SDNAddresses.md)
 
-Defined in: [src/resources/sdn/vnets.ts:155](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L155)
+Defined in: [src/resources/sdn/vnets.ts:155](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L155)
 
 Explicit native IP/MAC assignment operations; no implicit reservations.
 
@@ -56,7 +56,7 @@ Explicit native IP/MAC assignment operations; no implicit reservations.
 
 [`SDNAddresses`](SDNAddresses.md)
 
----
+***
 
 ### firewall
 
@@ -64,7 +64,7 @@ Explicit native IP/MAC assignment operations; no implicit reservations.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/resources/sdn/vnets.ts:146](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L146)
+Defined in: [src/resources/sdn/vnets.ts:146](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L146)
 
 Lazy native VNet forwarding firewall; effectiveness depends on native nftables/backend support.
 
@@ -72,7 +72,7 @@ Lazy native VNet forwarding firewall; effectiveness depends on native nftables/b
 
 [`Firewall`](Firewall.md)
 
----
+***
 
 ### subnets
 
@@ -80,7 +80,7 @@ Lazy native VNet forwarding firewall; effectiveness depends on native nftables/b
 
 > **get** **subnets**(): [`SDNSubnets`](SDNSubnets.md)
 
-Defined in: [src/resources/sdn/vnets.ts:160](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L160)
+Defined in: [src/resources/sdn/vnets.ts:160](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L160)
 
 Native subnet collection, lazily constructed without requests.
 
@@ -94,7 +94,7 @@ Native subnet collection, lazily constructed without requests.
 
 > **config**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
-Defined in: [src/resources/sdn/vnets.ts:171](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L171)
+Defined in: [src/resources/sdn/vnets.ts:171](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L171)
 
 Reads native configuration and pending metadata without changing it.
 
@@ -108,13 +108,13 @@ Reads native configuration and pending metadata without changing it.
 
 `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
----
+***
 
 ### delete()
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/vnets.ts:209](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L209)
+Defined in: [src/resources/sdn/vnets.ts:209](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L209)
 
 Explicitly stages VNet deletion; no apply or guest NIC cleanup is automatic.
 
@@ -128,13 +128,13 @@ Explicitly stages VNet deletion; no apply or guest NIC cleanup is automatic.
 
 `Promise`\<`void`\>
 
----
+***
 
 ### update()
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/vnets.ts:181](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/vnets.ts#L181)
+Defined in: [src/resources/sdn/vnets.ts:181](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/vnets.ts#L181)
 
 Stages partial fields with optional native digest. Tag validation reads current zone only when needed.
 

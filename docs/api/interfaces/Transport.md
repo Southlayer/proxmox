@@ -1,6 +1,6 @@
 # Interface: Transport
 
-Defined in: [src/core/transport.ts:52](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/transport.ts#L52)
+Defined in: [src/core/transport.ts:52](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/transport.ts#L52)
 
 Caller-owned injectable response boundary; no endpoint-specific type assertions.
 
@@ -10,7 +10,7 @@ Caller-owned injectable response boundary; no endpoint-specific type assertions.
 
 > **request**(`options`, `headers`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/transport.ts:60](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/core/transport.ts#L60)
+Defined in: [src/core/transport.ts:60](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/core/transport.ts#L60)
 
 Performs one request and consumes its response.
 

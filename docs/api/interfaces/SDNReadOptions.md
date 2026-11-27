@@ -1,6 +1,6 @@
 # Interface: SDNReadOptions
 
-Defined in: [src/resources/sdn/requests.ts:18](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/requests.ts#L18)
+Defined in: [src/resources/sdn/requests.ts:18](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/requests.ts#L18)
 
 Explicit native configuration view; desired is the default.
 
@@ -14,27 +14,27 @@ Explicit native configuration view; desired is the default.
 
 > `optional` **pending?**: `boolean`
 
-Defined in: [src/resources/sdn/requests.ts:22](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/requests.ts#L22)
+Defined in: [src/resources/sdn/requests.ts:22](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/requests.ts#L22)
 
 Include native pending differences instead of a running-only view.
 
----
+***
 
 ### running?
 
 > `optional` **running?**: `boolean`
 
-Defined in: [src/resources/sdn/requests.ts:20](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/sdn/requests.ts#L20)
+Defined in: [src/resources/sdn/requests.ts:20](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/sdn/requests.ts#L20)
 
 Read applied configuration instead of desired configuration.
 
----
+***
 
 ### signal?
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/shared/data.ts#L7)
+Defined in: [src/shared/data.ts:7](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/shared/data.ts#L7)
 
 Cancels local I/O without cancelling remote operations.
 

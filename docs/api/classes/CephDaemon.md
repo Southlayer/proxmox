@@ -1,6 +1,6 @@
 # Class: CephDaemon
 
-Defined in: [src/resources/ceph/daemons.ts:136](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L136)
+Defined in: [src/resources/ceph/daemons.ts:136](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L136)
 
 One MON/MGR/MDS resource; node association and cluster identity remain separate.
 
@@ -10,7 +10,7 @@ One MON/MGR/MDS resource; node association and cluster identity remain separate.
 
 > **new CephDaemon**(`scope`, `kind`, `id`): `CephDaemon`
 
-Defined in: [src/resources/ceph/daemons.ts:138](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L138)
+Defined in: [src/resources/ceph/daemons.ts:138](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L138)
 
 Validates explicit native identity locally; construction performs no network requests.
 
@@ -40,7 +40,7 @@ Native daemon ID.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/ceph/daemons.ts:141](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L141)
+Defined in: [src/resources/ceph/daemons.ts:141](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L141)
 
 Native daemon ID.
 
@@ -50,7 +50,7 @@ Native daemon ID.
 
 > **delete**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/daemons.ts:182](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L182)
+Defined in: [src/resources/ceph/daemons.ts:182](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L182)
 
 Explicitly destroys this daemon; native safety checks remain authoritative and racy evidence is not a guarantee.
 MON removal does not automatically remove a colocated MGR. No other daemon is selected for cleanup.
@@ -65,13 +65,13 @@ MON removal does not automatically remove a colocated MGR. No other daemon is se
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
----
+***
 
 ### restart()
 
 > **restart**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/daemons.ts:153](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L153)
+Defined in: [src/resources/ceph/daemons.ts:153](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L153)
 
 Explicit daemon restart, potentially disrupting availability; returns the native service task.
 
@@ -85,13 +85,13 @@ Explicit daemon restart, potentially disrupting availability; returns the native
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
----
+***
 
 ### start()
 
 > **start**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/daemons.ts:162](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L162)
+Defined in: [src/resources/ceph/daemons.ts:162](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L162)
 
 Explicit daemon start, without choosing another daemon or performing failover orchestration.
 
@@ -105,13 +105,13 @@ Explicit daemon start, without choosing another daemon or performing failover or
 
 `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
----
+***
 
 ### status()
 
 > **status**(`options?`): `Promise`\<[`CephDaemonInfo`](../interfaces/CephDaemonInfo.md) \| `undefined`\>
 
-Defined in: [src/resources/ceph/daemons.ts:147](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L147)
+Defined in: [src/resources/ceph/daemons.ts:147](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L147)
 
 Reads this daemon's current entry through the native list; absence is ACL/state-sensitive.
 
@@ -125,13 +125,13 @@ Reads this daemon's current entry through the native list; absence is ACL/state-
 
 `Promise`\<[`CephDaemonInfo`](../interfaces/CephDaemonInfo.md) \| `undefined`\>
 
----
+***
 
 ### stop()
 
 > **stop**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/ceph/daemons.ts:171](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/ceph/daemons.ts#L171)
+Defined in: [src/resources/ceph/daemons.ts:171](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/ceph/daemons.ts#L171)
 
 Explicit daemon stop, potentially affecting quorum/data availability; no automatic safety override.
 

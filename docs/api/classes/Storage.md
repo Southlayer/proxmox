@@ -1,6 +1,6 @@
 # Class: Storage
 
-Defined in: [src/resources/storage/storage.ts:86](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L86)
+Defined in: [src/resources/storage/storage.ts:86](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L86)
 
 Native storage access on a requesting node, sharing existing transport and task state.
 
@@ -10,7 +10,7 @@ Native storage access on a requesting node, sharing existing transport and task 
 
 > **new Storage**(`scope`): `Storage`
 
-Defined in: [src/resources/storage/storage.ts:99](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L99)
+Defined in: [src/resources/storage/storage.ts:99](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L99)
 
 Creates a local handle without network or filesystem access.
 
@@ -32,7 +32,7 @@ Creates a local handle without network or filesystem access.
 
 > **get** **content**(): [`StorageContent`](StorageContent.md)
 
-Defined in: [src/resources/storage/storage.ts:95](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L95)
+Defined in: [src/resources/storage/storage.ts:95](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L95)
 
 Lazy native content access; no scans or orphan cleanup are implicit.
 
@@ -40,7 +40,7 @@ Lazy native content access; no scans or orphan cleanup are implicit.
 
 [`StorageContent`](StorageContent.md)
 
----
+***
 
 ### pruning
 
@@ -48,7 +48,7 @@ Lazy native content access; no scans or orphan cleanup are implicit.
 
 > **get** **pruning**(): [`StorageBackupPruning`](StorageBackupPruning.md)
 
-Defined in: [src/resources/storage/storage.ts:89](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L89)
+Defined in: [src/resources/storage/storage.ts:89](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L89)
 
 Lazy explicit backup retention preview/pruning. Discovery and restore never prune.
 
@@ -62,7 +62,7 @@ Lazy explicit backup retention preview/pruning. Discovery and restore never prun
 
 > **status**(`options?`): `Promise`\<[`StorageStatus`](../interfaces/StorageStatus.md)\>
 
-Defined in: [src/resources/storage/storage.ts:104](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/storage/storage.ts#L104)
+Defined in: [src/resources/storage/storage.ts:104](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/storage/storage.ts#L104)
 
 Reads availability and native capacity bytes; does not certify physical free space or backup integrity.
 

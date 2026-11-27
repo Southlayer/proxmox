@@ -1,6 +1,6 @@
 # Interface: PowerOptions
 
-Defined in: [src/resources/qemu/types.ts:184](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/types.ts#L184)
+Defined in: [src/resources/qemu/types.ts:184](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/types.ts#L184)
 
 Remote command timeout, distinct from local request/monitor cancellation.
 
@@ -14,7 +14,7 @@ Remote command timeout, distinct from local request/monitor cancellation.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/resources/qemu/requests.ts:25](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/requests.ts#L25)
+Defined in: [src/resources/qemu/requests.ts:25](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/requests.ts#L25)
 
 Local cancellation only; does not undo a submitted write.
 
@@ -22,12 +22,12 @@ Local cancellation only; does not undo a submitted write.
 
 `NativeOptions.signal`
 
----
+***
 
 ### timeout?
 
 > `optional` **timeout?**: `number`
 
-Defined in: [src/resources/qemu/types.ts:186](https://github.com/Southlayer/proxmox/blob/4209d6aa1b7a749357f0bc0dc13ce8f957c09f4f/src/resources/qemu/types.ts#L186)
+Defined in: [src/resources/qemu/types.ts:186](https://github.com/Southlayer/proxmox/blob/75d8c6ad334389c73ff0a965525be9bc17a8c9c2/src/resources/qemu/types.ts#L186)
 
 Remote timeout in seconds, including zero where supported.
