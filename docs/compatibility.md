@@ -375,3 +375,11 @@ Storage IDs follow the pinned pve-common `parse_id` grammar (at least two
 characters, letter first, alphanumeric last). Backup creation IDs follow
 `pve-configid`; existing job handles also accept the legacy digest:counter form
 and UUIDs from `PVE/VZDump.pm`, bounded to the native 50-character read limit.
+
+| Restore method    | Native endpoint                      | Result         | Permissions                                                                                                               | Verification / limits                                                                   |
+| ----------------- | ------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| node.qemu.restore | POST /nodes/{node}/qemu with archive | qmrestore UPID | VM.Allocate on target/pool or native existing-VM Backup overwrite path; target AllocateSpace and native volume/SDN checks | Mock; explicit overwrite, start=false/live-restore=false, qualified backup volumes only |
+
+Restore uses pinned qemu-server `2f13e34784c5e0fee0df5d7e9669e732f57ef359`,
+`src/PVE/API2/Qemu.pm` create_vm/archive branch. No speculative restore endpoint,
+implicit start or LXC resource is added. VMID allocation races remain external.

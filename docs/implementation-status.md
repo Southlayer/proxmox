@@ -170,3 +170,8 @@ preferences and explicit native prune preview/destruction implemented with mocke
 contracts. New backup/job creation defaults native pruning off; existing schedules
 preserve their removal setting on partial updates. Native OK/no-task remains null,
 not fabricated completion. Restore and verified progress parsers remain pending.
+
+QEMU restore now submits the verified archive branch of the existing native
+create endpoint, with explicit target VMID/storage, overwrite opt-in and no guest
+start/live restore. Contract/cancellation/malformed-response tests are mocked;
+live recovery validation and LXC restoration remain separate gates/phases.

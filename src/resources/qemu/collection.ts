@@ -1,3 +1,5 @@
+import { restoreVirtualMachine } from "./restore.js";
+import type { RestoreVMConfiguration } from "./restore.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
@@ -16,6 +18,24 @@ import type { VMStatus, VMConfig, CreateVMOptions } from "./types.js";
 
 /** Node-local virtual machine collection; all handles are synchronous and inert. */
 export class Qemu {
+  /** Explicitly restores a backup to this node. Never starts the guest or overwrites without overwrite:true.
+   * @param config - Target VMID, qualified backup volume and native placement settings.
+   * @param options - Local cancellation; remote restore may continue after cancellation.
+   * @returns Native restore task; successful task completion does not certify backup integrity.
+   */
+  restore(
+    config: RestoreVMConfiguration,
+    options: ReadOptions = {},
+  ): Promise<ProxmoxTask> {
+    return restoreVirtualMachine(
+      this.raw,
+      this.tasks,
+      this.node,
+      config,
+      options,
+    );
+  }
+
   /** Composes existing native/task access without network activity or polling. */
   constructor(
     private readonly raw: RawApi,

@@ -53,3 +53,5 @@ export type {
   ShutdownOptions,
   SuspendOptions,
 } from "./types.js";
+
+export type { RestoreVMConfiguration } from "./restore.js";

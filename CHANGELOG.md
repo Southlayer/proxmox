@@ -56,3 +56,5 @@
 - Added native VM/node vzdump submissions, cluster calendar backup jobs, retention
   and protection settings, plus explicit prune previews/tasks. Pruning is off on
   creation unless callers explicitly enable native post-backup removal.
+- Added explicit node-scoped QEMU restore using native archive/create semantics,
+  with overwrite opt-in and automatic start/live restore disabled.
