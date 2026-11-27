@@ -5,6 +5,10 @@ boot, NUMA, agent, tags/startup and disk/interface maps. Absent fields stay unde
 Device entries retain raw text plus conservative native string properties; CPU,
 boot, agent and startup compounds remain lossless text. Unknown fields survive in raw.
 
+Optional QEMU fields explicitly set to undefined behave as omitted fields. Required
+identifiers and values still fail validation. Device slots never coerce numbers,
+numeric strings or arbitrary objects; bootOrder reports sanitized validation errors.
+
 ## Configuration builder
 
 ```js

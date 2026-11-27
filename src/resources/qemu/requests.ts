@@ -40,12 +40,11 @@ export function operationParameters(
       continue;
     }
     const rule = rules[key];
-    if (
-      !Object.hasOwn(rules, key) ||
-      rule === undefined ||
-      value === undefined
-    ) {
+    if (!Object.hasOwn(rules, key) || rule === undefined) {
       throwValidationError("parameters", "format");
+    }
+    if (value === undefined) {
+      continue;
     }
     parameters[key] = validateOptionValue(value, rule);
   }

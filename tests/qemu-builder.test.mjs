@@ -145,3 +145,40 @@ test("device validation rejects delimiters, invalid slots/models and native coll
   });
   assert.throws(() => nic.virtio("0"), { code: "validation" });
 });
+
+test("builders reject invalid JS slots and normalize explicitly undefined optional values", () => {
+  for (const input of [null, undefined, 1, {}, []]) {
+    assert.throws(() => new VMConfigBuilder().bootOrder(input), {
+      code: "validation",
+    });
+    assert.throws(
+      () =>
+        new VMConfigBuilder().disk({
+          id: input,
+          config: { volume: "local:disk" },
+        }),
+      { code: "validation" },
+    );
+  }
+  assert.throws(
+    () =>
+      new VMConfigBuilder().interface({
+        index: "0",
+        config: { model: "virtio" },
+      }),
+    { code: "validation" },
+  );
+  assert.deepEqual(
+    new VMConfigBuilder()
+      .cpu({ cores: 2, sockets: undefined, type: undefined })
+      .build(),
+    { cores: 2, sockets: 1 },
+  );
+  assert.equal(
+    disk.scsi(0, { volume: "local:disk", backup: undefined }).config.volume,
+    "local:disk",
+  );
+  assert.throws(() => new VMConfigBuilder().cpu({ cores: undefined }), {
+    code: "validation",
+  });
+});

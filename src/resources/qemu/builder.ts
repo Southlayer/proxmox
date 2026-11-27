@@ -132,6 +132,9 @@ export class VMConfigBuilder {
       throwValidationError("parameters", "format");
     }
     for (const device of devices) {
+      if (typeof device !== "string") {
+        throwValidationError("parameters", "type");
+      }
       validateDeviceKey(device, device.startsWith("net"));
     }
     return this.assign({ boot: `order=${devices.join(";")}` });
@@ -146,6 +149,9 @@ export class VMConfigBuilder {
   /** Assigns a complete NIC slot; adding it does not implicitly enable a cluster firewall. */
   interface(entry: NetworkEntry): this {
     if (!entry || typeof entry !== "object") {
+      throwValidationError("parameters", "type");
+    }
+    if (!Number.isSafeInteger(entry.index)) {
       throwValidationError("parameters", "type");
     }
     validateDeviceKey(`net${entry.index}`, true);
@@ -241,6 +247,9 @@ export class VMConfigBuilder {
   }
   /** Validates atomically before replacing builder state, leaving it intact after errors. */
   private assign(config: VMConfig): this {
+    if (Object.values(config).some((value) => value === undefined)) {
+      throwValidationError("parameters", "required");
+    }
     const candidate = { ...this.config, ...config };
     serializeConfig(candidate);
     this.config = candidate;

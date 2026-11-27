@@ -48,6 +48,9 @@ const CONFIG_RULES = {
 } as const;
 /** Validates dynamic disk/interface field bounds from the pinned schema. */
 export function validateDeviceKey(key: string, network = false): void {
+  if (typeof key !== "string") {
+    throwValidationError("parameters", "type");
+  }
   const match = /^(scsi|sata|ide|virtio|net)(\d+)$/.exec(key);
   const limits: Record<string, number> = {
     scsi: 31,
