@@ -12,6 +12,40 @@ import {
 import { taskFixture, fixtureUpid, nativeTaskStatus } from "./task-fixture.mjs";
 import { ProxmoxClient, auth } from "../dist/index.js";
 
+test("invalid or explicitly unknown parser evidence clears prior progress rather than presenting it as current", async () => {
+  const { task, client, fixture } = taskFixture();
+  let reads = 0;
+  /** Provides reliable evidence, then malformed output, then no new evidence. */
+  const parser = () => {
+    reads++;
+    if (reads === 1) {
+      return { percent: 50, phase: "copy", source: "log" };
+    }
+    if (reads === 2) {
+      return { percent: NaN, source: "log" };
+    }
+    return null;
+  };
+  const events = [];
+  for await (const event of task.watch({
+    parser,
+    monitoring: "progress",
+    interval: 1,
+    timeout: 1000,
+  })) {
+    if (event.type === "progress") {
+      events.push(event.data);
+      if (events.length === 2) {
+        fixture.status = nativeTaskStatus(fixtureUpid, "stopped", "OK");
+      }
+    }
+  }
+  assert.equal(events[0].percent, 50);
+  assert.equal(events[1].percent, null);
+  assert.equal(events[1].retained, false);
+  await client.close();
+});
+
 test("status-only wait avoids logs; mixed observers share polling and log errors do not fail success", async () => {
   const { client, task, fixture } = taskFixture();
   fixture.status = nativeTaskStatus(fixtureUpid, "stopped", "OK");

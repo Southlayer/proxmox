@@ -1,5 +1,9 @@
 # Task monitoring
 
+Parser null means no new evidence and permits explicitly marked retention.
+Invalid/throwing parsers or explicit unknown results clear prior evidence; they
+cannot keep an older percentage alive accidentally. Terminal failures always clear.
+
 wait() defaults to status-only I/O. watch() retains full log events by default.
 Set monitoring to status, progress or full explicitly; parsers request logs even
 in progress mode, while progress callbacks without a parser need no logs. onLog

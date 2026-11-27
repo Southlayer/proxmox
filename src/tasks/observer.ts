@@ -9,7 +9,7 @@ import { requireRecord, validateSignal } from "../core/validation.js";
 import { waitForOperation } from "../core/cancellation.js";
 import { taskInteger } from "./contracts.js";
 import { TaskEventQueue } from "./event-queue.js";
-import { parseTaskProgress } from "./progress.js";
+import { evaluateTaskProgress } from "./progress.js";
 import type { ProxmoxTask } from "./task.js";
 import type { TaskMonitor } from "./monitor.js";
 import type { TaskStatus, TaskLogLine } from "./types.js";
@@ -157,11 +157,14 @@ export class TaskObserver
     if (this.options.monitoring === "status") {
       return;
     }
-    const progress = parseTaskProgress(
+    const { progress, retain } = evaluateTaskProgress(
       { reference: this.task.toJSON(), status, logs },
       this.options.parser,
     );
-    if (status.state !== "running") {
+    if (
+      status.state !== "running" ||
+      (!retain && progress.source === "unknown")
+    ) {
       this.latestProgress = undefined;
     }
     if (progress.source !== "unknown") {
