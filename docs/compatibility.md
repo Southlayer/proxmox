@@ -307,3 +307,19 @@ not await/certify child completion. Network/SDN/Zones.pm status compares local a
 running config versions and interface checks. verifyApply uses GET parent task
 status/log and GET /nodes/{node}/sdn/zones only. Current observations are not exact
 apply-generation/worker results; mock tests cover partial/unavailable states.
+
+## Phase 7 storage contract provenance
+
+Storage schemas are pinned to pve-storage 9.1.26,
+`3ac027fd9fcd8fdfe6bb3acb1e4b58e8cd1cfde8` (2026-11-25 source changelog).
+`PVE/API2/Storage/Config.pm` and the respective `PVE/Storage/*Plugin.pm`
+properties/options are authoritative. Newer development schemas are not a live
+PVE release compatibility certification; older mutation responses may be null.
+
+| SDK method             | Native endpoint           | Result                                     | Permissions                                  | Verification / limits                              |
+| ---------------------- | ------------------------- | ------------------------------------------ | -------------------------------------------- | -------------------------------------------------- |
+| storage.list           | GET /storage              | Definition array                           | ACL-filtered Datastore.Audit / AllocateSpace | Mock contract; optional type filter                |
+| storage.get(id).config | GET /storage/{storage}    | Definition and digest                      | Datastore.Allocate                           | Mock contract; sensitive raw settings              |
+| storage.create         | POST /storage             | Generated configuration object, older null | Datastore.Allocate on /storage               | Mock; plugin activation can have side effects      |
+| definition.update      | PUT /storage/{storage}    | Generated configuration object, older null | Datastore.Allocate on /storage               | Mock; digest/delete, fixed fields rejected locally |
+| definition.delete      | DELETE /storage/{storage} | null                                       | Datastore.Allocate on /storage               | Mock; unregisters definition/ACLs, not volumes     |

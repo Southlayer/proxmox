@@ -96,3 +96,5 @@ export type {
   HostNetworkPending,
 } from "./resources/nodes/network-types.js";
 export * from "./resources/firewall/index.js";
+
+export * from "./resources/storage/index.js";

@@ -44,3 +44,8 @@
 - Added specific error subclasses and independent cancellation of shared login waiters.
 - Split authentication into credential and session modules; added declaration-level
   documentation checks and improved packaged IntelliSense.
+
+### Phase 7 storage definitions
+
+- Added lazy cluster storage definitions with typed backend settings, digest guards
+  and explicit registration/update/removal; retained native generated configuration.

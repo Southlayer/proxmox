@@ -1,3 +1,4 @@
+import { StorageDefinitions } from "../resources/storage/definitions.js";
 import { Session } from "../auth/session.js";
 import { validateAuthentication } from "../auth/credentials.js";
 import type { Authentication } from "../auth/index.js";
@@ -116,6 +117,12 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private storageResource?: StorageDefinitions;
+  /** Lazy cluster storage definitions; node-local capacity is exposed through node.storage. */
+  get storage(): StorageDefinitions {
+    return (this.storageResource ??= new StorageDefinitions(this.raw));
+  }
+
   private firewallResource?: Firewall;
   /** Lazy datacenter firewall; no activation or default policy change is implicit. */
   get firewall(): Firewall {

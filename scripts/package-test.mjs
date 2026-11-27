@@ -42,6 +42,7 @@ import * as cloudInit from '@southlayer/proxmox/cloud-init';
 import * as guestAgent from '@southlayer/proxmox/guest-agent';
 import * as sdn from '@southlayer/proxmox/sdn';
 import * as firewall from '@southlayer/proxmox/firewall';
+import * as storage from '@southlayer/proxmox/storage';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
@@ -54,6 +55,8 @@ assert.equal(cloudInit.CloudInitBuilder, commonjs.CloudInitBuilder);
 assert.equal(guestAgent.GuestAgent, commonjs.GuestAgent);
 assert.equal(sdn.SDN, commonjs.SDN);
 assert.equal(firewall.Firewall, commonjs.Firewall);
+assert.equal(storage.StorageDefinitions, commonjs.StorageDefinitions);
+assert.equal(storage.StorageDefinition, commonjs.StorageDefinition);
 assert.equal(firewall.FirewallRuleBuilder, commonjs.FirewallRuleBuilder);
 assert.equal(cloudInit.CloudInitDeploymentError, commonjs.CloudInitDeploymentError);
 const cloudConfig = new cloudInit.CloudInitBuilder().username('debian').dns(['1.1.1.1'])

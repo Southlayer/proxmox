@@ -147,3 +147,8 @@ operation or history rewrite occurred.
 Zero mandatory runtime dependencies remain the default. Large uploads require
 bounded streaming through the existing transport; no second HTTP stack, SSH
 fallback, automatic destructive actions or live infrastructure access is planned.
+
+Phase 7 in progress: cluster storage definitions implemented with backend-specific
+validation, optional digest guards and preservation of native generated responses.
+Verified against pinned pve-storage sources and mocked contracts; node capacity,
+content transfer, backups and restore remain in progress. No live storage access.
