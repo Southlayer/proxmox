@@ -1,0 +1,124 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  ProxmoxClient,
+  auth,
+  ProxmoxPermissionError,
+  GuestAgent,
+} from "../dist/index.js";
+
+/** Creates an isolated native-envelope fixture; never accesses a live VM. */
+function fixture() {
+  const calls = [];
+  const state = { result: {}, error: undefined };
+  const client = new ProxmoxClient({
+    endpoint: "https://example.invalid",
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture" }),
+    transport: {
+      /** Models the PVE data.result envelope after transport unwrapping. */
+      async request(options) {
+        calls.push(options);
+        if (state.error) {
+          throw state.error;
+        }
+        return { result: state.result };
+      },
+    },
+  });
+  return {
+    client,
+    calls,
+    state,
+    agent: client.nodes.get("pve01").qemu.get(103).agent,
+  };
+}
+test("Guest Agent handles are lazy and ping uses the verified POST/result contract", async () => {
+  const { client, agent, calls } = fixture();
+  assert.ok(agent instanceof GuestAgent);
+  assert.equal(calls.length, 0);
+  await agent.ping();
+  assert.equal(calls[0].method, "POST");
+  assert.deepEqual(calls[0].path, [
+    "nodes",
+    "pve01",
+    "qemu",
+    "103",
+    "agent",
+    "ping",
+  ]);
+  await client.close();
+});
+test("Guest Agent capabilities and OS fields preserve unknown and absent native values", async () => {
+  const { client, agent, state, calls } = fixture();
+  state.result = {
+    version: "10.1.0",
+    supported_commands: [
+      { name: "guest-ping", enabled: true, "success-response": true },
+    ],
+  };
+  assert.equal((await agent.capabilities()).commands[0].enabled, true);
+  assert.equal(calls.at(-1).method, "GET");
+  state.result = { id: "debian", "kernel-release": "fixture", extra: 0 };
+  const os = await agent.osInfo();
+  assert.equal(os.id, "debian");
+  assert.equal(os.version, undefined);
+  assert.equal(os.raw.extra, 0);
+  state.result = { "host-name": "guest01" };
+  assert.equal((await agent.hostname()).hostname, "guest01");
+  await client.close();
+});
+test("Guest network and filesystem responses retain native address families and zero utilization", async () => {
+  const { client, agent, state } = fixture();
+  state.result = [
+    {
+      name: "eth0",
+      "hardware-address": "02:00:00:00:00:01",
+      "ip-addresses": [
+        { "ip-address-type": "ipv4", "ip-address": "192.0.2.1", prefix: 24 },
+        { "ip-address-type": "ipv6", "ip-address": "2001:db8::1", prefix: 64 },
+      ],
+    },
+  ];
+  assert.equal(
+    (await agent.networkInterfaces())[0].addresses[1].family,
+    "ipv6",
+  );
+  state.result = [
+    {
+      name: "vda1",
+      mountpoint: "/",
+      type: "ext4",
+      "used-bytes": 0,
+      "total-bytes": 1024,
+    },
+  ];
+  assert.equal((await agent.filesystems())[0].usedBytes, 0);
+  state.result = [
+    {
+      name: "eth0",
+      "ip-addresses": [
+        { "ip-address-type": "ipv4", "ip-address": "192.0.2.1", prefix: 64 },
+      ],
+    },
+  ];
+  await assert.rejects(agent.networkInterfaces(), { code: "response" });
+  await client.close();
+});
+test("Guest Agent rejects malformed results and respects permissions, cancellation and close", async () => {
+  const { client, agent, state, calls } = fixture();
+  state.result = "sensitive-invalid-result";
+  await assert.rejects(
+    agent.ping(),
+    (error) =>
+      error.code === "response" && !error.message.includes("sensitive"),
+  );
+  state.error = new ProxmoxPermissionError(403);
+  await assert.rejects(agent.osInfo(), { code: "permission" });
+  const count = calls.length;
+  await assert.rejects(agent.ping({ signal: AbortSignal.abort() }), {
+    code: "cancelled",
+  });
+  assert.equal(calls.length, count);
+  await client.close();
+  await assert.rejects(agent.hostname(), { code: "closed" });
+});

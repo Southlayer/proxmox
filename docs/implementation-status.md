@@ -7,6 +7,15 @@ the repository's existing MIT license.
 
 ## Approved work plan
 
+Cloud-Init ownership guard committed as 10d3412. Initial lazy Guest Agent
+information slice is implemented with mock contracts. Phase 5 remains in progress:
+readiness/process monitoring, files, administration and the milestone checkpoint
+are still required. Phase 6 has not started.
+
+The information slice has 104 passing tests on Node 24/26, including the existing
+suite. Typecheck/build, documentation, formatting, installed tarball consumers and
+audits pass. This is a slice checkpoint, not the Phase 5 completion checkpoint.
+
 1. Guard native Cloud-Init writes against existing custom ownership with digest-protected explicit replacement.
 2. Phase 5: lazy verified Guest Agent reads, explicit readiness/process polling, bounded files and administration.
 3. Verify/commit the Phase 5 checkpoint on Node 24/26 before any networking implementation.

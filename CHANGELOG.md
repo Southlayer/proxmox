@@ -2,6 +2,11 @@
 
 ## 0.1.0 — private development
 
+- Guarded existing custom Cloud-Init ownership with explicit digest-protected
+  replacement; remote snippets remain application-owned and are never deleted.
+- Added the initial lazy Guest Agent information slice and /guest-agent exports.
+  Phase 5 is incomplete; process, readiness, files and administration remain pending.
+
 - Cloud-Init: verified native configuration, drives, pending/dump/regenerate;
   pure builder, snapshots, static/DHCP/SLAAC, SSH keys, scripts, files, packages,
   opaque YAML, MIME and explicit optional snippet deployment without runtime dependencies.

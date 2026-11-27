@@ -39,6 +39,7 @@ import { ProxmoxClient, auth, ProxmoxError, ProxmoxValidationError, ProxmoxTask,
 import * as tasks from '@southlayer/proxmox/tasks';
 import * as qemu from '@southlayer/proxmox/qemu';
 import * as cloudInit from '@southlayer/proxmox/cloud-init';
+import * as guestAgent from '@southlayer/proxmox/guest-agent';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
@@ -48,6 +49,7 @@ assert.equal(tasks.ProxmoxTaskFailureError, ProxmoxTaskFailureError);
 assert.equal(qemu.VMConfigBuilder, commonjs.VMConfigBuilder);
 assert.equal(qemu.VirtualMachine, commonjs.VirtualMachine);
 assert.equal(cloudInit.CloudInitBuilder, commonjs.CloudInitBuilder);
+assert.equal(guestAgent.GuestAgent, commonjs.GuestAgent);
 assert.equal(cloudInit.CloudInitDeploymentError, commonjs.CloudInitDeploymentError);
 const cloudConfig = new cloudInit.CloudInitBuilder().username('debian').dns(['1.1.1.1'])
   .network(0, {ipv4:{mode:'dhcp'}, ipv6:{mode:'auto'}}).build();
@@ -99,6 +101,7 @@ const { ProxmoxClient, auth, ProxmoxTask } = require('@southlayer/proxmox');
 assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
 const qemu = require('@southlayer/proxmox/qemu');
 const cloudInit = require('@southlayer/proxmox/cloud-init');
+assert.equal(require('@southlayer/proxmox/guest-agent').GuestAgent, require('@southlayer/proxmox').GuestAgent);
 assert.equal(cloudInit.CloudInitBuilder, require('@southlayer/proxmox').CloudInitBuilder);
 assert.equal(new cloudInit.CloudInitBuilder().username('debian').build().native.username, 'debian');
 assert.equal(qemu.VMConfigBuilder, require('@southlayer/proxmox').VMConfigBuilder);
@@ -114,6 +117,7 @@ writeFileSync(
 import { type TaskEvent, type TaskStatus, ProxmoxTask } from '@southlayer/proxmox/tasks';
 import { VMConfigBuilder, cpu, disk, nic, memory, type VMConfig, type VirtualMachine, qemuCloneProgress } from '@southlayer/proxmox/qemu';
 import { CloudInitBuilder, type CloudInitConfiguration, type SnippetProvider } from '@southlayer/proxmox/cloud-init';
+import { GuestAgent, type GuestOSInfo } from '@southlayer/proxmox/guest-agent';
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -126,6 +130,8 @@ const resources: Promise<ClusterResource[]> = client.cluster.guests();
 const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gib(8))
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
+const agent: GuestAgent = vm.agent;
+const guestOS: Promise<GuestOSInfo> = agent.osInfo();
 const update: Promise<ProxmoxTask | null> = vm.configure(config);
 const create: Promise<ProxmoxTask> = client.nodes.get('pve01').qemu.create(101, config, {pool:'dev'});
 const resize: Promise<ProxmoxTask> = vm.disks.get('scsi0').resize({mode:'grow',size:'1G'});

@@ -1,5 +1,25 @@
 # Contract provenance
 
+## Phase 5 initial Guest Agent information slice
+
+PVE command authority: qemu-server `2f13e34784c5e0fee0df5d7e9669e732f57ef359`,
+src/PVE/API2/Qemu/Agent.pm. QGA response authority: QEMU v10.1.0 commit
+`f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3`, qga/qapi-schema.json. Viewer/admin
+requests returned 403; pinned upstream source was used. All rows are mock tested,
+not live-version certified. Prefix: /nodes/{node}/qemu/{vmid}/agent.
+
+| SDK method        | Native endpoint                   | Response                          | Privileges                          |
+| ----------------- | --------------------------------- | --------------------------------- | ----------------------------------- |
+| ping              | POST prefix/ping                  | object with result                | VM.GuestAgent.Audit or Unrestricted |
+| capabilities      | GET prefix/info                   | result version/supported_commands | same                                |
+| osInfo            | GET prefix/get-osinfo             | result object                     | same                                |
+| hostname          | GET prefix/get-host-name          | result host-name                  | same                                |
+| networkInterfaces | GET prefix/network-get-interfaces | result array                      | same                                |
+| filesystems       | GET prefix/get-fsinfo             | result array                      | same                                |
+
+Only the above Guest Agent methods are implemented at this checkpoint. Further
+Phase 5 operations remain pending; no Phase 6 implementation is claimed.
+
 ## Phase 4 Cloud-Init contracts
 
 Generated cloud-config references: [Cloud-init 26.2 examples](https://docs.cloud-init.io/en/latest/reference/examples.html)

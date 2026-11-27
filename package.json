@@ -6,6 +6,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./guest-agent": {
+      "types": "./dist/resources/guest-agent/index.d.ts",
+      "default": "./dist/resources/guest-agent/index.js"
+    },
     "./cloud-init": {
       "types": "./dist/resources/cloud-init/index.d.ts",
       "default": "./dist/resources/cloud-init/index.js"

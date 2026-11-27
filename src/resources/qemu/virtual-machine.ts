@@ -13,6 +13,7 @@ import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 import { VMConfigurationResource } from "./configuration.js";
 import { CloudInit } from "../cloud-init/resource.js";
+import { GuestAgent } from "../guest-agent/agent.js";
 import { VMDisks } from "./disks.js";
 import { VMInterfaces } from "./interfaces.js";
 import { VMSnapshots } from "./snapshots.js";
@@ -54,6 +55,12 @@ export function parseVMStatus(value: unknown): VMStatus {
  * All writes are submitted once. Cancellation stops local waiting, never remote execution.
  */
 export class VirtualMachine {
+  private agentResource: GuestAgent | undefined;
+  /** Returns Guest Agent access lazily without probing or installing the guest service. */
+  get agent(): GuestAgent {
+    this.agentResource ??= new GuestAgent(this.scope);
+    return this.agentResource;
+  }
   private cloudInitResource: CloudInit | undefined;
   /** Returns inert native Cloud-Init management without reading configuration or snippets. */
   get cloudInit(): CloudInit {

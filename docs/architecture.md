@@ -1,5 +1,11 @@
 # Architecture decisions
 
+Initial Guest Agent information handles reuse the VM scope and RawApi. They unwrap
+the native result envelope at the resource boundary and retain unknown properties
+in typed raw fields. No capability cache, background loop or second transport is
+introduced. Generic remote API failures remain ambiguous rather than parsing
+untrusted remote text or inventing unavailable/unsupported/stopped classifications.
+
 Phase 4 keeps native Cloud-Init parameters, generated JSON-compatible cloud-config
 and opaque replacement documents distinct. No YAML parser/runtime dependency was
 added: arbitrary YAML is preserved without parsing/merging; safe arbitrary merging

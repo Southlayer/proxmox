@@ -1,5 +1,10 @@
 # PVEKit
 
+The initial Guest Agent information API is available at `vm.agent` and
+`@southlayer/proxmox/guest-agent`: ping, capabilities, OS/hostname, guest interfaces
+and filesystems. Phase 5 process/file/administrative support is still in progress.
+See [Guest Agent scope](docs/guest-agent.md).
+
 A lightweight, type-safe Proxmox VE SDK for server-side Node.js 24 and 26.
 `@southlayer/proxmox` is private at version 0.1.0; publication requires approval.
 Zero mandatory runtime dependencies. TypeScript declarations, JavaScript ESM and
