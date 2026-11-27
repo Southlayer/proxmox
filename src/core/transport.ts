@@ -1,3 +1,5 @@
+import type { RequestBody } from "./body-types.js";
+import { sendRequestBody } from "./request-body.js";
 import { Agent, request } from "node:https";
 import { validateHeaderName, validateHeaderValue } from "node:http";
 import type { IncomingMessage } from "node:http";
@@ -32,6 +34,9 @@ export type Parameters = Readonly<
 >;
 /** Native request settings. RawApi additionally accepts path strings. */
 export interface RequestOptions {
+  /** Explicit bounded multipart stream, POST only and mutually exclusive with parameters. */
+  body?: RequestBody;
+
   /** Preserve the native success envelope (including pagination metadata); default false unwraps data. */
   responseEnvelope?: boolean;
   /** HTTP operation; writes are never retried. */
@@ -292,9 +297,13 @@ export class HttpsTransport implements Transport {
     const prepared = prepareRequest(options);
     const requestHeaders = prepareHeaders(headers);
     const parameters = serializeParameters(prepared);
-    let body: string | undefined;
+    let body: string | RequestBody | undefined;
     let query: string | undefined;
-    if (prepared.method === "POST" || prepared.method === "PUT") {
+    if (prepared.body) {
+      body = prepared.body;
+      requestHeaders["content-type"] = body.contentType;
+      requestHeaders["content-length"] = String(body.byteLength);
+    } else if (prepared.method === "POST" || prepared.method === "PUT") {
       body = parameters;
       requestHeaders["content-type"] = "application/x-www-form-urlencoded";
     } else {
@@ -324,7 +333,7 @@ export class HttpsTransport implements Transport {
     url: URL,
     options: RequestOptions,
     headers: Record<string, string>,
-    body?: string,
+    body?: string | RequestBody,
   ): Promise<unknown> {
     const deadline = new AbortController();
     const signals = [this.stop.signal, deadline.signal];
@@ -408,33 +417,50 @@ export class HttpsTransport implements Transport {
     url: URL,
     options: RequestOptions,
     headers: Record<string, string>,
-    body: string | undefined,
+    body: string | RequestBody | undefined,
     signal: AbortSignal,
     deadline: AbortSignal,
   ): Promise<unknown> {
     let submitted = false;
     try {
       // Node owns TLS hostname checks, socket pooling and abort-driven cleanup.
-      return await new Promise<unknown>((resolve, reject) => {
-        const outgoingRequest = request(url, {
-          method: options.method,
-          agent: this.agent,
-          signal,
-          headers,
-          rejectUnauthorized: true,
-        });
-        // The response workflow stays separate from native event wiring.
-        outgoingRequest.once("response", (response) => {
-          this.consumeResponse(
-            response,
-            options.method !== "GET",
-            options.responseEnvelope === true,
-          ).then(resolve, reject);
-        });
-        outgoingRequest.once("error", reject);
-        outgoingRequest.end(body);
-        submitted = true;
+      const outgoingRequest = request(url, {
+        method: options.method,
+        agent: this.agent,
+        signal,
+        headers,
+        rejectUnauthorized: true,
       });
+      let completed = false;
+      try {
+        const received = new Promise<unknown>((resolve, reject) => {
+          outgoingRequest.once("response", (response) => {
+            this.consumeResponse(
+              response,
+              options.method !== "GET",
+              options.responseEnvelope === true,
+            ).then(resolve, reject);
+          });
+          outgoingRequest.once("error", reject);
+        });
+        submitted = true;
+        let uploaded: Promise<void>;
+        if (typeof body === "object") {
+          uploaded = sendRequestBody(body, outgoingRequest, signal);
+        } else {
+          outgoingRequest.end(body);
+          uploaded = Promise.resolve();
+        }
+        // A premature server response cannot acknowledge an incompletely sent file.
+        const [value] = await Promise.all([received, uploaded]);
+        completed = true;
+        return value;
+      } finally {
+        // Failure in either direction releases the socket and any active upload pipeline.
+        if (!completed) {
+          outgoingRequest.destroy();
+        }
+      }
     } catch (error) {
       const outcomeUnknown = submitted && options.method !== "GET";
       if (signal.aborted) {

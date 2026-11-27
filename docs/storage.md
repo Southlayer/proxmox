@@ -78,3 +78,54 @@ The pinned storage copy endpoint is explicitly labelled experimental/do-not-use
 by upstream and is not exposed as a supported typed operation. No generic volume
 import endpoint is invented; existing QEMU `import-from` remains the supported
 verified disk import mechanism. Unsupported raw operations are caller-controlled.
+
+## Explicit content transfer
+
+```ts
+const local = client.nodes.get("pve01").storage.get("local");
+const upload = await local.content.upload({
+  path: "./images/debian.iso", // Trusted SDK-host path, never a tenant-supplied path.
+  filename: "debian.iso",
+  content: "iso",
+  maxBytes: 8 * 1024 ** 3,
+});
+await upload.wait();
+const download = await local.content.download({
+  url: trustedIsoUrl,
+  filename: "debian.iso",
+  content: "iso",
+  checksumAlgorithm: "sha256",
+  checksum: expectedSha256,
+});
+await download.wait();
+```
+
+Uploads use the existing authenticated HTTPS pool and a one-shot multipart stream
+with backpressure and 64 KiB file buffers. The total file limit defaults to 16 GiB
+and can be explicitly changed. Exact Content-Length is enforced; changing a file
+during transfer may produce an ambiguous write. Input files must be regular,
+nonempty files and remain application-controlled. No automatic retry or overwrite
+policy is invented: native destination checks and normalization remain authoritative.
+
+The client HTTP deadline includes upload and response consumption. Configure
+`timeoutMs` appropriately for large files; the returned task then tracks native
+remote processing separately. Local cancellation/shutdown releases local transfer
+resources but cannot undo remote work. The response-size limit remains unchanged.
+
+The native endpoint accepts `iso`, `vztmpl` and `import` with verified file extensions,
+**not snippets**. Use the existing Cloud-Init SnippetProvider for application-owned
+snippet deployment. Import content upload does not attach or import a guest disk;
+use QEMU disk operations afterwards. Checksums are verified remotely; prefer
+SHA-256 or stronger. MD5/SHA1 compatibility is not a security guarantee.
+
+URL downloads run on the Proxmox node, can access its network, and require native
+network-access privileges in addition to Datastore.AllocateTemplate. URLs and
+filenames must remain under trusted application control; HTTPS certificate
+verification is explicitly retained. HTTP is supported by native contract but
+provides no transport confidentiality. Never expose this API as an unrestricted
+URL fetch proxy. Optional native decompression is explicit.
+
+`content.availableTemplates()` reads the node appliance catalogue as open native
+metadata; `content.downloadTemplate(name)` explicitly downloads one catalogue
+entry to the selected storage. No LXC resource or independent template catalogue
+service is introduced.

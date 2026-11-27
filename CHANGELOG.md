@@ -51,3 +51,5 @@
   and explicit registration/update/removal; retained native generated configuration.
 - Added lazy node storage capacity/content and typed volume allocation, attributes
   and explicitly confirmed deletion with native task/null response semantics.
+- Added bounded native multipart uploads, explicit node-side URL downloads with
+  certificate verification, checksum validation and native appliance downloads.

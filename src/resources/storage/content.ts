@@ -1,3 +1,15 @@
+import type { ProxmoxTask } from "../../tasks/task.js";
+import { uploadStorageContent } from "./upload.js";
+import {
+  downloadStorageContent,
+  listStorageTemplates,
+  downloadStorageTemplate,
+} from "./transfers.js";
+import type {
+  StorageUpload,
+  StorageDownload,
+  StorageTemplate,
+} from "./transfer-types.js";
 import {
   responseArray,
   responseObject,
@@ -42,6 +54,32 @@ function parseVolume(value: unknown): StorageVolumeInfo {
 }
 /** Native node-local content, not an SDK filesystem or orphan cleanup service. */
 export class StorageContent {
+  /** Explicitly streams a trusted local file, with bounded memory and total bytes; never accepts snippets. */
+  upload(
+    config: StorageUpload,
+    options: ReadOptions = {},
+  ): Promise<ProxmoxTask> {
+    return uploadStorageContent(this.scope, config, options);
+  }
+  /** Explicit node-side fetch from a trusted HTTP(S) URL; native access to the node network requires extra privileges. */
+  download(
+    config: StorageDownload,
+    options: ReadOptions = {},
+  ): Promise<ProxmoxTask> {
+    return downloadStorageContent(this.scope, config, options);
+  }
+  /** Reads the node's available appliance catalogue; no remote download occurs. */
+  availableTemplates(options: ReadOptions = {}): Promise<StorageTemplate[]> {
+    return listStorageTemplates(this.scope, options);
+  }
+  /** Explicitly downloads a named native appliance template to this storage. */
+  downloadTemplate(
+    template: string,
+    options: ReadOptions = {},
+  ): Promise<ProxmoxTask> {
+    return downloadStorageTemplate(this.scope, template, options);
+  }
+
   /** Retains an inert node/storage scope. */
   constructor(private readonly scope: StorageScope) {}
   /** Lists native content once; no fabricated pagination. Backup existence does not prove recoverability. */

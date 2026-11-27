@@ -53,3 +53,14 @@ They persist without verified expiry/owner binding. Native DELETE requires a
 lock-token query parameter; redact it in application/proxy/server request logs.
 SDK lock JSON serialization excludes it. Force release is explicit administrative
 recovery, never automatic. Client close does not secretly release remote locks.
+
+### Storage transfer boundaries
+
+Storage upload paths and remote download URLs are trusted application inputs,
+never unrestricted tenant input. Uploads read regular SDK-host files explicitly,
+with bounded file buffers and total transfer size; scripts are never executed.
+Multipart framing forbids filename/field injection and excludes local paths.
+Node-side URL downloads can probe privileged host networks. The SDK rejects
+embedded URL credentials and keeps remote certificate verification enabled;
+application-side URL allowlists and native permissions remain necessary. No
+snippet-upload endpoint or automatic orphan/volume cleanup exists.

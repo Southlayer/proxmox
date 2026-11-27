@@ -122,3 +122,15 @@ from UPID tasks. One native read and retained terminal evidence prevent QGA reap
 races. Explicit release/invalidation avoids an unbounded result cache or silent
 LRU loss of consumed output. Subscriber polling deadlines are independent; no
 registry polling timer or guest termination is introduced.
+
+### Bounded native storage transfer
+
+Storage upload extends the existing authenticated transport with an explicit
+one-shot RequestBody. POST multipart metadata is validated before authentication;
+the stream factory is invoked only after admission. A backpressured pipeline
+checks exact byte length and shares existing TLS, concurrency, cancellation,
+deadline and response limits. Stream or response failure destroys the request;
+success retains normal keep-alive reuse. The storage resource owns the opened
+file descriptor and closes it on completion/failure. No second HTTP stack or
+mandatory runtime dependency is added. Custom transports receive the same explicit
+stream descriptor and must consume it; they must not retry a submitted stream.

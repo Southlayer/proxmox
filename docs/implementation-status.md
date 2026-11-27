@@ -158,3 +158,9 @@ protected deletion are now implemented with mock regressions. Synchronous volume
 IDs and optional task deletion outcomes remain distinct. Experimental upstream
 storage copying is deliberately unavailable through the typed API; QEMU disk move
 and import-from remain the verified alternatives. Transfer/backups/restore pending.
+
+Verified native upload, URL download and appliance catalogue/download contracts
+are implemented. Uploads use bounded streaming through the existing owned HTTPS
+transport, with total file limits, checksum pairing, cancellation and no retries.
+No snippet upload or experimental storage copy helper is fabricated. Tests include
+mock contracts and local TLS streaming; no live uploads or benchmark claims.

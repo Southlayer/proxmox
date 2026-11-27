@@ -1,3 +1,4 @@
+import { prepareRequestBody } from "./request-body.js";
 import { throwValidationError } from "../errors.js";
 import type { ValidationField } from "../errors.js";
 import { requireRecord, validateSignal } from "./validation.js";
@@ -131,10 +132,19 @@ export function prepareRequest(options: RequestOptions): RequestOptions {
   ) {
     throwValidationError("request", "type");
   }
+  if (
+    options.body !== undefined &&
+    (options.method !== "POST" || options.parameters !== undefined)
+  ) {
+    throwValidationError("request", "format");
+  }
+  const body =
+    options.body === undefined ? undefined : prepareRequestBody(options.body);
   const path = normalizeApiPath(options.path);
   serializeParameters(options);
   return {
     ...options,
+    ...(body === undefined ? {} : { body }),
     path,
     ...(options.parameters === undefined
       ? {}

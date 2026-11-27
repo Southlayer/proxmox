@@ -24,3 +24,12 @@ export type {
   VolumeAttributeUpdate,
   VolumeDeleteOptions,
 } from "./node-types.js";
+
+export type {
+  StorageTransferContent,
+  StorageChecksum,
+  StorageDownload,
+  StorageUpload,
+  StorageTemplate,
+  StorageTransferOptions,
+} from "./transfer-types.js";

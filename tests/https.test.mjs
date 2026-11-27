@@ -589,3 +589,168 @@ test("TLS verifies certificates and hostnames even with an insecure process defa
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test("bounded multipart uploads share verified HTTPS transport and preserve exact bytes", async () => {
+  const { Readable } = await import("node:stream");
+  const chunks = [];
+  let contentLength;
+  /** Reads the bounded stream and acknowledges only after the entire multipart request. */
+  async function respond(request, response) {
+    contentLength = request.headers["content-length"];
+    for await (const chunk of request) {
+      chunks.push(chunk);
+    }
+    response.end('{"data":null}');
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const transport = new HttpsTransport({ endpoint, ca });
+  const bytes = Buffer.alloc(2 * 1024 * 1024, 0xa5);
+  let opened = 0;
+  try {
+    const result = await transport.request(
+      {
+        method: "POST",
+        path: ["upload"],
+        body: {
+          byteLength: bytes.length,
+          contentType: "multipart/form-data; boundary=pvekit-1234567890123456",
+          /** Yields small buffers to verify the native stream accepts larger-than-response-limit input. */
+          createStream() {
+            opened++;
+            return Readable.from(
+              Array.from({ length: 32 }, () => bytes.subarray(0, 65536)),
+              { objectMode: false },
+            );
+          },
+        },
+      },
+      {},
+    );
+    assert.equal(result, null);
+    assert.equal(opened, 1);
+    assert.equal(Number(contentLength), bytes.length);
+    assert.deepEqual(Buffer.concat(chunks), bytes);
+    await assert.rejects(
+      transport.request(
+        {
+          method: "GET",
+          path: ["upload"],
+          body: {
+            byteLength: 1,
+            contentType:
+              "multipart/form-data; boundary=pvekit-1234567890123456",
+            createStream: () => Readable.from([bytes]),
+          },
+        },
+        {},
+      ),
+      { code: "validation" },
+    );
+  } finally {
+    transport.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("multipart size mismatches and interrupted uploads retain unknown write outcomes", async () => {
+  const { Readable } = await import("node:stream");
+  /** Consumes available bytes without inventing a successful upload acknowledgement. */
+  async function respond(request, response) {
+    try {
+      for await (const chunk of request) {
+        assert.ok(chunk.length > 0);
+      }
+      response.end('{"data":null}');
+    } catch {
+      response.destroy();
+    }
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const transport = new HttpsTransport({ endpoint, ca });
+  try {
+    for (const length of [1, 3]) {
+      await assert.rejects(
+        transport.request(
+          {
+            method: "POST",
+            path: ["upload"],
+            body: {
+              byteLength: length,
+              contentType:
+                "multipart/form-data; boundary=pvekit-1234567890123456",
+              /** Supplies deliberately incorrect lengths to exercise bounded streaming. */
+              createStream() {
+                return Readable.from([Buffer.from("ab")]);
+              },
+            },
+          },
+          {},
+        ),
+        (error) => error.outcomeUnknown === true,
+      );
+    }
+  } finally {
+    transport.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("upload deadlines and cancellation destroy local streams without retrying remote writes", async () => {
+  const { Readable } = await import("node:stream");
+  /** Deliberately does not consume/acknowledge a complete upload. */
+  function respond(request, response) {
+    request.pause();
+    response.on("error", () => {});
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const transport = new HttpsTransport({ endpoint, ca, timeoutMs: 40 });
+  try {
+    for (const cancel of [false, true]) {
+      const controller = new AbortController();
+      let source;
+      const operation = transport.request(
+        {
+          method: "POST",
+          path: ["upload"],
+          signal: controller.signal,
+          body: {
+            byteLength: 100,
+            contentType:
+              "multipart/form-data; boundary=pvekit-1234567890123456",
+            /** Leaves the stream unfinished until transport cancellation destroys it. */
+            createStream() {
+              source = new Readable({
+                /** Supplies one byte while intentionally withholding end-of-file. */
+                read() {
+                  if (!this.sent) {
+                    this.sent = true;
+                    this.push(Buffer.from("a"));
+                  }
+                },
+              });
+              return source;
+            },
+          },
+        },
+        {},
+      );
+      let timer;
+      if (cancel) {
+        timer = setTimeout(() => controller.abort(), 10);
+      }
+      try {
+        await assert.rejects(operation, {
+          code: cancel ? "cancelled" : "timeout",
+          outcomeUnknown: true,
+        });
+        assert.equal(source.destroyed, true);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  } finally {
+    transport.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

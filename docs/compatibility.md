@@ -338,3 +338,17 @@ These contracts use `Storage/Status.pm` and `Storage/Content.pm` at the storage
 revision above. Content copying is explicitly experimental/do-not-use upstream
 and is not a supported typed feature. Generic volume import is not fabricated;
 verified QEMU disk import-from is retained. No live storage compatibility claim.
+
+| Transfer method            | Native endpoint                                   | Result              | Permissions                                                                                        | Verification / limits                                |
+| -------------------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| content.upload             | POST /nodes/{node}/storage/{storage}/upload       | UPID                | Datastore.AllocateTemplate                                                                         | Mock + local HTTPS streaming; iso/vztmpl/import only |
+| content.download           | POST /nodes/{node}/storage/{storage}/download-url | UPID                | AllocateTemplate plus Sys.AccessNetwork on node, or native legacy Sys.Audit+Sys.Modify alternative | Mock; remote SSRF boundary, verify-certificates=true |
+| content.availableTemplates | GET /nodes/{node}/aplinfo                         | Open metadata array | Authenticated user                                                                                 | Mock; no invented catalogue field schema             |
+| content.downloadTemplate   | POST /nodes/{node}/aplinfo                        | UPID                | Datastore.AllocateTemplate                                                                         | Mock; native storage/template parameters             |
+
+Upload/download contracts use pinned Storage/Status.pm above; ordered multipart
+fields are independently verified in pve-http-server
+`3d0d58d940d42bce4e5a5020e1f1b776cc437ec5`, `src/PVE/APIServer/AnyEvent.pm`.
+Appliance methods use pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`,
+`PVE/API2/Nodes.pm`. Upload checks cover exact byte counts and larger-than-response-
+limit request streams, not multi-gigabyte performance or live native uploads.
