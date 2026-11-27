@@ -21,6 +21,8 @@
     "node": "^24.0.0 || ^26.0.0"
   },
   "scripts": {
+    "docs:check": "node scripts/docs-check.mjs",
+    "test:package": "npm run build && node scripts/package-test.mjs",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",

@@ -1,0 +1,241 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:https";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { HttpsTransport } from "../dist/index.js";
+
+/** Generates an ephemeral localhost certificate for the local TLS fixture. */
+function createTestCertificate() {
+  const directory = mkdtempSync(join(tmpdir(), "pvekit-tls-"));
+  const key = join(directory, "key.pem");
+  const cert = join(directory, "cert.pem");
+  execFileSync(
+    "openssl",
+    [
+      "req",
+      "-x509",
+      "-newkey",
+      "rsa:2048",
+      "-nodes",
+      "-keyout",
+      key,
+      "-out",
+      cert,
+      "-days",
+      "1",
+      "-subj",
+      "/CN=localhost",
+      "-addext",
+      "subjectAltName=DNS:localhost",
+    ],
+    { stdio: "ignore" },
+  );
+  return { key: readFileSync(key), cert: readFileSync(cert) };
+}
+
+/** Implements deliberately varied upstream responses without external traffic. */
+async function respondToTestRequest(incomingRequest, response) {
+  if (incomingRequest.url.endsWith("/wait")) {
+    return;
+  }
+  if (incomingRequest.url.endsWith("/redirect")) {
+    response.writeHead(302, { location: "https://example.invalid" });
+    response.end();
+    return;
+  }
+  if (incomingRequest.url.endsWith("/large")) {
+    response.end("x".repeat(2000));
+    return;
+  }
+  if (incomingRequest.url.endsWith("/missing")) {
+    response.end("{}");
+    return;
+  }
+  if (incomingRequest.url.endsWith("/null")) {
+    response.end('{"data":null}');
+    return;
+  }
+  if (incomingRequest.url.endsWith("/empty")) {
+    response.end();
+    return;
+  }
+  if (incomingRequest.url.endsWith("/malformed")) {
+    response.end('{"data":');
+    return;
+  }
+  const statusMatch = incomingRequest.url.match(/\/status\/(401|403|500)$/);
+  if (statusMatch) {
+    response.writeHead(Number(statusMatch[1]));
+    response.end('{"errors":{"password":"sensitive-fixture"}}');
+    return;
+  }
+  let body = "";
+  for await (const chunk of incomingRequest) {
+    body += chunk;
+  }
+  response.end(
+    JSON.stringify({
+      data: { url: incomingRequest.url, method: incomingRequest.method, body },
+    }),
+  );
+}
+
+/** Starts a local HTTPS server with explicit owned-pool teardown in the test. */
+async function startTestServer() {
+  const certificate = createTestCertificate();
+  const server = createServer(certificate, respondToTestRequest);
+  await new Promise((resolve) => server.listen(0, "localhost", resolve));
+  const endpoint = `https://localhost:${server.address().port}`;
+  return { server, endpoint, ca: certificate.cert.toString("utf8") };
+}
+
+/** Verifies immediate overload rejection and close cleanup. */
+async function verifyRequestCapacity(endpoint, ca) {
+  // Admission is bounded without maintaining a waiting request queue.
+  const singleRequestTransport = new HttpsTransport({
+    endpoint,
+    ca,
+    concurrency: 1,
+  });
+  const pendingRequest = singleRequestTransport.request(
+    { method: "GET", path: ["wait"] },
+    {},
+  );
+  try {
+    await assert.rejects(
+      singleRequestTransport.request({ method: "GET", path: ["version"] }, {}),
+      { code: "capacity" },
+    );
+  } finally {
+    singleRequestTransport.close();
+    await assert.rejects(pendingRequest, { code: "closed" });
+  }
+}
+
+/** Distinguishes null data, empty success and malformed envelopes. */
+async function verifyResponseEnvelopes(transport) {
+  // Empty, null and malformed responses have deliberately distinct meanings.
+  assert.equal(
+    await transport.request({ method: "GET", path: ["null"] }, {}),
+    null,
+  );
+  assert.equal(
+    await transport.request({ method: "GET", path: ["empty"] }, {}),
+    undefined,
+  );
+  await assert.rejects(
+    transport.request({ method: "GET", path: ["malformed"] }, {}),
+    { code: "response" },
+  );
+}
+
+/** Checks HTTP classification without retaining sensitive server messages. */
+async function verifySafeHttpErrors(transport) {
+  // Error categories retain status without exposing server-provided secrets.
+  for (const [status, code] of [
+    [401, "authentication"],
+    [403, "permission"],
+    [500, "api"],
+  ]) {
+    await assert.rejects(
+      transport.request(
+        { method: "GET", path: ["status", String(status)] },
+        {},
+      ),
+      (error) => {
+        assert.equal(error.code, code);
+        assert.equal(error.status, status);
+        assert.ok(!JSON.stringify(error).includes("sensitive-fixture"));
+        return true;
+      },
+    );
+  }
+}
+
+/** Checks segment encoding and native form/query serialization. */
+async function verifyRequestEncoding(transport) {
+  const result = await transport.request(
+    {
+      method: "POST",
+      path: ["nodes", "a/b", "UPID:x"],
+      parameters: { zero: 0, enabled: false, value: "a+b &" },
+    },
+    {},
+  );
+  assert.equal(result.url, "/api2/json/nodes/a%2Fb/UPID%3Ax");
+  assert.equal(result.body, "zero=0&enabled=0&value=a%2Bb+%26");
+  const queryResult = await transport.request(
+    {
+      method: "DELETE",
+      path: ["query"],
+      parameters: { enabled: false, count: 0, value: "a+b &" },
+    },
+    {},
+  );
+  assert.equal(
+    queryResult.url,
+    "/api2/json/query?enabled=0&count=0&value=a%2Bb+%26",
+  );
+  assert.equal(queryResult.body, "");
+}
+
+/** Checks redirect refusal, bounded responses, deadlines, abort and close. */
+async function verifyResponseLimitsAndCancellation(transport) {
+  await assert.rejects(
+    transport.request({ method: "GET", path: ["redirect"] }, {}),
+    { code: "api", status: 302 },
+  );
+  await assert.rejects(
+    transport.request({ method: "GET", path: ["large"] }, {}),
+    { code: "response" },
+  );
+  await assert.rejects(
+    transport.request({ method: "GET", path: ["missing"] }, {}),
+    { code: "response" },
+  );
+  await assert.rejects(
+    transport.request({ method: "GET", path: ["wait"] }, {}),
+    { code: "timeout" },
+  );
+  await assert.rejects(
+    transport.request(
+      { method: "GET", path: ["wait"], signal: AbortSignal.abort() },
+      {},
+    ),
+    { code: "cancelled" },
+  );
+  const waiting = transport.request({ method: "POST", path: ["wait"] }, {});
+  transport.close();
+  await assert.rejects(waiting, { code: "closed", outcomeUnknown: true });
+}
+
+// Exercise the actual native HTTPS boundary and its resource ownership.
+test("HTTPS trust, encoding, limits, redirect refusal, cancellation and close", async () => {
+  const { server, endpoint, ca } = await startTestServer();
+  const untrusted = new HttpsTransport({ endpoint });
+  const transport = new HttpsTransport({
+    endpoint,
+    ca,
+    timeoutMs: 100,
+    maxResponseBytes: 1024,
+  });
+  try {
+    await verifyRequestCapacity(endpoint, ca);
+    await verifyResponseEnvelopes(transport);
+    await verifySafeHttpErrors(transport);
+    await assert.rejects(
+      untrusted.request({ method: "GET", path: ["version"] }, {}),
+      { code: "connection" },
+    );
+    await verifyRequestEncoding(transport);
+    await verifyResponseLimitsAndCancellation(transport);
+  } finally {
+    transport.close();
+    untrusted.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
