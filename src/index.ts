@@ -1,4 +1,5 @@
 export { packageName } from "./package-info.js";
+export type { TaskMonitoringOptions } from "./tasks/monitor-types.js";
 export * from "./resources/qemu/index.js";
 export { ProxmoxClient, RawApi } from "./core/client.js";
 export type { ClientOptions, RawOptions } from "./core/client.js";

@@ -121,6 +121,7 @@ export class TaskPoller {
         continue;
       }
       if (page.unavailable) {
+        this.clearProgress();
         this.emit({ type: "logs-unavailable" });
       }
       const previous = this.offset;
@@ -148,9 +149,37 @@ export class TaskPoller {
   }
   /** Starts a new observed log generation without silently treating old offsets as EOF. */
   private resetLogs(): void {
+    this.clearProgress();
     this.offset = 0;
     this.anchor = undefined;
     this.emit({ type: "log-reset", data: 0 });
+  }
+  /** Discards per-observer progress evidence independently of remote operation lifecycle. */
+  private clearProgress(): void {
+    for (const sink of [...this.sinks]) {
+      sink.resetProgress();
+    }
+  }
+  /** Optional logs cannot turn reliable remote success into failure; status polling remains authoritative. */
+  private async collectEvidence(status: TaskStatus): Promise<void> {
+    if (![...this.sinks].some((sink) => sink.needsLogs)) {
+      for (const sink of [...this.sinks]) {
+        sink.progress(status, []);
+      }
+      return;
+    }
+    try {
+      await this.readLogs(status);
+    } catch (error) {
+      if (this.signal.aborted) {
+        throw error;
+      }
+      this.clearProgress();
+      this.emit({ type: "logs-unavailable" });
+      for (const sink of [...this.sinks]) {
+        sink.progress(status, []);
+      }
+    }
   }
   /** Advances the cursor exactly once per contiguous line, suppressing duplicate deliveries. */
   private consumeLines(lines: readonly TaskLogLine[]): void {
@@ -208,7 +237,17 @@ export class TaskPoller {
         const status = await this.task.status({ signal: this.signal });
         this.latest = status;
         this.emit({ type: "status", data: status });
-        await this.readLogs(status);
+        if (status.state !== "running") {
+          // Status-only observers need not wait for another observer's optional log drain.
+          for (const sink of [...this.sinks]) {
+            if (!sink.needsLogs) {
+              sink.progress(status, []);
+              sink.emit({ type: "terminal", data: status });
+              sink.end();
+            }
+          }
+        }
+        await this.collectEvidence(status);
         failures = 0;
         if (status.state !== "running") {
           this.emit({ type: "terminal", data: status });

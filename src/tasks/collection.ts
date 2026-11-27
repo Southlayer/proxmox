@@ -6,6 +6,7 @@ import { parseTaskReference } from "./upid.js";
 import { parseTaskEntry, listParameters } from "./contracts.js";
 import type { TaskEntry, TaskListOptions, TaskReference } from "./types.js";
 import { TaskMonitor } from "./monitor.js";
+import type { TaskMonitoringOptions } from "./monitor-types.js";
 import { requireRecord } from "../core/validation.js";
 import { throwValidationError } from "../errors.js";
 
@@ -20,8 +21,9 @@ export class Tasks {
   constructor(
     private readonly raw: RawApi,
     closeSignal: AbortSignal = new AbortController().signal,
+    options: TaskMonitoringOptions = {},
   ) {
-    this.monitor = new TaskMonitor(closeSignal);
+    this.monitor = new TaskMonitor(closeSignal, options);
   }
   /** Restores a task without resubmitting work. @param upid - Native task identifier. */
   fromUPID(upid: string): ProxmoxTask {

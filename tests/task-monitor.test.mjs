@@ -10,6 +10,97 @@ import {
   parseTaskProgress,
 } from "../dist/index.js";
 import { taskFixture, fixtureUpid, nativeTaskStatus } from "./task-fixture.mjs";
+import { ProxmoxClient, auth } from "../dist/index.js";
+
+test("status-only wait avoids logs; mixed observers share polling and log errors do not fail success", async () => {
+  const { client, task, fixture } = taskFixture();
+  fixture.status = nativeTaskStatus(fixtureUpid, "stopped", "OK");
+  await task.wait();
+  assert.equal(fixture.logReads, 0);
+  fixture.onLogs = () => {
+    throw new ProxmoxApiError(403);
+  };
+  const [result, events] = await Promise.all([
+    task.wait(),
+    collectEvents(task.watch()),
+  ]);
+  assert.equal(result.state, "succeeded");
+  assert.ok(events.some((event) => event.type === "logs-unavailable"));
+  assert.equal(events.at(-1).data.state, "succeeded");
+  assert.equal(fixture.statusReads, 2);
+  await client.close();
+});
+
+test("progress survives empty pages as retained evidence and clears on terminal failure", async () => {
+  const { client, task, fixture } = taskFixture();
+  fixture.lines = ["reliable"];
+  /** Returns one reliable copy phase; empty pages deliberately provide no new evidence. */
+  const parser = ({ logs }) =>
+    logs.some((line) => line.t === "reliable")
+      ? { percent: null, phase: "copy", phasePercent: 50, source: "log" }
+      : null;
+  const events = [];
+  for await (const event of task.watch({
+    parser,
+    monitoring: "progress",
+    interval: 1,
+  })) {
+    events.push(event);
+    if (event.type === "progress" && event.data.retained) {
+      fixture.status = nativeTaskStatus(
+        fixtureUpid,
+        "stopped",
+        "fixture failure",
+      );
+    }
+  }
+  assert.ok(
+    events.some(
+      (event) =>
+        event.type === "progress" &&
+        event.data.retained &&
+        event.data.phasePercent === 50,
+    ),
+  );
+  assert.ok(!events.some((event) => event.type === "log"));
+  assert.equal(
+    events.filter((event) => event.type === "progress").at(-1).data
+      .phasePercent,
+    undefined,
+  );
+  await client.close();
+});
+
+test("monitoring capacity is configurable and malformed limits are rejected", async () => {
+  const options = {
+    endpoint: "https://example.invalid",
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture" }),
+  };
+  assert.throws(
+    () =>
+      new ProxmoxClient({ ...options, taskMonitoring: { maxActiveTasks: 0 } }),
+    { code: "validation" },
+  );
+  const client = new ProxmoxClient({
+    ...options,
+    taskMonitoring: { maxActiveTasks: 1, maxObserversPerTask: 1 },
+    transport: {
+      /** Returns stable running status without live network traffic. */
+      async request() {
+        return nativeTaskStatus(fixtureUpid);
+      },
+    },
+  });
+  const first = client.tasks
+    .fromUPID(fixtureUpid)
+    .watch({ monitoring: "status" });
+  await first.next();
+  await assert.rejects(client.tasks.fromUPID(fixtureUpid).watch().next(), {
+    code: "capacity",
+  });
+  await first.return();
+  await client.close();
+});
 
 /** Consumes the event stream explicitly; no automatic monitor is created by fixtures. */
 async function collectEvents(watch) {

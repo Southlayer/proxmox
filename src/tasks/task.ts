@@ -133,7 +133,31 @@ export class ProxmoxTask {
     ) {
       throwValidationError("parameters", "type");
     }
-    const observer = new TaskObserver(this, this.monitor, options, true);
+    let monitoring = options.monitoring;
+    if (monitoring === undefined) {
+      monitoring = "status";
+      if (options.onLog) {
+        monitoring = "full";
+      } else if (options.parser || options.onProgress) {
+        monitoring = "progress";
+      }
+    }
+    if (
+      monitoring !== "status" &&
+      monitoring !== "progress" &&
+      monitoring !== "full"
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    if (options.onLog && monitoring !== "full") {
+      throwValidationError("parameters", "format");
+    }
+    const observer = new TaskObserver(
+      this,
+      this.monitor,
+      { ...options, monitoring },
+      true,
+    );
     try {
       for await (const event of observer) {
         if (event.type === "log" && options.onLog) {

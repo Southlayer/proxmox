@@ -18,10 +18,14 @@ import { Cluster, parseVersion } from "../resources/cluster/cluster.js";
 import type { ProxmoxVersion } from "../resources/cluster/types.js";
 import { Nodes } from "../resources/nodes/nodes.js";
 import { Tasks } from "../tasks/collection.js";
+import type { TaskMonitoringOptions } from "../tasks/monitor-types.js";
+import { TaskMonitor } from "../tasks/monitor.js";
 import { ClusterQemu } from "../resources/qemu/collection.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
+  /** Bounded task monitoring capacity; no background polling is started by configuration. */
+  taskMonitoring?: TaskMonitoringOptions;
   /** Credentials scoped to this cluster. */
   auth: Authentication;
   /** Optional caller-owned transport, never closed by this client. */
@@ -120,6 +124,7 @@ export class ProxmoxClient {
   private clusterResource: Cluster | undefined;
   private nodesResource: Nodes | undefined;
   private tasksResource: Tasks | undefined;
+  private readonly taskMonitoring: TaskMonitoringOptions;
   private qemuResource: ClusterQemu | undefined;
   /** Returns inert cluster-wide discovery; node placement is fetched only by list/find. */
   get qemu(): ClusterQemu {
@@ -131,7 +136,11 @@ export class ProxmoxClient {
   }
   /** Creates inert task access lazily; no task is polled until explicitly requested. */
   get tasks(): Tasks {
-    this.tasksResource ??= new Tasks(this.raw, this.stop.signal);
+    this.tasksResource ??= new Tasks(
+      this.raw,
+      this.stop.signal,
+      this.taskMonitoring,
+    );
     return this.tasksResource;
   }
   /** Returns the lazy node collection; accessing it performs no I/O. */
@@ -153,6 +162,9 @@ export class ProxmoxClient {
   constructor(options: ClientOptions) {
     requireRecord(options, "request");
     parseEndpoint(options.endpoint);
+    // Validate before creating transport resources; retain only the small immutable settings snapshot.
+    new TaskMonitor(this.stop.signal, options.taskMonitoring);
+    this.taskMonitoring = { ...options.taskMonitoring };
     const authentication = validateAuthentication(options.auth);
     if (
       options.transport !== undefined &&

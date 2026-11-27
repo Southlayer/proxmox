@@ -1,5 +1,23 @@
 # Task monitoring
 
+wait() defaults to status-only I/O. watch() retains full log events by default.
+Set monitoring to status, progress or full explicitly; parsers request logs even
+in progress mode, while progress callbacks without a parser need no logs. onLog
+requires full mode. All demands share one sequential poller. Log failures emit
+logs-unavailable to full observers and clear evidence, never invalidate a reliable
+successful remote exit status. Status-only observers need not await terminal logs.
+
+Reliable parser evidence survives pages without new evidence and is marked
+retained:true, never presented as freshly observed. Explicit parser phase changes,
+log reset/unavailability and terminal failures clear stale percentages. Parsers
+must return phase evidence when detecting transitions; arbitrary unknown text
+cannot establish a new phase. QEMU parsers recognize pinned copy/migration markers.
+
+Client taskMonitoring accepts maxActiveTasks (default32, range1–4096) and
+maxObserversPerTask (default64, range1–1024). Per-observer queues remain bounded
+to128 events/1MiB. HTTP concurrency is independently configurable (default16),
+with immediate overload rejection rather than an unbounded scheduler.
+
 Handles are inert. `tasks.fromUPID()`, `fromReference()`, `node.tasks` and
 `task.watch()` perform no I/O. Observation starts on the iterator's first
 `next()`; `wait()` explicitly starts observation. There is one sequential

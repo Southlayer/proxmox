@@ -85,7 +85,7 @@ test("live migration dirty RAM retransmission cannot supply a trustworthy percen
       evidence("qmigrate", [
         "migration completed, transferred 8.0 GiB VM-state",
       ]),
-    ),
+    ).percent,
     null,
   );
 });

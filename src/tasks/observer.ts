@@ -26,6 +26,11 @@ export class TaskObserver
 {
   /** Requested cadence in milliseconds. */
   readonly interval: number;
+  /** Reads logs only for full delivery or an explicitly requested parser. */
+  readonly needsLogs: boolean;
+  /** Full monitoring delivers native log events. */
+  readonly deliversLogs: boolean;
+  private latestProgress: import("./monitor-types.js").TaskProgress | undefined;
   private readonly options: TaskWatchOptions;
   private readonly queue = new TaskEventQueue();
   private readonly deadline = new AbortController();
@@ -51,6 +56,20 @@ export class TaskObserver
   ) {
     requireRecord(options, "request");
     validateSignal(options.signal);
+    if (
+      options.monitoring !== undefined &&
+      options.monitoring !== "status" &&
+      options.monitoring !== "progress" &&
+      options.monitoring !== "full"
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    const mode = options.monitoring ?? "full";
+    if (mode === "status" && options.parser !== undefined) {
+      throwValidationError("parameters", "format");
+    }
+    this.deliversLogs = mode === "full";
+    this.needsLogs = this.deliversLogs || options.parser !== undefined;
     for (const field of ["interval", "intervalMs"] as const) {
       if (options[field] !== undefined) {
         taskInteger(options[field], 1, MAX_TIMER_MS);
@@ -121,6 +140,12 @@ export class TaskObserver
   }
   /** Enqueues without blocking the poller; overflow removes only this observer. */
   emit(event: TaskEvent): void {
+    if (
+      ["log", "log-reset", "logs-unavailable"].includes(event.type) &&
+      !this.deliversLogs
+    ) {
+      return;
+    }
     try {
       this.queue.push(event);
     } catch (error) {
@@ -129,13 +154,32 @@ export class TaskObserver
   }
   /** Computes observer-specific progress from a bounded page of log evidence. */
   progress(status: TaskStatus, logs: readonly TaskLogLine[]): void {
+    if (this.options.monitoring === "status") {
+      return;
+    }
+    const progress = parseTaskProgress(
+      { reference: this.task.toJSON(), status, logs },
+      this.options.parser,
+    );
+    if (status.state !== "running") {
+      this.latestProgress = undefined;
+    }
+    if (progress.source !== "unknown") {
+      this.latestProgress = progress;
+    }
+    const evidence = this.latestProgress ?? progress;
     this.emit({
       type: "progress",
-      data: parseTaskProgress(
-        { reference: this.task.toJSON(), status, logs },
-        this.options.parser,
-      ),
+      data: {
+        ...evidence,
+        status: status.state,
+        retained: evidence !== progress,
+      },
     });
+  }
+  /** Clears cached evidence when native logs become unavailable or start a new generation. */
+  resetProgress(): void {
+    this.latestProgress = undefined;
   }
   /** Ends after queued terminal events, or discards output on local failure. */
   end(error?: unknown): void {

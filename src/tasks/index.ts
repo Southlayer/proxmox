@@ -1,4 +1,5 @@
 export { ProxmoxTask } from "./task.js";
+export type { TaskMonitoringOptions } from "./monitor-types.js";
 export { Tasks, NodeTasks } from "./collection.js";
 export { parseUPID } from "./upid.js";
 export { parseTaskProgress } from "./progress.js";

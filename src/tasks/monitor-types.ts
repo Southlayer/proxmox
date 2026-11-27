@@ -15,6 +15,8 @@ export interface TaskProgress {
   percent: number | null;
   /** Reliable percentage of the named transfer phase only; never an aggregate operation percentage. */
   phasePercent?: number | undefined;
+  /** True when evidence came from an earlier log page; not a newly observed percentage. */
+  retained?: boolean | undefined;
   /** Evidence origin; no universal percentage is invented. */
   source: "api" | "log" | "estimated" | "unknown";
   /** Operation-specific phase, if the parser can establish it. */
@@ -35,6 +37,8 @@ export type TaskProgressParser = (
 ) => Omit<TaskProgress, "status"> | null;
 /** Per-observer monitoring settings; intervals/timeouts are milliseconds. */
 export interface TaskWatchOptions extends ReadOptions {
+  /** status omits logs; progress reads logs only for a parser; full also delivers logs. watch defaults full, wait defaults status. */
+  monitoring?: "status" | "progress" | "full";
   /** Poll interval; default 2000. Fastest active observer sets the next shared interval. */
   interval?: number;
   /** Local monitoring deadline; default unlimited. */
@@ -88,12 +92,25 @@ export type TaskEvent =
     };
 /** Internal shared-poller subscriber contract; callbacks never await application work. */
 export interface TaskSink {
+  /** Whether this subscriber needs native log evidence. */
+  readonly needsLogs: boolean;
+  /** Whether this subscriber receives log/reset/unavailable events. */
+  readonly deliversLogs: boolean;
   /** Requested interval in milliseconds. */
   readonly interval: number;
   /** Enqueues one event without blocking the shared poller. */
   emit(event: TaskEvent): void;
   /** Computes observer-specific progress from bounded evidence. */
   progress(status: TaskStatus, logs: readonly TaskLogLine[]): void;
+  /** Discards evidence after rotation/unavailability before another status is presented. */
+  resetProgress(): void;
   /** Ends delivery after queued terminal events, or fails this observer. */
   end(error?: unknown): void;
+}
+/** Client-local bounded monitoring capacity; transport concurrency is configured separately. */
+export interface TaskMonitoringOptions {
+  /** Maximum active tasks, default 32; supported range 1–4096. */
+  maxActiveTasks?: number;
+  /** Maximum observers per task, default 64; supported range 1–1024. */
+  maxObserversPerTask?: number;
 }

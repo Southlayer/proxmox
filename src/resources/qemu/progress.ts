@@ -22,6 +22,13 @@ function diskTransferProgress(
     if (text === undefined) {
       continue;
     }
+    if (
+      /^create (?:full|linked) clone of drive /.test(text) ||
+      /^copying volume '/.test(text) ||
+      /^importing drive '/.test(text)
+    ) {
+      return { percent: null, phase: "disk-copy", source: "log" };
+    }
     const match = DISK_TRANSFER.exec(text);
     if (!match) {
       continue;
@@ -90,6 +97,14 @@ export function qemuMigrationProgress(
   }
   for (let index = context.logs.length - 1; index >= 0; index--) {
     const text = context.logs[index]?.t ?? "";
+    if (
+      /(?:^| )starting (?:storage migration|online\/live migration)/.test(
+        text,
+      ) ||
+      /(?:^| )migration completed,/.test(text)
+    ) {
+      return { percent: null, phase: "migration-transition", source: "log" };
+    }
     if (
       /^(?:\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} )?migration (?:active|device), transferred [\d.]+ (?:B|KiB|MiB|GiB|TiB) of [\d.]+ (?:B|KiB|MiB|GiB|TiB) VM-state, /.test(
         text,
