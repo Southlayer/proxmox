@@ -12,6 +12,10 @@ import { throwValidationError } from "../errors.js";
 
 /** Existing cluster task access; no background monitoring is started by construction. */
 export class Tasks {
+  /** Client shutdown for explicit operation adapters; reading this signal starts no polling. */
+  get closeSignal(): AbortSignal {
+    return this.monitor.closeSignal;
+  }
   private readonly monitor: TaskMonitor;
   /**
    * Creates inert task access.

@@ -65,6 +65,10 @@ export interface NativeCloudInitConfig {
 }
 /** Builder/plain-object snapshot; payloads require an explicit provider before native configuration. */
 export interface CloudInitConfiguration {
+  /** Ordered literal guest commands; generated runner stops at the first nonzero exit. */
+  commands?: readonly (readonly string[])[];
+  /** Generated JSON-compatible cloud-config directives, kept separate from opaque YAML. */
+  cloudConfig?: import("./data.js").CloudConfigDocument;
   /** Native settings remain separate from custom payload bytes. */
   native: NativeCloudInitConfig;
   /** Custom user-data, replacing automatically generated user-data. */
@@ -85,6 +89,10 @@ export interface CloudInitReadConfiguration {
 }
 /** Explicit acknowledgement for user-data replacement; no VM starts or restarts automatically. */
 export interface CloudInitConfigureOptions extends ConfigUpdateOptions {
+  /** Optional explicit exclusive snippet deployment adapter; no SSH/provider implementation is bundled. */
+  provider?: import("./snippets.js").SnippetProvider;
+  /** Explicit snippets-capable destination storage for new payloads. */
+  storage?: string;
   /** Required for custom user-data/references; application accepts replacement of existing generated identity. */
   allowUserDataReplacement?: boolean;
 }

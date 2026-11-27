@@ -1,4 +1,7 @@
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
+import { isRecord } from "../../core/validation.js";
+import { copyConfiguration } from "./data.js";
+import { configureSnippets, validateDeploymentOptions } from "./snippets.js";
 import {
   responseArray,
   responseObject,
@@ -16,6 +19,7 @@ import type { ConfigUpdateOptions } from "../qemu/types.js";
 import { serializeNative, objectKeys } from "./native.js";
 import type {
   NativeCloudInitConfig,
+  CloudInitConfiguration,
   CloudInitReadConfiguration,
   CloudInitConfigureOptions,
 } from "./types.js";
@@ -28,14 +32,21 @@ export interface CloudInitPendingChange {
   value?: unknown;
   /** Pending value for next image generation. */
   pending?: unknown;
+  /** Native pending deletion marker when present, zero or one. */
+  delete?: number | undefined;
 }
 /** Parses one comparison entry without converting absent/zero values to defaults. */
 function parsePending(value: unknown): CloudInitPendingChange {
   const data = responseObject(value);
+  const deletion = data.delete;
+  if (deletion !== undefined && deletion !== 0 && deletion !== 1) {
+    throw new ProxmoxResponseError();
+  }
   return {
     key: textField(data, "key"),
     value: data.value,
     pending: data.pending,
+    delete: deletion,
   };
 }
 /** Inert native Cloud-Init resource. Configuration acceptance does not prove guest initialization. */
@@ -50,22 +61,43 @@ export class CloudInit {
    * @throws {ProxmoxError} For validation, privileges, digest conflicts or unknown write outcome.
    */
   configure(
-    config: NativeCloudInitConfig,
+    config: NativeCloudInitConfig | CloudInitConfiguration,
     options: CloudInitConfigureOptions = {},
   ): Promise<ProxmoxTask | null> {
-    const parameters = serializeNative(config);
-    operationParameters(options, {
-      digest: "string",
-      allowUserDataReplacement: "boolean",
-    });
+    // Both alternatives are validated at the native/document boundary after shape selection.
+    let snapshot: CloudInitConfiguration;
+    if (isRecord(config) && Object.hasOwn(config, "native")) {
+      snapshot = copyConfiguration({
+        ...config,
+        native: config.native as NativeCloudInitConfig,
+      });
+    } else {
+      snapshot = copyConfiguration({ native: config as NativeCloudInitConfig });
+    }
+    validateDeploymentOptions(options);
     if (
-      config.custom?.user !== undefined &&
+      (snapshot.native.custom?.user !== undefined ||
+        snapshot.userData !== undefined ||
+        snapshot.cloudConfig !== undefined ||
+        snapshot.commands !== undefined) &&
       options.allowUserDataReplacement !== true
     ) {
       throwValidationError("parameters", "required");
     }
-    const { allowUserDataReplacement, ...controls } = options;
-    return writeConfig(this.scope, parameters, controls);
+    if (
+      snapshot.native.custom !== undefined ||
+      snapshot.cloudConfig !== undefined ||
+      snapshot.commands !== undefined ||
+      snapshot.userData !== undefined ||
+      snapshot.networkData !== undefined ||
+      snapshot.metaData !== undefined ||
+      snapshot.vendorData !== undefined
+    ) {
+      return configureSnippets(this.scope, snapshot, { ...options });
+    }
+    const { allowUserDataReplacement, provider, storage, ...controls } =
+      options;
+    return writeConfig(this.scope, serializeNative(snapshot.native), controls);
   }
   /** Reads active native Cloud-Init fields and digest; password values may be masked by Proxmox. */
   async getConfig(

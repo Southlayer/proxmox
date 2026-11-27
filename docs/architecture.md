@@ -1,5 +1,20 @@
 # Architecture decisions
 
+Phase 4 keeps native Cloud-Init parameters, generated JSON-compatible cloud-config
+and opaque replacement documents distinct. No YAML parser/runtime dependency was
+added: arbitrary YAML is preserved without parsing/merging; safe arbitrary merging
+requires separate dependency approval. Native identity fields are incorporated in
+generated user-data or incompatible replacements are rejected. Passwords are never
+silently copied into custom user-data. Scripts are base64 guest files plus ordered
+literal argv through one fail-fast guest runner, with no host execution.
+
+Snippet deployment is an explicit optional application-owned write adapter, not an
+invented API or bundled SSH implementation. It uses exclusive UUID filenames,
+sequential bounded writes, cancellation/shutdown and safe partial-reference errors.
+Existing cicustom families are preserved and configuration writes use a digest.
+No cleanup or VM reboot is automatic. Local files are explicit bounded synchronous
+reads; applications may supply bounded asynchronous reads externally.
+
 Phase 3 composes lazy QEMU collections/handles with the existing RawApi and shared
 Tasks registry. No second polling system, placement cache or runtime dependency
 was introduced. Configuration POST preserves native null-or-UPID responses;

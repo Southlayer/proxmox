@@ -97,6 +97,7 @@ test("Cloud-Init drive attach guards vacant slots, references remain explicit", 
   state.responses = [{ digest: "a".repeat(40) }, null];
   await cloud.attachDrive("ide2", "local-lvm");
   assert.equal(calls.at(-1).parameters.ide2, "local-lvm:cloudinit,media=cdrom");
+  state.responses = [{ digest: "a".repeat(40) }, null];
   await cloud.configure(
     {
       custom: {

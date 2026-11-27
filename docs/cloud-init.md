@@ -1,5 +1,101 @@
 # Cloud-Init
 
+## Builder and custom data
+
+```js
+import { CloudInitBuilder } from "@southlayer/proxmox/cloud-init";
+const config = new CloudInitBuilder()
+  .username("debian")
+  .sshKey(publicKey)
+  .network(0, {
+    ipv4: { address: "192.0.2.100/24", gateway: "192.0.2.1" },
+    ipv6: { mode: "auto" },
+  })
+  .dns(["1.1.1.1", "1.0.0.1"])
+  .packages(["curl", "git"])
+  .runCommand("systemctl", "enable", "docker")
+  .writeFile("/etc/example.conf", {
+    content: "enabled=true\n",
+    permissions: "0644",
+  })
+  .loadScript("./scripts/setup.sh", { env: { DOMAIN: "example.test" } })
+  .build();
+const result = await vm.cloudInit.configure(config, {
+  provider: applicationSnippetProvider,
+  storage: "local",
+  allowUserDataReplacement: true,
+});
+if (result) {
+  await result.wait();
+}
+await vm.cloudInit.regenerate();
+// Starting the VM is a separate explicit decision; guest success needs later verification.
+```
+
+Native-only snapshots need no provider. build/from copy nested data defensively;
+setters mutate only the builder. extend merges native DNS/keys by first-seen value
+and interfaces/snippet families by key, rejecting incompatible redefinitions.
+Packages/SSH keys deduplicate, commands append in order, and users/files merge by
+name/path only for identical duplicates or disjoint entries. Conflicting scalars,
+files and unknown directives fail rather than silently overwrite. cloudConfig()
+accepts bounded JSON-compatible data as an explicit guest directive escape hatch.
+
+Generated exports use a JSON-compatible YAML subset with a #cloud-config header,
+not a handwritten general YAML parser. Native username/public keys/explicit upgrade
+policy are copied into generated user-data. Password plus generated/opaque custom
+user-data is rejected; use native password configuration without custom user-data
+or manage an explicitly complete custom identity policy externally. Custom user
+deployment always requires replacement acknowledgement, including existing guest
+settings not included in the new snapshot. No existing password is read and copied.
+
+yaml()/loadYaml() accept a **complete opaque user-data document**, including its
+Cloud-Init header. Bytes are preserved; arbitrary YAML is not parsed, schema-checked,
+modified, concatenated or merged. Malformed YAML can therefore only be detected
+by an external validator/guest. Opaque YAML cannot be combined with generated
+directives, scripts or native identity/upgrade fields. Safe arbitrary YAML merging
+would require a reviewed parser dependency and explicit owner approval; none was added.
+networkData/metaData/vendorData similarly represent complete replacement documents.
+Custom network-data cannot coexist with native addressing/DNS in one snapshot.
+toYaml() returns complete user-data; toMime() wraps one document in a base64 MIME
+part without merging YAML. toProxmox() exports native-only settings and rejects
+undeployed payloads.
+
+runCommand accepts an executable and literal argv, e.g. ('systemctl','enable','docker'),
+not an implicitly parsed shell string. Generated commands/scripts execute in order
+through a guest-only set -eu runner, stopping at the first nonzero exit. write_files
+precedes runcmd according to Cloud-Init module stages; no order is promised against
+unrelated guest modules. Scripts require a shebang; exact UTF-8 bytes/CRLF are kept,
+so applications must supply guest-compatible interpreter paths and line endings.
+Environment values are literal arguments, safely quoted only in the generated
+guest runner. Nothing is executed on the SDK host.
+
+loadScript/loadYaml are synchronous trusted-path operations: regular UTF-8 files,
+no URL loading, at most 256 KiB, and no final symlink on platforms with O_NOFOLLOW.
+Do not call them in hot server request paths. Server applications can perform
+their own bounded asynchronous file read and pass the content to script()/yaml().
+Snapshots/generated exports are also bounded to 256 KiB, with depth/node budgets;
+base64/MIME expansion means usable input may be smaller. Error messages omit paths,
+passwords, keys, scripts and provider causes. Applications must avoid logging configs.
+
+## Snippet deployment and ownership
+
+SnippetProvider is one optional write(request) interface. The application chooses
+snippets-capable storage and implements exclusive/atomic writes with safe permissions,
+trusted mount/SSH roots and migration-target visibility. Requests contain node,
+storage, kind, a unique SDK basename, bounded content and cancellation/close signal.
+Return exactly storage:snippets/name. No filesystem, SSH or SFTP adapter is bundled.
+
+Deployment reads existing cicustom references, preserves unrelated families and
+uses the config digest to prevent races. Uploads are sequential and never retried.
+CloudInitDeploymentError exposes completed references and failure stage, omitting
+provider exception text. A failed/cancelled write can exist without a returned
+reference. Reconcile partial uploads before retrying. Cleanup is always application-
+owned; the SDK never deletes uploads, shared references or unrelated files.
+Cancellation releases local waiters; adapters must honor signals for their own I/O.
+No successful configure/regenerate result proves first-boot or guest initialization.
+
+## Native operations
+
 Native configuration uses decoded inputs and the existing digest/task/error path:
 
 ```js
