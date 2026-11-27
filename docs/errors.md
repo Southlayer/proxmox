@@ -41,3 +41,11 @@ blindly. Explicit volume destruction requires destroy:true; upload requires
 acknowledgement of native overwrite behavior. A native vzdump OK/no-task response
 returns null and never implies successful backup completion or integrity. These
 are native acceptance/lifecycle distinctions, not fabricated task failures.
+
+Ceph synchronous acknowledgements (init, single flags, in/out and scrub) are not
+UPID tasks. Native task-returning mutations use the existing task abstraction.
+Malformed acknowledgements preserve unknown write outcomes; native permission
+failures remain permission errors rather than guessed health/install states.
+Unsupported identifies locally verified limitations such as ignored EC size/CRUSH
+updates or the pinned stale-minimum updater combination. The SDK does not parse
+remote error text to fabricate safe-to-destroy, healthy or unavailable claims.

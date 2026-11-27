@@ -82,3 +82,7 @@
 - Reworked README into a developer landing page with honest unpublished/local
   installation instructions, implemented API examples and resource guides. Added
   authentication guidance and tarball checks for README documentation links.
+- Completed Phase 7 and Phase 8 local checkpoints: 210 then 246 passing tests on
+  Node 24.13.0/26.13.1, installed JS/TS ESM/CommonJS consumers, documentation/package
+  link checks and zero reported audit vulnerabilities. No live integration or
+  benchmark certification. Concurrent unrelated toolchain/docs work was preserved.

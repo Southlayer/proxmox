@@ -84,3 +84,13 @@ ownership, in/up and permission checks remain authoritative. The SDK never wipes
 formats, restarts daemons, changes recovery flags or substitutes privileged
 credentials automatically. Native OSD create/delete use the pinned root@pam
 permission default; that is not equivalent to an arbitrary administrator token.
+
+Ceph MON/MGR/MDS and filesystem/pool removal also require explicit destruction
+intent. Native in-use and quorum/reference checks are never bypassed silently.
+Proxmox storage registration and cleanup remain separate from Ceph pool creation
+and deletion; EC profile and filesystem pool cleanup default off. Pool replica
+reductions require opt-in, and the pinned native minimum-reset/skip case is
+rejected instead of silently submitting an ineffective configuration. Preflight
+and cmd-safety observations are nonbinding and cannot replace external
+coordination or a reviewed operational procedure. Flags never acquire a lease or
+automatically suppress/restore recovery, scrubbing, balancing or I/O.

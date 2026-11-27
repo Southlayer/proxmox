@@ -152,3 +152,33 @@ unless callers explicitly enable it; schedule updates preserve existing policies
 Restore shares native QEMU create/archive and task infrastructure, with no live
 restore or start. All handles remain lazy, with no caches or local scheduler.
 Experimental native copying is documented rather than presented as stable support.
+
+### Phase 8 Ceph boundaries
+
+Ceph is a lazy requesting-node resource over the same RawApi/Tasks dependencies;
+its status, topology, pools and filesystems can represent distributed cluster
+state. Cluster flag endpoints remain explicitly cluster-scoped. No Ceph protocol,
+SSH service, CLI fallback, scheduler, permanent metric collector or runtime
+dependency is introduced.
+
+MON/MGR/MDS share one small typed collection/handle because their verified
+list/create/delete/service contracts align; the only conditional creation type
+reflects MON addresses. Native first-monitor manager creation is documented rather
+than duplicated. Service lifecycle always names an individual daemon, never an
+implicit ceph.target.
+
+OSD topology is traversed iteratively with cycle/duplicate detection and a
+10,000-node bound, keeping native typed bucket/child references rather than
+copying an entire second hierarchy. Native optional data stays optional; exact
+units and raw fields are preserved. Pool utilization distinguishes the native
+0–1 ratio from its explicit percentage conversion; rates are never calculated
+from a single observation. PG/CRUSH administration is not inferred from CLI tools.
+
+Destructive device/daemon/pool/filesystem operations require explicit intent.
+Native upload overwrite, EC registration/profile cleanup, backup pruning and
+CephFS cleanup defaults are exposed or overridden deliberately, never hidden.
+Ceph pool replica/CRUSH changes alone perform a necessary preflight to reject
+ignored EC settings and silent reductions/reset behavior; ordinary PG changes
+avoid extra discovery. No native pool digest/transaction is fabricated. The
+pinned stale-minimum updater case is rejected, not worked around with hidden
+multi-write orchestration. Application coordination remains required.

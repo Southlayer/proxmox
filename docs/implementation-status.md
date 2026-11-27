@@ -177,37 +177,46 @@ standalone volume import, snippet upload, backup-job run/digest, PBS administrat
 VMA/wget percentage parser or atomic upload no-clobber operation. Native list
 responses remain bounded by HTTP limits and are not given fabricated pagination.
 
-## Approved next work
+## Phase 8 — complete with documented native limitations
 
-Phase 8 Ceph is next, after this verified Phase 7 checkpoint is committed. Then
-complete the professional README overhaul, final runtime gates and Phase 7/8
-handoff. Do not begin Phase 9. No live infrastructure access, publication, push,
-tag, release, dependency addition or history rewrite is authorized by this work.
+- Lazy requesting-node Ceph health/FSID/quorum/manager/PG/capacity/recovery metrics,
+  preserving unknown fields and missing health. No invented history/rates/ETA.
+- Native MON/MGR/MDS discovery, explicit create/remove and per-daemon lifecycle
+  tasks; first-MON/MGR side effects and native permissions remain documented.
+- Bounded typed CRUSH/OSD topology, OSD device/LVM metadata, explicit BlueStore
+  creation, in/out/scrub/lifecycle and removal. Destructive cleanup is separate.
+- Replicated/native EC pools, native PG/autoscaler settings and usage, explicit
+  storage integration, guarded replica changes and pool destruction. Native EC
+  registration and profile cleanup default off; no hidden multi-write repair.
+- Explicit cluster flags and CephFS associations/create/delete with independently
+  selected metadata/data-pool/storage cleanup. MDS resources remain separate.
+- Developer-focused README, authentication guide, resource documentation and safe
+  examples. Public /ceph export plus /storage and /backups; no new SDK dependencies.
 
-Phase 8 in progress after Phase 7 checkpoint 933d0d5: lazy node Ceph status,
-explicit initialization, release discovery, native metrics/PG/CRUSH reads and
-heuristic safety evidence implemented against pinned source contracts. Installation
-has no dedicated native REST task and remains operator-managed. Daemon/OSD/pool/
-CephFS operations and independent Phase 8 quality gates remain in progress.
+Independent Node 24.13.0 and 26.13.1 gates passed: npm ci --ignore-scripts,
+typecheck/build, all 246 tests, docs guard/formatting, installed tarball JavaScript
+ESM/CommonJS and strict TypeScript ESM/CommonJS, export/class identity and README
+package-link checks, and audits with zero reported vulnerabilities. These are
+macOS ARM64 local/mock/HTTPS checks; no live PVE/PBS/Ceph test or benchmark ran.
 
-Ceph MON/MGR/MDS discovery and explicit daemon lifecycle tasks implemented with
-scope-aware validation, native first-monitor/MGR side effects documented and
-removal acknowledgement required. No automatic quorum repair or failover policy.
+Phase 7 was verified and committed at 933d0d5 before Ceph implementation began.
+Phase 8 checks used an isolated copy of the committed SDK/toolchain because
+concurrent unrelated TypeDoc/GitBook/dependency work replaced the workspace
+compiler. That staged documentation and unstaged package/lockfile work remains
+untouched and was not included in SDK commits or these clean-install results.
 
-OSD tree/discovery/metadata/LVM and explicit BlueStore, in/out/scrub/lifecycle/
-removal operations implemented. Physical cleanup is separate opt-in; native
-root-default permission restrictions are documented. No unverified reweight or
-existing-device-class mutation is fabricated. Pool/flag/CephFS work remains next.
+Native limitations: no dedicated REST Ceph install task, speculative OSD reweight/
+existing-class mutation, pool quota write, complete CRUSH/PG administration or
+custom existing-pool CephFS creation. Native stale-minimum size updates are
+rejected; safe-to-destroy is not atomic; native OSD create/delete retain the
+root@pam default. Explicit initialization does not reconfigure existing global
+settings or imply healthy quorum. Live deployment/recovery/guest/backend and
+operational safety verification remains outstanding.
 
-Explicit native cluster flag reads/single synchronous writes/bulk task changes
-implemented. No automatic noout, recovery suppression, lease or shutdown cleanup.
+## Review boundary
 
-Pool settings/status/replicated and native EC creation/update/destruction are
-implemented. Registration/profile cleanup default off; explicit replica reduction
-and current-type guards prevent silent native changes/ignored settings. A pinned
-native stale-minimum snapshot bug makes size changes retaining the existing
-minimum unsupported; no unsafe multi-write workaround is introduced.
-
-CephFS native pool associations and explicit create/remove tasks implemented,
-with backing pool/storage destruction separately opt-in and no fabricated
-individual GET, custom existing-pool creation or POSIX/mount service.
+Phases 7 and 8 and the README overhaul are ready for explicit review. Phase 9 has
+not started. Keep private version 0.1.0/MIT and zero mandatory runtime dependencies.
+No push, publication, tag, release, production access, destructive live test or
+history rewrite occurred. See phase-7-8-handoff.md for APIs, provenance, verification,
+limitations and local commit hashes.

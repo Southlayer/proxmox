@@ -495,3 +495,15 @@ while PVE's pool UI renders it through a percent formatter. The SDK preserves
 usedRatio and explicitly converts percentUsed=usedRatio×100. OSD percent_used is
 already a percentage in the native PVE OSD tree and is not multiplied again.
 Both raw representations remain available; no storage capacity ratio is guessed.
+
+### Phase 8 verification checkpoint
+
+The committed SDK/toolchain passed independent clean installs, typecheck/build,
+all 246 local/mock tests, docs/formatting, actual installed tarball JavaScript ESM
+and CommonJS plus strict TypeScript ESM/CommonJS consumers, export identity and
+README package-link checks, and audits (zero reported vulnerabilities) on Node
+24.13.0 and 26.13.1, macOS ARM64. Phase 7 independently passed 210 tests before
+Ceph work started. These are not live PVE, PBS, Ceph, guest, network isolation or
+recovery certifications and include no benchmark result. Concurrent uncommitted
+TypeDoc/GitBook/toolchain changes were preserved outside the verified SDK snapshot;
+see the handoff for that working-tree distinction.
