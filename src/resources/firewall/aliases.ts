@@ -41,7 +41,9 @@ function aliasInfo(value: unknown): FirewallAliasInfo {
 }
 /** Alias list and mutations, available only at datacenter and guest scopes. */
 export class FirewallAliases {
-  /** Retains an already scope-checked native collection path. */
+  /** Retains an already scope-checked native collection path.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],
@@ -84,7 +86,9 @@ export class FirewallAliases {
 }
 /** Lazy native alias handle. Rename can affect shared native references and is always explicit. */
 export class FirewallAlias {
-  /** Retains a parent-validated identity without querying it. */
+  /** Retains a parent-validated identity without querying it.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],

@@ -9,7 +9,7 @@ const BACKUP_TRANSFER =
 const PBS_RESTORE =
   /^progress (\d+)% \(read (\d+) bytes, zeroes = \d+% \(\d+ bytes\), duration \d+ sec\)$/;
 /** Pure phase result; unknown operation completion remains represented by percent:null. */
-type BackupProgressEvidence = Omit<TaskProgress, "status">;
+export type BackupProgressEvidence = Omit<TaskProgress, "status">;
 
 /** Parses native QEMU backup transfer evidence without aggregating guest percentages or rounded byte fields.
  * @returns Per-guest phase evidence, or null when this page contains no verified information.

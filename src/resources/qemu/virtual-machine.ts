@@ -107,7 +107,9 @@ export class VirtualMachine {
     this.snapshotResource ??= new VMSnapshots(this.scope);
     return this.snapshotResource;
   }
-  /** Creates a validated local scope without checking remote existence. */
+  /** Creates a validated local scope without checking remote existence.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {
     validateNodeName(scope.node);
     validateVmid(scope.vmid);

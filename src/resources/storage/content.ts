@@ -80,7 +80,9 @@ export class StorageContent {
     return downloadStorageTemplate(this.scope, template, options);
   }
 
-  /** Retains an inert node/storage scope. */
+  /** Retains an inert node/storage scope.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: StorageScope) {}
   /** Lists native content once; no fabricated pagination. Backup existence does not prove recoverability. */
   async list(

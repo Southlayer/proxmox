@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/storage package entry point.
+ * @module @southlayer/proxmox/storage
+ */
 export { StorageDefinitions, StorageDefinition } from "./definitions.js";
 export type {
   StorageContentType,
@@ -33,3 +36,4 @@ export type {
   StorageTemplate,
   StorageTransferOptions,
 } from "./transfer-types.js";
+export type { PartialBackendSettings } from "./types.js";

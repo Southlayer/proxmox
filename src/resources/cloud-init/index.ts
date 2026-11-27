@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/cloud-init package entry point.
+ * @module @southlayer/proxmox/cloud-init
+ */
 export { CloudInit } from "./resource.js";
 export { CloudInitBuilder } from "./builder.js";
 export { CloudInitDeploymentError } from "./snippets.js";

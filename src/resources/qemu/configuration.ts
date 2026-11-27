@@ -189,7 +189,9 @@ export function fieldList(fields: readonly string[]): string {
 }
 /** Active/pending configuration access. Writes never restart a VM implicitly. */
 export class VMConfigurationResource {
-  /** Creates an inert config scope sharing the client's transport and task registry. */
+  /** Creates an inert config scope sharing the client's transport and task registry.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Reads active values explicitly using current=1; pending values are excluded. */
   async get(options: ReadOptions = {}): Promise<VMConfiguration> {

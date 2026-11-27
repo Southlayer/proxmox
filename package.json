@@ -64,7 +64,7 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "format": "prettier --write src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
     "lint": "prettier --check src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
-    "docs:generate": "typedoc"
+    "docs:generate": "node scripts/docs-generate.mjs"
   },
   "keywords": [],
   "author": "",

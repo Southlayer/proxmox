@@ -116,7 +116,9 @@ function controllerParameters(
 }
 /** Explicit cluster controller configuration, not a BGP/EVPN operational routing engine. */
 export class SDNControllers {
-  /** Retains shared scope without network activity. */
+  /** Retains shared scope without network activity.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /** Lists native desired/running/pending controllers, without creating handles for each row. */
   async list(options: SDNReadOptions = {}): Promise<SDNRecord[]> {
@@ -149,7 +151,9 @@ export class SDNControllers {
 }
 /** Lazy controller handle with explicit native writes. */
 export class SDNController {
-  /** Validates identity without querying remote configuration. */
+  /** Validates identity without querying remote configuration.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     /** Native controller ID. */ public readonly id: string,

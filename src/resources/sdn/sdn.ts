@@ -81,7 +81,9 @@ export class SDN {
   get ipams(): SDNIPAMs {
     return (this.ipamsResource ??= new SDNIPAMs(this.scope));
   }
-  /** Retains existing client access without timers, discovery or extra transport. */
+  /** Retains existing client access without timers, discovery or extra transport.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /**
    * Reads pending zone, VNet and controller views sequentially; subnet views remain VNet-scoped.

@@ -42,7 +42,9 @@ function hostNetworkInfo(value: unknown): HostNetworkInfo {
 }
 /** Explicit host network management. Applying changes can disconnect the node's management interface. */
 export class HostNetwork {
-  /** Retains validated node and shared scope without network activity. */
+  /** Retains validated node and shared scope without network activity.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly node: string,
@@ -120,7 +122,9 @@ export class HostNetwork {
 }
 /** Lazy host interface handle; all mutations are explicit and potentially operationally sensitive. */
 export class HostNetworkInterface {
-  /** Validates identity without requests or native existence assumptions. */
+  /** Validates identity without requests or native existence assumptions.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly node: string,

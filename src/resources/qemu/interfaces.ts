@@ -9,7 +9,9 @@ import { writeConfig, vacantSlotOptions } from "./config-write.js";
 
 /** Lazy NIC access; creating handles never reads VM configuration. */
 export class VMInterfaces {
-  /** Creates an inert VM scope. */
+  /** Creates an inert VM scope.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Returns a validated net0–net31 handle without checking remote existence. */
   get(index: number): VMNetworkInterface {
@@ -19,7 +21,9 @@ export class VMInterfaces {
 /** Complete native NIC field management; no SDN/firewall control-plane changes are implicit. */
 export class VMNetworkInterface {
   private readonly key: string;
-  /** Validates a local NIC slot; no I/O. */
+  /** Validates a local NIC slot; no I/O.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: VmScope,
     /** Zero-based interface index. */ public readonly index: number,

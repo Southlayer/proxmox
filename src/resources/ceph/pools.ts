@@ -17,7 +17,9 @@ import type {
 
 /** Native Ceph pools, separate from Proxmox storage definitions and guest disks. */
 export class CephPools {
-  /** Retains inert client/node scope without querying or creating distributed storage. */
+  /** Retains inert client/node scope without querying or creating distributed storage.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: CephScope) {}
   /** Lists native pool settings/usage; no resource object is allocated per pool. */
   async list(options: ReadOptions = {}): Promise<CephPoolInfo[]> {
@@ -50,7 +52,9 @@ export class CephPools {
 }
 /** One native pool; changing replicas or deleting data is explicit and never automatically retried. */
 export class CephPool {
-  /** Validates native identity without remote discovery or background monitoring. */
+  /** Validates native identity without remote discovery or background monitoring.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: CephScope,
     /** Native pool name. */ public readonly name: string,

@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/tasks package entry point.
+ * @module @southlayer/proxmox/tasks
+ */
 export { ProxmoxTask } from "./task.js";
 export type { TaskMonitoringOptions } from "./monitor-types.js";
 export { Tasks, NodeTasks } from "./collection.js";

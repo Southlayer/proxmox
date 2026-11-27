@@ -90,7 +90,9 @@ export async function cephDaemonOperation(
 }
 /** Typed native MON/MGR/MDS collection; conditional creation reflects one actual schema difference. */
 export class CephDaemons<Kind extends CephDaemonType = CephDaemonType> {
-  /** Validates fixed resource kind without native discovery, timers or daemon changes. */
+  /** Validates fixed resource kind without native discovery, timers or daemon changes.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: CephScope,
     private readonly kind: Kind,
@@ -134,7 +136,9 @@ export class CephDaemons<Kind extends CephDaemonType = CephDaemonType> {
 }
 /** One MON/MGR/MDS resource; node association and cluster identity remain separate. */
 export class CephDaemon {
-  /** Validates explicit native identity locally; construction performs no network requests. */
+  /** Validates explicit native identity locally; construction performs no network requests.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: CephScope,
     private readonly kind: CephDaemonType,

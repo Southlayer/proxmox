@@ -40,7 +40,9 @@ export interface SDNLockReference {
 /** Native persisted global SDN lock, not a lease, isolated transaction or ownership guarantee. */
 export class SDNLock {
   readonly #token: string;
-  /** Validates a returned/restored token locally; no remote acquisition or renewal occurs. */
+  /** Validates a returned/restored token locally; no remote acquisition or renewal occurs.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     token: string,

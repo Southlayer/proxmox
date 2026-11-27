@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/ceph package entry point.
+ * @module @southlayer/proxmox/ceph
+ */
 export { Ceph } from "./ceph.js";
 export type {
   CephCapacity,

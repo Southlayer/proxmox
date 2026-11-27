@@ -42,6 +42,7 @@ export class ProxmoxTask {
    * @param upid - Existing identifier, not a request to submit work.
    * @param monitor - Client-local registry; factories supply shared shutdown-aware polling.
    * @throws {ProxmoxValidationError} For malformed UPIDs.
+   * @internal Resource factories supply client-owned dependencies.
    */
   constructor(
     private readonly raw: RawApi,

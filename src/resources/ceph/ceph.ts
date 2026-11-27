@@ -67,7 +67,9 @@ export class Ceph {
     return (this.metadataResource ??= new CephDaemons(this.scope, "mds"));
   }
 
-  /** Retains the requesting node and existing client dependencies without probing Ceph. */
+  /** Retains the requesting node and existing client dependencies without probing Ceph.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: CephScope) {
     validateNodeName(scope.node);
   }

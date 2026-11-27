@@ -51,7 +51,9 @@ function firewallRuleInfo(value: unknown): FirewallRuleInfo {
 }
 /** Scope-aware firewall rules; no implicit activation, policy change or cluster SDN apply. */
 export class FirewallRules {
-  /** Retains native path and capabilities without reading or allocating rule handles. */
+  /** Retains native path and capabilities without reading or allocating rule handles.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],
@@ -90,7 +92,9 @@ export class FirewallRules {
 }
 /** Positional native rule handle; digest protection is strongly recommended for every mutation. */
 export class FirewallRule {
-  /** Retains a validated parent-generated position without reading configuration. */
+  /** Retains a validated parent-generated position without reading configuration.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],

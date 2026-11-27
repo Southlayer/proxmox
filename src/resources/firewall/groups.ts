@@ -35,7 +35,9 @@ function groupInfo(value: unknown): SecurityGroupInfo {
 }
 /** Shared security groups; applications are responsible for authorization and ownership. */
 export class FirewallSecurityGroups {
-  /** Retains datacenter scope without network activity. */
+  /** Retains datacenter scope without network activity.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /** Lists native shared groups and list digests, without per-rule discovery. */
   async list(options: ReadOptions = {}): Promise<SecurityGroupInfo[]> {
@@ -89,7 +91,9 @@ export class FirewallSecurityGroup {
       "group",
     ));
   }
-  /** Validates identity without loading group metadata/rules. */
+  /** Validates identity without loading group metadata/rules.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     /** Shared group name. */ public readonly name: string,

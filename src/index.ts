@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox package entry point.
+ * @module @southlayer/proxmox
+ */
 export { packageName } from "./package-info.js";
 export * from "./resources/guest-agent/index.js";
 export * from "./resources/cloud-init/index.js";

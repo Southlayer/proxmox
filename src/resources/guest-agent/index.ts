@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/guest-agent package entry point.
+ * @module @southlayer/proxmox/guest-agent
+ */
 export { GuestAgent } from "./agent.js";
 export type {
   GuestCPUStatistics,

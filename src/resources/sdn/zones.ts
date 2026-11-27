@@ -19,7 +19,9 @@ import { zoneParameters } from "./zone-parameters.js";
 import type { ZoneConfiguration, ZoneUpdate } from "./zone-types.js";
 /** Cluster zone discovery and pending configuration; never automatically applies changes. */
 export class SDNZones {
-  /** Retains client scope without opening connections. */
+  /** Retains client scope without opening connections.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /** Lists desired/running/pending zones; native ACL filtering and array limits apply. */
   async list(options: SDNReadOptions = {}): Promise<SDNRecord[]> {
@@ -52,7 +54,9 @@ export class SDNZones {
 }
 /** Inert cluster-level zone handle; no permanent node-placement cache. */
 export class SDNZone {
-  /** Keeps validated local identity; no I/O. */
+  /** Keeps validated local identity; no I/O.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     /** Native zone identifier. */ public readonly id: string,

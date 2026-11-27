@@ -68,7 +68,9 @@ function validateSnapshotName(name: string): void {
 }
 /** Inert snapshot collection, sharing normal API and task lifecycle. */
 export class VMSnapshots {
-  /** Creates a VM scope without listing or checking storage capabilities. */
+  /** Creates a VM scope without listing or checking storage capabilities.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Lists native snapshot tree entries including the current pseudo-entry; requires VM.Audit. */
   async list(options: ReadOptions = {}): Promise<VMSnapshotInfo[]> {
@@ -106,7 +108,9 @@ export class VMSnapshots {
 }
 /** Explicit snapshot reads, rollback and deletion. No implicit guest stop/restart workflow. */
 export class VMSnapshot {
-  /** Validates a real snapshot name without network requests. */
+  /** Validates a real snapshot name without network requests.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: VmScope,
     /** Snapshot identifier. */ public readonly name: string,

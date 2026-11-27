@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/qemu package entry point.
+ * @module @southlayer/proxmox/qemu
+ */
 export { Qemu, ClusterQemu } from "./collection.js";
 export {
   qemuCloneProgress,
@@ -42,6 +45,7 @@ export { VMConfigurationResource } from "./configuration.js";
 export type {
   VMConfig,
   VMConfiguration,
+  NativeDeviceConfiguration,
   VMStatus,
   PendingChange,
   ConfigUpdateOptions,
@@ -55,3 +59,5 @@ export type {
 } from "./types.js";
 
 export type { RestoreVMConfiguration } from "./restore.js";
+export type { NativeOptions } from "./requests.js";
+export type { QemuProgressEvidence } from "./progress.js";

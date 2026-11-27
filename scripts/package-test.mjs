@@ -161,6 +161,17 @@ import { Firewall, FirewallRuleBuilder, type FirewallRuleConfiguration } from '@
 import { type StorageConfiguration, type StorageStatus, type StorageUpload } from '@southlayer/proxmox/storage';
 import { type BackupJob, backupProgress, restoreProgress } from '@southlayer/proxmox/backups';
 import { type CephStatus, type Ceph } from '@southlayer/proxmox/ceph';
+import type { NativeOptions, NativeDeviceConfiguration, QemuProgressEvidence } from '@southlayer/proxmox/qemu';
+import type { BackupProgressEvidence } from '@southlayer/proxmox/backups';
+import type { PartialBackendSettings } from '@southlayer/proxmox/storage';
+import type { SDNLockReference } from '@southlayer/proxmox/sdn';
+const nativeOptions: NativeOptions = {};
+const nativeDevice: NativeDeviceConfiguration = {raw:'scsi0',properties:{}};
+const qemuEvidence: QemuProgressEvidence | null = null;
+const backupEvidence: BackupProgressEvidence | null = null;
+const storagePatch: PartialBackendSettings<StorageConfiguration> = {type:'pbs',namespace:'tenant'};
+const lockReference: SDNLockReference = {type:'sdn-lock'};
+
 const storageConfig: StorageConfiguration = {id:'pbs',type:'pbs',server:'pbs.example',datastore:'backup',content:['backup']};
 const uploadConfig: StorageUpload = {path:'./debian.iso',filename:'debian.iso',content:'iso',overwrite:true};
 // @ts-expect-error PBS storage cannot accept LVM-specific settings.
@@ -260,6 +271,13 @@ const config: qemu.VMConfig = new qemu.VMConfigBuilder().memory(qemu.memory.gib(
 const authentication: sdk.Authentication = sdk.auth.token({ id: 'sdk@pve!fixture', secret: 'fixture' });
 const path: sdk.ApiPath = ['version'];
 const taskType: typeof sdk.ProxmoxTask = tasks.ProxmoxTask;
+const nativeOptions: qemu.NativeOptions = {};
+const nativeDevice: qemu.NativeDeviceConfiguration = {raw:'scsi0',properties:{}};
+const qemuEvidence: qemu.QemuProgressEvidence | null = null;
+const backupEvidence: backups.BackupProgressEvidence | null = null;
+const storagePatch: storage.PartialBackendSettings<storage.StorageConfiguration> = {type:'pbs',namespace:'tenant'};
+const lockReference: sdk.SDNLockReference = {type:'sdn-lock'};
+
 `,
 );
 for (const file of ["consumer.mjs", "consumer.cjs"]) {

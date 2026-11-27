@@ -49,7 +49,9 @@ const OPTION_RULES = {
 } as const;
 /** Native options resource; omitted fields never cause activation or default policy changes. */
 export class FirewallOptions {
-  /** Retains scope without reading configuration; groups have no options endpoint. */
+  /** Retains scope without reading configuration; groups have no options endpoint.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],

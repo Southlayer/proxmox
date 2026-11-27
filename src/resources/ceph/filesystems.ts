@@ -75,7 +75,9 @@ function parseFilesystem(value: unknown): CephFilesystemInfo {
 }
 /** Native filesystem collection; no distributed POSIX protocol, SDK mounting or independent pool architecture. */
 export class CephFilesystems {
-  /** Retains inert requesting-node/client scope. */
+  /** Retains inert requesting-node/client scope.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: CephScope) {}
   /** Lists native filesystem/pool associations without checking guest mounts or metadata-server readiness. */
   async list(options: ReadOptions = {}): Promise<CephFilesystemInfo[]> {
@@ -117,7 +119,9 @@ export class CephFilesystems {
 }
 /** One native filesystem; no automatic mounting, pool destruction or storage cleanup. */
 export class CephFilesystem {
-  /** Validates the explicit identity without native discovery. */
+  /** Validates the explicit identity without native discovery.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: CephScope,
     /** Native filesystem name. */ public readonly name: string,

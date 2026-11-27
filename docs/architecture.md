@@ -191,3 +191,20 @@ alias. Direct tool versions are pinned. Generated docs/api files are regenerated
 by TypeDoc and excluded from Prettier rather than hand-edited. No SDK runtime
 dependency or second source tree was introduced. See security.md for the remaining
 development-only audit findings; an incompatible transitive override was rejected.
+
+### Public API reference boundaries
+
+TypeDoc documents all explicit package exports. Public response, option, parser
+evidence and backend patch types are re-exported from their resource barrels.
+Client-owned resource composition constructors use @internal for documentation;
+their visibility and emitted declarations remain unchanged for compatibility.
+Internal scopes and task monitors are not package exports. TypeDoc validation is
+retained with warnings treated as errors.
+
+The generation wrapper validates entry-point/output configuration, runs TypeDoc
+only into docs/api, then rebuilds SUMMARY.md from all Markdown pages and checks
+local file/heading links. Authored guides and the landing page are never generated.
+Source links use main rather than an advancing commit hash, keeping regeneration
+stable across documentation-only commits. GitBook uses docs as its content root.
+CI has read-only permissions and uploads artifacts; it never commits or pushes.
+No new documentation dependency or runtime dependency was introduced.

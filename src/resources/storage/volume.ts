@@ -19,7 +19,9 @@ import type {
 
 /** One native volume. No automatic detach, cleanup, copy or guest disk operations are performed. */
 export class StorageVolume {
-  /** Validates the qualified ID without accessing storage or the SDK host filesystem. */
+  /** Validates the qualified ID without accessing storage or the SDK host filesystem.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: StorageScope,
     /** Fully qualified native volume ID. */ public readonly id: string,

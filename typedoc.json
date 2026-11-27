@@ -1,6 +1,17 @@
 {
   "name": "PVEKit API Reference",
-  "entryPoints": ["src/index.ts"],
+  "entryPoints": [
+    "src/index.ts",
+    "src/resources/qemu/index.ts",
+    "src/resources/cloud-init/index.ts",
+    "src/resources/guest-agent/index.ts",
+    "src/resources/sdn/index.ts",
+    "src/resources/firewall/index.ts",
+    "src/resources/storage/index.ts",
+    "src/resources/backups/index.ts",
+    "src/resources/ceph/index.ts",
+    "src/tasks/index.ts"
+  ],
   "plugin": ["typedoc-plugin-markdown"],
   "out": "docs/api",
   "entryFileName": "README.md",
@@ -9,5 +20,7 @@
   "excludeProtected": true,
   "excludeInternal": true,
   "hideBreadcrumbs": true,
-  "hidePageHeader": true
+  "hidePageHeader": true,
+  "treatWarningsAsErrors": true,
+  "gitRevision": "main"
 }

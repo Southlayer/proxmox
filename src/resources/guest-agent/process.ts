@@ -40,7 +40,9 @@ export function validateGuestPid(pid: number): void {
 export class GuestProcess {
   private readonly registry;
   private readonly record: ProcessRecord;
-  /** Creates a lazy handle; does not query or launch a guest process. */
+  /** Creates a lazy handle; does not query or launch a guest process.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: VmScope,
     /** Guest process identifier; not a UPID. */

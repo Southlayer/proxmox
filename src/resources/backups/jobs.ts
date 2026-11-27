@@ -38,7 +38,9 @@ function requireBackupAcknowledgement(value: unknown): void {
 }
 /** Cluster-native scheduled backups; no cron process or timers run inside the SDK. */
 export class BackupJobs {
-  /** Retains authenticated client dependencies without listing or scheduling work. */
+  /** Retains authenticated client dependencies without listing or scheduling work.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: BackupScope) {}
   /** Lists schedules and native next-run information; requires Sys.Audit on /. */
   async list(options: ReadOptions = {}): Promise<BackupJobInfo[]> {
@@ -72,7 +74,9 @@ export class BackupJobs {
 }
 /** One native cluster schedule. It is not a currently running backup task. */
 export class BackupJob {
-  /** Validates a job identity without reading or executing it. */
+  /** Validates a job identity without reading or executing it.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: BackupScope,
     /** Native job ID. */ public readonly id: string,

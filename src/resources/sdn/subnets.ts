@@ -132,7 +132,9 @@ function subnetIdentifier(id: string): string {
 }
 /** VNet-scoped subnet configurations; native identity remains zone/CIDR based. */
 export class SDNSubnets {
-  /** Retains validated VNet identity without querying it. */
+  /** Retains validated VNet identity without querying it.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly vnet: string,
@@ -171,7 +173,9 @@ export class SDNSubnets {
 }
 /** Lazy subnet handle, including native digest-protected configuration changes. */
 export class SDNSubnet {
-  /** Keeps local identity; does not reserve addresses or prove remote existence. */
+  /** Keeps local identity; does not reserve addresses or prove remote existence.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly vnet: string,

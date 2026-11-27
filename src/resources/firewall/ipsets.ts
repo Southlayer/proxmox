@@ -63,7 +63,9 @@ function ipSetInfo(value: unknown): FirewallIPSetInfo {
 }
 /** Native IP-set collection; available only at datacenter and guest scopes. */
 export class FirewallIPSets {
-  /** Retains scope-checked native parent path without discovery. */
+  /** Retains scope-checked native parent path without discovery.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],
@@ -104,7 +106,9 @@ export class FirewallIPSets {
 }
 /** Native IP-set handle; all address additions/deletions are explicit. */
 export class FirewallIPSet {
-  /** Retains parent and validated name without network activity. */
+  /** Retains parent and validated name without network activity.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[],

@@ -81,7 +81,9 @@ export class GuestAgent {
     return guestLoad(await this.request("GET", "get-load", options));
   }
   private filesResource?: GuestFiles;
-  /** Retains the existing VM scope without network activity or background tasks. */
+  /** Retains the existing VM scope without network activity or background tasks.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Lazy guest-only file API; constructing it performs no I/O. */
   get files(): GuestFiles {

@@ -59,7 +59,9 @@ function parsePending(value: unknown): CloudInitPendingChange {
 }
 /** Inert native Cloud-Init resource. Configuration acceptance does not prove guest initialization. */
 export class CloudInit {
-  /** Shares VM transport, configuration digest and task lifecycle; performs no I/O. */
+  /** Shares VM transport, configuration digest and task lifecycle; performs no I/O.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /**
    * Applies decoded native settings without regenerating, booting or restarting a VM.

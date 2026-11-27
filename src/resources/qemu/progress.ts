@@ -7,7 +7,7 @@ import type {
 const DISK_TRANSFER =
   /^(?:(?:drive-|mirror-)?(?:scsi|sata|ide|virtio)\d+: )?transferred [\d.]+ (?:B|KiB|MiB|GiB|TiB|PiB) of [\d.]+ (?:B|KiB|MiB|GiB|TiB|PiB) \((\d+(?:\.\d+)?)%\)(?: in .*)?$/;
 /** Parser result carries phase evidence without confusing per-volume transfer with overall completion. */
-type QemuProgressEvidence = Omit<TaskProgress, "status">;
+export type QemuProgressEvidence = Omit<TaskProgress, "status">;
 
 /**
  * Reads a bounded page of source-verified disk transfer messages, newest first.

@@ -44,7 +44,9 @@ function validateGuestPath(path: string): void {
 }
 /** Guest-only file operations; privileged access must not be exposed to untrusted tenants. */
 export class GuestFiles {
-  /** Retains the existing scope without network activity. */
+  /** Retains the existing scope without network activity.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Reads bounded UTF-8 text and native truncation metadata; never reads a local file. */
   async read(

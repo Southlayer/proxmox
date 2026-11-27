@@ -157,7 +157,9 @@ function allocation(value: unknown): IPAMAllocation {
 }
 /** Native IPAM backend discovery and configuration; contains no independent IPAM database. */
 export class SDNIPAMs {
-  /** Retains existing authenticated scope without discovery. */
+  /** Retains existing authenticated scope without discovery.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /** Lists ACL-filtered native backends, without requesting external backend URLs. */
   async list(options: ReadOptions = {}): Promise<SDNRecord[]> {
@@ -188,7 +190,9 @@ export class SDNIPAMs {
 }
 /** One native backend handle, preserving server-side allocation/concurrency semantics. */
 export class SDNIPAM {
-  /** Validates local identity, without connecting to the backend. */
+  /** Validates local identity, without connecting to the backend.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     /** Native IPAM backend ID. */ public readonly id: string,
@@ -241,7 +245,9 @@ export class SDNIPAM {
 }
 /** Explicit VNet IP/MAC mappings using verified native mutation endpoints. */
 export class SDNAddresses {
-  /** Retains native VNet scope without reading or allocating an IP. */
+  /** Retains native VNet scope without reading or allocating an IP.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly vnet: string,

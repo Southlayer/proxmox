@@ -2,6 +2,10 @@
 
 ## 0.1.0 — private development
 
+- Added warning-free API reference generation for all public package entry points,
+  public contract exports, internal composition-constructor annotations, complete
+  GitBook navigation, local link validation and a read-only documentation workflow.
+
 - Added scope-aware native datacenter/node/VM/VNet firewall rules/options, reusable
   groups, aliases, IP sets, macros and pure rule snapshots without activation defaults.
 

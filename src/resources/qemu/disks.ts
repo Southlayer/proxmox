@@ -50,7 +50,9 @@ export interface RemoveDiskOptions extends ConfigUpdateOptions {
 }
 /** Inert VM disk collection; slot handles contain no remote state/cache. */
 export class VMDisks {
-  /** Creates a local scope without enumerating storage or guest devices. */
+  /** Creates a local scope without enumerating storage or guest devices.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: VmScope) {}
   /** Creates an attached or unused disk handle without I/O. */
   get(id: ManagedDiskId): VMDisk {
@@ -59,7 +61,9 @@ export class VMDisks {
 }
 /** One VM disk slot. Operations reuse native config/task endpoints and never poll implicitly. */
 export class VMDisk {
-  /** Creates/validates an inert disk handle, including unused0–255. */
+  /** Creates/validates an inert disk handle, including unused0–255.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: VmScope,
     /** Native disk slot name. */ public readonly id: ManagedDiskId,

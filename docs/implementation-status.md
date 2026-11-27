@@ -222,3 +222,20 @@ not started. Keep private version 0.1.0/MIT and zero mandatory runtime dependenc
 No push, publication, tag, release, production access, destructive live test or
 history rewrite occurred. See phase-7-8-handoff.md for APIs, provenance, verification,
 limitations and local commit hashes.
+
+## API reference and GitBook maintenance
+
+Resolve referenced public contracts through their package barrels; keep resource
+composition scopes and task monitors internal to documentation without removing
+constructors from JavaScript or declaration files. Generate every public package
+subpath, fail on TypeDoc warnings, and regenerate complete GitBook navigation.
+Validate local links, preserve authored guides and limit TypeDoc cleanup to
+docs/api. Documentation CI generates read-only artifacts without bot commits.
+Verified on Node 24.13.0 and 26.13.1: TypeDoc generation with zero errors and
+zero warnings; typecheck/build; all 250 tests; authored-declaration documentation
+guard; formatting; installed JavaScript and strict TypeScript ESM/CommonJS
+consumers. Navigation covers all 378 pages other than SUMMARY.md (379 Markdown
+files total), with local file and heading links checked. Repeated generation was
+byte-identical and preserved authored guides. GitHub Actions/GitBook hosted runs
+were not performed. Existing development-tool audit limitations remain unchanged;
+no dependency or lockfile change was required.

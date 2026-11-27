@@ -101,8 +101,11 @@ export interface PBSStorageSettings {
 /** Discriminated backend settings; unsupported native extensions remain available through raw API access. */
 export type StorageConfiguration = StorageSettings &
   (FileStorageSettings | BlockStorageSettings | PBSStorageSettings);
-/** Keeps each backend discriminator required while making its update fields optional. */
-type PartialBackendSettings<Settings extends StorageConfiguration> =
+/** Backend-specific patch shape: retains the required type discriminator and makes mutable fields optional.
+ * Distributes over backend unions; native immutable fields remain subject to runtime validation.
+ * @typeParam Settings - One or more supported storage backend configurations.
+ */
+export type PartialBackendSettings<Settings extends StorageConfiguration> =
   Settings extends StorageConfiguration
     ? Partial<Omit<Settings, "id" | "type">> & Pick<Settings, "type">
     : never;

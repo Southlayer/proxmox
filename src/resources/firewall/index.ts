@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/firewall package entry point.
+ * @module @southlayer/proxmox/firewall
+ */
 export { Firewall } from "./firewall.js";
 export type { FirewallMacro } from "./firewall.js";
 export { FirewallRules, FirewallRule, FirewallRuleBuilder } from "./rules.js";

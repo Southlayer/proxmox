@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/backups package entry point.
+ * @module @southlayer/proxmox/backups
+ */
 export { Backups, NodeBackups, VMBackup } from "./backups.js";
 export { BackupJobs, BackupJob } from "./jobs.js";
 export { StorageBackupPruning } from "./pruning.js";
@@ -21,3 +24,4 @@ export {
   storageUploadProgress,
   storageDownloadProgress,
 } from "./progress.js";
+export type { BackupProgressEvidence } from "./progress.js";

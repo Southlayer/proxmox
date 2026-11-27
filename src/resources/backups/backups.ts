@@ -20,12 +20,16 @@ export class Backups {
   get jobs(): BackupJobs {
     return (this.jobsResource ??= new BackupJobs(this.scope));
   }
-  /** Retains inert client dependencies without listing jobs or creating timers. */
+  /** Retains inert client dependencies without listing jobs or creating timers.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: BackupScope) {}
 }
 /** Explicit node backup requests; no backup selection or pruning is inferred. */
 export class NodeBackups {
-  /** Creates an inert node backup resource. */
+  /** Creates an inert node backup resource.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: BackupScope,
     private readonly node: string,
@@ -54,7 +58,9 @@ export class NodeBackups {
 }
 /** Guest-specific backup convenience using the same native node vzdump operation. */
 export class VMBackup {
-  /** Creates an inert guest backup handle; node placement can stale after migration. */
+  /** Creates an inert guest backup handle; node placement can stale after migration.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: BackupScope,
     private readonly node: string,

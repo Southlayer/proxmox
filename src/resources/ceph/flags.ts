@@ -64,7 +64,9 @@ function flagValue(value: unknown): boolean {
 }
 /** Explicit cluster-scoped flags through verified /cluster/ceph endpoints; no hidden suppression/restoration. */
 export class CephFlags {
-  /** Retains existing authenticated client state without reading or changing flags. */
+  /** Retains existing authenticated client state without reading or changing flags.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: CephScope) {}
   /** Lists native flag states/descriptions; requires Sys.Audit on /. */
   async list(options: ReadOptions = {}): Promise<CephFlagInfo[]> {

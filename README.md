@@ -317,6 +317,9 @@ authorization, placement policy and operational coordination.
 
 ## Documentation
 
+Start at the [documentation landing page](docs/README.md) or browse the
+[generated API reference](docs/api/README.md) for all public package subpaths.
+
 | Guide                                    | Guide                                                       |
 | ---------------------------------------- | ----------------------------------------------------------- |
 | [Architecture](docs/architecture.md)     | [Compatibility and native contracts](docs/compatibility.md) |
@@ -350,7 +353,7 @@ before relying on a particular release, storage backend or operation.
 
 M1–M8 cover the foundation through Ceph. Next: **M9** LXC, console, HA and
 replication; **M10** integration testing, benchmarks and stabilization; **M11**
-documentation website, API reference and explicitly approved public release.
+documentation website, published API reference and explicitly approved public release.
 Phase 9 has not been started. See the [complete roadmap](docs/roadmap.md).
 
 ## Contributing

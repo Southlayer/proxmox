@@ -83,7 +83,9 @@ export class Firewall {
     }
     return (this.groupsResource ??= new FirewallSecurityGroups(this.scope));
   }
-  /** Retains existing authenticated scope and a native resource path without requests. */
+  /** Retains existing authenticated scope and a native resource path without requests.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     private readonly path: readonly string[] = ["cluster", "firewall"],

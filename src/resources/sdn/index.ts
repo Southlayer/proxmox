@@ -1,3 +1,6 @@
+/** Public @southlayer/proxmox/sdn package entry point.
+ * @module @southlayer/proxmox/sdn
+ */
 export { SDN } from "./sdn.js";
 export type {
   SDNApplyEvidence,
@@ -31,3 +34,4 @@ export type {
   IPAMAllocation,
 } from "./ipam.js";
 export type { SDNRecord, SDNReadOptions, SDNWriteOptions } from "./requests.js";
+export type { SDNLockReference } from "./locking.js";

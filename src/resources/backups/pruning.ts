@@ -51,7 +51,9 @@ function parsePruneEntry(value: unknown): BackupPruneEntry {
 }
 /** Explicit native prune preview and destruction; never invoked by discovery or restore. */
 export class StorageBackupPruning {
-  /** Retains node/storage scope without reading or removing backups. */
+  /** Retains node/storage scope without reading or removing backups.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: StorageScope) {}
   /** Computes a native nonbinding preview; subsequent concurrent backup changes can alter deletion results. */
   async preview(options: BackupPruneOptions = {}): Promise<BackupPruneEntry[]> {

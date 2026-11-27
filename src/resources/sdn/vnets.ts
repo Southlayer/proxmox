@@ -106,7 +106,9 @@ async function validateZoneTag(
 }
 /** Cluster-wide VNet discovery and explicit pending configuration mutations. */
 export class SDNVNets {
-  /** Shares client access with no implicit discovery. */
+  /** Shares client access with no implicit discovery.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: NetworkScope) {}
   /** Lists native VNet arrays with no fabricated pagination. */
   async list(options: SDNReadOptions = {}): Promise<SDNRecord[]> {
@@ -160,7 +162,9 @@ export class SDNVNet {
   get subnets(): SDNSubnets {
     return (this.subnetResource ??= new SDNSubnets(this.scope, this.id));
   }
-  /** Retains local identity without querying zone or node placement. */
+  /** Retains local identity without querying zone or node placement.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: NetworkScope,
     /** Native VNet ID. */ public readonly id: string,

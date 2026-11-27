@@ -26,7 +26,9 @@ import type {
 
 /** Native OSD discovery/creation; no independent disk manager or implicit device formatting. */
 export class CephOSDs {
-  /** Retains inert client/node dependencies. */
+  /** Retains inert client/node dependencies.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: CephScope) {}
   /** Reads native CRUSH tree and typed OSD leaves with bounded traversal; no resource handle per entry. */
   async tree(options: ReadOptions = {}): Promise<CephOSDTree> {
@@ -63,7 +65,9 @@ export class CephOSDs {
 }
 /** One numeric OSD; destructive removal is separate from native in/out and daemon lifecycle. */
 export class CephOSD {
-  /** Retains and validates numeric identity without network or remote device I/O. */
+  /** Retains and validates numeric identity without network or remote device I/O.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(
     private readonly scope: CephScope,
     /** Native numeric OSD identity. */ public readonly id: number,

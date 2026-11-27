@@ -95,7 +95,9 @@ export class Storage {
   get content(): StorageContent {
     return (this.contentResource ??= new StorageContent(this.scope));
   }
-  /** Creates a local handle without network or filesystem access. */
+  /** Creates a local handle without network or filesystem access.
+   * @internal Resource factories supply client-owned dependencies.
+   */
   constructor(private readonly scope: StorageScope) {
     validateNodeName(scope.node);
     storageIdentifier(scope.storage);
