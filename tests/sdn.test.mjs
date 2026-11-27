@@ -420,3 +420,88 @@ test("Simple static routes require dedicated VRF and validate native route compo
     await client.close();
   }
 });
+
+test("native controller, backend and VNet read/update/delete contracts remain independent", async () => {
+  const { client, sdn, calls } = fixture([
+    [{ controller: "ctrl01", type: "evpn", asn: 64512 }],
+    { controller: "ctrl01", type: "evpn", digest: "a".repeat(40) },
+    null,
+    null,
+    [{ ipam: "netbox", type: "netbox" }],
+    { ipam: "netbox", type: "netbox" },
+    null,
+    null,
+    [{ vnet: "vnet01", type: "vnet", zone: "private" }],
+    { vnet: "vnet01", zone: "private" },
+    null,
+    null,
+    [{ zone: "private", status: "available" }],
+  ]);
+  try {
+    assert.equal((await sdn.controllers.list())[0].type, "evpn");
+    assert.equal(
+      (await sdn.controllers.get("ctrl01").config()).digest,
+      "a".repeat(40),
+    );
+    await sdn.controllers
+      .get("ctrl01")
+      .update(
+        { type: "evpn", asn: 64512, peers: ["192.0.2.1"] },
+        { digest: "a".repeat(40) },
+      );
+    await sdn.controllers.get("ctrl01").delete();
+    assert.equal((await sdn.ipams.list())[0].id, "netbox");
+    await sdn.ipams.get("netbox").config();
+    await sdn.ipams.get("netbox").update(
+      {
+        type: "netbox",
+        url: "https://netbox.example.invalid/api",
+        token: "fixture-token",
+      },
+      { digest: "a".repeat(40) },
+    );
+    await sdn.ipams.get("netbox").delete();
+    assert.equal((await sdn.vnets.list())[0].raw.zone, "private");
+    await sdn.vnets.get("vnet01").config();
+    await sdn.vnets
+      .get("vnet01")
+      .update(
+        { alias: "new name", vlanaware: false },
+        { digest: "a".repeat(40) },
+      );
+    await sdn.vnets.get("vnet01").delete();
+    assert.equal((await sdn.status("pve01"))[0].status, "available");
+    assert.equal(calls[2].parameters.type, undefined);
+    assert.equal(calls[6].parameters.token, "fixture-token");
+    assert.equal(calls[10].parameters.vlanaware, false);
+    assert.deepEqual(calls[12].path, ["nodes", "pve01", "sdn", "zones"]);
+  } finally {
+    await client.close();
+  }
+});
+test("SDN validates cancellation, shutdown and digest controls before mutation", async () => {
+  const { client, sdn, calls } = fixture();
+  try {
+    await assert.rejects(
+      sdn.zones.create(
+        { id: "private", type: "simple" },
+        { signal: AbortSignal.abort() },
+      ),
+      { code: "cancelled" },
+    );
+    await assert.rejects(
+      sdn.zones
+        .get("private")
+        .update({ type: "simple", mtu: 1450 }, { digest: "sensitive-invalid" }),
+      { code: "validation" },
+    );
+    await client.close();
+    await assert.rejects(
+      sdn.vnets.get("vnet01").subnets.create({ cidr: "10.0.0.0/24" }),
+      { code: "closed" },
+    );
+    assert.equal(calls.length, 0);
+  } finally {
+    await client.close();
+  }
+});

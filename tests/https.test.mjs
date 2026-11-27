@@ -179,6 +179,91 @@ test("native Cloud-Init uses verified HTTPS forms with one key encoding layer an
   }
 });
 
+test("Guest Agent HTTPS contracts preserve repeated argv, decoded output, binary bytes and HTTP limits", async () => {
+  const calls = [];
+  /** Independently models direct process/file responses; other agent commands are not involved. */
+  async function respond(request, response) {
+    let body = "";
+    for await (const chunk of request) {
+      body += chunk;
+    }
+    const url = new URL(request.url, "https://localhost");
+    calls.push({
+      url,
+      method: request.method,
+      form: new URLSearchParams(body),
+    });
+    let data = null;
+    if (url.pathname.endsWith("/exec")) {
+      data = { pid: 42 };
+    }
+    if (url.pathname.endsWith("/exec-status")) {
+      data = { exited: 1, exitcode: 0, "out-data": "YWJj", "out-truncated": 0 };
+    }
+    if (url.pathname.endsWith("/file-read")) {
+      data = {
+        content: Buffer.alloc(512).toString("base64"),
+        "bytes-read": 512,
+        truncated: 1,
+      };
+    }
+    response.end(JSON.stringify({ data }));
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const client = new ProxmoxClient({
+    endpoint,
+    ca,
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture" }),
+    maxResponseBytes: 1024,
+  });
+  const small = new ProxmoxClient({
+    endpoint,
+    ca,
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture" }),
+    maxResponseBytes: 128,
+  });
+  try {
+    const agent = client.nodes.get("pve01").qemu.get(103).agent;
+    const result = await agent.exec("echo", ["a b", "x&y", ""]);
+    assert.deepEqual(calls[0].form.getAll("command"), [
+      "echo",
+      "a b",
+      "x&y",
+      "",
+    ]);
+    assert.equal(result.stdout, "YWJj");
+    assert.equal(result.stdoutTruncated, false);
+    const read = await agent.files.readBinary("C:\\example.bin", {
+      maxBytes: 512,
+    });
+    assert.equal(read.content.byteLength, 512);
+    assert.equal(calls[2].url.searchParams.get("decode"), "0");
+    await agent.files.writeBinary("C:\\example.bin", Uint8Array.of(0, 255));
+    assert.equal(calls[3].form.get("content"), "AP8=");
+    assert.equal(calls[3].form.get("encode"), "0");
+    await assert.rejects(
+      small.nodes
+        .get("pve01")
+        .qemu.get(103)
+        .agent.files.readBinary("/test", { maxBytes: 512 }),
+      { code: "response", outcomeUnknown: false },
+    );
+    await client.raw.get([
+      "cluster",
+      "firewall",
+      "ipset",
+      "web_ips",
+      "2001:db8::/64",
+    ]);
+    assert.ok(calls.at(-1).url.pathname.endsWith("2001%3Adb8%3A%3A%2F64"));
+  } finally {
+    await client.close();
+    await small.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
 test("QEMU compounds, digests and UPIDs survive real HTTPS form encoding", async () => {
   const calls = [];
   /** Captures local fixture requests without retaining credentials or invoking actual PVE operations. */
