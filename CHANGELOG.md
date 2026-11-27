@@ -2,6 +2,8 @@
 
 ## 0.1.0 — private development
 
+- Aligned npm license metadata with the existing MIT LICENSE; publication remains private.
+
 - QEMU/KVM: lazy VM discovery/handles, create/clone/template/migration/deletion,
   power management, active/desired/pending configuration, digest guards, disks,
   NICs and snapshots using shared native task handles.

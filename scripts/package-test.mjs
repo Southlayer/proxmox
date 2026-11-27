@@ -169,6 +169,7 @@ const metadata = JSON.parse(
 );
 assert.equal(metadata.version, "0.1.0");
 assert.equal(metadata.private, true);
+assert.equal(metadata.license, "MIT");
 assert.deepEqual(metadata.dependencies ?? {}, {});
 const clientDeclarations = readFileSync(
   join(installedRoot, "dist/core/client.d.ts"),
