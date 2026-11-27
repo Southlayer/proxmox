@@ -104,20 +104,10 @@ async function uploadBody(
     },
   };
 }
-/** Explicitly streams a trusted local file through the existing authenticated transport.
- * @returns Remote upload task after request acceptance; not an integrity certification.
- * @throws {ProxmoxError} No retries. File changes during transfer may leave an unknown remote outcome.
- */
-export async function uploadStorageContent(
-  scope: StorageScope,
-  config: StorageUpload,
-  options: ReadOptions,
-): Promise<ProxmoxTask> {
-  operationParameters(options, {});
-  const read = { ...options };
-  const settings = { ...config };
+/** Validates destination framing, checksums and trusted path input without performing local or remote I/O. */
+function validateUploadConfiguration(config: StorageUpload): void {
   operationParameters(
-    settings,
+    config,
     {
       path: "string",
       overwrite: "boolean",
@@ -136,21 +126,35 @@ export async function uploadStorageContent(
     },
     false,
   );
-  if (settings.overwrite !== true) {
+  if (config.overwrite !== true) {
     throwValidationError("parameters", "required");
   }
-  validateTransferFilename(settings.filename, settings.content);
+  validateTransferFilename(config.filename, config.content);
   checksumParameters({
-    checksum: settings.checksum,
-    checksumAlgorithm: settings.checksumAlgorithm,
+    checksum: config.checksum,
+    checksumAlgorithm: config.checksumAlgorithm,
   });
   if (
-    typeof settings.path !== "string" ||
-    !settings.path ||
-    /[\x00-\x1f\x7f]/.test(settings.path)
+    typeof config.path !== "string" ||
+    !config.path ||
+    /[\x00-\x1f\x7f]/.test(config.path)
   ) {
     throwValidationError("parameters", "format");
   }
+}
+/** Explicitly streams a trusted local file through the existing authenticated transport.
+ * @returns Remote upload task after request acceptance; not an integrity certification.
+ * @throws {ProxmoxError} No retries. File changes during transfer may leave an unknown remote outcome.
+ */
+export async function uploadStorageContent(
+  scope: StorageScope,
+  config: StorageUpload,
+  options: ReadOptions,
+): Promise<ProxmoxTask> {
+  operationParameters(options, {});
+  const read = { ...options };
+  const settings = { ...config };
+  validateUploadConfiguration(settings);
   if (scope.tasks().closeSignal.aborted) {
     throw new ProxmoxClosedError();
   }
