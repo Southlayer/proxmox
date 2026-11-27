@@ -1,5 +1,15 @@
 import { processRegistry } from "./process-registry.js";
 import { executeGuest } from "./execution.js";
+import {
+  guestCPUStatistics,
+  guestDiskStatistics,
+  guestLoad,
+} from "./statistics.js";
+import type {
+  GuestCPUStatistics,
+  GuestDiskStatistics,
+  GuestLoad,
+} from "./statistics.js";
 import type { GuestExecutionResult } from "./execution.js";
 import {
   ProxmoxError,
@@ -48,6 +58,28 @@ import type {
  * unavailable, stopped or unsupported without reliable evidence.
  */
 export class GuestAgent {
+  /** Reads native cumulative guest CPU milliseconds, not a synthesized utilization rate. */
+  async cpuStatistics(
+    options: ReadOptions = {},
+  ): Promise<GuestCPUStatistics[]> {
+    return responseArray(
+      await this.request("GET", "get-cpustats", options),
+      guestCPUStatistics,
+    );
+  }
+  /** Reads native guest disk counters; no sector-size, byte-rate or capacity assumption is added. */
+  async diskStatistics(
+    options: ReadOptions = {},
+  ): Promise<GuestDiskStatistics[]> {
+    return responseArray(
+      await this.request("GET", "get-diskstats", options),
+      guestDiskStatistics,
+    );
+  }
+  /** Reads native load windows; guest OS and QGA version determine their availability and meaning. */
+  async load(options: ReadOptions = {}): Promise<GuestLoad> {
+    return guestLoad(await this.request("GET", "get-load", options));
+  }
   private filesResource?: GuestFiles;
   /** Retains the existing VM scope without network activity or background tasks. */
   constructor(private readonly scope: VmScope) {}

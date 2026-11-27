@@ -146,3 +146,16 @@ returns pid so applications can call fromPID(result.pid).release() when all loca
 observers are finished. Release invalidates other handles and does not terminate
 remote execution. Use spawn plus a retained handle when explicit lifecycle and
 cleanup ownership are important. Client shutdown always stops local waiting.
+
+## On-demand native statistics
+
+cpuStatistics(), diskStatistics() and load() call verified get-cpustats,
+get-diskstats and get-load commands with VM.GuestAgent.Audit or Unrestricted.
+CPU counters are cumulative milliseconds. Disk counters preserve native sectors,
+operation counts, milliseconds and current in-flight I/O; sector-to-byte
+conversions, rates, utilization and history are not invented. Missing optional
+counters remain undefined and future fields survive through raw. JSON uint64
+counters can lose precision beyond Number.MAX_SAFE_INTEGER; no exact BigInt is
+fabricated from already rounded JSON. Load windows preserve native load values;
+Windows QGA emulation is not a universal CPU percentage. Availability depends on
+guest build/OS (CPU/disk statistics since QGA 7.1, load since QGA 10.0).

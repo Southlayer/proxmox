@@ -135,3 +135,67 @@ test("Guest Agent rejects malformed results and respects permissions, cancellati
   await client.close();
   await assert.rejects(agent.hostname(), { code: "closed" });
 });
+test("native guest statistics retain cumulative units, optional fields and unknown properties", async () => {
+  const { client, agent, state, calls } = fixture();
+  try {
+    state.result = [
+      {
+        type: "linux",
+        cpu: 0,
+        user: 120,
+        nice: 0,
+        system: 30,
+        idle: 1000,
+        future: 2,
+      },
+    ];
+    const [cpu] = await agent.cpuStatistics();
+    assert.equal(cpu.cpu, 0);
+    assert.equal(cpu.userMs, 120);
+    assert.equal(cpu.ioWaitMs, undefined);
+    assert.equal(cpu.raw.future, 2);
+    state.result = [
+      {
+        name: "sda",
+        major: 8,
+        minor: 0,
+        stats: {
+          "read-sectors": 0,
+          "write-ticks": 12,
+          "ios-pgr": 2,
+          future: 3,
+        },
+      },
+    ];
+    const [disk] = await agent.diskStatistics();
+    assert.equal(disk.counters["read-sectors"], 0);
+    assert.equal(disk.counters["read-ticks"], undefined);
+    assert.equal(disk.raw.stats.future, 3);
+    state.result = { load1m: 0, load5m: 1.25, load15m: 0.5 };
+    assert.equal((await agent.load()).fiveMinutes, 1.25);
+    assert.deepEqual(
+      calls.map((call) => call.path.at(-1)),
+      ["get-cpustats", "get-diskstats", "get-load"],
+    );
+    assert.ok(calls.every((call) => call.method === "GET"));
+  } finally {
+    await client.close();
+  }
+});
+test("guest statistics reject malformed native contracts without substituting zero", async () => {
+  const { client, agent, state } = fixture();
+  try {
+    state.result = [{ type: "linux", cpu: 0, user: "secret" }];
+    await assert.rejects(agent.cpuStatistics(), { code: "response" });
+    state.result = [
+      { name: "sda", major: 8, minor: 0, stats: { "read-sectors": -1 } },
+    ];
+    await assert.rejects(agent.diskStatistics(), { code: "response" });
+    state.result = { load1m: 0, load5m: 1 };
+    await assert.rejects(agent.load(), { code: "response" });
+    state.result = [{ type: "future", native: 1 }];
+    assert.equal((await agent.cpuStatistics())[0].userMs, undefined);
+  } finally {
+    await client.close();
+  }
+});

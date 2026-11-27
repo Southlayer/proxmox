@@ -1,4 +1,10 @@
 export { GuestAgent } from "./agent.js";
+export type {
+  GuestCPUStatistics,
+  GuestDiskStatistics,
+  GuestDiskCounters,
+  GuestLoad,
+} from "./statistics.js";
 export {
   ProxmoxGuestExecutionTimeoutError,
   ProxmoxGuestExecutionCancellationError,
