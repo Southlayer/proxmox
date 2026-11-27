@@ -6,6 +6,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { HttpsTransport } from "../dist/index.js";
+import {
+  ProxmoxError,
+  ProxmoxResponseError,
+  ProxmoxConnectionError,
+  ProxmoxTimeoutError,
+  ProxmoxCancellationError,
+  ProxmoxApiError,
+} from "../dist/index.js";
 
 /** Generates an ephemeral localhost certificate for the local TLS fixture. */
 function createTestCertificate() {
@@ -38,6 +46,19 @@ function createTestCertificate() {
 
 /** Implements deliberately varied upstream responses without external traffic. */
 async function respondToTestRequest(incomingRequest, response) {
+  if (incomingRequest.url.endsWith("/slow-body")) {
+    response.writeHead(200);
+    response.flushHeaders();
+    response.write('{"data":');
+    return;
+  }
+  if (incomingRequest.url.endsWith("/interrupted")) {
+    response.writeHead(200, { "content-length": "1000" });
+    response.write('{"data":');
+    // Abort only after headers and the first bytes are on their way.
+    setImmediate(() => response.destroy());
+    return;
+  }
   if (incomingRequest.url.endsWith("/wait")) {
     return;
   }
@@ -235,6 +256,118 @@ test("HTTPS trust, encoding, limits, redirect refusal, cancellation and close", 
   } finally {
     transport.close();
     untrusted.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+// Every unreadable write response needs reconciliation, unlike a failed read.
+test("submitted write outcomes remain unknown across HTTP and body failures", async () => {
+  const { server, endpoint, ca } = await startTestServer();
+  const transport = new HttpsTransport({
+    endpoint,
+    ca,
+    maxResponseBytes: 1024,
+  });
+  try {
+    for (const method of ["GET", "POST", "PUT", "DELETE"]) {
+      for (const [path, ErrorClass] of [
+        [["malformed"], ProxmoxResponseError],
+        [["missing"], ProxmoxResponseError],
+        [["large"], ProxmoxResponseError],
+        [["interrupted"], ProxmoxConnectionError],
+        [["status", "500"], ProxmoxApiError],
+      ]) {
+        await assert.rejects(
+          transport.request({ method, path }, {}),
+          (error) => {
+            assert.ok(error instanceof ErrorClass);
+            assert.ok(error instanceof ProxmoxError);
+            assert.equal(error.outcomeUnknown, method !== "GET");
+            assert.ok(!JSON.stringify(error).includes("sensitive-fixture"));
+            return true;
+          },
+        );
+      }
+    }
+  } finally {
+    transport.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+// Verify classification while a response remains open, not only before headers.
+test("body deadlines, caller cancellation and shutdown retain write ambiguity", async () => {
+  const { server, endpoint, ca } = await startTestServer();
+  const transport = new HttpsTransport({ endpoint, ca, timeoutMs: 100 });
+  try {
+    await assert.rejects(
+      transport.request({ method: "POST", path: ["slow-body"] }, {}),
+      ProxmoxTimeoutError,
+    );
+    const controller = new AbortController();
+    const cancelled = transport.request(
+      { method: "PUT", path: ["slow-body"], signal: controller.signal },
+      {},
+    );
+    const timer = setTimeout(() => controller.abort("sensitive-fixture"), 20);
+    try {
+      await assert.rejects(cancelled, (error) => {
+        assert.ok(error instanceof ProxmoxCancellationError);
+        assert.equal(error.outcomeUnknown, true);
+        assert.ok(!JSON.stringify(error).includes("sensitive-fixture"));
+        return true;
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const waiting = transport.request(
+      { method: "DELETE", path: ["slow-body"] },
+      {},
+    );
+    const closeTimer = setTimeout(() => transport.close(), 20);
+    try {
+      await assert.rejects(waiting, { code: "closed", outcomeUnknown: true });
+    } finally {
+      clearTimeout(closeTimer);
+    }
+  } finally {
+    transport.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+// Global TLS environment settings must not override explicit SDK verification.
+test("TLS verifies certificates and hostnames even with an insecure process default", async () => {
+  const { server, endpoint, ca } = await startTestServer();
+  const previous = process.env.NODE_TLS_REJECT_UNAUTHORIZED;
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+  const untrusted = new HttpsTransport({ endpoint });
+  const address = server.address().address;
+  const hostname = address.includes(":") ? `[${address}]` : address;
+  const wrongHostname = new HttpsTransport({
+    endpoint: `https://${hostname}:${server.address().port}`,
+    ca,
+  });
+  try {
+    await assert.rejects(
+      untrusted.request({ method: "GET", path: ["version"] }, {}),
+      ProxmoxConnectionError,
+    );
+    await assert.rejects(
+      wrongHostname.request({ method: "GET", path: ["version"] }, {}),
+      ProxmoxConnectionError,
+    );
+  } finally {
+    if (previous === undefined) {
+      delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
+    } else {
+      process.env.NODE_TLS_REJECT_UNAUTHORIZED = previous;
+    }
+    untrusted.close();
+    wrongHostname.close();
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
   }

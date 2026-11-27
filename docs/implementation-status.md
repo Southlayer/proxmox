@@ -1,9 +1,25 @@
 # Foundation plan
 
-1. Establish strict TypeScript build, package boundary and quality tooling.
-2. Implement bounded HTTPS transport, safe errors and native requests.
-3. Add token/ticket/password sessions and client, then contract/package tests.
-4. Add CI and guarded publishing preparation; record verification results.
+Hardening slice 1 completed: error subclasses preserve base codes, local validation
+diagnostics use fixed identifiers, submitted writes retain unknown outcomes, TLS
+verification is explicit, raw string paths are normalized safely, and credential
+query filtering uses exact names. Thirteen local/mock tests, typecheck/build and
+packed JS/TS consumer tests passed. Auth waiter cancellation and documentation
+enforcement are the next slices; live PVE remains unverified.
+
+## Focused hardening plan
+
+1. Harden runtime/path validation, error subclasses and unknown write outcomes;
+   verify HTTPS consumption and cancellation with local fixtures.
+2. Split credential configuration from session management; isolate shared login
+   waiters, validate credentials and prevent dispatch after shutdown.
+3. Improve JSDoc with a supported compiler-API guard; set private version 0.1.0
+   and verify packed consumers. Phase 2 remains paused.
+
+4. Establish strict TypeScript build, package boundary and quality tooling.
+5. Implement bounded HTTPS transport, safe errors and native requests.
+6. Add token/ticket/password sessions and client, then contract/package tests.
+7. Add CI and guarded publishing preparation; record verification results.
 
 Higher-level resource families and their subpath exports are deferred to M2–M8.
 Live Proxmox integration requires an explicitly authorized disposable cluster.

@@ -24,6 +24,24 @@ input, encoded once. `post`, `put`, and `delete` accept the same path array and
 `{ parameters, signal }`. GET/DELETE encode query parameters; POST/PUT use forms.
 Raw writes can be destructive and return native data, including bare UPIDs.
 
+Raw paths also accept strings such as `'/nodes/pve01/status'`, relative to the
+API root. String segments are percent-decoded once and safely re-encoded; arrays
+contain decoded segments. Absolute URLs, traversal, queries and fragments in
+path strings are rejected. Supply query values using `parameters`.
+
+Query filtering blocks exact, case-insensitive credential keys: `password`,
+`cipassword`, `secret`, `ticket`, `CSRFPreventionToken`, `Authorization`,
+`Cookie`, and `token`. Native names such as `tokenid` remain available.
+The SDK cannot infer whether arbitrary native parameters contain sensitive
+values; callers must keep secrets out of all query parameters.
+
+Errors remain instances of `ProxmoxError` with stable codes and now expose
+specific subclasses. `ProxmoxValidationError.field/reason` contain fixed safe
+diagnostics, never supplied values. Submitted writes with malformed, oversized,
+interrupted or unsuccessful non-auth responses conservatively report
+`outcomeUnknown: true`. Reconcile remote state before resubmitting. Pre-dispatch
+validation, abort and shutdown failures have known local outcomes.
+
 Password sessions: `auth.password({ username: 'sdk@customrealm', password })`.
 Login occurs lazily, refreshes on demand with a one-minute safety skew, and is
 single-flight. Existing sessions use `auth.ticket({ ticket, csrfToken, expiresAt })`;

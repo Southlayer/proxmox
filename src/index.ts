@@ -17,5 +17,18 @@ export type {
   PasswordCredentials,
   TicketCredentials,
 } from "./auth/index.js";
-export { ProxmoxError } from "./errors.js";
-export type { ErrorCode } from "./errors.js";
+export {
+  ProxmoxError,
+  ProxmoxValidationError,
+  ProxmoxAuthenticationError,
+  ProxmoxPermissionError,
+  ProxmoxApiError,
+  ProxmoxResponseError,
+  ProxmoxConnectionError,
+  ProxmoxTimeoutError,
+  ProxmoxCancellationError,
+  ProxmoxClosedError,
+  ProxmoxCapacityError,
+} from "./errors.js";
+export type { ErrorCode, ValidationField, ValidationReason } from "./errors.js";
+export type { ApiPath } from "./core/request.js";

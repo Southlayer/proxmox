@@ -8,6 +8,10 @@ import type {
   Method,
 } from "./transport.js";
 import { ProxmoxError } from "../errors.js";
+import { normalizeApiPath, prepareRequest, parseEndpoint } from "./request.js";
+import type { ApiPath } from "./request.js";
+import { requireRecord } from "./validation.js";
+import { throwValidationError } from "../errors.js";
 
 /** Client configuration. */
 export interface ClientOptions extends TransportOptions {
@@ -23,28 +27,31 @@ export class RawApi {
   /** Shares the client's authenticated request callback. */
   constructor(private send: (options: RequestOptions) => Promise<unknown>) {}
   /** Reads native data; permissions depend on the chosen endpoint. */
-  get(path: readonly string[], options: RawOptions = {}): Promise<unknown> {
+  get(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("GET", path, options);
   }
   /** Submits a native write once; may start remote work. */
-  post(path: readonly string[], options: RawOptions = {}): Promise<unknown> {
+  post(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("POST", path, options);
   }
   /** Updates native configuration once. */
-  put(path: readonly string[], options: RawOptions = {}): Promise<unknown> {
+  put(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("PUT", path, options);
   }
   /** Explicitly deletes native resources; never retried. */
-  delete(path: readonly string[], options: RawOptions = {}): Promise<unknown> {
+  delete(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("DELETE", path, options);
   }
   /** Preserves native response data without claiming endpoint-specific types. */
-  private call(
+  private async call(
     method: Method,
-    path: readonly string[],
+    path: ApiPath,
     options: RawOptions,
   ): Promise<unknown> {
-    return this.send({ ...options, method, path });
+    requireRecord(options, "request");
+    return this.send(
+      prepareRequest({ ...options, method, path: normalizeApiPath(path) }),
+    );
   }
 }
 /** Independent cluster client; construction performs no I/O. */
@@ -57,6 +64,14 @@ export class ProxmoxClient {
   private closed = false;
   /** Composes one session and transport. @param options - Trusted deployment settings. */
   constructor(options: ClientOptions) {
+    requireRecord(options, "request");
+    parseEndpoint(options.endpoint);
+    if (
+      options.transport !== undefined &&
+      (!options.transport || typeof options.transport.request !== "function")
+    ) {
+      throwValidationError("transport", "type");
+    }
     if (options.transport) {
       this.owned = undefined;
       this.transport = options.transport;
