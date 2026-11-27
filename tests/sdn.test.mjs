@@ -521,14 +521,13 @@ test("native allocation address errors are remote response failures and invalid 
     await assert.rejects(sdn.ipams.get("pve").allocations(), {
       code: "response",
     });
+    const addresses = sdn.vnets.get("vnet01").addresses;
     await assert.rejects(
-      sdn.vnets
-        .get("vnet01")
-        .addresses.update({
-          ip: "192.0.2.1",
-          mac: "02:00:00:00:00:01",
-          vmid: 0,
-        }),
+      addresses.update({
+        ip: "192.0.2.1",
+        mac: "02:00:00:00:00:01",
+        vmid: 0,
+      }),
       { code: "validation" },
     );
     assert.equal(calls.length, 1);
