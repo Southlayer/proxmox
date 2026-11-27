@@ -24,6 +24,12 @@ Paths use `/nodes/{node}/qemu` as prefix.
 | configure/update/revert/remove | POST /{vmid}/config                                                   | null or UPID                   | Field-specific VM.Config.*; delete/revert/digest supported; no automatic reboot            |
 
 Typed options intentionally cover a subset; undocumented options are rejected.
+VMConfigBuilder and the typed disk/NIC serializers use the same pinned config
+schema: cores/sockets >=1, RAM >=16 MiB, SCSI 0–30, SATA 0–5, IDE 0–3, VirtIO
+0–15, NIC 0–31, VLAN 1–4094, queues 0–64 and VirtIO MTU 1–65520. Allocation
+syntax is STORAGE:SIZE_IN_GiB; size= on an existing disk is informational.
+Agent freeze-fs is from this pinned development schema; older releases may use
+freeze-fs-on-backup. CPU/machine availability is deliberately not inferred.
 `VMConfig.native` and raw access retain explicit escape hatches. POST config is
 used instead of synchronous PUT because upstream recommends it for hotplug and
 storage allocation. Native null/UPID semantics are preserved.

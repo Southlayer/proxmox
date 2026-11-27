@@ -9,6 +9,10 @@ Phase 3: QEMU/KVM Management is in progress. The package remains private at 0.1.
 3. Explicit disk/interface management and snapshots using the existing task system.
 4. Evidence-based QEMU progress parsers, package consumers and complete quality checks.
 
+Slices 1–2 are implemented: lazy VM discovery/lifecycle/config access and pure
+configuration builder with shared disk/NIC serializers. 64 mock/local tests pass
+on Node 24; final dual-runtime/package verification follows the remaining slices.
+
 Source authority: qemu-server revision `2f13e34784c5e0fee0df5d7e9669e732f57ef359`.
 Official API viewer and administration pages again returned HTTP 403. Live
 disposable-VM lifecycle, storage and migration tests are unavailable; no live

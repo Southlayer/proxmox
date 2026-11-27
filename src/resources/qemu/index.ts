@@ -1,4 +1,20 @@
 export { Qemu, ClusterQemu } from "./collection.js";
+export { VMConfigBuilder, cpu } from "./builder.js";
+export type { CPUConfig, StartupConfig, GuestAgentConfig } from "./builder.js";
+export { memory, storageBytes } from "./units.js";
+export type { StorageSize } from "./units.js";
+export { disk, nic } from "./devices.js";
+export type {
+  DiskId,
+  DiskBus,
+  DiskDefinition,
+  DiskProperties,
+  DiskSource,
+  DiskEntry,
+  NetworkModel,
+  NetworkInterfaceConfig,
+  NetworkEntry,
+} from "./device-types.js";
 export { VirtualMachine } from "./virtual-machine.js";
 export { VMConfigurationResource } from "./configuration.js";
 export type {

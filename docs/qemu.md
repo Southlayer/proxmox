@@ -1,5 +1,43 @@
 # QEMU/KVM management
 
+## Configuration builder
+
+```js
+import {
+  VMConfigBuilder,
+  cpu,
+  memory,
+  disk,
+  nic,
+} from "@southlayer/proxmox/qemu";
+const config = new VMConfigBuilder()
+  .name("web-01")
+  .cpu(cpu.host(4))
+  .memory(memory.gib(8))
+  .balloon(0)
+  .disk(disk.scsi(0, { storage: "local-lvm", size: "40GiB", discard: true }))
+  .interface(nic.virtio(0, { bridge: "vmbr0", firewall: true }))
+  .bootOrder("scsi0", "net0")
+  .guestAgent(true)
+  .build();
+// Submit separately: await node.qemu.create(vmid, config, { pool: 'dev' });
+```
+
+Setters mutate the builder; build() returns defensive snapshots. from(config)
+copies reusable presets including native scalar fields. Failed setters leave
+the previous state intact. Disk/NIC helpers return typed value objects; one
+serializer is shared with resource operations. Ordinary typed native objects
+remain supported. No additional nested mutable builder is needed for these
+compact value objects. Pool placement belongs to creation/clone options.
+
+Memory is exact integer MiB: memory.gib(8) is 8192 MiB. Disk sizes require units:
+G/GiB are binary, GB is decimal. Unsafe byte sizes and fractional MiB conversions
+are rejected without rounding. New allocations use STORAGE:SIZE_IN_GiB, never
+the informational size= property. NIC rates are native megabytes/s, not megabits/s;
+MTU is VirtIO-only. No firewall, EFI vars disk or guest software is implicitly created.
+
+## Resource handles and lifecycle
+
 Collections and VM/config handles are synchronous and perform no I/O.
 `client.qemu.find(vmid)` explicitly resolves placement through ACL-filtered
 discovery; undefined is not proof of global absence. Saved handles can stale
