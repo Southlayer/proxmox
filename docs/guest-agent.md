@@ -126,3 +126,23 @@ external readers and other SDK clients cannot be coordinated by this client.
 Release stale records explicitly after guest lifecycle changes and restore handles
 only for known native guest-exec PIDs. Cached terminal evidence is historical,
 never proof that the same PID still identifies the same process after restart.
+
+## Submission and overall execution deadlines
+
+spawn submits once and uses the client's HTTP request timeout plus its explicit
+AbortSignal. process.wait/watch timeoutMs applies only to local monitoring.
+The convenience exec timeoutMs is now one overall deadline (default 120000 ms)
+covering authentication, native command submission and monitoring. Validation
+runs before submission. The ordinary HTTP request timeout remains an independent
+upper bound for each HTTP request; exec never retries a command or kills a guest
+process on timeout/cancellation.
+
+ProxmoxGuestExecutionTimeoutError and ProxmoxGuestExecutionCancellationError
+retain an optional acknowledged pid. Before acknowledgement, outcomeUnknown
+preserves the transport's submitted-write ambiguity. After acknowledgement, pid
+identifies known submission, but remote completion remains unverified. Restore
+with fromPID(error.pid) for explicit monitoring if known. A successful exec also
+returns pid so applications can call fromPID(result.pid).release() when all local
+observers are finished. Release invalidates other handles and does not terminate
+remote execution. Use spawn plus a retained handle when explicit lifecycle and
+cleanup ownership are important. Client shutdown always stops local waiting.

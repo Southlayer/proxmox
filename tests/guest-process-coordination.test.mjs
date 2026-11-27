@@ -16,7 +16,9 @@ function fixture() {
         if (state.pending) {
           return state.pending;
         }
-        return state.response;
+        return typeof state.response === "function"
+          ? state.response(options)
+          : state.response;
       },
     },
   });
@@ -117,3 +119,52 @@ test("shutdown clears retained results and aborts shared native observers", asyn
   await assert.rejects(first, { code: "closed" });
   await assert.rejects(second, { code: "closed" });
 });
+
+test(
+  "exec overall deadline includes unacknowledged submission and preserves ambiguity",
+  { timeout: 1000 },
+  async () => {
+    const { client, agent, state, calls } = fixture();
+    state.pending = new Promise(() => {});
+    try {
+      await assert.rejects(
+        agent.exec("echo", [], { timeoutMs: 10 }),
+        (error) => {
+          assert.equal(error.code, "timeout");
+          assert.equal(error.outcomeUnknown, true);
+          assert.equal(error.pid, undefined);
+          return true;
+        },
+      );
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].method, "POST");
+    } finally {
+      await client.close();
+    }
+  },
+);
+test(
+  "exec deadline after acknowledgement exposes PID and never kills remote execution",
+  { timeout: 1000 },
+  async () => {
+    const { client, agent, state, calls } = fixture();
+    state.response = (options) =>
+      options.path.at(-1) === "exec" ? { pid: 42 } : { exited: 0 };
+    try {
+      await assert.rejects(
+        agent.exec("echo", [], { timeoutMs: 10, intervalMs: 1 }),
+        (error) => {
+          assert.equal(error.code, "timeout");
+          assert.equal(error.pid, 42);
+          assert.equal(error.outcomeUnknown, false);
+          return true;
+        },
+      );
+      assert.ok(
+        calls.every((call) => call.method === "POST" || call.method === "GET"),
+      );
+    } finally {
+      await client.close();
+    }
+  },
+);

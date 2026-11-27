@@ -28,3 +28,8 @@ for example VNet aliases or node IP-set collections, before any request. It does
 not guess that a remote generic 5xx is an unsupported command. Firewall/SDN/host
 writes preserve existing unknown-outcome semantics and must be reconciled before
 resubmission. Digest conflicts retain safe native API errors, not invented details.
+
+Convenience Guest Agent exec errors preserve timeout/cancellation subclass
+identity and include an optional acknowledged PID. No PID with outcomeUnknown
+means command submission must be reconciled rather than retried. A known PID is
+submission evidence only, never proof of termination after local abort/deadline.

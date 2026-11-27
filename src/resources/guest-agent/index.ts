@@ -1,4 +1,9 @@
 export { GuestAgent } from "./agent.js";
+export {
+  ProxmoxGuestExecutionTimeoutError,
+  ProxmoxGuestExecutionCancellationError,
+} from "./execution.js";
+export type { GuestExecutionResult } from "./execution.js";
 export { ProxmoxGuestProcessStaleError } from "./process-registry.js";
 export { GuestProcess, ProxmoxGuestProcessError } from "./process.js";
 export { GuestFiles } from "./files.js";

@@ -1,4 +1,6 @@
 import { processRegistry } from "./process-registry.js";
+import { executeGuest } from "./execution.js";
+import type { GuestExecutionResult } from "./execution.js";
 import {
   ProxmoxError,
   ProxmoxResponseError,
@@ -6,8 +8,8 @@ import {
 } from "../../errors.js";
 import { GuestFiles } from "./files.js";
 import { GuestProcess, validateGuestPid } from "./process.js";
-import type { GuestProcessStatus, GuestProcessWaitOptions } from "./process.js";
-import { pollGuest, validateGuestWaitOptions } from "./polling.js";
+import type { GuestProcessWaitOptions } from "./process.js";
+import { pollGuest } from "./polling.js";
 import type { GuestWaitOptions } from "./polling.js";
 import {
   guestUser,
@@ -137,25 +139,17 @@ export class GuestAgent {
       releaseReservation();
     }
   }
-  /** Starts once then explicitly monitors a guest PID; abort/timeout never kill remote execution. */
+  /** Starts once and monitors within one overall timeoutMs deadline, including submission; never kills remote execution. */
   async exec(
     executable: string,
     args: readonly string[] = [],
     options: GuestProcessWaitOptions = {},
-  ): Promise<GuestProcessStatus> {
-    operationParameters(options, {
-      intervalMs: "integer",
-      timeoutMs: "integer",
-      throwOnNonZero: "boolean",
-    });
-    const { throwOnNonZero: _throwOnNonZero, ...monitoring } = options;
-    validateGuestWaitOptions(monitoring);
-    const process = await this.spawn(
-      executable,
-      args,
-      options.signal === undefined ? {} : { signal: options.signal },
+  ): Promise<GuestExecutionResult> {
+    return executeGuest(
+      (signal) => this.spawn(executable, args, { signal }),
+      options,
+      this.scope.tasks().closeSignal,
     );
-    return process.wait(options);
   }
   /** Lists guest sessions with login timestamps in seconds. */
   async users(options: ReadOptions = {}): Promise<GuestUser[]> {
