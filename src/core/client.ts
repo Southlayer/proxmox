@@ -14,6 +14,8 @@ import { requireRecord } from "./validation.js";
 import { throwValidationError } from "../errors.js";
 import { ProxmoxClosedError, ProxmoxCancellationError } from "../errors.js";
 import { waitForOperation } from "./cancellation.js";
+import { Cluster, parseVersion } from "../resources/cluster/cluster.js";
+import type { ProxmoxVersion } from "../resources/cluster/types.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
@@ -112,6 +114,12 @@ export class ProxmoxClient {
   private readonly session: Session;
   private closed = false;
   private readonly stop = new AbortController();
+  private clusterResource: Cluster | undefined;
+  /** Creates a cluster resource lazily without network activity. */
+  get cluster(): Cluster {
+    this.clusterResource ??= new Cluster(this.raw);
+    return this.clusterResource;
+  }
   /**
    * Composes one validated credential snapshot and transport.
    * @param options - Trusted deployment settings; injected transports remain caller-owned.
@@ -143,8 +151,8 @@ export class ProxmoxClient {
    * @returns Unwrapped native version data as unknown; no live compatibility is inferred.
    * @throws {ProxmoxError} For auth, validation, network, timeout or cancellation failure.
    */
-  version(options: RawOptions = {}): Promise<unknown> {
-    return this.raw.get(["version"], options);
+  async version(options: RawOptions = {}): Promise<ProxmoxVersion> {
+    return parseVersion(await this.raw.get(["version"], options));
   }
   /**
    * Releases local waiters, drops credentials and destroys owned connections.

@@ -1,5 +1,19 @@
 # PVEKit
 
+Infrastructure reads are explicit and lazy:
+
+```js
+const quorum = await client.cluster.status();
+const guests = await client.cluster.guests(); // visible QEMU and LXC only
+const guest = await client.cluster.findGuest(100); // fresh node snapshot
+const vmid = await client.cluster.nextVmid(); // not a reservation
+await client.cluster.assertVmidAvailable(vmid); // throws if unavailable or disallowed
+```
+
+Discovery is ACL-filtered. An absent guest does not prove global nonexistence.
+VMID allocation requires external coordination; node snapshots can become stale
+after migration. `version()` validates and returns typed version/release/repoid.
+
 Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
 Version 0.1.0 is private pending license and release approval.
 

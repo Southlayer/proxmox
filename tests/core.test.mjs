@@ -17,7 +17,7 @@ function fixture(authentication) {
       if (options.path.join("/") === "access/ticket") {
         return { ticket: "PVE:fixture", CSRFPreventionToken: "csrf" };
       }
-      return null;
+      return { version: "fixture", release: "fixture", repoid: "fixture" };
     },
   };
   return {
@@ -34,7 +34,7 @@ test("token requests and close", async () => {
   const { client, calls } = fixture(
     auth.token({ id: "sdk@pve!test", secret: "fixture" }),
   );
-  assert.equal(await client.version(), null);
+  assert.deepEqual(await client.version(), { version: "fixture", release: "fixture", repoid: "fixture" });
   assert.deepEqual(calls[0].headers, {
     Authorization: "PVEAPIToken=sdk@pve!test=fixture",
   });

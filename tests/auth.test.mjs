@@ -93,7 +93,7 @@ function deferredLoginClient(
         started.resolve();
         return login.promise;
       }
-      return null;
+      return { version: "fixture", release: "fixture", repoid: "fixture" };
     },
     /** Must never be called for this injected, caller-owned transport. */
     close() {

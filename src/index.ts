@@ -37,3 +37,6 @@ export type {
   ApiValidationField,
 } from "./errors.js";
 export type { ApiPath } from "./core/request.js";
+export { Cluster } from "./resources/cluster/index.js";
+export type { ResourceOptions, ClusterResource, ClusterStatus, ProxmoxVersion } from "./resources/cluster/index.js";
+export type { ReadOptions } from "./shared/data.js";

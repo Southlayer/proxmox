@@ -1,5 +1,21 @@
 # Contract provenance
 
+## Phase 2 pinned contracts
+
+Read from pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`:
+`PVE/API2/Cluster.pm`, `PVE/API2/Nodes.pm`, `PVE/API2/Tasks.pm`, `PVE/API2.pm`.
+Validation/UPID/log helpers use pve-common
+`54925b0ac565c164355f154b7f97d9cc031005cc`, `src/PVE/JSONSchema.pm`,
+`src/PVE/UPID.pm` and `src/PVE/Tools.pm`.
+Supported schema revision is pinned; no live PVE release is certified.
+
+| Method | Endpoint | Response | Permission | Test/limitation |
+| --- | --- | --- | --- | --- |
+| version | GET /version | synchronous version object | authenticated | mocked, responding node only |
+| cluster.status | GET /cluster/status | synchronous array | Sys.Audit on / | mocked; standalone node may omit cluster entry |
+| cluster.resources/guests/findGuest | GET /cluster/resources | synchronous array | authenticated; resources ACL-filtered | mocked; no negative existence guarantee |
+| cluster.nextVmid/assertVmidAvailable | GET /cluster/nextid | synchronous integer | authenticated | mocked; no reservation; cluster next-id policy applies |
+
 Inspected 2026-11-27. Official API viewer and administration pages returned 403.
 Contracts were read from Proxmox's upstream GitHub mirrors at exact revisions:
 

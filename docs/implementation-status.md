@@ -1,5 +1,21 @@
 # Foundation hardening status
 
+## Phase 2 plan (in progress)
+
+Cluster slice completed: typed status/resources/version, ACL-visible guest lookup,
+next VMID and availability assertion. 34 tests, typecheck/build, documentation and
+installed package consumers passed. Native schema revisions and limits are recorded
+in compatibility.md; no live cluster was contacted.
+
+1. Typed cluster status/resources, VM/CT discovery, VMID checks and version.
+2. Lazy node handles and typed node summaries/status/hardware information.
+3. Verified UPID handles, native task status/history/cancellation and log pages.
+4. Shared bounded monitoring, local cancellation/deadlines, incremental log drain,
+   parser extension contracts, package consumers and regression tests.
+
+Official viewer/admin pages still return 403. Phase 2 contracts are being checked
+against pinned pve-manager and pve-common upstream source; no live PVE is certified.
+
 Completed within the approved lightweight client/session/transport architecture:
 
 - Native HTTPS agent and request explicitly verify certificates; custom CA trust
