@@ -133,3 +133,32 @@ automatic force release is used. forceReleaseLock is explicit administrative
 recovery and can break another actor's coordination; never invoke it implicitly.
 Unknown acquisition outcomes can leave a persisted lock without a received token:
 do not retry blindly; an authorized operator must reconcile/recover it explicitly.
+
+## Explicit apply observations
+
+```js
+const parent = await client.sdn.apply();
+await parent.wait();
+const evidence = await client.sdn.verifyApply(parent, {
+  nodes: ["pve01", "pve02"],
+  zones: ["private"],
+  signal,
+});
+```
+
+verifyApply reads parent status, one bounded parent log page and current selected
+node zone states sequentially. The source prints NODE: reloading network config
+before attempting each reload, so attemptedNodes means attempts, not worker
+success. attemptsComplete is false for nonterminal/incomplete/unavailable logs.
+The API discards child UPIDs/results: workerResult remains unknown and no unrelated
+task history is correlated. A successful parent is never cluster deployment proof.
+
+Current node states distinguish available, pending, error, unknown and unavailable
+observations, including missing expected zones and safe error categories. partial
+indicates mixed current availability, not a verified historical deployment outcome.
+Native status checks current generated configuration version and interface state,
+but exposes no exact parent-generation correlation. Concurrent applies can change
+what is observed. No hidden polling starts; repeat explicitly or use application
+policy. At most 128 nodes are observed per call. Without nodes, verified parent
+attempts select observations; large clusters should pass explicit node subsets.
+No node discovery or unbounded task-history search is performed.

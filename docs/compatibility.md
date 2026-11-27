@@ -300,3 +300,10 @@ TTL or principal binding. POST /cluster/sdn/lock returns token; DELETE returns
 null, token or explicit force. Mutations accept lock-token; PUT apply/POST rollback
 accept release-lock. Native pve-http-server extract_params reads DELETE query
 only; no DELETE-body support is fabricated. SDN.Allocate on /sdn is required.
+
+SDN apply evidence authority: API2/Network/SDN.pm create_reload_network_worker
+prints node attempts and discards child UPIDs; its reloadnetworkall parent does
+not await/certify child completion. Network/SDN/Zones.pm status compares local and
+running config versions and interface checks. verifyApply uses GET parent task
+status/log and GET /nodes/{node}/sdn/zones only. Current observations are not exact
+apply-generation/worker results; mock tests cover partial/unavailable states.

@@ -14,6 +14,11 @@ import { sdnPath, writeNetwork } from "./requests.js";
 import type { NetworkScope, SDNRecord } from "./requests.js";
 import { SDNLock, acquireSDNLock, sdnLockParameters } from "./locking.js";
 import type { SDNApplyOptions } from "./locking.js";
+import { verifySDNApply } from "./apply-evidence.js";
+import type {
+  SDNApplyEvidence,
+  SDNApplyVerificationOptions,
+} from "./apply-evidence.js";
 
 /** Shared pending changes, not a transaction or atomic per-caller configuration snapshot. */
 export interface SDNPending {
@@ -26,6 +31,13 @@ export interface SDNPending {
 }
 /** Lazy cluster SDN configuration resources; every apply and rollback is explicit. */
 export class SDN {
+  /** Explicitly observes parent attempts and current node state; never certifies unpublished worker outcomes. */
+  verifyApply(
+    reference: string | ProxmoxTask,
+    options: SDNApplyVerificationOptions = {},
+  ): Promise<SDNApplyEvidence> {
+    return verifySDNApply(this.scope, reference, options);
+  }
   /** Explicitly acquires the native persisted global SDN lock; no automatic expiry/ownership is fabricated. */
   acquireLock(
     options: ReadOptions & {

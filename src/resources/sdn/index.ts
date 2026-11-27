@@ -1,4 +1,10 @@
 export { SDN } from "./sdn.js";
+export type {
+  SDNApplyEvidence,
+  SDNApplyVerificationOptions,
+  SDNNodeApplyEvidence,
+  SDNZoneObservation,
+} from "./apply-evidence.js";
 export { SDNLock } from "./locking.js";
 export type { SDNMutationOptions, SDNApplyOptions } from "./locking.js";
 export type { SDNPending } from "./sdn.js";
