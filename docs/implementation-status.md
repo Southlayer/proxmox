@@ -175,3 +175,9 @@ QEMU restore now submits the verified archive branch of the existing native
 create endpoint, with explicit target VMID/storage, overwrite opt-in and no guest
 start/live restore. Contract/cancellation/malformed-response tests are mocked;
 live recovery validation and LXC restoration remain separate gates/phases.
+
+Verified backup/PBS restore/import/download progress parsers implemented with
+source-derived fixtures. Exact bytes and rounded native unit/rate strings remain
+separate; no aggregate percentage, ETA, wget or unsupported VMA/copy parser is
+invented. All 209 current local/mock tests pass on Node 24; independent milestone
+Node 24/26 installation/package/audit gates are next, before any Ceph work.

@@ -387,3 +387,19 @@ implicit start or LXC resource is added. VMID allocation races remain external.
 Native upload's worker uses cp/scp and explicitly overwrites an existing target
 (`Status.pm` comment and worker code). Typed uploads require `overwrite:true`;
 there is no fabricated no-clobber guarantee or racy automatic preflight.
+
+### Backup/storage progress provenance
+
+- QEMU vzdump: pinned qemu-server `src/PVE/VZDump/QemuServer.pm` backup statusline;
+  pve-guest-common `src/PVE/VZDump/Plugin.pm` INFO prefix; pve-manager VZDump guest
+  start/finish coordination. Native percent covers the current guest's target
+  (possibly dirty blocks), not the complete backup job.
+- PBS per-image restore: proxmox-backup-qemu 2.0.4,
+  `c8ac375670d24d8b84778d3fe0f0ea574b67e9a3`, `src/restore.rs`. Percent counts
+  chunks, while read bytes are independently reported. Fixtures are constructed
+  from this verified format, not captured from an authorized live recovery.
+- Upload/import phases and file-size evidence: pinned Storage/Status.pm worker.
+  Native cp/scp percentages are not fabricated. Native URL-download/hash/decompress
+  phases use pve-common `54925b0ac565c164355f154b7f97d9cc031005cc`, Tools.pm;
+  external wget output is left unparsed. VMA/third-party restore and experimental
+  storage copy progress remain unverified rather than guessed.

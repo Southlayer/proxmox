@@ -103,3 +103,10 @@ Task references contain version, node and UPID only. Applications must persist
 cluster association separately and restore references using the correct client.
 UPIDs include owner identity but no authentication secret. Log/exit text can be
 sensitive; no automatic logging is performed. Live Proxmox behavior is unverified.
+
+Backup/storage parsers are exported from `/backups`. Optional TaskTransferProgress
+fields distinguish exact source-reported bytes from rounded native unit strings
+and rates; none are synthesized from guessed ratios or elapsed time. See
+[backup progress](backups.md#evidence-based-progress). These fields survive shared
+observation validation and retained-page evidence handling; invalid extensions
+clear evidence rather than leaking unchecked parser output to observers.

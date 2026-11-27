@@ -110,3 +110,41 @@ verification jobs are not a separate SDK feature in this milestone.
 Local cancellation/timeouts do not cancel native backup tasks; explicit task
 cancellation is a separate operation. Submitted writes are not retried. Tests use
 mocks/local HTTPS only; live backup, restore and integrity drills remain required.
+
+## Evidence-based progress
+
+```ts
+import { backupProgress } from "@southlayer/proxmox/backups";
+if (task) {
+  await task.wait({
+    parser: backupProgress,
+    onProgress(progress) {
+      console.log(
+        progress.phase,
+        progress.phasePercent,
+        progress.nativeTransferred,
+      );
+    },
+  });
+}
+```
+
+`backupProgress` reports the native QEMU per-guest transfer percentage, never an
+aggregate multi-guest job percentage. Rendered byte amounts and read/write rates
+are retained as native unit strings because they are rounded; no exact byte
+counts, throughput or ETA is reconstructed from them. A single-guest UPID can
+identify the guest. Multi-guest pages without explicit identity remain unknown.
+
+`restoreProgress` recognizes the pinned verbose PBS restore image format. Its
+percentage counts chunks in **one image**, not aggregate VM restore bytes or
+completion. `transferredBytes` preserves exact reported read bytes when safely
+representable; no total is inferred from percentage. VMA/third-party output not
+independently verified by this parser remains unknown.
+
+`storageUploadProgress` recognizes the remote import worker's phases and exact
+file-size evidence. It does not confuse SDK-host upload with the later cp/scp
+worker and never invents transfer percentages. `storageDownloadProgress` reports
+native transfer/checksum/decompression phases; external wget progress is not
+interpreted speculatively. Experimental generic storage copying remains unsupported.
+All parsers use existing explicit demand-driven/shared task monitoring. Phase
+changes clear old transfer evidence; terminal failure never retains a percentage.

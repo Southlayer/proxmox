@@ -10,6 +10,7 @@ export {
 } from "./errors.js";
 export type {
   TaskProgress,
+  TaskTransferProgress,
   TaskProgressContext,
   TaskProgressParser,
   TaskWatchOptions,

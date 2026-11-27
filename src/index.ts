@@ -58,6 +58,7 @@ export {
 } from "./tasks/index.js";
 export type {
   TaskProgress,
+  TaskTransferProgress,
   TaskProgressContext,
   TaskProgressParser,
   TaskWatchOptions,

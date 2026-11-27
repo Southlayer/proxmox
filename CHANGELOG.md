@@ -60,3 +60,5 @@
   with overwrite opt-in and automatic start/live restore disabled.
 - Required explicit upload overwrite acknowledgement after verifying native cp/scp
   destination replacement; no atomic no-clobber guarantee is claimed.
+- Added source-verified per-guest backup and per-image PBS restore progress,
+  bounded transfer evidence, and native storage import/download phase parsers.

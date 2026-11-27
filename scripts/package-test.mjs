@@ -115,6 +115,8 @@ const { ProxmoxClient, auth, ProxmoxTask } = require('@southlayer/proxmox');
 assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
 const qemu = require('@southlayer/proxmox/qemu');
 const cloudInit = require('@southlayer/proxmox/cloud-init');
+assert.equal(require('@southlayer/proxmox/storage').Storage, require('@southlayer/proxmox').Storage);
+assert.equal(require('@southlayer/proxmox/backups').BackupJob, require('@southlayer/proxmox').BackupJob);
 assert.equal(require('@southlayer/proxmox/guest-agent').GuestAgent, require('@southlayer/proxmox').GuestAgent);
 assert.equal(require('@southlayer/proxmox/sdn').SDN, require('@southlayer/proxmox').SDN);
 assert.equal(require('@southlayer/proxmox/firewall').Firewall, require('@southlayer/proxmox').Firewall);
@@ -136,6 +138,14 @@ import { CloudInitBuilder, type CloudInitConfiguration, type SnippetProvider } f
 import { GuestAgent, GuestProcess, type GuestOSInfo, type GuestProcessStatus, type GuestFileContent } from '@southlayer/proxmox/guest-agent';
 import { SDN, type ZoneConfiguration, type ControllerConfiguration, type SubnetConfiguration } from '@southlayer/proxmox/sdn';
 import { Firewall, FirewallRuleBuilder, type FirewallRuleConfiguration } from '@southlayer/proxmox/firewall';
+import { type StorageConfiguration, type StorageStatus, type StorageUpload } from '@southlayer/proxmox/storage';
+import { type BackupJob, backupProgress, restoreProgress } from '@southlayer/proxmox/backups';
+const storageConfig: StorageConfiguration = {id:'pbs',type:'pbs',server:'pbs.example',datastore:'backup',content:['backup']};
+const uploadConfig: StorageUpload = {path:'./debian.iso',filename:'debian.iso',content:'iso',overwrite:true};
+// @ts-expect-error PBS storage cannot accept LVM-specific settings.
+const wrongStorage: StorageConfiguration = {id:'pbs',type:'pbs',server:'pbs.example',datastore:'backup',vgname:'pve'};
+// @ts-expect-error Upload destination replacement must be explicitly acknowledged.
+const unsafeUpload: StorageUpload = {path:'./debian.iso',filename:'debian.iso',content:'iso'};
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -151,6 +161,12 @@ const resources: Promise<ClusterResource[]> = client.cluster.guests();
 const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gib(8))
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
+const storageStatus: Promise<StorageStatus> = client.nodes.get('pve01').storage.get('local').status();
+const job: Promise<BackupJob> = client.backups.jobs.create({id:'daily',storage:'backup',all:true,schedule:'02:00'});
+const backupTask: Promise<ProxmoxTask | null> = vm.backup.create({storage:'backup',mode:'snapshot',compression:'zstd'});
+const restoreTask: Promise<ProxmoxTask> = client.nodes.get('pve01').qemu.restore({vmid:205,archive:'backup:backup/vm/100/date',unique:true});
+// @ts-expect-error Restore cannot request an implicit start.
+client.nodes.get('pve01').qemu.restore({vmid:205,archive:'backup:backup/vm/100/date',start:true});
 const agent: GuestAgent = vm.agent;
 const network: SDN = client.sdn;
 const firewallHandle: Firewall = vm.firewall;
@@ -200,6 +216,10 @@ writeFileSync(
   join(directory, "consumer.cts"),
   `import sdk = require('@southlayer/proxmox');
 import tasks = require('@southlayer/proxmox/tasks');
+import storage = require('@southlayer/proxmox/storage');
+import backups = require('@southlayer/proxmox/backups');
+const storageType: typeof sdk.Storage = storage.Storage;
+const backupType: typeof sdk.BackupJob = backups.BackupJob;
 import qemu = require('@southlayer/proxmox/qemu');
 import cloudInit = require('@southlayer/proxmox/cloud-init');
 const cloudConfig: cloudInit.CloudInitConfiguration = new cloudInit.CloudInitBuilder().username('debian').build();

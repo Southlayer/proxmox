@@ -1,3 +1,21 @@
+/** Optional operation-specific transfer evidence; missing values are never calculated from guesses. */
+export interface TaskTransferProgress {
+  /** Exact source-reported transferred bytes, only when safely representable. */ transferredBytes?:
+    number | undefined;
+  /** Exact source-reported total bytes, only when safely representable. */ totalBytes?:
+    number | undefined;
+  /** Source-rendered amount with its native unit; may be rounded, never treated as exact bytes. */ nativeTransferred?:
+    string | undefined;
+  /** Source-rendered target with its native unit; may describe dirty blocks rather than full disks. */ nativeTotal?:
+    string | undefined;
+  /** Source-rendered read throughput with its native unit, not a calculated rate. */ nativeReadRate?:
+    string | undefined;
+  /** Source-rendered write throughput with its native unit, not a calculated rate. */ nativeWriteRate?:
+    string | undefined;
+  /** Guest whose transfer is evidenced by this page, if explicitly identifiable. */ guestId?:
+    number | undefined;
+}
+
 import type { ReadOptions } from "../shared/data.js";
 import type {
   TaskReference,
@@ -8,7 +26,7 @@ import type {
 } from "./types.js";
 
 /** Progress based on actual operation evidence; null means unknown. */
-export interface TaskProgress {
+export interface TaskProgress extends TaskTransferProgress {
   /** Current normalized task lifecycle. */
   status: TaskState;
   /** Reliable percentage, 0–100, or null. */

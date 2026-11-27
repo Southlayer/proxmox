@@ -1,6 +1,7 @@
 import { isRecord } from "../core/validation.js";
 import type {
   TaskProgress,
+  TaskTransferProgress,
   TaskProgressContext,
   TaskProgressParser,
 } from "./monitor-types.js";
@@ -11,6 +12,46 @@ export interface ProgressEvaluation {
   progress: TaskProgress;
   /** True only for an explicit null parser result during running observation. */
   retain: boolean;
+}
+/** Copies bounded transfer evidence, rejecting malformed extensions rather than retaining stale values. */
+function transferEvidence(
+  value: Record<string, unknown>,
+): TaskTransferProgress | undefined {
+  const result: TaskTransferProgress = {};
+  for (const field of ["transferredBytes", "totalBytes", "guestId"] as const) {
+    const number = value[field];
+    if (number === undefined) {
+      continue;
+    }
+    if (
+      typeof number !== "number" ||
+      !Number.isSafeInteger(number) ||
+      number < 0
+    ) {
+      return undefined;
+    }
+    result[field] = number;
+  }
+  for (const field of [
+    "nativeTransferred",
+    "nativeTotal",
+    "nativeReadRate",
+    "nativeWriteRate",
+  ] as const) {
+    const text = value[field];
+    if (text === undefined) {
+      continue;
+    }
+    if (
+      typeof text !== "string" ||
+      text.length > 128 ||
+      /[\x00-\x1f]/.test(text)
+    ) {
+      return undefined;
+    }
+    result[field] = text;
+  }
+  return result;
 }
 /** Validates scalar evidence without letting malformed parser output preserve stale percentages. */
 function parsedEvidence(
@@ -58,7 +99,12 @@ function parsedEvidence(
   if (source === "unknown" && percent !== null) {
     return undefined;
   }
+  const transfer = transferEvidence(value);
+  if (transfer === undefined) {
+    return undefined;
+  }
   return {
+    ...transfer,
     status,
     percent,
     source,

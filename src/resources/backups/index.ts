@@ -14,3 +14,10 @@ export type {
   BackupPruneOptions,
   BackupPruneEntry,
 } from "./types.js";
+
+export {
+  backupProgress,
+  restoreProgress,
+  storageUploadProgress,
+  storageDownloadProgress,
+} from "./progress.js";
