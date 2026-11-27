@@ -88,7 +88,7 @@ export function serializeConfig(
       rules[key] = "string";
     }
   }
-  const result = operationParameters(typed, rules);
+  const result = operationParameters(typed, rules, false);
   validateConfigRanges(result);
   if (native !== undefined) {
     mergeNative(result, native);
@@ -157,10 +157,23 @@ function mergeNative(
 /** Parses selected native config fields while retaining the complete response separately. */
 export function parseConfiguration(value: unknown): VMConfiguration {
   const data = responseObject(value);
+  let memory: number | undefined;
+  if (typeof data.memory === "string") {
+    const match = /^(?:current=)?(\d+)$/.exec(data.memory);
+    if (!match) {
+      throw new ProxmoxResponseError();
+    }
+    memory = Number(match[1]);
+  } else {
+    memory = optionalNumber(data, "memory");
+  }
+  if (memory !== undefined && (!Number.isSafeInteger(memory) || memory < 16)) {
+    throw new ProxmoxResponseError();
+  }
   return {
     digest: optionalText(data, "digest"),
     name: optionalText(data, "name"),
-    memory: optionalNumber(data, "memory"),
+    memory,
     raw: { ...data },
   };
 }
@@ -198,6 +211,7 @@ export class VMConfigurationResource {
   constructor(private readonly scope: VmScope) {}
   /** Reads active values explicitly using current=1; pending values are excluded. */
   async get(options: ReadOptions = {}): Promise<VMConfiguration> {
+    operationParameters(options, {});
     return parseConfiguration(
       await this.scope.raw.get(vmPath(this.scope, "config"), {
         ...options,
@@ -207,12 +221,14 @@ export class VMConfigurationResource {
   }
   /** Reads the effective desired config (native default includes pending values). */
   async desired(options: ReadOptions = {}): Promise<VMConfiguration> {
+    operationParameters(options, {});
     return parseConfiguration(
       await this.scope.raw.get(vmPath(this.scope, "config"), options),
     );
   }
   /** Reads both active and pending fields, preserving pending deletion flags and absent values. */
   async pending(options: ReadOptions = {}): Promise<PendingChange[]> {
+    operationParameters(options, {});
     return responseArray(
       await this.scope.raw.get(vmPath(this.scope, "pending"), options),
       parsePending,

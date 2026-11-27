@@ -1,4 +1,5 @@
 import type { ProxmoxTask } from "../../tasks/task.js";
+import { throwValidationError } from "../../errors.js";
 import type { VmScope } from "./requests.js";
 import type { ConfigUpdateOptions } from "./types.js";
 import type { NetworkInterfaceConfig } from "./device-types.js";
@@ -23,6 +24,9 @@ export class VMNetworkInterface {
     private readonly scope: VmScope,
     /** Zero-based interface index. */ public readonly index: number,
   ) {
+    if (!Number.isSafeInteger(index)) {
+      throwValidationError("parameters", "type");
+    }
     this.key = `net${index}`;
     validateDeviceKey(this.key, true);
   }

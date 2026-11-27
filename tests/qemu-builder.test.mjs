@@ -96,6 +96,10 @@ test("units distinguish binary/decimal sizes and reject overflow or silent round
   }
   assert.throws(() => memory.size("1GB"));
   assert.throws(() => memory.gib(0.0001));
+  assert.throws(() => memory.gib("2"), { code: "validation" });
+  assert.throws(() => storageBytes("9007199254740991.1B"), {
+    code: "validation",
+  });
 });
 test("device validation rejects delimiters, invalid slots/models and native collisions", () => {
   for (const config of [
@@ -125,4 +129,19 @@ test("device validation rejects delimiters, invalid slots/models and native coll
   assert.throws(() => new VMConfigBuilder().cpu({ cores: 0 }));
   assert.throws(() => new VMConfigBuilder().guestAgent({ enabled: "true" }));
   assert.throws(() => new VMConfigBuilder().bootOrder("scsi0", "scsi0"));
+  assert.throws(() => new VMConfigBuilder().native(null), {
+    code: "validation",
+  });
+  assert.throws(
+    () =>
+      new VMConfigBuilder().cpu({
+        cores: 1,
+        signal: new AbortController().signal,
+      }),
+    { code: "validation" },
+  );
+  assert.throws(() => disk.scsi("0", { volume: "local:disk" }), {
+    code: "validation",
+  });
+  assert.throws(() => nic.virtio("0"), { code: "validation" });
 });

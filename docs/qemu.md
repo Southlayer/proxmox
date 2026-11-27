@@ -36,6 +36,13 @@ are rejected without rounding. New allocations use STORAGE:SIZE_IN_GiB, never
 the informational size= property. NIC rates are native megabytes/s, not megabits/s;
 MTU is VirtIO-only. No firewall, EFI vars disk or guest software is implicitly created.
 
+Size strings are limited to 128 characters and parsed with exact decimal integer
+arithmetic before conversion to safe integer bytes. Configuration reads normalize
+the pinned native RAM property string (`2048` or `current=2048`) to MiB.
+Typed read options reject raw response-envelope/parameter overrides. Runtime
+validation rejects numeric strings for numeric slot indexes and inherited option
+names; input errors never echo supplied values.
+
 ## Resource handles and lifecycle
 
 Collections and VM/config handles are synchronous and perform no I/O.

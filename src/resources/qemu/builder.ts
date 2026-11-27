@@ -1,4 +1,5 @@
 import type { Parameters } from "../../core/transport.js";
+import { isRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import { serializeConfig, validateDeviceKey } from "./configuration.js";
 import { propertyString, serializeDisk, serializeNetwork } from "./devices.js";
@@ -81,11 +82,15 @@ export class VMConfigBuilder {
   }
   /** Assigns CPU topology; omitted sockets default to one for this explicit setter. */
   cpu(value: CPUConfig): this {
-    const fields = operationParameters(value, {
-      cores: "integer",
-      sockets: "integer",
-      type: "string",
-    });
+    const fields = operationParameters(
+      value,
+      {
+        cores: "integer",
+        sockets: "integer",
+        type: "string",
+      },
+      false,
+    );
     if (typeof fields.cores !== "number") {
       throwValidationError("parameters", "required");
     }
@@ -153,12 +158,16 @@ export class VMConfigBuilder {
     } else {
       config = value;
     }
-    const fields = operationParameters(config, {
-      enabled: "boolean",
-      type: ["virtio", "isa"],
-      fstrim_cloned_disks: "boolean",
-      "freeze-fs": "boolean",
-    });
+    const fields = operationParameters(
+      config,
+      {
+        enabled: "boolean",
+        type: ["virtio", "isa"],
+        fstrim_cloned_disks: "boolean",
+        "freeze-fs": "boolean",
+      },
+      false,
+    );
     if (typeof fields.enabled !== "boolean") {
       throwValidationError("parameters", "required");
     }
@@ -180,11 +189,15 @@ export class VMConfigBuilder {
   startup(value: StartupConfig): this {
     return this.assign({
       startup: propertyString(
-        operationParameters(value, {
-          order: "integer",
-          up: "integer",
-          down: "integer",
-        }),
+        operationParameters(
+          value,
+          {
+            order: "integer",
+            up: "integer",
+            down: "integer",
+          },
+          false,
+        ),
       ),
     });
   }
@@ -201,6 +214,9 @@ export class VMConfigBuilder {
    * Use ordinary typed fields for supported keys; no endpoint/control fields may be injected.
    */
   native(value: Parameters): this {
+    if (!isRecord(value)) {
+      throwValidationError("parameters", "type");
+    }
     const existing = this.config.native ?? {};
     if (Object.keys(value).some((key) => Object.hasOwn(existing, key))) {
       throwValidationError("parameters", "format");

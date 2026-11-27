@@ -144,10 +144,38 @@ test("QEMU runtime validation rejects invalid input without dispatch; close bloc
   assert.throws(() => vm.config.remove(["unused0"]));
   assert.throws(() => vm.start({ timeout: -1 }));
   assert.throws(() => vm.reset({ unknown: true }));
+  assert.throws(() => vm.reset({ constructor: "prototype-property" }), {
+    code: "validation",
+  });
+  assert.throws(() => vm.configure({ signal: new AbortController().signal }), {
+    code: "validation",
+  });
+  assert.throws(() => vm.interfaces.get("0"), { code: "validation" });
   assert.equal(calls.length, 0);
   await client.close();
   await assert.rejects(vm.start(), { code: "closed" });
   assert.equal(calls.length, 0);
+});
+
+test("QEMU response boundaries accept native RAM property strings and reject mismatched VM identity", async () => {
+  const { client, state, vm } = fixture();
+  for (const value of ["2048", "current=2048", 2048]) {
+    state.response = { memory: value };
+    assert.equal((await vm.config.get()).memory, 2048);
+  }
+  state.response = { vmid: 101, status: "running" };
+  await assert.rejects(vm.status(), { code: "response" });
+  for (const value of ["bad", "-1", "0", "9007199254740992"]) {
+    state.response = { memory: value };
+    await assert.rejects(vm.config.get(), { code: "response" });
+  }
+  await assert.rejects(vm.status({ responseEnvelope: true }), {
+    code: "validation",
+  });
+  await assert.rejects(vm.config.get({ parameters: { current: false } }), {
+    code: "validation",
+  });
+  await client.close();
 });
 
 test("disk attach/import use vacant desired slots and SHA1 digests, preserving null versus UPID", async () => {

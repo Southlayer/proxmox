@@ -72,6 +72,7 @@ export class VMSnapshots {
   constructor(private readonly scope: VmScope) {}
   /** Lists native snapshot tree entries including the current pseudo-entry; requires VM.Audit. */
   async list(options: ReadOptions = {}): Promise<VMSnapshotInfo[]> {
+    operationParameters(options, {});
     return responseArray(
       await this.scope.raw.get(vmPath(this.scope, "snapshot"), options),
       parseSnapshot,
@@ -114,6 +115,7 @@ export class VMSnapshot {
   }
   /** Reads the saved VM configuration; requires VM.Audit, does not fetch current config. */
   async config(options: ReadOptions = {}): Promise<VMConfiguration> {
+    operationParameters(options, {});
     return parseConfiguration(
       await this.scope.raw.get(
         vmPath(this.scope, "snapshot", this.name, "config"),

@@ -5,6 +5,7 @@ import { operationParameters } from "./requests.js";
 import { storageBytes } from "./units.js";
 import type {
   DiskDefinition,
+  DiskBus,
   DiskEntry,
   DiskId,
   NetworkEntry,
@@ -46,6 +47,9 @@ export function serializeDisk(id: DiskId, definition: DiskDefinition): string {
     throwValidationError("parameters", "type");
   }
   const { storage, size, volume, ...properties } = definition;
+  if (Object.hasOwn(definition, "signal")) {
+    throwValidationError("parameters", "format");
+  }
   let source: string;
   if (volume !== undefined) {
     if (storage !== undefined || size !== undefined) {
@@ -81,6 +85,9 @@ export function serializeNetwork(config: NetworkInterfaceConfig): string {
     throwValidationError("parameters", "type");
   }
   const { rate, ...rest } = config;
+  if (Object.hasOwn(config, "signal")) {
+    throwValidationError("parameters", "format");
+  }
   const values = operationParameters(rest, {
     model: [
       "virtio",
@@ -163,23 +170,31 @@ function validateNetworkValues(
 export const disk = {
   /** Selects a SCSI slot (0–30); storage uses explicit size units. */
   scsi(index: number, config: DiskDefinition): DiskEntry {
-    return diskEntry(`scsi${index}`, config);
+    return diskEntry("scsi", index, config);
   },
   /** Selects a VirtIO block slot (0–15). */
   virtio(index: number, config: DiskDefinition): DiskEntry {
-    return diskEntry(`virtio${index}`, config);
+    return diskEntry("virtio", index, config);
   },
   /** Selects a SATA slot (0–5). */
   sata(index: number, config: DiskDefinition): DiskEntry {
-    return diskEntry(`sata${index}`, config);
+    return diskEntry("sata", index, config);
   },
   /** Selects an IDE slot (0–3). */
   ide(index: number, config: DiskDefinition): DiskEntry {
-    return diskEntry(`ide${index}`, config);
+    return diskEntry("ide", index, config);
   },
 };
 /** Validates/snapshots a disk helper result without allocating any remote storage. */
-function diskEntry(id: DiskId, config: DiskDefinition): DiskEntry {
+function diskEntry(
+  bus: DiskBus,
+  index: number,
+  config: DiskDefinition,
+): DiskEntry {
+  if (!Number.isSafeInteger(index)) {
+    throwValidationError("parameters", "type");
+  }
+  const id: DiskId = `${bus}${index}`;
   serializeDisk(id, config);
   return { id, config: { ...config } };
 }
@@ -205,6 +220,9 @@ function networkEntry(
   index: number,
   config: NetworkInterfaceConfig,
 ): NetworkEntry {
+  if (!Number.isSafeInteger(index)) {
+    throwValidationError("parameters", "type");
+  }
   validateDeviceKey(`net${index}`, true);
   serializeNetwork(config);
   return { index, config: { ...config } };

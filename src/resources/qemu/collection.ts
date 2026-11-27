@@ -26,6 +26,7 @@ export class Qemu {
   }
   /** Lists visible VMs on this node; requires VM.Audit per VM. */
   async list(options: ReadOptions = {}): Promise<VMStatus[]> {
+    operationParameters(options, {});
     return responseArray(
       await this.raw.get(["nodes", this.node, "qemu"], options),
       parseVMStatus,
@@ -79,6 +80,7 @@ export class ClusterQemu {
   async list(
     options: ReadOptions = {},
   ): Promise<import("../cluster/types.js").ClusterResource[]> {
+    operationParameters(options, {});
     return (await this.cluster().resources({ ...options, type: "vm" })).filter(
       (entry) => entry.type === "qemu",
     );

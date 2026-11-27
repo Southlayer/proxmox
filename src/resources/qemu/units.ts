@@ -25,17 +25,28 @@ export type StorageSize =
  * @throws {ProxmoxValidationError} When units, precision or range are invalid.
  */
 export function storageBytes(size: StorageSize): number {
-  if (typeof size !== "string") {
+  if (typeof size !== "string" || size.length > 128) {
     throwValidationError("parameters", "type");
   }
   const match = /^(\d+(?:\.\d+)?)(B|K|M|G|T|KiB|MiB|GiB|TiB|KB|MB|GB|TB)$/.exec(
     size,
   );
-  const bytes = Number(match?.[1]) * (SIZE_FACTORS[match?.[2] ?? ""] ?? NaN);
-  if (!Number.isSafeInteger(bytes) || bytes <= 0) {
+  if (!match?.[1] || !match[2]) {
+    throwValidationError("parameters", "format");
+  }
+  const [integer = "0", fraction = ""] = match[1].split(".");
+  const divisor = 10n ** BigInt(fraction.length);
+  const numerator =
+    BigInt(integer + fraction) * BigInt(SIZE_FACTORS[match[2]] ?? 0);
+  const bytes = numerator / divisor;
+  if (
+    numerator % divisor !== 0n ||
+    bytes <= 0n ||
+    bytes > BigInt(Number.MAX_SAFE_INTEGER)
+  ) {
     throwValidationError("parameters", "range");
   }
-  return bytes;
+  return Number(bytes);
 }
 /** Converts MiB counts without silent rounding or overflow; minimum RAM is validated by the config serializer. */
 function validateMib(value: number): number {

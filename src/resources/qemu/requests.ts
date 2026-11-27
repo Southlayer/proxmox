@@ -30,43 +30,57 @@ export interface NativeOptions {
 export function operationParameters(
   options: unknown,
   rules: Readonly<Record<string, OptionRule>>,
+  allowSignal = true,
 ): Record<string, string | number | boolean> {
   requireRecord(options, "parameters");
   validateSignal(options.signal);
   const parameters: Record<string, string | number | boolean> = {};
   for (const [key, value] of Object.entries(options)) {
-    if (key === "signal") {
+    if (key === "signal" && allowSignal) {
       continue;
     }
     const rule = rules[key];
-    if (rule === undefined || value === undefined) {
-      throwValidationError("parameters", "format");
-    }
-    if (rule === "integer") {
-      if (
-        typeof value !== "number" ||
-        !Number.isSafeInteger(value) ||
-        value < 0
-      ) {
-        throwValidationError("parameters", "range");
-      }
-    } else if (typeof rule === "string") {
-      if (typeof value !== rule) {
-        throwValidationError("parameters", "type");
-      }
-    } else if (typeof value !== "string" || !rule.includes(value)) {
-      throwValidationError("parameters", "format");
-    }
     if (
-      typeof value !== "string" &&
-      typeof value !== "number" &&
-      typeof value !== "boolean"
+      !Object.hasOwn(rules, key) ||
+      rule === undefined ||
+      value === undefined
     ) {
-      throwValidationError("parameters", "type");
+      throwValidationError("parameters", "format");
     }
-    parameters[key] = value;
+    parameters[key] = validateOptionValue(value, rule);
   }
   return parameters;
+}
+/** Validates one scalar against its endpoint rule without coercion or sensitive diagnostics. */
+function validateOptionValue(
+  value: unknown,
+  rule: OptionRule,
+): string | number | boolean {
+  if (rule === "integer") {
+    if (
+      typeof value !== "number" ||
+      !Number.isSafeInteger(value) ||
+      value < 0
+    ) {
+      throwValidationError("parameters", "range");
+    }
+    return value;
+  }
+  if (typeof rule === "string") {
+    if (typeof value !== rule) {
+      throwValidationError("parameters", "type");
+    }
+  } else if (typeof value !== "string" || !rule.includes(value)) {
+    throwValidationError("parameters", "format");
+  }
+  if (
+    typeof value !== "string" &&
+    typeof value !== "number" &&
+    typeof value !== "boolean"
+  ) {
+    throwValidationError("parameters", "type");
+  }
+  return value;
 }
 /** Constructs decoded path segments without allowing identifiers to change origin. */
 export function vmPath(scope: VmScope, ...suffix: string[]): string[] {
@@ -97,14 +111,15 @@ export async function submitTask(
   parameters: Parameters,
   options: NativeOptions,
 ): Promise<ProxmoxTask> {
-  const value = await scope.raw[
-    method.toLowerCase() as "post" | "put" | "delete"
-  ](vmPath(scope, ...suffix), { ...options, parameters });
-  return taskResponse(scope, value);
-}
-/** Requires the native null success sentinel, retaining write ambiguity on malformed data. */
-export function expectNull(value: unknown): void {
-  if (value !== null) {
-    throw new ProxmoxResponseError(true);
+  const path = vmPath(scope, ...suffix);
+  const request = { ...options, parameters };
+  let value: unknown;
+  if (method === "POST") {
+    value = await scope.raw.post(path, request);
+  } else if (method === "PUT") {
+    value = await scope.raw.put(path, request);
+  } else {
+    value = await scope.raw.delete(path, request);
   }
+  return taskResponse(scope, value);
 }

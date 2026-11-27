@@ -46,9 +46,10 @@ export async function vacantSlotOptions(
   options: ConfigUpdateOptions,
 ): Promise<ConfigUpdateOptions> {
   configControls(options);
+  const snapshot = { ...options };
   const data = responseObject(
     await scope.raw.get(vmPath(scope, "config"), {
-      ...options,
+      ...snapshot,
       parameters: {},
     }),
   );
@@ -58,8 +59,8 @@ export async function vacantSlotOptions(
   if (typeof data.digest !== "string" || !/^[a-f0-9]{40}$/i.test(data.digest)) {
     throw new ProxmoxResponseError();
   }
-  if (options.digest !== undefined && options.digest !== data.digest) {
+  if (snapshot.digest !== undefined && snapshot.digest !== data.digest) {
     throwValidationError("parameters", "format");
   }
-  return { ...options, digest: data.digest };
+  return { ...snapshot, digest: data.digest };
 }

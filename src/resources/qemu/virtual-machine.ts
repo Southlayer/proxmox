@@ -9,7 +9,7 @@ import {
   validateVmid,
   validateNodeName,
 } from "../../shared/data.js";
-import { throwValidationError } from "../../errors.js";
+import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 import { VMConfigurationResource } from "./configuration.js";
 import { VMDisks } from "./disks.js";
@@ -33,6 +33,9 @@ import type {
 export function parseVMStatus(value: unknown): VMStatus {
   const data = responseObject(value);
   const vmid = numberField(data, "vmid");
+  if (!Number.isSafeInteger(vmid) || vmid < 100 || vmid > 999_999_999) {
+    throw new ProxmoxResponseError();
+  }
   return {
     vmid,
     status: textField(data, "status"),
@@ -89,12 +92,17 @@ export class VirtualMachine {
   }
   /** Reads native current power/utilization status; requires VM.Audit. */
   async status(options: ReadOptions = {}): Promise<VMStatus> {
-    return parseVMStatus(
+    operationParameters(options, {});
+    const status = parseVMStatus(
       await this.scope.raw.get(
         vmPath(this.scope, "status", "current"),
         options,
       ),
     );
+    if (status.vmid !== this.vmid) {
+      throw new ProxmoxResponseError();
+    }
+    return status;
   }
   /** Updates desired config without an automatic restart; returns null or a native task. */
   configure(
