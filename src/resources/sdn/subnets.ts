@@ -115,14 +115,13 @@ function subnetParameters(config: SubnetConfiguration): Parameters {
     ...(ranges === undefined ? {} : { "dhcp-range": dhcpRanges(ranges, cidr) }),
   };
 }
-/** Validates native stored subnet IDs or CIDRs without allowing path/compound injection. */
+/** Validates native stored subnet IDs without allowing path/compound injection. */
 function subnetIdentifier(id: string): string {
   if (typeof id !== "string") {
     throwValidationError("parameters", "type");
   }
   if (id.includes("/")) {
-    parseNetwork(id);
-    return id;
+    throwValidationError("parameters", "format");
   }
   const match = /^([a-z][a-z0-9]{1,7})-(.+)-(\d+)$/i.exec(id);
   if (!match) {
@@ -150,7 +149,7 @@ export class SDNSubnets {
       (value) => sdnRecord(value, "subnet"),
     );
   }
-  /** Restores a handle from an existing native subnet ID or CIDR, without a request. */
+  /** Restores a handle from a stored native zone-address-prefix ID, without a request. */
   get(id: string): SDNSubnet {
     return new SDNSubnet(this.scope, this.vnet, subnetIdentifier(id));
   }
@@ -176,7 +175,7 @@ export class SDNSubnet {
   constructor(
     private readonly scope: NetworkScope,
     private readonly vnet: string,
-    /** Native stored subnet identity or CIDR. */ public readonly id: string,
+    /** Native stored zone-address-prefix identity from list(). */ public readonly id: string,
   ) {
     sdnIdentifier(vnet);
     subnetIdentifier(id);
@@ -197,9 +196,9 @@ export class SDNSubnet {
     options: SDNWriteOptions = {},
   ): Promise<void> {
     const supplied = parseNetwork(config.cidr);
-    const existing = this.id.includes("/")
-      ? parseNetwork(this.id)
-      : parseNetwork(this.id.replace(/^[^-]+-/, "").replace(/-(\d+)$/, "/$1"));
+    const existing = parseNetwork(
+      this.id.replace(/^[^-]+-/, "").replace(/-(\d+)$/, "/$1"),
+    );
     if (
       supplied.network !== existing.network ||
       supplied.prefix !== existing.prefix ||

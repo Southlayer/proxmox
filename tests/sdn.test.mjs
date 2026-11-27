@@ -30,9 +30,7 @@ test("SDN collections and nested handles are lazy and validate native identifier
     sdn.zones.get("private");
     sdn.controllers.get("evpn01");
     sdn.ipams.get("pve");
-    sdn.vnets
-      .get("v002711")
-      .subnets.get("private-fd42:abcd:: a-64".replace(" a", ""));
+    sdn.vnets.get("v002711").subnets.get("private-fd42:abcd::-64");
     sdn.vnets.get("v002711").addresses;
     assert.equal(calls.length, 0);
     for (const id of ["a", "too-long-id", "a/b", "../a", 3, null, "a,b"]) {
@@ -266,6 +264,28 @@ test("IP comparisons handle compressed IPv6, embedded IPv4, boundaries and /0", 
   assert.ok(!addressInNetwork("2001:db9::1", parseNetwork("2001:db8::/64")));
   assert.ok(addressInNetwork("255.255.255.255", parseNetwork("0.0.0.0/0")));
   assert.ok(!addressInNetwork("::1", parseNetwork("0.0.0.0/0")));
+});
+
+test("subnet handles use native stored IDs rather than creation-only CIDR syntax", async () => {
+  const id = "private-2001:db8::-64";
+  const { client, sdn, calls } = fixture([
+    { subnet: id, cidr: "2001:db8::/64", digest: "a".repeat(40) },
+  ]);
+  try {
+    assert.throws(() => sdn.vnets.get("vnet01").subnets.get("2001:db8::/64"), {
+      code: "validation",
+    });
+    const subnet = sdn.vnets.get("vnet01").subnets.get(id);
+    assert.equal((await subnet.config()).id, id);
+    await subnet.update(
+      { cidr: "2001:db8::/64", gateway: "2001:db8::1" },
+      { digest: "a".repeat(40) },
+    );
+    assert.equal(calls[1].path.at(-1), id);
+    assert.equal(calls[1].parameters.digest, "a".repeat(40));
+  } finally {
+    await client.close();
+  }
 });
 test("IPAM configuration, native status and IP/MAC assignment remain explicit", async () => {
   const { client, sdn, calls } = fixture([

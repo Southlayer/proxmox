@@ -28,6 +28,8 @@ Other native released types and fabric/route-map administration are not wrapped;
 raw access remains available. No speculative OVN contract is implemented.
 
 Collections expose list; get(id) creates inert handles with config/update/delete.
+Subnet handles use stored zone-address-prefix IDs from list(), not creation CIDRs:
+upstream schemas accept CIDRs syntactically but read lookup indexes stored IDs.
 Use `{running:true}` for applied views or `{pending:true}` for native differences.
 Desired is the default. SDN.pending sequentially returns zone/VNet/controller
 views; inspect VNet.subnets.list({pending:true}) for subnet differences. It is
