@@ -136,7 +136,7 @@ test("nonzero exits are results by default and safe typed errors on explicit req
   try {
     assert.equal((await agent.fromPID(1).wait()).exitCode, 2);
     await assert.rejects(
-      agent.fromPID(1).wait({ throwOnNonZero: true }),
+      agent.fromPID(2).wait({ throwOnNonZero: true }),
       (error) => {
         assert.ok(error instanceof ProxmoxGuestProcessError);
         assert.equal(error.terminationSignal, 9);

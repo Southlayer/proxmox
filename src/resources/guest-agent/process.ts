@@ -1,41 +1,18 @@
+import { processRegistry } from "./process-registry.js";
+import type { ProcessRecord } from "./process-registry.js";
+import type { GuestProcessStatus } from "./process-contract.js";
+export type { GuestProcessStatus } from "./process-contract.js";
 import {
   ProxmoxError,
   ProxmoxResponseError,
   throwValidationError,
 } from "../../errors.js";
-import {
-  responseObject,
-  optionalText,
-  optionalNumber,
-  optionalBoolean,
-} from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
-import { vmPath, operationParameters } from "../qemu/requests.js";
+import { operationParameters } from "../qemu/requests.js";
 import type { VmScope } from "../qemu/requests.js";
 import { pollGuest } from "./polling.js";
 import type { GuestWaitOptions } from "./polling.js";
 
-/** Captured output cap, subordinate to the transport's independent response cap. */
-const MAX_OUTPUT_BYTES = 256 * 1024;
-/** One direct exec-status response; absent fields are never synthesized. */
-export interface GuestProcessStatus {
-  /** Whether the agent reports that execution ended. */
-  exited: boolean;
-  /** Native exit code when normally terminated. */
-  exitCode?: number | undefined;
-  /** Native signal or Windows exception code, when provided. */
-  signal?: number | undefined;
-  /** Plain text already decoded by Proxmox; never Base64-decoded again. */
-  stdout?: string | undefined;
-  /** Plain text already decoded by Proxmox. */
-  stderr?: string | undefined;
-  /** Native output capture truncation, if reported. */
-  stdoutTruncated?: boolean | undefined;
-  /** Native error capture truncation, if reported. */
-  stderrTruncated?: boolean | undefined;
-  /** Sensitive native response, never logged by the SDK. */
-  raw: Readonly<Record<string, unknown>>;
-}
 /** Process monitoring with optional explicit nonzero-exit rejection. */
 export interface GuestProcessWaitOptions extends GuestWaitOptions {
   /** Default false returns native failure evidence instead of throwing. */
@@ -59,36 +36,10 @@ export function validateGuestPid(pid: number): void {
     throwValidationError("parameters", "range");
   }
 }
-/** Validates direct exec-status fields, including PVE's numeric booleans. */
-function processStatus(value: unknown): GuestProcessStatus {
-  const data = responseObject(value);
-  const exited = optionalBoolean(data, "exited");
-  const stdout = optionalText(data, "out-data");
-  const stderr = optionalText(data, "err-data");
-  const exitCode = optionalNumber(data, "exitcode");
-  const signal = optionalNumber(data, "signal");
-  if (
-    exited === undefined ||
-    (stdout !== undefined && Buffer.byteLength(stdout) > MAX_OUTPUT_BYTES) ||
-    (stderr !== undefined && Buffer.byteLength(stderr) > MAX_OUTPUT_BYTES) ||
-    (exitCode !== undefined && !Number.isSafeInteger(exitCode)) ||
-    (signal !== undefined && !Number.isSafeInteger(signal))
-  ) {
-    throw new ProxmoxResponseError();
-  }
-  return {
-    exited,
-    exitCode,
-    signal,
-    stdout,
-    stderr,
-    stdoutTruncated: optionalBoolean(data, "out-truncated"),
-    stderrTruncated: optionalBoolean(data, "err-truncated"),
-    raw: { ...data },
-  };
-}
 /** Guest PID handle, unrelated to UPID tasks; PID reuse/restarts can invalidate it. */
 export class GuestProcess {
+  private readonly registry;
+  private readonly record: ProcessRecord;
   /** Creates a lazy handle; does not query or launch a guest process. */
   constructor(
     private readonly scope: VmScope,
@@ -96,16 +47,17 @@ export class GuestProcess {
     public readonly pid: number,
   ) {
     validateGuestPid(pid);
+    this.registry = processRegistry(scope);
+    this.record = this.registry.record(scope, pid);
+  }
+  /** Releases the shared PID record and invalidates all its local handles; never terminates the guest process. */
+  release(): void {
+    this.registry.release(this.record);
   }
   /** Reads direct native status; output is bounded and already decoded by PVE. */
   async status(options: ReadOptions = {}): Promise<GuestProcessStatus> {
     operationParameters(options, {});
-    return processStatus(
-      await this.scope.raw.get(vmPath(this.scope, "agent", "exec-status"), {
-        ...options,
-        parameters: { pid: this.pid },
-      }),
-    );
+    return this.registry.status(this.record, options);
   }
   /** Explicit sequential monitoring; abort/deadline/iterator exit never terminate the process. */
   watch(options: GuestWaitOptions = {}): AsyncGenerator<GuestProcessStatus> {

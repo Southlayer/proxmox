@@ -1,4 +1,5 @@
 export { GuestAgent } from "./agent.js";
+export { ProxmoxGuestProcessStaleError } from "./process-registry.js";
 export { GuestProcess, ProxmoxGuestProcessError } from "./process.js";
 export { GuestFiles } from "./files.js";
 export type { GuestWaitOptions } from "./polling.js";

@@ -104,3 +104,25 @@ dependency; Windows functionality depends on installed native agent capabilities
 Contracts are source-pinned and mocked/local-tested, **not live guest-certified**.
 See compatibility.md for revisions and permissions. No production cluster was
 contacted and no performance benchmark was run.
+
+## Native reaping and local observer ownership
+
+QGA guest-exec-status reaps terminal metadata. All handles using the same client,
+node, VMID and PID therefore share one in-flight native status read and retained
+terminal evidence. status, wait and watch cannot independently consume that
+terminal response. Callers receive defensive copies. Polling remains explicit;
+observers use their own deadlines and intervals but share native reads/results.
+Cancelling one subscriber never cancels a read needed by others.
+
+Each client retains at most 32 PID generations, including spawn reservations.
+Admission fails before submitting a new command rather than silently evicting
+reaped evidence. process.release() explicitly releases retained output and
+invalidates every local handle for that generation; it never kills the guest
+process. Client close clears all records and aborts local readers. A new SDK
+spawn returning a reused PID invalidates the prior local generation.
+
+There is no native boot/process-start identity in these responses. Guest restarts,
+external readers and other SDK clients cannot be coordinated by this client.
+Release stale records explicitly after guest lifecycle changes and restore handles
+only for known native guest-exec PIDs. Cached terminal evidence is historical,
+never proof that the same PID still identifies the same process after restart.

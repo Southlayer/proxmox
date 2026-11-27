@@ -283,3 +283,8 @@ isolated reservation; update/move/delete validate native list digests. Host and
 datacenter allow forward, guests do not; VNets allow forward/group only. Native
 legacy/nftables effectiveness remains an integration gate, not an SDK guarantee.
 No unrelated files/rules are automatically removed, enabled or disabled.
+
+Guest process coordination authority: QEMU v10.1.0 qga/qapi-schema.json
+guest-exec-status explicitly reaps exited process metadata. SDK reads are
+single-flight per client/VM/PID and terminal evidence is retained with a 32-record
+admission cap and explicit release; no cross-client/restart identity is invented.

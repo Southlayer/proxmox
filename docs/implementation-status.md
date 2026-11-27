@@ -1,7 +1,7 @@
 # Implementation status
 
-Phases 5 and 6 are implemented, locally verified and committed. Phase 7 has not
-started and requires explicit approval. The package remains private at 0.1.0
+Phases 5 and 6 are implemented. Phases 7 and 8 are approved and in progress;
+Phase 9 is not approved. The package remains private at 0.1.0
 under MIT with zero mandatory runtime dependencies.
 
 ## Phase 5 and 6 completion checkpoints
@@ -130,3 +130,20 @@ resources require explicit approval.
 AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated
 .idea/ files were preserved. No push, publication, release, tag, production
 operation or history rewrite occurred.
+
+## Approved Phase 7/8 implementation plan
+
+1. Coordinate native reaping guest process reads and bounded terminal retention;
+   enforce an overall exec deadline and add verified CPU/disk/load statistics.
+2. Verify native SDN token lock lifecycle and expose explicit apply evidence.
+3. Phase 7 vertical slices: cluster storage definitions, node status/content,
+   verified volume/transfer operations, backup jobs/retention and QEMU restore.
+4. Independently verify Node 24/26, package consumers and audits; commit the
+   Phase 7 checkpoint before any Ceph implementation.
+5. Phase 8: native Ceph health, daemons, OSDs, pools/topology, flags and CephFS.
+6. Rewrite README around verified developer workflows and local installation;
+   finish full runtime gates, handoff and local commits; pause before Phase 9.
+
+Zero mandatory runtime dependencies remain the default. Large uploads require
+bounded streaming through the existing transport; no second HTTP stack, SSH
+fallback, automatic destructive actions or live infrastructure access is planned.

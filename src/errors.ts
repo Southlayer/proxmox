@@ -13,6 +13,7 @@ export type ErrorCode =
   | "task-failed"
   | "task-unknown"
   | "guest-process-failed"
+  | "guest-process-stale"
   | "unsupported";
 /** Fixed input locations, never derived from sensitive values or remote text. */
 export type ValidationField =

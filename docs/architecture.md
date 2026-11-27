@@ -116,3 +116,9 @@ firewall engine, policy solver, tenant authorization system or parallel transpor
 Pure FirewallRuleBuilder snapshots are useful for match composition; trivial
 VNet/backend CRUD intentionally uses ordinary typed definitions instead of a
 second builder hierarchy. No mandatory runtime dependencies were introduced.
+
+Guest exec status reads now share a bounded client-owned PID registry, distinct
+from UPID tasks. One native read and retained terminal evidence prevent QGA reaping
+races. Explicit release/invalidation avoids an unbounded result cache or silent
+LRU loss of consumed output. Subscriber polling deadlines are independent; no
+registry polling timer or guest termination is introduced.

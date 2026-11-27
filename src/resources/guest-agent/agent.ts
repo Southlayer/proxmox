@@ -1,3 +1,4 @@
+import { processRegistry } from "./process-registry.js";
 import {
   ProxmoxError,
   ProxmoxResponseError,
@@ -113,19 +114,27 @@ export class GuestAgent {
     ) {
       throwValidationError("parameters", "range");
     }
-    const result = await this.scope.raw.post(
-      vmPath(this.scope, "agent", "exec"),
-      { ...options, parameters: { command } },
-    );
+    const registry = processRegistry(this.scope);
+    const releaseReservation = registry.reserve();
     try {
-      const pid = responseObject(result).pid;
-      if (typeof pid !== "number") {
+      const result = await this.scope.raw.post(
+        vmPath(this.scope, "agent", "exec"),
+        { ...options, parameters: { command } },
+      );
+      try {
+        const pid = responseObject(result).pid;
+        if (typeof pid !== "number") {
+          throw new ProxmoxResponseError(true);
+        }
+        validateGuestPid(pid);
+        releaseReservation();
+        registry.spawned(this.scope, pid);
+        return this.fromPID(pid);
+      } catch {
         throw new ProxmoxResponseError(true);
       }
-      validateGuestPid(pid);
-      return this.fromPID(pid);
-    } catch {
-      throw new ProxmoxResponseError(true);
+    } finally {
+      releaseReservation();
     }
   }
   /** Starts once then explicitly monitors a guest PID; abort/timeout never kill remote execution. */
