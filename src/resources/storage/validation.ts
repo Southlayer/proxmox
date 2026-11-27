@@ -14,7 +14,7 @@ import type {
 export function storageIdentifier(value: unknown): string {
   if (
     typeof value !== "string" ||
-    !/^[a-zA-Z][a-zA-Z0-9_.-]*$/.test(value) ||
+    !/^[a-zA-Z][a-zA-Z0-9_.-]*[a-zA-Z0-9]$/.test(value) ||
     value.length > 255
   ) {
     throwValidationError("parameters", "format");

@@ -63,10 +63,13 @@ function vmidList(value: unknown): string {
   return value.join(",");
 }
 /** Validates native job IDs without accepting path, list or control injection. */
-export function backupJobIdentifier(value: unknown): string {
+export function backupJobIdentifier(value: unknown, create = false): string {
   if (
     typeof value !== "string" ||
-    !/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/.test(value)
+    !/^[a-zA-Z0-9_][a-zA-Z0-9_:.-]{0,49}$/.test(value) ||
+    value === "." ||
+    value === ".." ||
+    (create && !/^[a-zA-Z][a-zA-Z0-9_-]+$/.test(value))
   ) {
     throwValidationError("parameters", "format");
   }
@@ -189,7 +192,7 @@ function validateJobFields(
   create: boolean,
 ): void {
   if (create) {
-    backupJobIdentifier(parameters.id);
+    backupJobIdentifier(parameters.id, true);
   } else if (parameters.id !== undefined) {
     throwValidationError("parameters", "format");
   }

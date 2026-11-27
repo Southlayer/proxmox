@@ -320,3 +320,27 @@ test("storage retention preferences never initiate pruning and preserve native p
     await client.close();
   }
 });
+
+test("native backup creation IDs differ from readable legacy digest IDs", async () => {
+  const { client, calls } = fixture();
+  try {
+    assert.equal(client.backups.jobs.get("abc123:1").id, "abc123:1");
+    for (const id of ["a", "1daily", "daily.backup", "a".repeat(51)]) {
+      await assert.rejects(
+        client.backups.jobs.create({
+          id,
+          storage: "backup",
+          all: true,
+          schedule: "02:00",
+        }),
+        { code: "validation" },
+      );
+    }
+    for (const id of ["a", "local-", "local_", "local."]) {
+      assert.throws(() => client.storage.get(id), { code: "validation" });
+    }
+    assert.equal(calls.length, 0);
+  } finally {
+    await client.close();
+  }
+});

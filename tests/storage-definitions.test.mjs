@@ -144,12 +144,12 @@ test("invalid storage inputs fail before submission with sanitized diagnostics",
     for (const config of [
       null,
       {},
-      { id: "x", type: "lvmthin", vgname: "pve" },
-      { id: "x", type: "dir", path: "relative" },
-      { id: "x", type: "dir", path: "/safe", password: "secret" },
-      { id: "x", type: "pbs", server: "pbs", datastore: "backup", port: 0 },
-      { id: "x", type: "dir", path: "/safe", nodes: ["pve01,other"] },
-      { id: "x", type: "dir", path: "/safe", content: ["bogus"] },
+      { id: "test", type: "lvmthin", vgname: "pve" },
+      { id: "test", type: "dir", path: "relative" },
+      { id: "test", type: "dir", path: "/safe", password: "secret" },
+      { id: "test", type: "pbs", server: "pbs", datastore: "backup", port: 0 },
+      { id: "test", type: "dir", path: "/safe", nodes: ["pve01,other"] },
+      { id: "test", type: "dir", path: "/safe", content: ["bogus"] },
     ]) {
       await assert.rejects(
         client.storage.create(config),

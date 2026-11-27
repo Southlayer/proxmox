@@ -370,3 +370,8 @@ Retention, protection and prune schemas use pinned pve-storage above.
 
 No typed run-existing-backup-job endpoint or job digest is invented. Native
 backup mutation acknowledgement does not certify backup integrity or PBS recovery.
+
+Storage IDs follow the pinned pve-common `parse_id` grammar (at least two
+characters, letter first, alphanumeric last). Backup creation IDs follow
+`pve-configid`; existing job handles also accept the legacy digest:counter form
+and UUIDs from `PVE/VZDump.pm`, bounded to the native 50-character read limit.
