@@ -1,0 +1,39 @@
+{
+  "name": "@southlayer/proxmox",
+  "version": "1.0.0",
+  "description": "The developer-first SDK for Proxmox VE",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "format": "prettier --write src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
+    "lint": "prettier --check src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "prettier": "3.10.1",
+    "typescript": "7.0.2"
+  }
+}
