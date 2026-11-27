@@ -1,5 +1,33 @@
 # Contract provenance
 
+## Phase 3 QEMU contracts
+
+Authority: [qemu-server at 2f13e34784c5e0fee0df5d7e9669e732f57ef359](https://github.com/proxmox/qemu-server/tree/2f13e34784c5e0fee0df5d7e9669e732f57ef359),
+`src/PVE/API2/Qemu.pm`, configuration in `QemuServer.pm` and `QemuServer/{Drive,Network,Memory,CPUConfig}.pm`.
+This development schema includes PVE 9.2-era behavior; no released PVE version is
+certified without integration tests. Official viewer/admin pages returned 403.
+All rows below have mocked contract tests, not live integration coverage.
+Paths use `/nodes/{node}/qemu` as prefix.
+
+| SDK method                     | Verb/path                                                             | Response                       | Required privileges / limitation                                                           |
+| ------------------------------ | --------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| qemu.list                      | GET prefix                                                            | status array                   | VM.Audit per visible VM                                                                    |
+| client.qemu.find/list          | GET /cluster/resources?type=vm                                        | resource array                 | ACL filtered; no placement cache                                                           |
+| qemu.create                    | POST prefix                                                           | UPID                           | VM.Allocate on VM/pool; Datastore.AllocateSpace, SDN.Use where used                        |
+| vm.status                      | GET /{vmid}/status/current                                            | status object                  | VM.Audit                                                                                   |
+| vm.clone                       | POST /{vmid}/clone                                                    | UPID                           | VM.Clone source; VM.Allocate destination/pool; storage/network permissions                 |
+| vm.template/delete             | POST /{vmid}/template; DELETE /{vmid}                                 | UPID                           | VM.Allocate; destructive                                                                   |
+| vm.migrate                     | POST /{vmid}/migrate                                                  | UPID                           | VM.Migrate; storage mapping may require VM.Config.Disk/storage ACLs; HA forwarding differs |
+| power methods                  | POST /{vmid}/status/{start,stop,shutdown,reboot,reset,suspend,resume} | UPID                           | VM.PowerMgmt; hibernation also disk/storage privileges                                     |
+| config.get/desired             | GET /{vmid}/config                                                    | config + digest                | VM.Audit; get sends current=1, desired includes pending                                    |
+| config.pending                 | GET /{vmid}/pending                                                   | key/value/pending/delete array | VM.Audit; no restart inference                                                             |
+| configure/update/revert/remove | POST /{vmid}/config                                                   | null or UPID                   | Field-specific VM.Config.*; delete/revert/digest supported; no automatic reboot            |
+
+Typed options intentionally cover a subset; undocumented options are rejected.
+`VMConfig.native` and raw access retain explicit escape hatches. POST config is
+used instead of synchronous PUT because upstream recommends it for hotplug and
+storage allocation. Native null/UPID semantics are preserved.
+
 ## Phase 2 pinned contracts
 
 | Method             | Endpoint                              | Response                  | Permission                           | Test/limitation                                    |

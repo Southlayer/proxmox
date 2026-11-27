@@ -1,0 +1,106 @@
+import type { RawApi } from "../../core/client.js";
+import type { Tasks } from "../../tasks/collection.js";
+import type { ProxmoxTask } from "../../tasks/task.js";
+import type { Cluster } from "../cluster/cluster.js";
+import {
+  responseArray,
+  validateNodeName,
+  validateVmid,
+} from "../../shared/data.js";
+import type { ReadOptions } from "../../shared/data.js";
+import { ProxmoxResponseError } from "../../errors.js";
+import { VirtualMachine, parseVMStatus } from "./virtual-machine.js";
+import { operationParameters, taskResponse } from "./requests.js";
+import { serializeConfig } from "./configuration.js";
+import type { VMStatus, VMConfig, CreateVMOptions } from "./types.js";
+
+/** Node-local virtual machine collection; all handles are synchronous and inert. */
+export class Qemu {
+  /** Composes existing native/task access without network activity or polling. */
+  constructor(
+    private readonly raw: RawApi,
+    private readonly node: string,
+    private readonly tasks: () => Tasks,
+  ) {
+    validateNodeName(node);
+  }
+  /** Lists visible VMs on this node; requires VM.Audit per VM. */
+  async list(options: ReadOptions = {}): Promise<VMStatus[]> {
+    return responseArray(
+      await this.raw.get(["nodes", this.node, "qemu"], options),
+      parseVMStatus,
+    );
+  }
+  /** Creates an inert VM handle without proving remote existence. */
+  get(vmid: number): VirtualMachine {
+    validateVmid(vmid);
+    return new VirtualMachine({
+      raw: this.raw,
+      node: this.node,
+      vmid,
+      tasks: this.tasks,
+    });
+  }
+  /**
+   * Creates a VM without implicit start/overwrite. May allocate disks/network resources.
+   * @param vmid - Explicit destination ID; allocation is not an atomic reservation.
+   * @param config - Typed native configuration or a builder snapshot.
+   * @param options - Pool/storage placement and local cancellation.
+   * @returns Native create task; requires VM.Allocate and relevant storage/network privileges.
+   */
+  async create(
+    vmid: number,
+    config: VMConfig = {},
+    options: CreateVMOptions = {},
+  ): Promise<ProxmoxTask> {
+    validateVmid(vmid);
+    const parameters = {
+      ...serializeConfig(config),
+      ...operationParameters(options, { pool: "string", storage: "string" }),
+      vmid,
+    };
+    return taskResponse(
+      { tasks: this.tasks },
+      await this.raw.post(["nodes", this.node, "qemu"], {
+        ...options,
+        parameters,
+      }),
+    );
+  }
+}
+/** Fresh cluster-wide QEMU discovery; never caches node placement across migrations. */
+export class ClusterQemu {
+  /** Stores lazy resolvers; construction does not instantiate network sessions or resources. */
+  constructor(
+    private readonly cluster: () => Cluster,
+    private readonly forNode: (node: string) => Qemu,
+  ) {}
+  /** Lists only visible QEMU resources, excluding LXC entries. */
+  async list(
+    options: ReadOptions = {},
+  ): Promise<import("../cluster/types.js").ClusterResource[]> {
+    return (await this.cluster().resources({ ...options, type: "vm" })).filter(
+      (entry) => entry.type === "qemu",
+    );
+  }
+  /**
+   * Resolves a current node on demand; undefined means absent from ACL-filtered discovery.
+   * Saved handles can stale after migration; call find again to resolve their location.
+   */
+  async find(
+    vmid: number,
+    options: ReadOptions = {},
+  ): Promise<VirtualMachine | undefined> {
+    validateVmid(vmid);
+    const entry = (await this.list(options)).find(
+      (resource) => resource.vmid === vmid,
+    );
+    if (!entry) {
+      return undefined;
+    }
+    if (!entry.node) {
+      throw new ProxmoxResponseError();
+    }
+    return this.forNode(entry.node).get(vmid);
+  }
+}

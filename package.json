@@ -6,6 +6,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./qemu": {
+      "types": "./dist/resources/qemu/index.d.ts",
+      "default": "./dist/resources/qemu/index.js"
+    },
     "./tasks": {
       "types": "./dist/tasks/index.d.ts",
       "default": "./dist/tasks/index.js"

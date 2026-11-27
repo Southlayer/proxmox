@@ -10,6 +10,7 @@ import {
 import type { ReadOptions } from "../../shared/data.js";
 import type { NodeInfo, NodeStatus, CpuInfo } from "./types.js";
 import type { Tasks, NodeTasks } from "../../tasks/collection.js";
+import { Qemu } from "../qemu/collection.js";
 
 /** Validates one node discovery record, retaining unavailable fields as undefined. */
 function parseNodeInfo(value: unknown): NodeInfo {
@@ -79,8 +80,14 @@ export class Nodes {
     return new Node(this.raw, name, this.getTasks);
   }
 }
-/** Lightweight node scope. Migration-sensitive guest management is deferred to Phase 3. */
+/** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private qemuResource: Qemu | undefined;
+  /** Returns inert QEMU access sharing the client task registry and transport. */
+  get qemu(): Qemu {
+    this.qemuResource ??= new Qemu(this.raw, this.name, this.getTasks);
+    return this.qemuResource;
+  }
   private nodeTasks: NodeTasks | undefined;
   /** Returns node-scoped task history lazily using shared client task access. */
   get tasks(): NodeTasks {

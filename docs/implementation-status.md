@@ -1,7 +1,18 @@
 # Implementation status
 
-Phase 2: Infrastructure Core is implemented for the scope below. Phase 3 is
-paused pending explicit review. The package remains private at 0.1.0.
+Phase 3: QEMU/KVM Management is in progress. The package remains private at 0.1.0.
+
+## Phase 3 plan
+
+1. Typed lazy QEMU discovery, VM lifecycle and configuration contracts.
+2. Pure configuration builder, unit helpers and authoritative compound serializers.
+3. Explicit disk/interface management and snapshots using the existing task system.
+4. Evidence-based QEMU progress parsers, package consumers and complete quality checks.
+
+Source authority: qemu-server revision `2f13e34784c5e0fee0df5d7e9669e732f57ef359`.
+Official API viewer and administration pages again returned HTTP 403. Live
+disposable-VM lifecycle, storage and migration tests are unavailable; no live
+compatibility claim will be made. No runtime dependency is planned.
 
 ## Completed APIs
 

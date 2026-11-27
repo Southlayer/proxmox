@@ -18,6 +18,7 @@ import { Cluster, parseVersion } from "../resources/cluster/cluster.js";
 import type { ProxmoxVersion } from "../resources/cluster/types.js";
 import { Nodes } from "../resources/nodes/nodes.js";
 import { Tasks } from "../tasks/collection.js";
+import { ClusterQemu } from "../resources/qemu/collection.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
@@ -119,6 +120,15 @@ export class ProxmoxClient {
   private clusterResource: Cluster | undefined;
   private nodesResource: Nodes | undefined;
   private tasksResource: Tasks | undefined;
+  private qemuResource: ClusterQemu | undefined;
+  /** Returns inert cluster-wide discovery; node placement is fetched only by list/find. */
+  get qemu(): ClusterQemu {
+    this.qemuResource ??= new ClusterQemu(
+      () => this.cluster,
+      (node) => this.nodes.get(node).qemu,
+    );
+    return this.qemuResource;
+  }
   /** Creates inert task access lazily; no task is polled until explicitly requested. */
   get tasks(): Tasks {
     this.tasksResource ??= new Tasks(this.raw, this.stop.signal);
