@@ -41,3 +41,40 @@ reference checks still apply. Never treat unregistering storage as a data wipe.
 Permissions and exact pinned upstream revisions are recorded in
 [compatibility](compatibility.md). These are local contract tests, not live
 storage, mount, PBS or recovery verification.
+
+## Node availability and content
+
+```ts
+const storage = client.nodes.get("pve01").storage.get("local-lvm");
+const status = await storage.status();
+console.log(status.totalBytes, status.usedBytes, status.availableBytes);
+const volumes = await storage.content.list({ content: "images", vmid: 103 });
+```
+
+Node lists expose optional enabled/active/shared evidence and raw backend metadata.
+Missing capacity is left undefined. Thin provisioning, compression and backend
+allocation semantics mean available bytes are not a guarantee of physical space.
+Content listing has native content/VMID filters and no pagination; the configured
+HTTP response limit still applies. Approximate bytes remain separate from exact
+bytes. Native PBS verification metadata is preserved, not rerun or certified.
+
+`content.get(qualifiedVolumeId)` creates an inert handle, requiring the same
+storage owner. `.info()` reads full notes/protection and remote backing paths;
+these paths are never read on the SDK host. `.update({ notes, protected })` changes
+native attributes explicitly, with backend-specific protection support.
+
+`content.allocate({ filename, vmid, size, format })` allocates an image and returns
+a **volume ID**, not a task. Sizes follow the native integer KiB, M=MiB, G=GiB
+syntax. It does not attach a disk to a guest. Use existing QEMU disk resources for
+attach/import-from/move operations.
+
+**Destructive:** `volume.delete({ destroy: true })` requests irreversible native
+volume removal and returns a task. Optional `delay: 1..30` asks the server to wait
+that many seconds and can return null after confirmed completion. It never scans
+or removes unused/orphaned volumes automatically. Native protection remains in
+force; local cancellation does not undo deletion.
+
+The pinned storage copy endpoint is explicitly labelled experimental/do-not-use
+by upstream and is not exposed as a supported typed operation. No generic volume
+import endpoint is invented; existing QEMU `import-from` remains the supported
+verified disk import mechanism. Unsupported raw operations are caller-controlled.

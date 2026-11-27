@@ -57,6 +57,8 @@ assert.equal(sdn.SDN, commonjs.SDN);
 assert.equal(firewall.Firewall, commonjs.Firewall);
 assert.equal(storage.StorageDefinitions, commonjs.StorageDefinitions);
 assert.equal(storage.StorageDefinition, commonjs.StorageDefinition);
+assert.equal(storage.Storage, commonjs.Storage);
+assert.equal(storage.StorageVolume, commonjs.StorageVolume);
 assert.equal(firewall.FirewallRuleBuilder, commonjs.FirewallRuleBuilder);
 assert.equal(cloudInit.CloudInitDeploymentError, commonjs.CloudInitDeploymentError);
 const cloudConfig = new cloudInit.CloudInitBuilder().username('debian').dns(['1.1.1.1'])
@@ -90,6 +92,7 @@ void node.qemu.get(100).disks.get('scsi0');
 void node.qemu.get(100).interfaces.get(0);
 void node.qemu.get(100).snapshots.get('before-update');
 assert.equal(node.qemu.get(100).cloudInit instanceof cloudInit.CloudInit, true);
+void node.storage.get("local").content;
 void client.qemu;
 assert.equal(client.cluster, client.cluster);
 const watch = task.watch();

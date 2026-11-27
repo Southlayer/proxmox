@@ -10,3 +10,17 @@ export type {
   StorageDefinitionInfo,
   StorageWriteOptions,
 } from "./types.js";
+
+export { NodeStorages, Storage } from "./storage.js";
+export { StorageContent } from "./content.js";
+export { StorageVolume } from "./volume.js";
+export type {
+  StorageStatus,
+  NodeStorageListOptions,
+  StorageVolumeInfo,
+  StorageContentOptions,
+  VolumeAllocation,
+  VolumeAttributes,
+  VolumeAttributeUpdate,
+  VolumeDeleteOptions,
+} from "./node-types.js";

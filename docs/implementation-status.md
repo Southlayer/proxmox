@@ -152,3 +152,9 @@ Phase 7 in progress: cluster storage definitions implemented with backend-specif
 validation, optional digest guards and preservation of native generated responses.
 Verified against pinned pve-storage sources and mocked contracts; node capacity,
 content transfer, backups and restore remain in progress. No live storage access.
+
+Node-local storage status/content and explicit volume allocation, attributes and
+protected deletion are now implemented with mock regressions. Synchronous volume
+IDs and optional task deletion outcomes remain distinct. Experimental upstream
+storage copying is deliberately unavailable through the typed API; QEMU disk move
+and import-from remain the verified alternatives. Transfer/backups/restore pending.

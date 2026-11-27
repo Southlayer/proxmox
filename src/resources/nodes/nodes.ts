@@ -1,3 +1,4 @@
+import { NodeStorages } from "../storage/storage.js";
 import type { RawApi } from "../../core/client.js";
 import {
   responseObject,
@@ -84,6 +85,16 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private storageResource?: NodeStorages;
+  /** Lazy node-local storage availability/content; cluster definitions live at client.storage. */
+  get storage(): NodeStorages {
+    return (this.storageResource ??= new NodeStorages(
+      this.raw,
+      this.name,
+      this.getTasks,
+    ));
+  }
+
   private firewallResource?: Firewall;
   /** Lazy node firewall; no automatic activation or host network reload. */
   get firewall(): Firewall {

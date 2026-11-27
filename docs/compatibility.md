@@ -323,3 +323,18 @@ PVE release compatibility certification; older mutation responses may be null.
 | storage.create         | POST /storage             | Generated configuration object, older null | Datastore.Allocate on /storage               | Mock; plugin activation can have side effects      |
 | definition.update      | PUT /storage/{storage}    | Generated configuration object, older null | Datastore.Allocate on /storage               | Mock; digest/delete, fixed fields rejected locally |
 | definition.delete      | DELETE /storage/{storage} | null                                       | Datastore.Allocate on /storage               | Mock; unregisters definition/ACLs, not volumes     |
+
+| Node storage method | Native endpoint                             | Result                  | Permissions                                                       | Verification / limits                               |
+| ------------------- | ------------------------------------------- | ----------------------- | ----------------------------------------------------------------- | --------------------------------------------------- |
+| node.storage.list   | GET /nodes/{node}/storage                   | Status array            | ACL-filtered Datastore.Audit / AllocateSpace                      | Mock; storage/content/enabled/target/format filters |
+| storage.status      | GET /nodes/{node}/storage/{storage}/status  | Status object           | Datastore.Audit or AllocateSpace                                  | Mock; native bytes, missing values preserved        |
+| content.list        | GET /nodes/{node}/storage/{storage}/content | Metadata array          | Datastore.Audit or AllocateSpace                                  | Mock; content/vmid filters, no pagination           |
+| content.allocate    | POST same content path                      | Volume ID, synchronous  | Datastore.AllocateSpace                                           | Mock; native KiB/M/G size syntax                    |
+| volume.info         | GET content/{volume}                        | Attributes              | Native check_volume_access                                        | Mock; full qualified volume encoded as one segment  |
+| volume.update       | PUT content/{volume}                        | null                    | Native check_volume_access and attribute checks                   | Mock; notes/protected                               |
+| volume.delete       | DELETE content/{volume}                     | UPID or null with delay | Datastore.Allocate, or AllocateSpace + VM.Backup for owned backup | Mock; explicit destroy:true, native protection      |
+
+These contracts use `Storage/Status.pm` and `Storage/Content.pm` at the storage
+revision above. Content copying is explicitly experimental/do-not-use upstream
+and is not a supported typed feature. Generic volume import is not fabricated;
+verified QEMU disk import-from is retained. No live storage compatibility claim.

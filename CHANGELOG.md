@@ -49,3 +49,5 @@
 
 - Added lazy cluster storage definitions with typed backend settings, digest guards
   and explicit registration/update/removal; retained native generated configuration.
+- Added lazy node storage capacity/content and typed volume allocation, attributes
+  and explicitly confirmed deletion with native task/null response semantics.
