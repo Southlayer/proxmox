@@ -1,5 +1,26 @@
 # Contract provenance
 
+## Phase 4 Cloud-Init contracts
+
+Same pinned qemu-server revision 2f13e34784c5e0fee0df5d7e9669e732f57ef359:
+QemuServer.pm cloudinit schemas, QemuServer/Network.pm ipconfig, Drive.pm
+Cloud-Init drive recognition, and API2/Qemu.pm methods below. Official viewer
+again returned 403. This is source/mock coverage, not live release certification.
+
+| API                 | Endpoint                                              | Result                 | Privileges / limitations                                           |
+| ------------------- | ----------------------------------------------------- | ---------------------- | ------------------------------------------------------------------ |
+| configure           | POST /nodes/{node}/qemu/{vmid}/config                 | null or UPID           | VM.Config.Cloudinit; digest supported                              |
+| attach/detach drive | POST config                                           | null or UPID           | VM.Config.Disk + storage allocation as needed; no force deletion   |
+| getConfig           | GET config?current=1                                  | object subset + digest | VM.Audit; password can be masked                                   |
+| pending             | GET /nodes/{node}/qemu/{vmid}/cloudinit               | comparison array       | VM.Audit                                                           |
+| regenerate          | PUT /nodes/{node}/qemu/{vmid}/cloudinit               | null, no UPID          | VM.Config.Cloudinit; not guest execution                           |
+| dump                | GET /nodes/{node}/qemu/{vmid}/cloudinit/dump?type=... | text                   | VM.Audit; user/network/meta only; password masking/meta ACL caveat |
+
+Verified parameters: ciuser/cipassword/sshkeys/nameserver/searchdomain/ciupgrade,
+citype nocloud/configdrive2/opennebula, ipconfig0–31 ip/gw/ip6/gw6 (DHCP, IPv6
+auto, static CIDR), cicustom user/network/meta/vendor volume references. Vendor
+dump is not supported. No REST snippet upload endpoint is claimed.
+
 ## Phase 3 QEMU contracts
 
 Progress provenance at the same pinned revision: `QemuServer/QemuImage.pm`

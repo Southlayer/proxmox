@@ -6,6 +6,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./cloud-init": {
+      "types": "./dist/resources/cloud-init/index.d.ts",
+      "default": "./dist/resources/cloud-init/index.js"
+    },
     "./qemu": {
       "types": "./dist/resources/qemu/index.d.ts",
       "default": "./dist/resources/qemu/index.js"
