@@ -167,6 +167,9 @@ const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gi
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const cephStatus: Promise<CephStatus> = client.nodes.get("pve01").ceph.status();
+const monitorTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.monitors.create({id:'pve02',addresses:['192.0.2.2']});
+// @ts-expect-error Manager creation cannot accept monitor address configuration.
+client.nodes.get("pve01").ceph.managers.create({id:'pve02',addresses:['192.0.2.2']});
 const storageStatus: Promise<StorageStatus> = client.nodes.get('pve01').storage.get('local').status();
 const job: Promise<BackupJob> = client.backups.jobs.create({id:'daily',storage:'backup',all:true,schedule:'02:00'});
 const backupTask: Promise<ProxmoxTask | null> = vm.backup.create({storage:'backup',mode:'snapshot',compression:'zstd'});

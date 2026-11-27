@@ -67,3 +67,5 @@
 
 - Added lazy node-scoped distributed Ceph health/capacity/rate/PG observations,
   release discovery, explicit native initialization, CRUSH reads and safety evidence.
+- Added typed MON/MGR/MDS discovery, explicit native creation/destruction and
+  per-daemon start/stop/restart tasks, preserving scope-specific native evidence.

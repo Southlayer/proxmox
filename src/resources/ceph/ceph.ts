@@ -1,3 +1,4 @@
+import { CephDaemons } from "./daemons.js";
 import { operationParameters } from "../qemu/requests.js";
 import {
   responseObject,
@@ -24,6 +25,22 @@ import type {
 
 /** Native node-scoped administration of a distributed Ceph cluster. No CLI, SSH or protocol engine. */
 export class Ceph {
+  private monitorsResource?: CephDaemons<"mon">;
+  private managersResource?: CephDaemons<"mgr">;
+  private metadataResource?: CephDaemons<"mds">;
+  /** Lazy native monitor management; no quorum changes occur on access. */
+  get monitors(): CephDaemons<"mon"> {
+    return (this.monitorsResource ??= new CephDaemons(this.scope, "mon"));
+  }
+  /** Lazy manager management; never automatically removes the active manager. */
+  get managers(): CephDaemons<"mgr"> {
+    return (this.managersResource ??= new CephDaemons(this.scope, "mgr"));
+  }
+  /** Lazy CephFS metadata daemon management; no filesystem or pool creation is implicit. */
+  get metadataServers(): CephDaemons<"mds"> {
+    return (this.metadataResource ??= new CephDaemons(this.scope, "mds"));
+  }
+
   /** Retains the requesting node and existing client dependencies without probing Ceph. */
   constructor(private readonly scope: CephScope) {
     validateNodeName(scope.node);

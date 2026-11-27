@@ -426,3 +426,14 @@ baseline, not certification of a live PVE or Ceph deployment/version combination
 The pinned install command is exposed through the interactive node console flow,
 not a dedicated REST package-install task. No installation endpoint, SSH/CLI
 fallback, health default or generic safe-to-operate guarantee is invented.
+
+| Daemon method                          | Native Ceph endpoint                     | Result       | Permissions on /             | Verification / limits                                             |
+| -------------------------------------- | ---------------------------------------- | ------------ | ---------------------------- | ----------------------------------------------------------------- |
+| monitors/managers/metadataServers.list | GET mon / mgr / mds                      | Daemon array | Sys.Audit or Datastore.Audit | Mock; .get(id).status selects from native list                    |
+| collection.create                      | POST mon/{id}, mgr/{id}, mds/{id}        | UPID         | Sys.Modify                   | Mock; MON addresses only; native first-MON can create MGR         |
+| daemon.delete                          | DELETE mon/{id}, mgr/{id}, mds/{id}      | UPID         | Sys.Modify                   | Mock; destroy:true, no automatic replacement or colocated cleanup |
+| daemon.start/stop/restart              | POST start / stop / restart with service | UPID         | Sys.Modify                   | Mock; explicit individual daemon, never default ceph.target       |
+
+Contracts use pinned Ceph/MON.pm, MGR.pm, MDS.pm, Ceph.pm and
+PVE/Ceph/Services.pm SERVICE_REGEX. Native active-manager removal and quorum
+consequences remain explicit caller decisions; no safety/failover guarantee.

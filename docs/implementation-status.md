@@ -189,3 +189,7 @@ explicit initialization, release discovery, native metrics/PG/CRUSH reads and
 heuristic safety evidence implemented against pinned source contracts. Installation
 has no dedicated native REST task and remains operator-managed. Daemon/OSD/pool/
 CephFS operations and independent Phase 8 quality gates remain in progress.
+
+Ceph MON/MGR/MDS discovery and explicit daemon lifecycle tasks implemented with
+scope-aware validation, native first-monitor/MGR side effects documented and
+removal acknowledgement required. No automatic quorum repair or failover policy.

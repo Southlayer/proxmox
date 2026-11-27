@@ -41,3 +41,38 @@ Reads require Sys.Audit or Datastore.Audit on /; safety requires Sys.Audit;
 initialization requires Sys.Modify. Exact revisions and endpoint contracts are in
 [compatibility](compatibility.md). Tests use source-shaped mocks/local HTTPS only;
 no live Ceph compatibility, data safety, quorum or production certification exists.
+
+## Monitors, managers and metadata servers
+
+```ts
+const monitors = await ceph.monitors.list();
+const managers = await ceph.managers.list();
+const metadataServers = await ceph.metadataServers.list();
+// Explicit infrastructure mutation on the requesting node:
+const task = await ceph.monitors.create({
+  id: "pve02",
+  addresses: ["192.0.2.2"],
+});
+await task.wait();
+```
+
+The requesting node controls native placement; naming a daemon after a different
+node does not move the API request there. Use that node's `.ceph` when placing a
+local daemon. Lists preserve native host/address/quorum/state/rank/version and raw
+service/directory evidence; an advertised Ceph address may be a messenger vector,
+not a single IP. MDS standby filesystem null and rank -1 are preserved.
+
+`.get(id)` is inert; `.status()` explicitly reads the native list and selects its
+entry, returning undefined when absent from that native evidence. Creating MON,
+MGR or MDS returns the native task. Native first-monitor creation may also create
+a manager; the SDK does not duplicate or hide that native effect. Deprecated
+hotstandby configuration is not added; native MDS standby state remains readable.
+
+**Operationally sensitive:** `.start()`, `.stop()` and `.restart()` explicitly
+request a task for this one daemon. No default ceph.target operation is selected.
+`.delete({ destroy: true })` explicitly removes the selected daemon and can affect
+quorum, active manager availability or CephFS. It never automatically selects an
+active manager, replacement daemon or unrelated cleanup. Native MON removal checks
+remain authoritative; MON removal does not delete a colocated MGR. Safety checks
+are nonbinding, not a promise that the cluster remains available. Reads require
+Sys.Audit/Datastore.Audit; mutations require Sys.Modify on /.
