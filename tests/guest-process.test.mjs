@@ -330,6 +330,25 @@ test("additional guest information preserves native units, zero and missing fiel
     await client.close();
   }
 });
+
+test("malformed password responses preserve unknown outcomes and invalid Unicode never dispatches", async () => {
+  const { client, agent, calls } = fixture([null, {}]);
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await assert.rejects(
+        agent.setPassword({ username: "root", password: "fixture-password" }),
+        { code: "response", outcomeUnknown: true },
+      );
+    }
+    await assert.rejects(
+      agent.setPassword({ username: "root", password: "fixture\ud800" }),
+      { code: "validation" },
+    );
+    assert.equal(calls.length, 2);
+  } finally {
+    await client.close();
+  }
+});
 test("guest interface validation rejects malformed and mismatched IP families", async () => {
   for (const [family, ip] of [
     ["ipv4", "999.1.1.1"],

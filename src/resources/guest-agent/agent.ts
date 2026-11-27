@@ -244,26 +244,24 @@ export class GuestAgent {
     if (
       typeof options.username !== "string" ||
       options.username.length === 0 ||
+      !options.username.isWellFormed() ||
       options.username.includes("\0") ||
       typeof options.password !== "string" ||
       options.password.length < 5 ||
       options.password.length > 1024 ||
+      !options.password.isWellFormed() ||
       options.password.includes("\0")
     ) {
       throwValidationError("parameters", "range");
     }
-    const result = responseObject(
-      await this.scope.raw.post(
-        vmPath(this.scope, "agent", "set-user-password"),
-        {
-          ...(options.signal === undefined ? {} : { signal: options.signal }),
-          parameters,
-        },
-      ),
+    const result = await this.scope.raw.post(
+      vmPath(this.scope, "agent", "set-user-password"),
+      {
+        ...(options.signal === undefined ? {} : { signal: options.signal }),
+        parameters,
+      },
     );
-    if (!Object.hasOwn(result, "result")) {
-      throw new ProxmoxResponseError(true);
-    }
+    commandResult(result, true);
   }
   /**
    * Explicitly probes the agent. Readiness does not imply Cloud-Init/application readiness.
@@ -326,15 +324,19 @@ export class GuestAgent {
       method === "GET"
         ? await this.scope.raw.get(path, options)
         : await this.scope.raw.post(path, options);
-    try {
-      const data = responseObject(value);
-      if (!Object.hasOwn(data, "result")) {
-        throw new ProxmoxResponseError(method === "POST");
-      }
-      return data.result;
-    } catch {
-      throw new ProxmoxResponseError(method === "POST");
+    return commandResult(value, method === "POST");
+  }
+}
+/** Validates only native result-wrapped commands, retaining ambiguity after submitted writes. */
+function commandResult(value: unknown, submittedWrite: boolean): unknown {
+  try {
+    const data = responseObject(value);
+    if (!Object.hasOwn(data, "result")) {
+      throw new ProxmoxResponseError(submittedWrite);
     }
+    return data.result;
+  } catch {
+    throw new ProxmoxResponseError(submittedWrite);
   }
 }
 /** Only explicit ping may retry transient API/transport failures within its bounded deadline. */
