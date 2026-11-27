@@ -3,6 +3,48 @@ import assert from "node:assert/strict";
 import { ProxmoxTask } from "../dist/index.js";
 import { cloudFixture, cloudUpid } from "./cloud-init-fixture.mjs";
 
+test("existing snippet ownership blocks ineffective native changes and explicit replacement retains unrelated refs", async () => {
+  const { client, cloud, state, calls } = cloudFixture();
+  for (const config of [
+    { username: "debian" },
+    { password: "fixture-password" },
+    { sshKeys: [] },
+    { networks: { 0: { ipv4: { mode: "dhcp" } } } },
+    { dns: ["1.1.1.1"] },
+  ]) {
+    state.response = {
+      digest: "a".repeat(40),
+      cicustom:
+        "user=local:snippets/user.yaml,network=local:snippets/network.yaml,vendor=local:snippets/vendor.yaml",
+    };
+    const before = calls.length;
+    await assert.rejects(cloud.configure(config), { code: "validation" });
+    assert.equal(calls.length, before + 1);
+  }
+  state.responses = [
+    {
+      digest: "b".repeat(40),
+      cicustom:
+        "user=local:snippets/user.yaml,vendor=local:snippets/vendor.yaml",
+    },
+    null,
+  ];
+  await cloud.configure({ username: "debian" }, { replaceCustom: ["user"] });
+  assert.equal(
+    calls.at(-1).parameters.cicustom,
+    "vendor=local:snippets/vendor.yaml",
+  );
+  assert.equal(calls.at(-1).parameters.digest, "b".repeat(40));
+  state.responses = [
+    { digest: "c".repeat(40), cicustom: "network=local:snippets/network.yaml" },
+    null,
+  ];
+  await cloud.configure({ dns: ["1.1.1.1"] }, { replaceCustom: ["network"] });
+  assert.equal(calls.at(-1).parameters.delete, "cicustom");
+  assert.equal(calls.at(-1).method, "POST");
+  await client.close();
+});
+
 test("Cloud-Init detach checks native drive identity and protects the removal with a digest", async () => {
   const { client, cloud, state, calls } = cloudFixture();
   state.response = {

@@ -139,7 +139,11 @@ test("native Cloud-Init uses verified HTTPS forms with one key encoding layer an
       method: request.method,
       parameters: new URLSearchParams(body),
     });
-    response.end(JSON.stringify({ data: null }));
+    response.end(
+      JSON.stringify({
+        data: request.method === "GET" ? { digest: "a".repeat(40) } : null,
+      }),
+    );
   }
   const { server, endpoint, ca } = await startTestServer(respond);
   const client = new ProxmoxClient({
@@ -157,6 +161,7 @@ test("native Cloud-Init uses verified HTTPS forms with one key encoding layer an
       .build();
     const cloud = client.nodes.get("pve01").qemu.get(100).cloudInit;
     assert.equal(await cloud.configure(config), null);
+    assert.equal(calls.shift().method, "GET"); // Ownership is read before digest-protected native writes.
     assert.equal(calls[0].url, "/api2/json/nodes/pve01/qemu/100/config");
     assert.equal(calls[0].method, "POST");
     assert.equal(

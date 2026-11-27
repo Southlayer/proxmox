@@ -1,5 +1,12 @@
 # Cloud-Init
 
+Native username/password/SSH-key/upgrade and network/DNS changes first read desired
+configuration. Existing custom user/network snippets that would mask those changes
+cause a sanitized validation failure. Use configure(native, {replaceCustom:['user']})
+or ['network'] explicitly to return that family to native generation. Other custom
+families remain referenced and the update uses the observed digest. No snippet file
+is deleted. Unaffected native fields do not require this ownership read.
+
 Addressing configures existing guest NIC indexes; it does not create VM interfaces.
 Generated cloud-config targets Cloud-Init guests; Cloudbase-Init/other guest-specific
 behavior is not live-verified. Providers should record successful writes (or read

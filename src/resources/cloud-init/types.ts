@@ -89,6 +89,8 @@ export interface CloudInitReadConfiguration {
 }
 /** Explicit acknowledgement for user-data replacement; no VM starts or restarts automatically. */
 export interface CloudInitConfigureOptions extends ConfigUpdateOptions {
+  /** Explicitly stop referencing selected custom families and use native generated data; never deletes remote files. */
+  replaceCustom?: readonly ("user" | "network" | "meta" | "vendor")[];
   /** Optional explicit exclusive snippet deployment adapter; no SSH/provider implementation is bundled. */
   provider?: import("./snippets.js").SnippetProvider;
   /** Explicit snippets-capable destination storage for new payloads. */

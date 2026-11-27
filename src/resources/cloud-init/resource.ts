@@ -1,7 +1,11 @@
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import { isRecord } from "../../core/validation.js";
 import { copyConfiguration } from "./data.js";
-import { configureSnippets, validateDeploymentOptions } from "./snippets.js";
+import {
+  configureSnippets,
+  validateDeploymentOptions,
+  hasOwnedNativeChanges,
+} from "./snippets.js";
 import {
   responseArray,
   responseObject,
@@ -90,6 +94,8 @@ export class CloudInit {
     }
     if (
       snapshot.native.custom !== undefined ||
+      hasOwnedNativeChanges(snapshot) ||
+      options.replaceCustom !== undefined ||
       snapshot.cloudConfig !== undefined ||
       snapshot.commands !== undefined ||
       snapshot.userData !== undefined ||
@@ -99,8 +105,13 @@ export class CloudInit {
     ) {
       return configureSnippets(this.scope, snapshot, { ...options });
     }
-    const { allowUserDataReplacement, provider, storage, ...controls } =
-      options;
+    const {
+      allowUserDataReplacement,
+      provider,
+      storage,
+      replaceCustom,
+      ...controls
+    } = options;
     return writeConfig(this.scope, serializeNative(snapshot.native), controls);
   }
   /** Reads active native Cloud-Init fields and digest; password values may be masked by Proxmox. */

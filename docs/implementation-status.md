@@ -1,8 +1,17 @@
 # Implementation status
 
-Phase 4 implementation and local verification are complete. Phase 5 QEMU Guest
-Agent is paused for explicit review. The package remains private at 0.1.0 under
+Phases 5 and 6 are approved and in progress, in that order. Phase 5 must complete
+all runtime checks and its committed checkpoint before Phase 6 starts. Phase 7
+remains paused. The package remains private at 0.1.0 under
 the repository's existing MIT license.
+
+## Approved work plan
+
+1. Guard native Cloud-Init writes against existing custom ownership with digest-protected explicit replacement.
+2. Phase 5: lazy verified Guest Agent reads, explicit readiness/process polling, bounded files and administration.
+3. Verify/commit the Phase 5 checkpoint on Node 24/26 before any networking implementation.
+4. Phase 6: pinned released SDN, IPAM, host networking and scoped firewall slices; explicit shared apply only.
+5. Verify/commit Phase 6 and pause before Phase 7. No runtime dependencies or live infrastructure access planned.
 
 ## Resolved Phase 3 findings
 

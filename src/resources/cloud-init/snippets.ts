@@ -81,7 +81,16 @@ export function validateDeploymentOptions(
   if (!options || typeof options !== "object" || Array.isArray(options)) {
     throwValidationError("parameters", "type");
   }
-  const { provider, storage, ...controls } = options;
+  const { provider, storage, replaceCustom, ...controls } = options;
+  if (
+    replaceCustom !== undefined &&
+    (!Array.isArray(replaceCustom) ||
+      Array.from(replaceCustom).some(
+        (kind) => !["user", "network", "meta", "vendor"].includes(kind),
+      ))
+  ) {
+    throwValidationError("parameters", "format");
+  }
   operationParameters(controls, {
     digest: "string",
     allowUserDataReplacement: "boolean",
@@ -132,6 +141,67 @@ function existingReferences(value: unknown): SnippetReferences {
 }
 /** Bounded document families; undefined means preserve the existing family. */
 type SnippetPayloads = Readonly<Record<SnippetKind, string | undefined>>;
+/** Detects native settings whose effect can be masked by existing replacement snippets. */
+export function hasOwnedNativeChanges(config: CloudInitConfiguration): boolean {
+  return [
+    "username",
+    "password",
+    "sshKeys",
+    "upgrade",
+    "networks",
+    "dns",
+    "searchDomains",
+  ].some(
+    (key) => config.native[key as keyof typeof config.native] !== undefined,
+  );
+}
+/** Applies explicit replacement and rejects native changes masked by unchanged custom data. */
+function ownedReferences(
+  existing: SnippetReferences,
+  config: CloudInitConfiguration,
+  options: CloudInitConfigureOptions,
+  payloads: SnippetPayloads,
+): SnippetReferences {
+  const references = { ...existing, ...config.native.custom };
+  for (const kind of options.replaceCustom ?? []) {
+    if (
+      payloads[kind] !== undefined ||
+      config.native.custom?.[kind] !== undefined
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    delete references[kind];
+  }
+  const native = config.native;
+  const userChanges = [
+    native.username,
+    native.password,
+    native.sshKeys,
+    native.upgrade,
+  ].some((value) => value !== undefined);
+  const networkChanges = [
+    native.networks,
+    native.dns,
+    native.searchDomains,
+  ].some((value) => value !== undefined);
+  if (
+    references.user !== undefined &&
+    userChanges &&
+    payloads.user === undefined &&
+    native.custom?.user === undefined
+  ) {
+    throwValidationError("parameters", "format");
+  }
+  if (
+    references.network !== undefined &&
+    networkChanges &&
+    payloads.network === undefined &&
+    native.custom?.network === undefined
+  ) {
+    throwValidationError("parameters", "format");
+  }
+  return references;
+}
 /** Validates deployment ownership before any network or provider write. */
 function validatePayloads(
   payloads: SnippetPayloads,
@@ -234,7 +304,12 @@ export async function configureSnippets(
   };
   validatePayloads(payloads, config, options);
   const current = await referenceState(scope, options);
-  const references = { ...current.references, ...config.native.custom };
+  const references = ownedReferences(
+    current.references,
+    config,
+    options,
+    payloads,
+  );
   const closeSignal = scope.tasks().closeSignal;
   const signal = AbortSignal.any([
     closeSignal,
@@ -260,11 +335,23 @@ export async function configureSnippets(
       references[kind] = reference;
     }
     stage = "configure";
-    return await writeConfig(
-      scope,
-      serializeNative({ ...config.native, custom: references }),
-      { digest: current.digest, signal },
-    );
+    const native = { ...config.native };
+    if (Object.keys(references).length > 0) {
+      native.custom = references;
+    } else {
+      delete native.custom;
+    }
+    const parameters = { ...serializeNative(native) };
+    if (
+      Object.keys(current.references).length > 0 &&
+      Object.keys(references).length === 0
+    ) {
+      parameters.delete = "cicustom";
+    }
+    return await writeConfig(scope, parameters, {
+      digest: current.digest,
+      signal,
+    });
   } catch (error) {
     throw new CloudInitDeploymentError(error, uploaded, stage);
   }

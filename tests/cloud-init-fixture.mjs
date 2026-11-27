@@ -17,6 +17,15 @@ export function cloudFixture() {
         if (state.responses.length) {
           return state.responses.shift();
         }
+        if (
+          options.method === "GET" &&
+          options.path.at(-1) === "config" &&
+          (state.response === null ||
+            typeof state.response !== "object" ||
+            Array.isArray(state.response))
+        ) {
+          return { digest: "a".repeat(40) };
+        }
         return state.response;
       },
     },
