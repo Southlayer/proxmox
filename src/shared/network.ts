@@ -53,7 +53,10 @@ export interface NetworkPrefix {
   hostBits: bigint;
 }
 /** Validates strict CIDR syntax and canonical network alignment, including public networks. */
-export function parseNetwork(cidr: string): NetworkPrefix {
+export function parseNetwork(
+  cidr: string,
+  requireNetworkAddress = true,
+): NetworkPrefix {
   if (typeof cidr !== "string") {
     throwValidationError("parameters", "type");
   }
@@ -72,7 +75,7 @@ export function parseNetwork(cidr: string): NetworkPrefix {
   const hostBits = BigInt(width - prefix);
   const integer = addressInteger(address);
   const network = (integer >> hostBits) << hostBits;
-  if (network !== integer) {
+  if (requireNetworkAddress && network !== integer) {
     throwValidationError("parameters", "format");
   }
   return { family, prefix, network, hostBits };

@@ -2,6 +2,9 @@
 
 ## 0.1.0 — private development
 
+- Added explicit host network discovery, Linux/OVS/bond/VLAN configuration,
+  pending metadata and operator-requested reload/reversion.
+
 - Added explicit native SDN zone/controller/VNet/subnet resources, IPAM backend and
   address management, shared pending/apply/reversion and node zone status.
 

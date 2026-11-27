@@ -83,3 +83,14 @@ export type {
   NodeMemory,
 } from "./resources/nodes/index.js";
 export * from "./resources/sdn/index.js";
+export {
+  HostNetwork,
+  HostNetworkInterface,
+} from "./resources/nodes/network.js";
+export type {
+  HostNetworkType,
+  HostNetworkConfiguration,
+  HostNetworkInfo,
+  HostNetworkWriteOptions,
+  HostNetworkPending,
+} from "./resources/nodes/network-types.js";

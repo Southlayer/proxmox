@@ -11,6 +11,7 @@ import type { ReadOptions } from "../../shared/data.js";
 import type { NodeInfo, NodeStatus, CpuInfo } from "./types.js";
 import type { Tasks, NodeTasks } from "../../tasks/collection.js";
 import { Qemu } from "../qemu/collection.js";
+import { HostNetwork } from "./network.js";
 
 /** Validates one node discovery record, retaining unavailable fields as undefined. */
 function parseNodeInfo(value: unknown): NodeInfo {
@@ -82,6 +83,14 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private networkResource?: HostNetwork;
+  /** Lazy host network configuration. Applying changes is explicit and can disconnect this node. */
+  get network(): HostNetwork {
+    return (this.networkResource ??= new HostNetwork(
+      { raw: this.raw, tasks: this.getTasks },
+      this.name,
+    ));
+  }
   private qemuResource: Qemu | undefined;
   /** Returns inert QEMU access sharing the client task registry and transport. */
   get qemu(): Qemu {

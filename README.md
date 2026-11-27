@@ -14,6 +14,8 @@ Native SDN is available through `client.sdn` and `/sdn`: zones, controllers,
 cluster VNets, IPv4/IPv6 subnets, IPAM and explicit pending/apply operations.
 Configuration writes never implicitly apply shared cluster changes.
 See [SDN](docs/sdn.md) and [IPAM limitations](docs/ipam.md).
+Host networking uses `node.network`; applying changes is explicit and can
+disconnect management access. See [networking](docs/networking.md).
 
 ```js
 import { ProxmoxClient, auth } from "@southlayer/proxmox";

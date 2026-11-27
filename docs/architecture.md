@@ -103,3 +103,8 @@ generic resource inheritance hierarchy. IPv4/IPv6 syntax uses node:net; integer
 comparison is used only for membership/range validation. No independent IPAM DB,
 placement cache, background observer or additional runtime dependency exists.
 Shared apply and pending reversion are explicit, never per-mutation side effects.
+
+Host networking keeps native configuration, validation and response types in
+focused node modules. It reuses the authenticated transport and existing task
+registry. Pending metadata preserves the native envelope; no invented host
+configuration digest, automatic apply or parallel networking stack is introduced.

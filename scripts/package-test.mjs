@@ -130,6 +130,9 @@ const client = new ProxmoxClient({
 const response: Promise<unknown> = client.raw.get(path);
 const version: Promise<ProxmoxVersion> = client.version();
 const nodeStatus: Promise<NodeStatus> = client.nodes.get('pve01').status();
+const hostNetwork = client.nodes.get('pve01').network;
+const hostInterfaces = hostNetwork.list();
+const bridgeUpdate: Promise<void> = hostNetwork.get('vmbr1').update({type:'bridge',bridge_ports:[]});
 const resources: Promise<ClusterResource[]> = client.cluster.guests();
 const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gib(8))
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();

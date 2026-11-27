@@ -117,3 +117,8 @@ IPv4/IPv6 subnets/DHCP ranges, backend CRUD, native IP/MAC mappings, explicit
 pending/apply/revert and node zone status are implemented with mock contracts.
 Host networking and scoped firewall are the next independent slices. No live
 cluster was contacted. Existing QEMU NIC integration requires no duplicate API.
+
+Host networking slice implemented: lazy node.network, typed discovery/config,
+shared pending metadata, Linux/OVS/bond/VLAN configuration, explicit apply task and
+pending reversion. No native digest exists; writer coordination is documented.
+Scoped firewall remains the next slice. Live host-network tests are not authorized.

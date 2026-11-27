@@ -233,3 +233,23 @@ replication remain deferred.
 Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed
 tarball ESM/CommonJS/strict-TS consumers passed on Node 24.13.0 and
 26.13.1. The CI matrix includes both targets. No subpath placeholder exports.
+
+## Host networking contracts
+
+Authority: pve-manager 9.3.1 revision above, PVE/API2/Network.pm confdesc and methods.
+Prefix H=/nodes/{node}/network. All rows are mock tested, not live tested.
+
+| API                  | Native endpoint              | Response                      | Permission / limitations                               |
+| -------------------- | ---------------------------- | ----------------------------- | ------------------------------------------------------ |
+| node.network.list    | GET H                        | array                         | authenticated, bridge/SDN ACL filtering                |
+| pending              | GET H, preserving envelope   | data array + optional changes | native desired/pending metadata; no invented digest    |
+| get(iface).config    | GET H/{iface}                | object                        | Sys.Audit on node; iface may be absent from response   |
+| create/update/delete | POST H; PUT/DELETE H/{iface} | null                          | Sys.Modify on node; no automatic reload                |
+| apply                | PUT H                        | reloadnetwork UPID            | Sys.Modify; explicit, can disconnect management        |
+| revertPending        | DELETE H                     | null                          | Sys.Modify; discards shared pending host configuration |
+
+Typed mutation fields use verified native confdesc. Host CIDRs permit host bits;
+MTU 1280–65520 and VLAN 1–4094 follow this schema. Native address/netmask legacy
+forms remain available through raw API; typed API uses CIDR to avoid conflicting
+representations. Host DHCP-method mutation is not invented where confdesc does
+not expose it. No physical link creation, OVS installation or restart is implicit.
