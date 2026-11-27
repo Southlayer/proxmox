@@ -6,6 +6,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./sdn": {
+      "types": "./dist/resources/sdn/index.d.ts",
+      "default": "./dist/resources/sdn/index.js"
+    },
     "./guest-agent": {
       "types": "./dist/resources/guest-agent/index.d.ts",
       "default": "./dist/resources/guest-agent/index.js"

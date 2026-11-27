@@ -2,6 +2,9 @@
 
 ## 0.1.0 — private development
 
+- Added explicit native SDN zone/controller/VNet/subnet resources, IPAM backend and
+  address management, shared pending/apply/reversion and node zone status.
+
 - Guarded existing custom Cloud-Init ownership with explicit digest-protected
   replacement; remote snippets remain application-owned and are never deleted.
 - Completed Guest Agent information, readiness, PID process monitoring, bounded

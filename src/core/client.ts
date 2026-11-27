@@ -21,6 +21,7 @@ import { Tasks } from "../tasks/collection.js";
 import type { TaskMonitoringOptions } from "../tasks/monitor-types.js";
 import { TaskMonitor } from "../tasks/monitor.js";
 import { ClusterQemu } from "../resources/qemu/collection.js";
+import { SDN } from "../resources/sdn/sdn.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
@@ -114,6 +115,14 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private sdnResource?: SDN;
+  /** Returns inert cluster SDN access; mutations never implicitly apply configuration. */
+  get sdn(): SDN {
+    return (this.sdnResource ??= new SDN({
+      raw: this.raw,
+      tasks: () => this.tasks,
+    }));
+  }
   /** Authenticated low-level API; responses remain unknown. */
   readonly raw: RawApi;
   private readonly transport: Transport;

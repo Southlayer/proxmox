@@ -82,3 +82,4 @@ export type {
   CpuInfo,
   NodeMemory,
 } from "./resources/nodes/index.js";
+export * from "./resources/sdn/index.js";

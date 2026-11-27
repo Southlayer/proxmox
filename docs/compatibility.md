@@ -1,3 +1,40 @@
+# Phase 6 native network provenance
+
+Verified 2026-11-27 against upstream mirrors and release changelogs:
+
+- pve-network 1.6.15: `024540f0a61c90d4a39045c1ebbb3e5883a30e84`.
+- pve-manager 9.3.1: `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`.
+- pve-firewall 6.0.9: `8381d964b9f1f546a6df59fe4f9975f8eca148ef`.
+
+Official viewer/admin pages returned 403. Source-pinned contracts are not live PVE
+release, topology, guest, backend or isolation certification. All implemented
+rows use mocked contracts; real integration is unverified.
+
+SDN authority: src/PVE/API2/Network/SDN{,/Zones,/Controllers,/Vnets,/Subnets,/Ipams,/Ips}.pm,
+Network/SDN/{Zones/*Plugin,Controllers/*Plugin,VnetPlugin,SubnetPlugin,Ipams/*Plugin}.pm.
+Prefix S=/cluster/sdn; V=S/vnets/{vnet}. Native identifiers follow the pinned
+plugin schemas. Zones/VNets require 2–8 alphanumeric characters starting with a
+letter; controller IDs permit underscores/hyphens and 2–64 characters.
+
+| API                                      | Native endpoint                              | Response          | Permissions / limitations                                                  |
+| ---------------------------------------- | -------------------------------------------- | ----------------- | -------------------------------------------------------------------------- |
+| zones/controllers list/config            | GET S/zones or controllers, /{id}            | array/object      | SDN ACL-filtered listing; zone config requires SDN.Allocate                |
+| zones/controllers create/update/delete   | POST collection, PUT/DELETE /{id}            | null              | SDN.Allocate at native collection/resource; update digest/delete supported |
+| vnets list/config/create/update/delete   | GET/POST S/vnets; GET/PUT/DELETE V           | array/object/null | SDN.Audit/Allocate by zone/VNet; no implicit apply                         |
+| subnets list/config/create/update/delete | GET/POST V/subnets; GET/PUT/DELETE /{subnet} | array/object/null | SDN.Audit/Allocate on VNet; native zone-CIDR identity and overlap rules    |
+| ipams CRUD                               | GET/POST S/ipams; GET/PUT/DELETE /{ipam}     | array/object/null | SDN.Allocate for mutations/config; raw may be sensitive                    |
+| IPAM allocations                         | GET S/ipams/pve/status                       | array             | built-in PVE only, applied DHCP zones and ACL-filtered                     |
+| address assign/update/release            | POST/PUT/DELETE V/ips                        | null              | SDN.Allocate on VNet; no GET/free-IP endpoint                              |
+| pending                                  | GET zones/vnets/controllers with pending=1   | separate arrays   | sequential non-atomic; subnet differences read separately                  |
+| apply                                    | PUT S                                        | UPID              | SDN.Allocate /sdn; native parent launches node workers                     |
+| revertPending                            | POST S/rollback                              | null              | explicit shared pending reversion, not applied-network rollback            |
+| status                                   | GET /nodes/{node}/sdn/zones                  | array             | SDN.Audit; available/pending/error native states                           |
+
+Static routes use native prefix/via/iface/distance repeated compounds and require
+a Simple dedicated VRF plus affected-node Sys.Modify. Native apply/reversion are
+verified endpoints, not invented transaction guarantees. OVN, external BGP engines
+and fabric/route-map administration are not implemented.
+
 # Contract provenance
 
 ## Phase 5 Guest Agent contracts

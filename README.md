@@ -10,6 +10,11 @@ A lightweight, type-safe Proxmox VE SDK for server-side Node.js 24 and 26.
 Zero mandatory runtime dependencies. TypeScript declarations, JavaScript ESM and
 native CommonJS loading are supported.
 
+Native SDN is available through `client.sdn` and `/sdn`: zones, controllers,
+cluster VNets, IPv4/IPv6 subnets, IPAM and explicit pending/apply operations.
+Configuration writes never implicitly apply shared cluster changes.
+See [SDN](docs/sdn.md) and [IPAM limitations](docs/ipam.md).
+
 ```js
 import { ProxmoxClient, auth } from "@southlayer/proxmox";
 

@@ -13,7 +13,7 @@ monitoring, bounded text/binary files and explicit administration. Native array
 encoding is additive; process output is not Base64-decoded twice. Guest IP fields
 use node:net validation. No dependency, network installation or implicit polling.
 
-The Phase 5 checkpoint runs all checks independently on Node 24/26 before Phase 6.
+Phase 5 checkpoint cc136ab passed all checks independently on Node 24/26 (120 tests).
 Live Proxmox/guest integration and benchmarks remain unavailable, not passed.
 Phase 6 follows with verified SDN/IPAM, host networking and scoped firewall slices.
 Phase 7 remains unapproved.
@@ -111,3 +111,9 @@ resources require explicit approval.
 AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated
 .idea/ files were preserved. No push, publication, release, tag, production
 operation or history rewrite occurred.
+
+Phase 6 SDN slice: five zone types, BGP/EVPN controllers, cluster VNets,
+IPv4/IPv6 subnets/DHCP ranges, backend CRUD, native IP/MAC mappings, explicit
+pending/apply/revert and node zone status are implemented with mock contracts.
+Host networking and scoped firewall are the next independent slices. No live
+cluster was contacted. Existing QEMU NIC integration requires no duplicate API.

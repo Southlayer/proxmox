@@ -96,3 +96,10 @@ as an SDK runtime dependency. Audit and lockfile review remain required.
 Build commands invoke the TypeScript 7 package's compiler explicitly to avoid
 binary-name collisions with the API-only alias. Unstable TypeScript 7 parser APIs
 are deliberately not used for the documentation guard.
+
+SDN uses the existing RawApi/task registry with inert resource handles. Native
+zone discrimination and one serializer per compound avoid dynamic proxies or a
+generic resource inheritance hierarchy. IPv4/IPv6 syntax uses node:net; integer
+comparison is used only for membership/range validation. No independent IPAM DB,
+placement cache, background observer or additional runtime dependency exists.
+Shared apply and pending reversion are explicit, never per-mutation side effects.

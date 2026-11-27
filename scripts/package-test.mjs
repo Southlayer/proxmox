@@ -40,6 +40,7 @@ import * as tasks from '@southlayer/proxmox/tasks';
 import * as qemu from '@southlayer/proxmox/qemu';
 import * as cloudInit from '@southlayer/proxmox/cloud-init';
 import * as guestAgent from '@southlayer/proxmox/guest-agent';
+import * as sdn from '@southlayer/proxmox/sdn';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
@@ -50,6 +51,7 @@ assert.equal(qemu.VMConfigBuilder, commonjs.VMConfigBuilder);
 assert.equal(qemu.VirtualMachine, commonjs.VirtualMachine);
 assert.equal(cloudInit.CloudInitBuilder, commonjs.CloudInitBuilder);
 assert.equal(guestAgent.GuestAgent, commonjs.GuestAgent);
+assert.equal(sdn.SDN, commonjs.SDN);
 assert.equal(cloudInit.CloudInitDeploymentError, commonjs.CloudInitDeploymentError);
 const cloudConfig = new cloudInit.CloudInitBuilder().username('debian').dns(['1.1.1.1'])
   .network(0, {ipv4:{mode:'dhcp'}, ipv6:{mode:'auto'}}).build();
@@ -102,6 +104,7 @@ assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
 const qemu = require('@southlayer/proxmox/qemu');
 const cloudInit = require('@southlayer/proxmox/cloud-init');
 assert.equal(require('@southlayer/proxmox/guest-agent').GuestAgent, require('@southlayer/proxmox').GuestAgent);
+assert.equal(require('@southlayer/proxmox/sdn').SDN, require('@southlayer/proxmox').SDN);
 assert.equal(cloudInit.CloudInitBuilder, require('@southlayer/proxmox').CloudInitBuilder);
 assert.equal(new cloudInit.CloudInitBuilder().username('debian').build().native.username, 'debian');
 assert.equal(qemu.VMConfigBuilder, require('@southlayer/proxmox').VMConfigBuilder);
@@ -118,6 +121,7 @@ import { type TaskEvent, type TaskStatus, ProxmoxTask } from '@southlayer/proxmo
 import { VMConfigBuilder, cpu, disk, nic, memory, type VMConfig, type VirtualMachine, qemuCloneProgress } from '@southlayer/proxmox/qemu';
 import { CloudInitBuilder, type CloudInitConfiguration, type SnippetProvider } from '@southlayer/proxmox/cloud-init';
 import { GuestAgent, GuestProcess, type GuestOSInfo, type GuestProcessStatus, type GuestFileContent } from '@southlayer/proxmox/guest-agent';
+import { SDN, type ZoneConfiguration, type ControllerConfiguration, type SubnetConfiguration } from '@southlayer/proxmox/sdn';
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -131,6 +135,12 @@ const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gi
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const agent: GuestAgent = vm.agent;
+const network: SDN = client.sdn;
+const zone: ZoneConfiguration = {id:'private',type:'vxlan',peers:['192.0.2.1']};
+const controller: ControllerConfiguration = {id:'bgp01',type:'bgp',asn:64512,node:'pve01',peers:['192.0.2.2']};
+const subnet: SubnetConfiguration = {cidr:'2001:db8::/64',gateway:'2001:db8::1'};
+// @ts-expect-error VLAN zones cannot accept VXLAN peers.
+const invalidZone: ZoneConfiguration = {id:'bad01',type:'vlan',bridge:'vmbr0',peers:['192.0.2.1']};
 const guestOS: Promise<GuestOSInfo> = agent.osInfo();
 const processHandle: GuestProcess = agent.fromPID(42);
 const guestResult: Promise<GuestProcessStatus> = processHandle.wait({timeoutMs:1000,throwOnNonZero:true});

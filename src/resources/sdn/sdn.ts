@@ -1,0 +1,92 @@
+import {
+  responseArray,
+  responseObject,
+  validateNodeName,
+} from "../../shared/data.js";
+import type { ReadOptions } from "../../shared/data.js";
+import { operationParameters, taskResponse } from "../qemu/requests.js";
+import type { ProxmoxTask } from "../../tasks/task.js";
+import { SDNZones } from "./zones.js";
+import { SDNControllers } from "./controllers.js";
+import { SDNVNets } from "./vnets.js";
+import { SDNIPAMs } from "./ipam.js";
+import { sdnPath, writeNetwork } from "./requests.js";
+import type { NetworkScope, SDNRecord } from "./requests.js";
+
+/** Shared pending changes, not a transaction or atomic per-caller configuration snapshot. */
+export interface SDNPending {
+  /** Native zone differences and lifecycle states. */
+  zones: readonly SDNRecord[];
+  /** Native VNet differences. */
+  vnets: readonly SDNRecord[];
+  /** Native controller differences. */
+  controllers: readonly SDNRecord[];
+}
+/** Lazy cluster SDN configuration resources; every apply and rollback is explicit. */
+export class SDN {
+  private zonesResource?: SDNZones;
+  private controllersResource?: SDNControllers;
+  private vnetsResource?: SDNVNets;
+  private ipamsResource?: SDNIPAMs;
+  /** Cluster zone configuration, without implicit discovery. */
+  get zones(): SDNZones {
+    return (this.zonesResource ??= new SDNZones(this.scope));
+  }
+  /** Cluster BGP/EVPN controller configuration. */
+  get controllers(): SDNControllers {
+    return (this.controllersResource ??= new SDNControllers(this.scope));
+  }
+  /** Cluster VNets, never modeled as belonging to one compute node. */
+  get vnets(): SDNVNets {
+    return (this.vnetsResource ??= new SDNVNets(this.scope));
+  }
+  /** Native backend configuration and built-in allocation discovery. */
+  get ipams(): SDNIPAMs {
+    return (this.ipamsResource ??= new SDNIPAMs(this.scope));
+  }
+  /** Retains existing client access without timers, discovery or extra transport. */
+  constructor(private readonly scope: NetworkScope) {}
+  /**
+   * Reads pending zone, VNet and controller views sequentially; subnet views remain VNet-scoped.
+   * This is not atomic and does not include unrelated fabric/route-map families.
+   */
+  async pending(options: ReadOptions = {}): Promise<SDNPending> {
+    operationParameters(options, {});
+    const query = { ...options, pending: true };
+    return {
+      zones: await this.zones.list(query),
+      vnets: await this.vnets.list(query),
+      controllers: await this.controllers.list(query),
+    };
+  }
+  /**
+   * Explicitly applies shared cluster SDN configuration, possibly including others' pending changes.
+   * @param options - Local cancellation only; caller must coordinate concurrent writers externally.
+   * @returns Existing task handle. Native parent success does not certify every node's reload.
+   * @throws {ProxmoxError} Unknown submitted outcomes require reconciliation, never automatic retry.
+   */
+  async apply(options: ReadOptions = {}): Promise<ProxmoxTask> {
+    operationParameters(options, {});
+    return taskResponse(
+      this.scope,
+      await this.scope.raw.put(sdnPath(), options),
+    );
+  }
+  /** Explicitly discards shared pending configuration via the verified native rollback endpoint. */
+  async revertPending(options: ReadOptions = {}): Promise<void> {
+    operationParameters(options, {});
+    await writeNetwork(this.scope, "post", sdnPath("rollback"), {}, options);
+  }
+  /** Reads node SDN zone status on demand; no invented routing/BGP operational endpoint. */
+  async status(
+    node: string,
+    options: ReadOptions = {},
+  ): Promise<Readonly<Record<string, unknown>>[]> {
+    operationParameters(options, {});
+    validateNodeName(node);
+    return responseArray(
+      await this.scope.raw.get(["nodes", node, "sdn", "zones"], options),
+      responseObject,
+    );
+  }
+}

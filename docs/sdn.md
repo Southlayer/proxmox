@@ -1,0 +1,92 @@
+# Native SDN
+
+`client.sdn` is lazy and cluster-scoped. VNets belong to zones, not compute nodes.
+Native node restrictions determine deployment. The SDK configures Proxmox; it does
+not run BGP/EVPN/VXLAN engines or add tenant/business allocation policies.
+
+```js
+await client.sdn.zones.create({
+  id: "private",
+  type: "vxlan",
+  peers: ["192.0.2.10", "192.0.2.11"],
+  mtu: 1450,
+});
+await client.sdn.vnets.create({ id: "v002711", zone: "private", tag: 10001 });
+await client.sdn.vnets.get("v002711").subnets.create({
+  cidr: "10.10.10.0/24",
+  gateway: "10.10.10.1",
+});
+const pending = await client.sdn.pending();
+// Explicit operator authorization: applies SHARED cluster pending configuration.
+await (await client.sdn.apply()).wait();
+```
+
+Zones support Simple, VLAN, QinQ, VXLAN and EVPN configurations, validated by type.
+BGP/EVPN controllers are explicit configuration resources. Simple static routes
+require an explicit dedicated VRF; default routes are never inserted by the SDK.
+Other native released types and fabric/route-map administration are not wrapped;
+raw access remains available. No speculative OVN contract is implemented.
+
+Collections expose list; get(id) creates inert handles with config/update/delete.
+Use `{running:true}` for applied views or `{pending:true}` for native differences.
+Desired is the default. SDN.pending sequentially returns zone/VNet/controller
+views; inspect VNet.subnets.list({pending:true}) for subnet differences. It is
+not an atomic snapshot of all SDN families. IPAM backend configuration is distinct.
+
+Writes stage native shared configuration; none implicitly applies it. Update
+controls accept native digest and delete fields with collision protection. Zone
+updates require the existing type for local compatibility validation; controller
+updates require core settings. Native create/delete do not expose digest controls.
+Use an application-owned distributed lock/serialization across all cluster writers.
+Local validations and separate reads do not isolate concurrent native changes.
+
+apply uses native PUT /cluster/sdn and returns the existing shared task handle.
+Its parent task launches node reload workers; parent success alone cannot certify
+all node reloads. Inspect node status explicitly using sdn.status(node).
+revertPending explicitly invokes native POST /cluster/sdn/rollback and discards
+shared pending state, including changes by other callers. It is not rollback of
+already applied topology or an atomic transaction. No automatic reversion occurs.
+
+VNet tags are checked against the selected native zone: VLAN/QinQ 1–4094,
+VXLAN/EVPN 1–16777215; Simple tags are rejected. A tag mutation performs a zone
+read; no discovery cache is retained. Unknown native fields and lifecycle evidence
+remain available in raw. Native source revisions/permissions are in compatibility.md.
+
+Subnets support IPv4/IPv6, public networks, explicit gateways, DHCP ranges, DNS
+server/prefix and SNAT. CIDRs must be canonical. Gateways must match family and
+membership except the native IPv4 /32 point-to-point exception. DNS servers must
+match family. Ranges must be ordered within the subnet and non-overlapping.
+There is no SDK-global uniqueness policy, but native IDs are zone-CIDR based:
+identical CIDRs within one zone collide even across different VNets. Separate
+zones/backend routing domains can still impose additional overlap restrictions.
+VLAN-aware VNets cannot contain native subnets. Backend permissions/capabilities
+and deployment remain authoritative, not fabricated isolation guarantees.
+
+Simple zones do not provide cross-node connectivity by themselves. VXLAN does
+not itself prevent spoofing, DHCP abuse or unauthorized forwarding. Review zone
+routing, VNet isolation, firewall policy, IP/MAC filtering and backend support.
+No Internet routing, firewall activation or guest command is automatic.
+
+Attach a VM NIC through the existing API, preserving occupied-slot/digest guards:
+
+```js
+const update = await vm.interfaces.get(1).add({
+  model: "virtio",
+  bridge: "v002711",
+  firewall: true,
+  queues: 4,
+});
+if (update) {
+  await update.wait();
+}
+```
+
+This does not configure guest addressing; choose Cloud-Init, DHCP or explicit
+Guest Agent operations. Migration visibility and node handle freshness remain
+application concerns. No VM restart or guest command is implicit.
+
+Permissions include SDN.Audit/SDN.Allocate at native zone/VNet/controller paths;
+static routes additionally require Sys.Modify on affected nodes. Zone config
+reads in this revision require SDN.Allocate. Native arrays have no pagination,
+so large configurations remain subject to the existing HTTP response limit.
+No live network isolation/integration certification or performance claim is made.
