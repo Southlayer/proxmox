@@ -53,6 +53,13 @@ export function parseOSDTree(value: unknown): CephOSDTree {
     if (visited > MAX_TOPOLOGY_NODES || seen.has(node)) {
       throw new ProxmoxResponseError();
     }
+    const id = optionalNumber(node, "id");
+    if (id !== undefined && !Number.isSafeInteger(id)) {
+      throw new ProxmoxResponseError();
+    }
+    optionalText(node, "name");
+    optionalText(node, "type");
+    optionalBoolean(node, "leaf");
     seen.add(node);
     if (node.type === "osd") {
       const osd = parseOSD(node);

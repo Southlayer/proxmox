@@ -307,3 +307,22 @@ test("OSD errors preserve permissions, unknown writes, cancellation and client s
     await client.close();
   }
 });
+
+test("typed topology buckets validate optional identity and native leaf fields without inventing root values", async () => {
+  const { client, osds } = fixture([
+    nativeTree(),
+    { root: { id: "secret", children: [] } },
+    { root: { leaf: 2, children: [] } },
+  ]);
+  try {
+    const tree = await osds.tree();
+    assert.equal(tree.root.id, undefined);
+    assert.equal(tree.root.children[0].id, -1);
+    assert.equal(tree.root.children[0].type, "root");
+    assert.equal(tree.root.leaf, 0);
+    await assert.rejects(osds.tree(), { code: "response" });
+    await assert.rejects(osds.tree(), { code: "response" });
+  } finally {
+    await client.close();
+  }
+});

@@ -489,3 +489,9 @@ is explicitly separate. Pool quota writes have no verified exposed parameter.
 Contracts use pinned `PVE/API2/Ceph/FS.pm`. Existing metadata/data-pool references
 are readable; custom existing-pool selection on creation has no exposed parameter.
 No mounting/file-service API or implicit MDS/pool/storage destruction is invented.
+
+Ceph PGMap.cc `dump_object_stat_sum` emits pool percent_used as a **0–1 ratio**,
+while PVE's pool UI renders it through a percent formatter. The SDK preserves
+usedRatio and explicitly converts percentUsed=usedRatio×100. OSD percent_used is
+already a percentage in the native PVE OSD tree and is not multiplied again.
+Both raw representations remain available; no storage capacity ratio is guessed.

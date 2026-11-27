@@ -28,6 +28,22 @@ export interface CephOSDInfo {
   /** Native PG count. */ placementGroups?: number | undefined;
   /** Complete native OSD leaf. */ raw: Readonly<Record<string, unknown>>;
 }
+/** Native CRUSH bucket/OSD topology fields, validated without duplicating the entire remote tree. */
+export interface CephTopologyNode {
+  /** Native bucket ID (negative) or OSD ID (nonnegative), absent on the synthetic root. */ readonly id?:
+    number | undefined;
+  /** Native bucket/OSD name, absent on the synthetic root. */ readonly name?:
+    string | undefined;
+  /** Native topology type such as root, host or osd. */ readonly type?:
+    string | undefined;
+  /** Native leaf flag; wire booleans and numeric 0/1 are preserved. */ readonly leaf?:
+    boolean | 0 | 1 | undefined;
+  /** Validated child topology entries; no children are invented for leaves. */ readonly children?:
+    readonly CephTopologyNode[] | undefined;
+  /** Future native properties remain available without pretending to know their shape. */ readonly [
+    field: string
+  ]: unknown;
+}
 /** Native topology and flat typed OSD evidence from one request, with no automatic cache. */
 export interface CephOSDTree {
   /** Native CRUSH root/buckets/children, retained without a speculative map parser. */ root: Readonly<

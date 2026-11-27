@@ -30,6 +30,10 @@ function optionalPoolNumber(
 /** Parses separately verified list/status identity names and preserves native statistics without guessing units. */
 export function parsePoolInfo(value: unknown, list: boolean): CephPoolInfo {
   const data = responseObject(value);
+  const usedRatio = optionalPoolNumber(data, "percent_used");
+  if (usedRatio !== undefined && (usedRatio < 0 || usedRatio > 1)) {
+    throw new ProxmoxResponseError();
+  }
   return {
     name: textField(data, list ? "pool_name" : "name"),
     id: numberField(data, list ? "pool" : "id"),
@@ -42,7 +46,8 @@ export function parsePoolInfo(value: unknown, list: boolean): CephPoolInfo {
     crushRule: optionalPoolNumber(data, "crush_rule"),
     crushRuleName: optionalText(data, "crush_rule_name"),
     usedBytes: optionalPoolNumber(data, "bytes_used"),
-    percentUsed: optionalPoolNumber(data, "percent_used"),
+    usedRatio,
+    percentUsed: usedRatio === undefined ? undefined : usedRatio * 100,
     targetBytes: optionalPoolNumber(data, "target_size"),
     raw: { ...data },
   };

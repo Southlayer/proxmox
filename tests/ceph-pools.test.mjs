@@ -42,7 +42,7 @@ test("pool handles are lazy and list/status contracts preserve distinct identity
         pg_num_min: null,
         target_size: null,
         bytes_used: 1024,
-        percent_used: 1.2,
+        percent_used: 0.012,
         crush_rule_name: "replicated_rule",
       },
     ],
@@ -64,6 +64,8 @@ test("pool handles are lazy and list/status contracts preserve distinct identity
     assert.equal(entry.id, 1);
     assert.equal(entry.pgNumMin, undefined);
     assert.equal(entry.usedBytes, 1024);
+    assert.equal(entry.usedRatio, 0.012);
+    assert.equal(entry.percentUsed, 1.2);
     const status = await pool.status({ verbose: true });
     assert.equal(status.crushRule, 0);
     assert.equal(status.targetBytes, 1073741824);

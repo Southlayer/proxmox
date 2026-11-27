@@ -41,7 +41,9 @@ export interface CephPoolInfo {
     string | undefined;
   /** Native current used bytes when available. */ usedBytes?:
     number | undefined;
-  /** Native utilization percent when available. */ percentUsed?:
+  /** Native used-capacity ratio, 0–1, when available. */ usedRatio?:
+    number | undefined;
+  /** Utilization percentage, explicitly converted from native ratio ×100. */ percentUsed?:
     number | undefined;
   /** Native target bytes hint, not quota/free capacity. */ targetBytes?:
     number | undefined;

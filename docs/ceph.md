@@ -233,3 +233,15 @@ and reference checks remain enforced. No automatic pool deletion, mounting,
 guest filesystem access, POSIX service or distributed file protocol is implemented.
 Reads require Sys.Audit/Datastore.Audit; mutations require Sys.Modify, with additional
 native allocation permissions for explicitly requested storage cleanup as applicable.
+
+The returned CRUSH topology also provides typed native bucket/OSD ID, name, type,
+leaf and child fields through CephTopologyNode. Every reachable known field is
+validated during the bounded traversal; negative bucket IDs and the synthetic
+root's missing ID remain native evidence. Future properties stay unknown/raw,
+without building a duplicate unbounded topology or guessing failure domains.
+
+Pool utilization has an explicit unit boundary: native percent_used is a 0–1
+ratio, exposed as usedRatio; percentUsed is that verified ratio multiplied by 100.
+OSD tree utilization is already a native percentage and is left unchanged. Raw
+wire evidence is preserved in both cases; no aggregate health/progress estimate
+is inferred from utilization.

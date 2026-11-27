@@ -25,6 +25,7 @@ export type {
 export { CephOSDs, CephOSD } from "./osds.js";
 export type {
   CephOSDInfo,
+  CephTopologyNode,
   CephOSDTree,
   CephOSDMetadata,
   CephOSDDevice,
