@@ -47,3 +47,9 @@ cluster-shared. No SDK-level tenant isolation, global VNI policy or overlapping
 subnet guarantee is implied. Review MAC/IP filters, DHCP/RA restrictions, backend
 conntrack behavior and authorized forwarding. No automatic apply, Internet routing,
 firewall disablement, destructive set cleanup or external backend access is added.
+
+Native SDN concurrency tokens are distinct from API authentication credentials.
+They persist without verified expiry/owner binding. Native DELETE requires a
+lock-token query parameter; redact it in application/proxy/server request logs.
+SDK lock JSON serialization excludes it. Force release is explicit administrative
+recovery, never automatic. Client close does not secretly release remote locks.

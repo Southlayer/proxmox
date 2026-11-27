@@ -1,3 +1,4 @@
+import type { SDNMutationOptions } from "./locking.js";
 import { operationParameters } from "../qemu/requests.js";
 import {
   parseNetwork,
@@ -6,7 +7,6 @@ import {
   validateIP,
 } from "../../shared/network.js";
 import { responseArray } from "../../shared/data.js";
-import type { ReadOptions } from "../../shared/data.js";
 import { requireRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import type { Parameters } from "../../core/transport.js";
@@ -156,9 +156,9 @@ export class SDNSubnets {
   /** Explicitly stages one subnet. Native routing/IPAM overlap restrictions remain authoritative. */
   async create(
     config: SubnetConfiguration,
-    options: ReadOptions = {},
+    options: SDNMutationOptions = {},
   ): Promise<void> {
-    operationParameters(options, {});
+    operationParameters(options, { lockToken: "string" });
     const parameters = subnetParameters(config);
     await writeNetwork(
       this.scope,
@@ -210,13 +210,13 @@ export class SDNSubnet {
       this.scope,
       "put",
       sdnPath("vnets", this.vnet, "subnets", this.id),
-      sdnWriteParameters(options, subnetParameters(config)),
+      sdnWriteParameters(options, subnetParameters(config), true),
       options,
     );
   }
   /** Explicitly stages subnet removal; backend allocation effects are native and require coordination. */
-  async delete(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
+  async delete(options: SDNMutationOptions = {}): Promise<void> {
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "delete",

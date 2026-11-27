@@ -1,5 +1,5 @@
+import type { SDNMutationOptions } from "./locking.js";
 import { responseArray } from "../../shared/data.js";
-import type { ReadOptions } from "../../shared/data.js";
 import { operationParameters } from "../qemu/requests.js";
 import {
   sdnIdentifier,
@@ -38,9 +38,9 @@ export class SDNZones {
   /** Stages a verified zone definition; never applies cluster configuration. */
   async create(
     config: ZoneConfiguration,
-    options: ReadOptions = {},
+    options: SDNMutationOptions = {},
   ): Promise<void> {
-    operationParameters(options, {});
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "post",
@@ -78,13 +78,13 @@ export class SDNZone {
       this.scope,
       "put",
       sdnPath("zones", this.id),
-      sdnWriteParameters(options, zoneParameters(config, false)),
+      sdnWriteParameters(options, zoneParameters(config, false), true),
       options,
     );
   }
   /** Explicitly stages zone deletion; never deletes guest data or auto-applies. */
-  async delete(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
+  async delete(options: SDNMutationOptions = {}): Promise<void> {
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "delete",

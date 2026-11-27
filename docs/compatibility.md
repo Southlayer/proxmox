@@ -293,3 +293,10 @@ Guest statistics: GET agent/get-cpustats, get-diskstats and get-load return nati
 result arrays/object at the existing pinned qemu-server revision. QEMU v10.1.0
 qga/qapi-schema.json defines CPU milliseconds, disk sector/I/O/ms counters and
 load1m/load5m/load15m. Audit/Unrestricted permissions; mocked contracts only.
+
+SDN locking authority: pinned pve-network API2/Network/SDN.pm lock/release_lock,
+Network/SDN.pm create_global_lock/lock_sdn_config. UUID token is persisted without
+TTL or principal binding. POST /cluster/sdn/lock returns token; DELETE returns
+null, token or explicit force. Mutations accept lock-token; PUT apply/POST rollback
+accept release-lock. Native pve-http-server extract_params reads DELETE query
+only; no DELETE-body support is fabricated. SDN.Allocate on /sdn is required.

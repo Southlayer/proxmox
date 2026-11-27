@@ -5,6 +5,7 @@ import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import { operationParameters } from "../qemu/requests.js";
 import { optionalText, responseObject, textField } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
+import type { SDNMutationOptions } from "./locking.js";
 
 /** Shared authenticated access and lazy task registry, with no separate transport/cache. */
 export interface NetworkScope {
@@ -21,7 +22,7 @@ export interface SDNReadOptions extends ReadOptions {
   pending?: boolean;
 }
 /** Optional optimistic concurrency and explicit native property removal. */
-export interface SDNWriteOptions extends ReadOptions {
+export interface SDNWriteOptions extends SDNMutationOptions {
   /** Native section digest; reads and writes are not an isolated transaction. */
   digest?: string;
   /** Native property names to remove; cannot overlap supplied properties. */
@@ -39,6 +40,15 @@ export interface SDNRecord {
   state?: string | undefined;
   /** Complete native fields, potentially containing sensitive backend credentials. */
   raw: Readonly<Record<string, unknown>>;
+}
+/** Validates opaque UUID lock tokens without exposing values in exceptions. */
+export function validateSDNLockToken(token: unknown): asserts token is string {
+  if (
+    typeof token !== "string" ||
+    !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(token)
+  ) {
+    throwValidationError("parameters", "format");
+  }
 }
 /** Enforces native zone/VNet IDs or controller/backend IDs without path injection. */
 export function sdnIdentifier(
@@ -71,11 +81,18 @@ export function sdnReadParameters(options: SDNReadOptions): Parameters {
 export function sdnWriteParameters(
   options: SDNWriteOptions,
   fields: Parameters = {},
+  allowLock = false,
 ): Parameters {
   const parameters = operationParameters(options, {
     digest: "string",
     delete: "string",
+    ...(allowLock ? { lockToken: "string" as const } : {}),
   });
+  if (parameters.lockToken !== undefined) {
+    validateSDNLockToken(parameters.lockToken);
+    parameters["lock-token"] = parameters.lockToken;
+    delete parameters.lockToken;
+  }
   if (options.digest !== undefined && !/^[a-f0-9]{40}$/i.test(options.digest)) {
     throwValidationError("parameters", "format");
   }
@@ -111,11 +128,19 @@ export async function writeNetwork(
   method: "post" | "put" | "delete",
   path: readonly string[],
   parameters: Parameters,
-  options: ReadOptions,
+  options: SDNMutationOptions,
 ): Promise<void> {
+  if (options.lockToken !== undefined) {
+    validateSDNLockToken(options.lockToken);
+  }
   const value = await scope.raw[method](path, {
     ...(options.signal === undefined ? {} : { signal: options.signal }),
-    parameters,
+    parameters: {
+      ...parameters,
+      ...(options.lockToken === undefined
+        ? {}
+        : { "lock-token": options.lockToken }),
+    },
   });
   if (value !== null) {
     throw new ProxmoxResponseError(true);

@@ -1,4 +1,6 @@
 export { SDN } from "./sdn.js";
+export { SDNLock } from "./locking.js";
+export type { SDNMutationOptions, SDNApplyOptions } from "./locking.js";
 export type { SDNPending } from "./sdn.js";
 export { SDNZones, SDNZone } from "./zones.js";
 export type {

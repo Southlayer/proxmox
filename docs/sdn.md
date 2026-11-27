@@ -92,3 +92,44 @@ static routes additionally require Sys.Modify on affected nodes. Zone config
 reads in this revision require SDN.Allocate. Native arrays have no pagination,
 so large configurations remain subject to the existing HTTP response limit.
 No live network isolation/integration certification or performance claim is made.
+
+## Explicit native SDN configuration locking
+
+```js
+const lock = await client.sdn.acquireLock({ allowPending: false, signal });
+try {
+  await client.sdn.zones.create(
+    { id: "private", type: "simple" },
+    { lockToken: lock.token, signal },
+  );
+  await client.sdn.apply({ lockToken: lock.token, releaseLock: false, signal });
+} finally {
+  await lock.release();
+}
+```
+
+The pinned native API exposes POST /cluster/sdn/lock, DELETE on that path,
+lock-token on configuration mutations and release-lock on apply/rollback.
+Acquisition refuses existing pending changes unless allowPending is explicit.
+The native UUID control token is a concurrency guard, not an API authentication
+credential; native SDN.Allocate authorization remains required. There is no
+verified expiry, lease renewal, principal binding or lock-status endpoint. The
+lock persists until release/apply/rollback or explicit administrative recovery.
+Client close does not issue hidden release writes. fromLockToken restores known
+control state without acquiring/checking ownership. toJSON excludes the token.
+
+Use lockToken on zone/controller/VNet/subnet/IPAM configuration writes. Native
+apply/rollback defaults release-lock to true; releaseLock:false retains it.
+IP mappings and firewall/host mutations are separate APIs, not covered by this lock.
+The native implementation accepts a token when no lock exists, so a stored token
+is not proof that a lock remains held. External force release and non-cooperating
+actors still require application coordination. No isolated transaction is claimed.
+
+Native DELETE parsing accepts only query parameters, so release/delete send the
+SDN control token using that verified native contract. Authentication credentials
+remain headers/cookies; the SDK does not log URLs or control tokens. Applications
+must redact lock-token in proxy/server request logs. No invented DELETE body or
+automatic force release is used. forceReleaseLock is explicit administrative
+recovery and can break another actor's coordination; never invoke it implicitly.
+Unknown acquisition outcomes can leave a persisted lock without a received token:
+do not retry blindly; an authorized operator must reconcile/recover it explicitly.

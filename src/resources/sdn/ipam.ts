@@ -1,3 +1,4 @@
+import type { SDNMutationOptions } from "./locking.js";
 import { operationParameters } from "../qemu/requests.js";
 import {
   sdnIdentifier,
@@ -173,9 +174,9 @@ export class SDNIPAMs {
   /** Explicitly configures a native backend, without installing services or SDK dependencies. */
   async create(
     config: IPAMConfiguration,
-    options: ReadOptions = {},
+    options: SDNMutationOptions = {},
   ): Promise<void> {
-    operationParameters(options, {});
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "post",
@@ -222,13 +223,13 @@ export class SDNIPAM {
       this.scope,
       "put",
       sdnPath("ipams", this.id),
-      sdnWriteParameters(options, ipamParameters(config, false)),
+      sdnWriteParameters(options, ipamParameters(config, false), true),
       options,
     );
   }
   /** Explicitly removes backend configuration; native reference checks remain authoritative. */
-  async delete(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
+  async delete(options: SDNMutationOptions = {}): Promise<void> {
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "delete",

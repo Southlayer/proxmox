@@ -12,6 +12,8 @@ import { SDNVNets } from "./vnets.js";
 import { SDNIPAMs } from "./ipam.js";
 import { sdnPath, writeNetwork } from "./requests.js";
 import type { NetworkScope, SDNRecord } from "./requests.js";
+import { SDNLock, acquireSDNLock, sdnLockParameters } from "./locking.js";
+import type { SDNApplyOptions } from "./locking.js";
 
 /** Shared pending changes, not a transaction or atomic per-caller configuration snapshot. */
 export interface SDNPending {
@@ -24,6 +26,29 @@ export interface SDNPending {
 }
 /** Lazy cluster SDN configuration resources; every apply and rollback is explicit. */
 export class SDN {
+  /** Explicitly acquires the native persisted global SDN lock; no automatic expiry/ownership is fabricated. */
+  acquireLock(
+    options: ReadOptions & {
+      /** Explicitly include existing pending changes. */ allowPending?: boolean;
+    } = {},
+  ): Promise<SDNLock> {
+    return acquireSDNLock(this.scope, options);
+  }
+  /** Restores a known lock token without acquiring it or checking ownership. */
+  fromLockToken(token: string): SDNLock {
+    return new SDNLock(this.scope, token);
+  }
+  /** Explicit administrative recovery: releases a native lock without its token; never automatic. */
+  async forceReleaseLock(options: ReadOptions = {}): Promise<void> {
+    operationParameters(options, {});
+    await writeNetwork(
+      this.scope,
+      "delete",
+      sdnPath("lock"),
+      { force: true },
+      options,
+    );
+  }
   private zonesResource?: SDNZones;
   private controllersResource?: SDNControllers;
   private vnetsResource?: SDNVNets;
@@ -65,17 +90,26 @@ export class SDN {
    * @returns Existing task handle. Native parent success does not certify every node's reload.
    * @throws {ProxmoxError} Unknown submitted outcomes require reconciliation, never automatic retry.
    */
-  async apply(options: ReadOptions = {}): Promise<ProxmoxTask> {
-    operationParameters(options, {});
+  async apply(options: SDNApplyOptions = {}): Promise<ProxmoxTask> {
+    const parameters = sdnLockParameters(options);
     return taskResponse(
       this.scope,
-      await this.scope.raw.put(sdnPath(), options),
+      await this.scope.raw.put(sdnPath(), {
+        ...(options.signal === undefined ? {} : { signal: options.signal }),
+        parameters,
+      }),
     );
   }
   /** Explicitly discards shared pending configuration via the verified native rollback endpoint. */
-  async revertPending(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
-    await writeNetwork(this.scope, "post", sdnPath("rollback"), {}, options);
+  async revertPending(options: SDNApplyOptions = {}): Promise<void> {
+    const parameters = sdnLockParameters(options);
+    await writeNetwork(
+      this.scope,
+      "post",
+      sdnPath("rollback"),
+      parameters,
+      options,
+    );
   }
   /** Reads node SDN zone status on demand; no invented routing/BGP operational endpoint. */
   async status(

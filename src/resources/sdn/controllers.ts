@@ -1,3 +1,4 @@
+import type { SDNMutationOptions } from "./locking.js";
 import { responseArray } from "../../shared/data.js";
 import { operationParameters } from "../qemu/requests.js";
 import { networkInteger, networkList } from "../../shared/network.js";
@@ -15,7 +16,6 @@ import type {
   SDNWriteOptions,
   SDNRecord,
 } from "./requests.js";
-import type { ReadOptions } from "../../shared/data.js";
 import { requireRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 
@@ -135,9 +135,9 @@ export class SDNControllers {
   /** Stages a native controller; does not apply shared configuration. */
   async create(
     config: ControllerConfiguration,
-    options: ReadOptions = {},
+    options: SDNMutationOptions = {},
   ): Promise<void> {
-    operationParameters(options, {});
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "post",
@@ -175,13 +175,13 @@ export class SDNController {
       this.scope,
       "put",
       sdnPath("controllers", this.id),
-      sdnWriteParameters(options, controllerParameters(config, false)),
+      sdnWriteParameters(options, controllerParameters(config, false), true),
       options,
     );
   }
   /** Explicitly stages controller removal; never applies configuration. */
-  async delete(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
+  async delete(options: SDNMutationOptions = {}): Promise<void> {
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "delete",

@@ -1,3 +1,4 @@
+import type { SDNMutationOptions } from "./locking.js";
 import { requireRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import { responseArray, responseObject, textField } from "../../shared/data.js";
@@ -91,7 +92,10 @@ async function validateZoneTag(
     return;
   }
   const data = responseObject(
-    await scope.raw.get(sdnPath("zones", sdnIdentifier(zone)), options),
+    await scope.raw.get(
+      sdnPath("zones", sdnIdentifier(zone)),
+      options.signal === undefined ? {} : { signal: options.signal },
+    ),
   );
   const type = textField(data, "type");
   if (type === "vlan" || type === "qinq") {
@@ -121,9 +125,9 @@ export class SDNVNets {
   /** Stages a VNet after validating its tag against the zone type; never applies changes. */
   async create(
     config: VNetConfiguration,
-    options: ReadOptions = {},
+    options: SDNMutationOptions = {},
   ): Promise<void> {
-    operationParameters(options, {});
+    operationParameters(options, { lockToken: "string" });
     const parameters = vnetParameters(config, true);
     await validateZoneTag(this.scope, config.zone, config.tag, options);
     await writeNetwork(
@@ -179,7 +183,7 @@ export class SDNVNet {
     options: SDNWriteOptions = {},
   ): Promise<void> {
     const parameters = vnetParameters(config, false);
-    const controls = sdnWriteParameters(options, parameters);
+    const controls = sdnWriteParameters(options, parameters, true);
     if (config.tag !== undefined) {
       const zone =
         config.zone ??
@@ -202,8 +206,8 @@ export class SDNVNet {
     );
   }
   /** Explicitly stages VNet deletion; no apply or guest NIC cleanup is automatic. */
-  async delete(options: ReadOptions = {}): Promise<void> {
-    operationParameters(options, {});
+  async delete(options: SDNMutationOptions = {}): Promise<void> {
+    operationParameters(options, { lockToken: "string" });
     await writeNetwork(
       this.scope,
       "delete",
