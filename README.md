@@ -14,6 +14,18 @@ Discovery is ACL-filtered. An absent guest does not prove global nonexistence.
 VMID allocation requires external coordination; node snapshots can become stale
 after migration. `version()` validates and returns typed version/release/repoid.
 
+```js
+const nodes = await client.nodes.list();
+const node = client.nodes.get("pve01"); // synchronous, no network
+const summary = await node.info(); // discovery entry; may be absent
+const status = await node.status(); // Sys.Audit on /nodes/pve01
+const cpu = await node.hardware(); // CPU metadata from node status
+```
+
+Memory values are bytes, uptime is seconds, and CPU utilization is a ratio.
+Additional status data (kernel, boot, rootfs, load and swap) remains in `status.raw`.
+PCI, disk and guest management are outside this phase.
+
 Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
 Version 0.1.0 is private pending license and release approval.
 

@@ -12,6 +12,14 @@ try {
   console.log(await proxmox.cluster.status());
   console.log(await proxmox.cluster.guests());
   console.log(await proxmox.cluster.nextVmid());
+  const nodes = await proxmox.nodes.list();
+  for (const node of nodes) {
+    console.log(node.node, node.status);
+  }
+  // Sys.Audit is required for explicit per-host status reads.
+  if (process.env.PVE_NODE) {
+    console.log(await proxmox.nodes.get(process.env.PVE_NODE).status());
+  }
 } finally {
   await proxmox.close();
 }

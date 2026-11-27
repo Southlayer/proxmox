@@ -9,12 +9,17 @@ Validation/UPID/log helpers use pve-common
 `src/PVE/UPID.pm` and `src/PVE/Tools.pm`.
 Supported schema revision is pinned; no live PVE release is certified.
 
-| Method | Endpoint | Response | Permission | Test/limitation |
-| --- | --- | --- | --- | --- |
-| version | GET /version | synchronous version object | authenticated | mocked, responding node only |
-| cluster.status | GET /cluster/status | synchronous array | Sys.Audit on / | mocked; standalone node may omit cluster entry |
-| cluster.resources/guests/findGuest | GET /cluster/resources | synchronous array | authenticated; resources ACL-filtered | mocked; no negative existence guarantee |
-| cluster.nextVmid/assertVmidAvailable | GET /cluster/nextid | synchronous integer | authenticated | mocked; no reservation; cluster next-id policy applies |
+| Method                 | Endpoint                 | Response           | Permission                                 | Test/limitation                                                  |
+| ---------------------- | ------------------------ | ------------------ | ------------------------------------------ | ---------------------------------------------------------------- |
+| nodes.list / node.info | GET /nodes               | synchronous array  | authenticated; metrics need node Sys.Audit | mocked; unavailable metrics remain undefined                     |
+| node.status / hardware | GET /nodes/{node}/status | synchronous object | Sys.Audit on /nodes/{node}                 | mocked; CPU hardware only, additional status fields retained raw |
+
+| Method                               | Endpoint               | Response                   | Permission                            | Test/limitation                                        |
+| ------------------------------------ | ---------------------- | -------------------------- | ------------------------------------- | ------------------------------------------------------ |
+| version                              | GET /version           | synchronous version object | authenticated                         | mocked, responding node only                           |
+| cluster.status                       | GET /cluster/status    | synchronous array          | Sys.Audit on /                        | mocked; standalone node may omit cluster entry         |
+| cluster.resources/guests/findGuest   | GET /cluster/resources | synchronous array          | authenticated; resources ACL-filtered | mocked; no negative existence guarantee                |
+| cluster.nextVmid/assertVmidAvailable | GET /cluster/nextid    | synchronous integer        | authenticated                         | mocked; no reservation; cluster next-id policy applies |
 
 Inspected 2026-11-27. Official API viewer and administration pages returned 403.
 Contracts were read from Proxmox's upstream GitHub mirrors at exact revisions:

@@ -2,6 +2,10 @@
 
 ## Phase 2 plan (in progress)
 
+Node slice completed: lazy collection/handles, node discovery entries, explicit
+host status and CPU hardware metadata, preserving raw additional fields and
+native metric units. 36 tests plus typecheck/build and documentation checks pass.
+
 Cluster slice completed: typed status/resources/version, ACL-visible guest lookup,
 next VMID and availability assertion. 34 tests, typecheck/build, documentation and
 installed package consumers passed. Native schema revisions and limits are recorded

@@ -1,0 +1,116 @@
+import type { RawApi } from "../../core/client.js";
+import {
+  responseObject,
+  responseArray,
+  textField,
+  numberField,
+  optionalNumber,
+  validateNodeName,
+} from "../../shared/data.js";
+import type { ReadOptions } from "../../shared/data.js";
+import type { NodeInfo, NodeStatus, CpuInfo } from "./types.js";
+
+/** Validates one node discovery record, retaining unavailable fields as undefined. */
+function parseNodeInfo(value: unknown): NodeInfo {
+  const data = responseObject(value);
+  return {
+    node: textField(data, "node"),
+    status: textField(data, "status"),
+    cpu: optionalNumber(data, "cpu"),
+    maxcpu: optionalNumber(data, "maxcpu"),
+    mem: optionalNumber(data, "mem"),
+    maxmem: optionalNumber(data, "maxmem"),
+    uptime: optionalNumber(data, "uptime"),
+    raw: { ...data },
+  };
+}
+/** Validates host status and CPU/memory nested fields at the response boundary. */
+function parseNodeStatus(value: unknown): NodeStatus {
+  const data = responseObject(value);
+  const cpu = responseObject(data.cpuinfo);
+  const memory = responseObject(data.memory);
+  return {
+    uptime: numberField(data, "uptime"),
+    idle: numberField(data, "idle"),
+    cpu: numberField(data, "cpu"),
+    cpuinfo: {
+      cores: numberField(cpu, "cores"),
+      cpus: numberField(cpu, "cpus"),
+      sockets: numberField(cpu, "sockets"),
+      model: textField(cpu, "model"),
+    },
+    memory: {
+      free: numberField(memory, "free"),
+      used: numberField(memory, "used"),
+      total: numberField(memory, "total"),
+      available: numberField(memory, "available"),
+    },
+    raw: { ...data },
+  };
+}
+/** Cluster node collection; listing is explicit and handles do not perform I/O. */
+export class Nodes {
+  /** Shares authenticated native access. @param raw - Client-local raw API. */
+  constructor(private readonly raw: RawApi) {}
+  /**
+   * Lists nodes; utilization is ACL-sensitive and offline data may be missing.
+   * @param options - Local cancellation.
+   * @returns Typed native node entries.
+   */
+  async list(options: ReadOptions = {}): Promise<NodeInfo[]> {
+    return responseArray(await this.raw.get(["nodes"], options), parseNodeInfo);
+  }
+  /**
+   * Creates a node-scoped handle synchronously, without validating remote existence.
+   * @param name - Cluster node name.
+   * @returns Small node handle; never cached without bound.
+   * @throws {ProxmoxValidationError} For invalid node names.
+   */
+  get(name: string): Node {
+    validateNodeName(name);
+    return new Node(this.raw, name);
+  }
+}
+/** Lightweight node scope. Migration-sensitive guest management is deferred to Phase 3. */
+export class Node {
+  /**
+   * Creates a local handle without network activity.
+   * @param raw - Shared authenticated native access.
+   * @param name - Valid cluster node name.
+   */
+  constructor(
+    private readonly raw: RawApi,
+    /** Stable node name; handle creation does not prove remote existence. */
+    public readonly name: string,
+  ) {
+    validateNodeName(name);
+  }
+  /**
+   * Retrieves this node's discovery entry without probing the host.
+   * @param options - Local cancellation.
+   * @returns Entry if listed; absence is not an authorization-independent existence check.
+   */
+  async info(options: ReadOptions = {}): Promise<NodeInfo | undefined> {
+    return (await new Nodes(this.raw).list(options)).find(
+      (entry) => entry.node === this.name,
+    );
+  }
+  /**
+   * Reads host status, utilization and CPU metadata; requires Sys.Audit on this node.
+   * @param options - Local cancellation.
+   * @returns Validated status with bytes/seconds/CPU ratio kept in native units.
+   */
+  async status(options: ReadOptions = {}): Promise<NodeStatus> {
+    return parseNodeStatus(
+      await this.raw.get(["nodes", this.name, "status"], options),
+    );
+  }
+  /**
+   * Reads CPU hardware metadata from the verified status endpoint.
+   * @param options - Local cancellation.
+   * @returns CPU model/socket/core/thread information; does not enumerate PCI or disks.
+   */
+  async hardware(options: ReadOptions = {}): Promise<CpuInfo> {
+    return (await this.status(options)).cpuinfo;
+  }
+}

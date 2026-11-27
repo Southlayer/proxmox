@@ -1,5 +1,4 @@
-/** Package identity; importing this module performs no I/O. */
-export const packageName = "@southlayer/proxmox";
+export { packageName } from "./package-info.js";
 export { ProxmoxClient, RawApi } from "./core/client.js";
 export type { ClientOptions, RawOptions } from "./core/client.js";
 export { HttpsTransport } from "./core/transport.js";
@@ -38,5 +37,17 @@ export type {
 } from "./errors.js";
 export type { ApiPath } from "./core/request.js";
 export { Cluster } from "./resources/cluster/index.js";
-export type { ResourceOptions, ClusterResource, ClusterStatus, ProxmoxVersion } from "./resources/cluster/index.js";
+export type {
+  ResourceOptions,
+  ClusterResource,
+  ClusterStatus,
+  ProxmoxVersion,
+} from "./resources/cluster/index.js";
 export type { ReadOptions } from "./shared/data.js";
+export { Node, Nodes } from "./resources/nodes/index.js";
+export type {
+  NodeInfo,
+  NodeStatus,
+  CpuInfo,
+  NodeMemory,
+} from "./resources/nodes/index.js";
