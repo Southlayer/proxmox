@@ -1,8 +1,14 @@
+import type { BackupRetention } from "../backups/types.js";
 /** Native storage content categories; support also depends on the backend and PVE version. */
 export type StorageContentType =
   "images" | "rootdir" | "iso" | "vztmpl" | "backup" | "snippets" | "import";
 /** Shared cluster storage settings, distinct from node-local capacity. */
 export interface StorageSettings {
+  /** Native default backup retention for supported file/PBS backends; does not trigger pruning. */
+  retention?: BackupRetention;
+  /** Maximum protected backups per guest on supported backup backends. Native -1 means unlimited. */
+  maxProtectedBackups?: number;
+
   /** Explicit native storage identity, not a filesystem path. */
   id: string;
   /** Allowed native content categories. */

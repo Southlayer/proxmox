@@ -1,3 +1,4 @@
+import { VMBackup } from "../backups/backups.js";
 import type { ReadOptions } from "../../shared/data.js";
 import {
   optionalText,
@@ -56,6 +57,16 @@ export function parseVMStatus(value: unknown): VMStatus {
  * All writes are submitted once. Cancellation stops local waiting, never remote execution.
  */
 export class VirtualMachine {
+  private backupResource?: VMBackup;
+  /** Lazy explicit native backup operations; no backup, pruning or guest stop is implicit. */
+  get backup(): VMBackup {
+    return (this.backupResource ??= new VMBackup(
+      this.scope,
+      this.scope.node,
+      this.scope.vmid,
+    ));
+  }
+
   private firewallResource?: Firewall;
   /** Lazy VM firewall using the existing native VM scope; no guest or firewall activation. */
   get firewall(): Firewall {

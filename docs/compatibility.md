@@ -352,3 +352,21 @@ fields are independently verified in pve-http-server
 Appliance methods use pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`,
 `PVE/API2/Nodes.pm`. Upload checks cover exact byte counts and larger-than-response-
 limit request streams, not multi-gigabyte performance or live native uploads.
+
+### Native backup and retention contracts
+
+pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`:
+`PVE/API2/VZDump.pm`, `PVE/API2/Backup.pm`. Shared settings use pve-guest-common
+`17c2695a747051d10641392c3608046046197d13`, `src/PVE/VZDump/Common.pm`.
+Retention, protection and prune schemas use pinned pve-storage above.
+
+| Method                                 | Native endpoint                                       | Result                                    | Permissions                                                                    | Verification / limitations                                           |
+| -------------------------------------- | ----------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| vm.backup.create / node.backups.create | POST /nodes/{node}/vzdump                             | UPID, or native OK mapped to null/no-task | VM.Backup + Datastore.AllocateSpace; selected controls additionally Sys.Modify | Mock; explicit selection, remove=false unless caller enables pruning |
+| backups.jobs.list / job.config         | GET /cluster/backup[/{id}]                            | Array/object                              | Sys.Audit on /                                                                 | Mock; native schedule/next-run evidence, no digest                   |
+| jobs.create / job.update / job.delete  | POST /cluster/backup, PUT/DELETE /cluster/backup/{id} | null                                      | Sys.Modify on /                                                                | Mock; caller ID, native calendars, explicit property removal         |
+| storage.pruning.preview                | GET /nodes/{node}/storage/{storage}/prunebackups      | Decision array                            | Datastore.Allocate, or AllocateSpace + VM.Backup with vmid                     | Mock; preview not an atomic deletion plan                            |
+| storage.pruning.prune                  | DELETE same path                                      | UPID                                      | Same as preview                                                                | Mock; explicit retention, irreversible native cleanup                |
+
+No typed run-existing-backup-job endpoint or job digest is invented. Native
+backup mutation acknowledgement does not certify backup integrity or PBS recovery.

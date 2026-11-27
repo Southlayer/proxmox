@@ -1,3 +1,4 @@
+import { StorageBackupPruning } from "../backups/pruning.js";
 import { requireRecord } from "../../core/validation.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
@@ -83,6 +84,12 @@ export class NodeStorages {
 }
 /** Native storage access on a requesting node, sharing existing transport and task state. */
 export class Storage {
+  private pruningResource?: StorageBackupPruning;
+  /** Lazy explicit backup retention preview/pruning. Discovery and restore never prune. */
+  get pruning(): StorageBackupPruning {
+    return (this.pruningResource ??= new StorageBackupPruning(this.scope));
+  }
+
   private contentResource?: StorageContent;
   /** Lazy native content access; no scans or orphan cleanup are implicit. */
   get content(): StorageContent {

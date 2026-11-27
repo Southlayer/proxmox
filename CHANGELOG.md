@@ -53,3 +53,6 @@
   and explicitly confirmed deletion with native task/null response semantics.
 - Added bounded native multipart uploads, explicit node-side URL downloads with
   certificate verification, checksum validation and native appliance downloads.
+- Added native VM/node vzdump submissions, cluster calendar backup jobs, retention
+  and protection settings, plus explicit prune previews/tasks. Pruning is off on
+  creation unless callers explicitly enable native post-backup removal.

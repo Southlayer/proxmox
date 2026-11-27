@@ -1,3 +1,4 @@
+import { Backups } from "../resources/backups/backups.js";
 import { StorageDefinitions } from "../resources/storage/definitions.js";
 import { Session } from "../auth/session.js";
 import { validateAuthentication } from "../auth/credentials.js";
@@ -117,6 +118,15 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private backupsResource?: Backups;
+  /** Lazy native backup schedules; no local scheduler or remote work starts on access. */
+  get backups(): Backups {
+    return (this.backupsResource ??= new Backups({
+      raw: this.raw,
+      tasks: () => this.tasks,
+    }));
+  }
+
   private storageResource?: StorageDefinitions;
   /** Lazy cluster storage definitions; node-local capacity is exposed through node.storage. */
   get storage(): StorageDefinitions {

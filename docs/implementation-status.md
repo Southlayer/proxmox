@@ -164,3 +164,9 @@ are implemented. Uploads use bounded streaming through the existing owned HTTPS
 transport, with total file limits, checksum pairing, cancellation and no retries.
 No snippet upload or experimental storage copy helper is fabricated. Tests include
 mock contracts and local TLS streaming; no live uploads or benchmark claims.
+
+Native VM/node backup submissions, cluster backup schedules, retention/protection
+preferences and explicit native prune preview/destruction implemented with mocked
+contracts. New backup/job creation defaults native pruning off; existing schedules
+preserve their removal setting on partial updates. Native OK/no-task remains null,
+not fabricated completion. Restore and verified progress parsers remain pending.

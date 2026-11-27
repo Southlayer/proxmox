@@ -37,6 +37,10 @@
     "./storage": {
       "types": "./dist/resources/storage/index.d.ts",
       "default": "./dist/resources/storage/index.js"
+    },
+    "./backups": {
+      "types": "./dist/resources/backups/index.d.ts",
+      "default": "./dist/resources/backups/index.js"
     }
   },
   "files": [

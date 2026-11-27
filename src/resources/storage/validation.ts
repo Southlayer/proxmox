@@ -1,3 +1,4 @@
+import { serializeRetention } from "../backups/retention.js";
 import { operationParameters } from "../qemu/requests.js";
 import type { OptionRule } from "../qemu/requests.js";
 import { requireRecord } from "../../core/validation.js";
@@ -135,7 +136,7 @@ export function storageParameters(
   ) {
     throwValidationError("parameters", "format");
   }
-  const { content, nodes, ...scalar } = config;
+  const { content, nodes, retention, maxProtectedBackups, ...scalar } = config;
   const fields = backendFields[config.type];
   const parameters = operationParameters(
     scalar,
@@ -161,6 +162,24 @@ export function storageParameters(
     delete parameters.type;
   }
   delete parameters.id;
+  if (retention !== undefined || maxProtectedBackups !== undefined) {
+    if (!["dir", "nfs", "cifs", "cephfs", "pbs"].includes(config.type)) {
+      throwValidationError("parameters", "format");
+    }
+    if (retention !== undefined) {
+      parameters["prune-backups"] = serializeRetention(retention);
+    }
+    if (maxProtectedBackups !== undefined) {
+      if (
+        typeof maxProtectedBackups !== "number" ||
+        !Number.isSafeInteger(maxProtectedBackups) ||
+        maxProtectedBackups < -1
+      ) {
+        throwValidationError("parameters", "range");
+      }
+      parameters["max-protected-backups"] = maxProtectedBackups;
+    }
+  }
   if (content !== undefined) {
     parameters.content = storageList(content, "content");
   }

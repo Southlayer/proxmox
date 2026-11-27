@@ -1,3 +1,4 @@
+import { NodeBackups } from "../backups/backups.js";
 import { NodeStorages } from "../storage/storage.js";
 import type { RawApi } from "../../core/client.js";
 import {
@@ -85,6 +86,15 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private backupsResource?: NodeBackups;
+  /** Lazy explicit backup submission for this node, separate from cluster schedules. */
+  get backups(): NodeBackups {
+    return (this.backupsResource ??= new NodeBackups(
+      { raw: this.raw, tasks: this.getTasks },
+      this.name,
+    ));
+  }
+
   private storageResource?: NodeStorages;
   /** Lazy node-local storage availability/content; cluster definitions live at client.storage. */
   get storage(): NodeStorages {

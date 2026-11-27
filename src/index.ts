@@ -100,3 +100,5 @@ export * from "./resources/firewall/index.js";
 export * from "./resources/storage/index.js";
 
 export type { RequestBody } from "./core/body-types.js";
+
+export * from "./resources/backups/index.js";
