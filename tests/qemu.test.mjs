@@ -178,6 +178,39 @@ test("QEMU response boundaries accept native RAM property strings and reject mis
   await client.close();
 });
 
+test("VM config exposes supported fields without defaults and preserves native extensions", async () => {
+  const { client, vm, state } = fixture();
+  state.response = {
+    cores: 4,
+    sockets: 2,
+    cpu: "host,flags=+aes",
+    memory: "current=8192,future=1",
+    balloon: 0,
+    numa: 0,
+    bios: "ovmf",
+    machine: "q35",
+    boot: "order=scsi0;net0",
+    agent: 1,
+    tags: "web;prod",
+    startup: "order=1,up=0",
+    scsi0: "local:disk,discard=on",
+    net0: "virtio=02:00:00:00:00:01,bridge=vmbr0,firewall=0",
+    extension: { future: true },
+  };
+  const config = await vm.config.get();
+  assert.equal(config.cores, 4);
+  assert.equal(config.memory, 8192);
+  assert.equal(config.balloon, 0);
+  assert.equal(config.numa, false);
+  assert.equal(config.agent, "1");
+  assert.equal(config.disks.scsi0.value, "local:disk");
+  assert.equal(config.interfaces.net0.properties.firewall, "0");
+  assert.deepEqual(config.raw.extension, { future: true });
+  state.response = {};
+  assert.equal((await vm.config.get()).cores, undefined);
+  await client.close();
+});
+
 test("operation handles reuse shared task polling and pre-aborted operations never dispatch", async () => {
   const { client, calls, state, vm } = fixture();
   const first = await vm.start();

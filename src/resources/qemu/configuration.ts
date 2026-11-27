@@ -154,29 +154,8 @@ function mergeNative(
     result[key] = value;
   }
 }
-/** Parses selected native config fields while retaining the complete response separately. */
-export function parseConfiguration(value: unknown): VMConfiguration {
-  const data = responseObject(value);
-  let memory: number | undefined;
-  if (typeof data.memory === "string") {
-    const match = /^(?:current=)?(\d+)$/.exec(data.memory);
-    if (!match) {
-      throw new ProxmoxResponseError();
-    }
-    memory = Number(match[1]);
-  } else {
-    memory = optionalNumber(data, "memory");
-  }
-  if (memory !== undefined && (!Number.isSafeInteger(memory) || memory < 16)) {
-    throw new ProxmoxResponseError();
-  }
-  return {
-    digest: optionalText(data, "digest"),
-    name: optionalText(data, "name"),
-    memory,
-    raw: { ...data },
-  };
-}
+export { parseConfiguration } from "./response.js";
+import { parseConfiguration } from "./response.js";
 /** Validates a pending entry; values intentionally remain unknown to accommodate native property types. */
 function parsePending(value: unknown): PendingChange {
   const data = responseObject(value);

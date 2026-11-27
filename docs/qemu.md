@@ -1,5 +1,10 @@
 # QEMU/KVM management
 
+Configuration responses expose cpu/cores/sockets, MiB memory/balloon, BIOS/machine,
+boot, NUMA, agent, tags/startup and disk/interface maps. Absent fields stay undefined.
+Device entries retain raw text plus conservative native string properties; CPU,
+boot, agent and startup compounds remain lossless text. Unknown fields survive in raw.
+
 ## Configuration builder
 
 ```js

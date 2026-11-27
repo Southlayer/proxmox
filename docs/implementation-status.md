@@ -1,7 +1,19 @@
 # Implementation status
 
-Phase 3 QEMU/KVM implementation and local contract verification are complete.
-Phase 4 Cloud-Init is paused for review. The package stays private at 0.1.0.
+Phase 4 is in progress. The package stays private at 0.1.0.
+
+## Phase 4 plan
+
+1. Expand typed VM configuration responses; normalize optional QEMU inputs.
+2. Make shared task polling demand-driven, isolate log failures and retain safe progress evidence.
+3. Align package metadata with the existing MIT license.
+4. Add verified native Cloud-Init, a pure builder, bounded local files and explicit snippet deployment.
+5. Verify Node 24/26, installed consumers, security boundaries and documentation.
+
+Arbitrary YAML will remain opaque and cannot be merged with generated user-data
+without a reviewed external parser. No runtime dependency is planned. Custom
+user-data replacement must explicitly preserve identity or reject conflicting
+native identity fields. No authorized live integration cluster is available.
 
 ## Completed functionality
 

@@ -56,6 +56,32 @@ export interface VMConfig {
 }
 /** Native configuration response; unknown fields remain available without unsafe assertions. */
 export interface VMConfiguration {
+  /** CPU model/property string; no model is assumed when absent. */
+  cpu?: string | undefined;
+  /** Cores per socket, when explicitly configured. */
+  cores?: number | undefined;
+  /** Socket count, when explicitly configured. */
+  sockets?: number | undefined;
+  /** Balloon minimum in MiB; zero disables ballooning. */
+  balloon?: number | undefined;
+  /** Native BIOS value, including future firmware names. */
+  bios?: string | undefined;
+  /** Native machine model/property string. */
+  machine?: string | undefined;
+  /** Lossless native boot order/property string. */
+  boot?: string | undefined;
+  /** NUMA flag, without an invented default. */
+  numa?: boolean | undefined;
+  /** Lossless guest-agent configuration; legacy flags normalize to text 0/1. */
+  agent?: string | undefined;
+  /** Native tag list. */
+  tags?: string | undefined;
+  /** Native startup property string, in seconds. */
+  startup?: string | undefined;
+  /** Present disk slots, including unused and firmware disks. */
+  disks: Readonly<Record<string, NativeDeviceConfiguration>>;
+  /** Present netN fields; property values retain native string representations. */
+  interfaces: Readonly<Record<string, NativeDeviceConfiguration>>;
   /** SHA1 configuration digest, when supplied by the server. */
   digest?: string | undefined;
   /** Guest name, when configured. */
@@ -64,6 +90,15 @@ export interface VMConfiguration {
   memory?: number | undefined;
   /** All native fields, including sensitive descriptions; not automatically logged. */
   raw: Readonly<Record<string, unknown>>;
+}
+/** Lossless device compound with conservative atom decoding for supported native formats. */
+export interface NativeDeviceConfiguration {
+  /** Bare default-key value (usually a volume/model), absent for aliased or unknown quoting. */
+  value?: string | undefined;
+  /** Named native atoms; unknown names are preserved, never assigned inferred defaults. */
+  properties: Readonly<Record<string, string>>;
+  /** Exact native property string, authoritative for unfamiliar formats. */
+  raw: string;
 }
 /** Node-scoped VM status/discovery fields; optional utilization depends on request/state. */
 export interface VMStatus {
