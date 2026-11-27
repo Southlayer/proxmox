@@ -22,6 +22,7 @@ import type { TaskMonitoringOptions } from "../tasks/monitor-types.js";
 import { TaskMonitor } from "../tasks/monitor.js";
 import { ClusterQemu } from "../resources/qemu/collection.js";
 import { SDN } from "../resources/sdn/sdn.js";
+import { Firewall } from "../resources/firewall/firewall.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
@@ -115,6 +116,14 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private firewallResource?: Firewall;
+  /** Lazy datacenter firewall; no activation or default policy change is implicit. */
+  get firewall(): Firewall {
+    return (this.firewallResource ??= new Firewall({
+      raw: this.raw,
+      tasks: () => this.tasks,
+    }));
+  }
   private sdnResource?: SDN;
   /** Returns inert cluster SDN access; mutations never implicitly apply configuration. */
   get sdn(): SDN {

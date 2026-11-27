@@ -39,3 +39,11 @@ expose this SDK directly to untrusted tenants. Guest paths never address SDK-hos
 files. File writes explicitly overwrite; freeze requires an application-owned
 thaw/recovery plan. Local monitoring cancellation cannot terminate guest processes.
 Output, file content and arguments are not attached to safe process-failure errors.
+
+Networking/firewall changes are explicit privileged actions and can disconnect
+management access. SDN apply/reversion and host pending reversion affect shared
+configuration; coordinate all writers. Native aliases, groups and IP sets may be
+cluster-shared. No SDK-level tenant isolation, global VNI policy or overlapping
+subnet guarantee is implied. Review MAC/IP filters, DHCP/RA restrictions, backend
+conntrack behavior and authorized forwarding. No automatic apply, Internet routing,
+firewall disablement, destructive set cleanup or external backend access is added.

@@ -12,6 +12,7 @@ import type { NodeInfo, NodeStatus, CpuInfo } from "./types.js";
 import type { Tasks, NodeTasks } from "../../tasks/collection.js";
 import { Qemu } from "../qemu/collection.js";
 import { HostNetwork } from "./network.js";
+import { Firewall } from "../firewall/firewall.js";
 
 /** Validates one node discovery record, retaining unavailable fields as undefined. */
 function parseNodeInfo(value: unknown): NodeInfo {
@@ -83,6 +84,15 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private firewallResource?: Firewall;
+  /** Lazy node firewall; no automatic activation or host network reload. */
+  get firewall(): Firewall {
+    return (this.firewallResource ??= new Firewall(
+      { raw: this.raw, tasks: this.getTasks },
+      ["nodes", this.name, "firewall"],
+      "node",
+    ));
+  }
   private networkResource?: HostNetwork;
   /** Lazy host network configuration. Applying changes is explicit and can disconnect this node. */
   get network(): HostNetwork {

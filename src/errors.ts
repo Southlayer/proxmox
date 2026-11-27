@@ -12,7 +12,8 @@ export type ErrorCode =
   | "response"
   | "task-failed"
   | "task-unknown"
-  | "guest-process-failed";
+  | "guest-process-failed"
+  | "unsupported";
 /** Fixed input locations, never derived from sensitive values or remote text. */
 export type ValidationField =
   | "request"
@@ -64,6 +65,13 @@ export class ProxmoxError extends Error {
   ) {
     super(message);
     this.name = new.target.name;
+  }
+}
+/** Native capability is not exposed at the selected resource scope. */
+export class ProxmoxUnsupportedError extends ProxmoxError {
+  /** Creates a safe local capability failure without echoing caller values. */
+  constructor() {
+    super("unsupported", "Operation is not supported at this resource scope.");
   }
 }
 /** Local validation error containing only fixed location/reason identifiers. */

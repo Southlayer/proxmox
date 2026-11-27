@@ -22,3 +22,9 @@ only. Local timeout/cancellation/shutdown leave the remote process running or
 unknown. Malformed exec submissions preserve outcomeUnknown; reconcile before
 retrying. Generic Guest Agent 5xx errors are not fabricated unavailable/unsupported
 classifications because safe transport errors omit potentially sensitive text.
+
+ProxmoxUnsupportedError (unsupported) identifies locally known scope limitations,
+for example VNet aliases or node IP-set collections, before any request. It does
+not guess that a remote generic 5xx is an unsupported command. Firewall/SDN/host
+writes preserve existing unknown-outcome semantics and must be reconciled before
+resubmission. Digest conflicts retain safe native API errors, not invented details.

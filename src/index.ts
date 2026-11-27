@@ -32,6 +32,7 @@ export {
   ProxmoxCancellationError,
   ProxmoxClosedError,
   ProxmoxCapacityError,
+  ProxmoxUnsupportedError,
 } from "./errors.js";
 export type {
   ErrorCode,
@@ -94,3 +95,4 @@ export type {
   HostNetworkWriteOptions,
   HostNetworkPending,
 } from "./resources/nodes/network-types.js";
+export * from "./resources/firewall/index.js";

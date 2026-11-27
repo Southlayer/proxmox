@@ -2,6 +2,9 @@
 
 ## 0.1.0 — private development
 
+- Added scope-aware native datacenter/node/VM/VNet firewall rules/options, reusable
+  groups, aliases, IP sets, macros and pure rule snapshots without activation defaults.
+
 - Added explicit host network discovery, Linux/OVS/bond/VLAN configuration,
   pending metadata and operator-requested reload/reversion.
 

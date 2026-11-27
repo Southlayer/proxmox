@@ -253,3 +253,32 @@ MTU 1280–65520 and VLAN 1–4094 follow this schema. Native address/netmask le
 forms remain available through raw API; typed API uses CIDR to avoid conflicting
 representations. Host DHCP-method mutation is not invented where confdesc does
 not expose it. No physical link creation, OVS installation or restart is implicit.
+
+## Firewall contracts
+
+Authority: pve-firewall 6.0.9 revision above, src/PVE/API2/Firewall/{Cluster,Host,VM,
+Vnet,Rules,Groups,Aliases,IPSet,Helpers}.pm and src/PVE/Firewall.pm option/rule
+properties and direction/interface capability tables. Paths F are /cluster/firewall,
+/nodes/{node}/firewall, /nodes/{node}/qemu/{vmid}/firewall, and
+/cluster/sdn/vnets/{vnet}/firewall. All implemented contracts are mock tested.
+
+| API                               | Native endpoint                                                  | Response                             | Permissions / limitations                                                         |
+| --------------------------------- | ---------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------- |
+| rules.list/config                 | GET F/rules or /{pos}                                            | array/object with native list digest | Sys.Audit, VM.Audit or SDN.Audit/Allocate by scope                                |
+| rules.create/update/delete/move   | POST F/rules; PUT/DELETE /{pos}                                  | null                                 | Sys.Modify, VM.Config.Network or SDN.Allocate; native positional/digest semantics |
+| options.get/update                | GET/PUT F/options                                                | object/null                          | native scope ACLs; supported fields differ, no implicit enablement                |
+| securityGroups.list/create/update | GET/POST /cluster/firewall/groups                                | array/null                           | list authenticated; mutation Sys.Modify on /; update uses rename POST             |
+| group.rules                       | GET/POST /cluster/firewall/groups/{group}; GET/PUT/DELETE /{pos} | array/object/null                    | shared cluster group, no nested groups or interface matches                       |
+| group.delete                      | DELETE /cluster/firewall/groups/{group}                          | null                                 | Sys.Modify; no native digest parameter                                            |
+| aliases CRUD                      | GET/POST F/aliases; GET/PUT/DELETE /{name}                       | array/object/null                    | datacenter/VM only; native digest update/delete, explicit rename                  |
+| IP-set list/create/metadata       | GET/POST F/ipset                                                 | array/null                           | datacenter/VM only; metadata update/rename uses POST with rename                  |
+| IP-set members                    | GET/POST F/ipset/{name}; GET/PUT/DELETE /{cidr}                  | array/object/null                    | creation has no entry digest; update/delete do; CIDR encoded once                 |
+| IP-set delete                     | DELETE F/ipset/{name}                                            | null                                 | no digest; force explicitly removes members                                       |
+| macros/refs                       | GET /cluster/firewall/macros; GET F/refs                         | array                                | macros datacenter only; refs datacenter/VM only                                   |
+
+Aliases/IP sets use 2–64-character native names; groups use 2–18. New rule POST
+prepends and leaves omitted enable disabled. Native create-rule digest is not an
+isolated reservation; update/move/delete validate native list digests. Host and
+datacenter allow forward, guests do not; VNets allow forward/group only. Native
+legacy/nftables effectiveness remains an integration gate, not an SDK guarantee.
+No unrelated files/rules are automatically removed, enabled or disabled.

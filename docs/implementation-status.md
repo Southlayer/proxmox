@@ -122,3 +122,10 @@ Host networking slice implemented: lazy node.network, typed discovery/config,
 shared pending metadata, Linux/OVS/bond/VLAN configuration, explicit apply task and
 pending reversion. No native digest exists; writer coordination is documented.
 Scoped firewall remains the next slice. Live host-network tests are not authorized.
+
+Scoped firewall slice implemented: lazy datacenter/node/VM/VNet rules/options,
+explicit reorder/enablement, shared groups, aliases, IP sets, macros/references and
+pure rule snapshots. Native scope/backend differences are validated/documented.
+Guest exec deadlines are validated before submission, and malformed password
+responses retain unknown outcomes. SDN handles require actual stored subnet IDs.
+The complete Phase 6 runtime matrix is the remaining milestone checkpoint.

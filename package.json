@@ -6,6 +6,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./firewall": {
+      "types": "./dist/resources/firewall/index.d.ts",
+      "default": "./dist/resources/firewall/index.js"
+    },
     "./sdn": {
       "types": "./dist/resources/sdn/index.d.ts",
       "default": "./dist/resources/sdn/index.js"

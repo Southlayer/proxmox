@@ -16,6 +16,8 @@ Configuration writes never implicitly apply shared cluster changes.
 See [SDN](docs/sdn.md) and [IPAM limitations](docs/ipam.md).
 Host networking uses `node.network`; applying changes is explicit and can
 disconnect management access. See [networking](docs/networking.md).
+Scoped firewall resources use `client.firewall`, `node.firewall`, `vm.firewall`
+and `vnet.firewall`; see [firewall usage and backend limits](docs/firewall.md).
 
 ```js
 import { ProxmoxClient, auth } from "@southlayer/proxmox";
@@ -117,7 +119,7 @@ remains null without reliable evidence. QEMU parsers expose per-copy
 `phasePercent` separately from overall completion; no migration ETA is invented.
 
 CommonJS: `const { ProxmoxClient, auth } = require('@southlayer/proxmox')`.
-Public subpaths are `/qemu`, `/tasks`, `/cloud-init` and `/guest-agent`; unimplemented families are not exported.
+Public subpaths are `/qemu`, `/tasks`, `/cloud-init`, `/guest-agent`, `/sdn` and `/firewall`; unimplemented families are not exported.
 Raw access accepts decoded path segments or conventional relative API paths:
 `client.raw.get('/nodes/pve01/status', { signal })`. Raw responses are unknown
 and require validation. Native writes are never automatically retried.

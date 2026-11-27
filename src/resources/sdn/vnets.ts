@@ -20,6 +20,7 @@ import type {
 } from "./requests.js";
 import { SDNSubnets } from "./subnets.js";
 import { SDNAddresses } from "./ipam.js";
+import { Firewall } from "../firewall/firewall.js";
 
 /** Native VNet configuration, cluster-scoped rather than node-owned. */
 export interface VNetConfiguration {
@@ -136,6 +137,15 @@ export class SDNVNets {
 }
 /** Lazy cluster VNet handle; zone node restrictions control deployment placement. */
 export class SDNVNet {
+  private firewallResource?: Firewall;
+  /** Lazy native VNet forwarding firewall; effectiveness depends on native nftables/backend support. */
+  get firewall(): Firewall {
+    return (this.firewallResource ??= new Firewall(
+      this.scope,
+      sdnPath("vnets", this.id, "firewall"),
+      "vnet",
+    ));
+  }
   private addressesResource?: SDNAddresses;
   /** Explicit native IP/MAC assignment operations; no implicit reservations. */
   get addresses(): SDNAddresses {

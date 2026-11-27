@@ -108,3 +108,11 @@ Host networking keeps native configuration, validation and response types in
 focused node modules. It reuses the authenticated transport and existing task
 registry. Pending metadata preserves the native envelope; no invented host
 configuration digest, automatic apply or parallel networking stack is introduced.
+
+Firewall resources compose scope-specific rules/options and verified reusable
+objects. One rule serializer translates descriptive names to native parameters;
+capability checks prevent pretending all scopes share endpoints. There is no
+firewall engine, policy solver, tenant authorization system or parallel transport.
+Pure FirewallRuleBuilder snapshots are useful for match composition; trivial
+VNet/backend CRUD intentionally uses ordinary typed definitions instead of a
+second builder hierarchy. No mandatory runtime dependencies were introduced.

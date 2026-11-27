@@ -14,6 +14,7 @@ import type { ProxmoxTask } from "../../tasks/task.js";
 import { VMConfigurationResource } from "./configuration.js";
 import { CloudInit } from "../cloud-init/resource.js";
 import { GuestAgent } from "../guest-agent/agent.js";
+import { Firewall } from "../firewall/firewall.js";
 import { VMDisks } from "./disks.js";
 import { VMInterfaces } from "./interfaces.js";
 import { VMSnapshots } from "./snapshots.js";
@@ -55,6 +56,15 @@ export function parseVMStatus(value: unknown): VMStatus {
  * All writes are submitted once. Cancellation stops local waiting, never remote execution.
  */
 export class VirtualMachine {
+  private firewallResource?: Firewall;
+  /** Lazy VM firewall using the existing native VM scope; no guest or firewall activation. */
+  get firewall(): Firewall {
+    return (this.firewallResource ??= new Firewall(
+      this.scope,
+      vmPath(this.scope, "firewall"),
+      "vm",
+    ));
+  }
   private agentResource: GuestAgent | undefined;
   /** Returns Guest Agent access lazily without probing or installing the guest service. */
   get agent(): GuestAgent {
