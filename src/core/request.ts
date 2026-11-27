@@ -1,7 +1,7 @@
 import { throwValidationError } from "../errors.js";
 import type { ValidationField } from "../errors.js";
 import { requireRecord, validateSignal } from "./validation.js";
-import type { Parameters, RequestOptions } from "./transport.js";
+import type { RequestOptions } from "./transport.js";
 
 /** Maximum integer delay accepted by Node timers. */
 const MAX_TIMER_MS = 2_147_483_647;
@@ -141,10 +141,9 @@ export function prepareRequest(options: RequestOptions): RequestOptions {
  * @returns Form-encoded parameters.
  * @throws {ProxmoxValidationError} For non-scalar values or credential query keys.
  */
-export function serializeParameters(options: {
-  method: string;
-  parameters?: Parameters;
-}): string {
+export function serializeParameters(
+  options: Pick<RequestOptions, "method" | "parameters">,
+): string {
   const form = new URLSearchParams();
   const usesQuery = options.method === "GET" || options.method === "DELETE";
   if (options.parameters !== undefined) {

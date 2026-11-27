@@ -1,7 +1,7 @@
 # PVEKit
 
 Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
-The package is private pending license and release approval.
+Version 0.1.0 is private pending license and release approval.
 
 ```js
 import { ProxmoxClient, auth } from "@southlayer/proxmox";
@@ -55,7 +55,9 @@ Transport settings: `ca` supplies a PEM trust root, `timeoutMs` defaults to 1500
 `maxResponseBytes` to 1 MiB and `concurrency` to 16. Excess requests fail immediately.
 Timeout/abort stops local waiting; remote writes may still execute. No retries.
 `ProxmoxError.code`, `.status`, and `.outcomeUnknown` provide safe failure metadata.
-Server messages and field errors are withheld because they may echo secrets.
+Server messages and field values are withheld because they may echo secrets.
+`ProxmoxApiError.validationFields` retains only allowlisted ticket-parameter names;
+arbitrary upstream keys are omitted. See [error diagnostics](docs/errors.md).
 
 See [compatibility](docs/compatibility.md), [architecture](docs/architecture.md),
 [progress and limitations](docs/implementation-status.md), and
@@ -63,3 +65,8 @@ See [compatibility](docs/compatibility.md), [architecture](docs/architecture.md)
 
 Development: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`,
 `npm run docs:check`, `npm run lint`, `npm run test:package`.
+
+The documentation guard walks TypeScript's supported compiler AST and requires
+JSDoc summaries for authored functions, methods, constructors, accessors, types,
+interfaces, public properties and exported constants. It checks source, scripts,
+tests and examples; prose quality and completeness still require human review.

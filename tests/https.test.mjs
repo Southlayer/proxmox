@@ -87,7 +87,7 @@ async function respondToTestRequest(incomingRequest, response) {
     response.end('{"data":');
     return;
   }
-  const statusMatch = incomingRequest.url.match(/\/status\/(401|403|500)$/);
+  const statusMatch = incomingRequest.url.match(/\/status\/(400|401|403|500)$/);
   if (statusMatch) {
     response.writeHead(Number(statusMatch[1]));
     response.end(
@@ -159,6 +159,7 @@ async function verifyResponseEnvelopes(transport) {
 async function verifySafeHttpErrors(transport) {
   // Error categories retain status without exposing server-provided secrets.
   for (const [status, code] of [
+    [400, "api"],
     [401, "authentication"],
     [403, "permission"],
     [500, "api"],
@@ -171,7 +172,7 @@ async function verifySafeHttpErrors(transport) {
       (error) => {
         assert.equal(error.code, code);
         assert.equal(error.status, status);
-        if (status === 500) {
+        if (status === 400 || status === 500) {
           assert.deepEqual(error.validationFields, ["password"]);
           assert.ok(Object.isFrozen(error.validationFields));
         }
@@ -310,7 +311,11 @@ test("body deadlines, caller cancellation and shutdown retain write ambiguity", 
   try {
     await assert.rejects(
       transport.request({ method: "POST", path: ["slow-body"] }, {}),
-      ProxmoxTimeoutError,
+      (error) => {
+        assert.ok(error instanceof ProxmoxTimeoutError);
+        assert.equal(error.outcomeUnknown, true);
+        return true;
+      },
     );
     const controller = new AbortController();
     const cancelled = transport.request(

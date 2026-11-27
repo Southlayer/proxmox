@@ -1,6 +1,6 @@
 {
   "name": "@southlayer/proxmox",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "The developer-first SDK for Proxmox VE",
   "private": true,
   "main": "./dist/index.js",
@@ -23,8 +23,8 @@
   "scripts": {
     "docs:check": "node scripts/docs-check.mjs",
     "test:package": "npm run build && node scripts/package-test.mjs",
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "build": "node node_modules/typescript/bin/tsc",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
     "format": "prettier --write src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
     "lint": "prettier --check src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github"
@@ -36,6 +36,7 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "prettier": "3.10.1",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "typescript-api": "npm:typescript@6.0.3"
   }
 }

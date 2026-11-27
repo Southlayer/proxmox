@@ -15,36 +15,73 @@ import { throwValidationError } from "../errors.js";
 import { ProxmoxClosedError, ProxmoxCancellationError } from "../errors.js";
 import { waitForOperation } from "./cancellation.js";
 
-/** Client configuration. */
+/** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
   /** Credentials scoped to this cluster. */
   auth: Authentication;
   /** Optional caller-owned transport, never closed by this client. */
   transport?: Transport;
 }
-/** Raw request settings; method is provided by the verb helper. */
+/** Raw parameters and cancellation; method and path are supplied by the verb helper. */
 export type RawOptions = Omit<RequestOptions, "method" | "path">;
-/** Native API access. Use decoded segments, e.g. ['nodes', node, 'status']. */
+/**
+ * Native API escape hatch. Responses remain unknown; callers validate endpoint-specific data.
+ * Path strings are relative to /api2/json and may start with a single slash.
+ * @example await client.raw.get('/nodes/pve01/status', { signal });
+ */
 export class RawApi {
-  /** Shares the client's authenticated request callback. */
+  /**
+   * Shares the client's authenticated request workflow; construction performs no I/O.
+   * @param send - Callback responsible for authentication, dispatch and lifecycle.
+   */
   constructor(private send: (options: RequestOptions) => Promise<unknown>) {}
-  /** Reads native data; permissions depend on the chosen endpoint. */
+  /**
+   * Reads native data once. Required privileges depend on the chosen endpoint.
+   * @param path - API-root-relative string or decoded segments.
+   * @param options - Query parameters and local cancellation.
+   * @returns Native unwrapped data; null differs from undefined empty success.
+   * @throws {ProxmoxError} For invalid input, auth, network, timeout or cancellation.
+   */
   get(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("GET", path, options);
   }
-  /** Submits a native write once; may start remote work. */
+  /**
+   * Submits a native write once; may start remote tasks or change configuration.
+   * @param path - API-root-relative string or decoded segments.
+   * @param options - Native form parameters and local cancellation.
+   * @returns Native data, including a bare UPID if the endpoint supplies one.
+   * @throws {ProxmoxError} Check outcomeUnknown before deciding whether to resubmit.
+   */
   post(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("POST", path, options);
   }
-  /** Updates native configuration once. */
+  /**
+   * Updates native configuration once, without automatic retries.
+   * @param path - API-root-relative string or decoded segments.
+   * @param options - Native form parameters and local cancellation.
+   * @returns Unwrapped data; does not imply remote task completion.
+   * @throws {ProxmoxError} A submitted write may have an unknown remote outcome.
+   */
   put(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("PUT", path, options);
   }
-  /** Explicitly deletes native resources; never retried. */
+  /**
+   * Explicitly requests a native deletion; potentially destructive, never retried.
+   * @param path - API-root-relative string or decoded segments.
+   * @param options - Native query parameters and local cancellation.
+   * @returns Unwrapped response without inventing a uniform deletion result.
+   * @throws {ProxmoxError} Local cancellation does not undo a remote deletion.
+   */
   delete(path: ApiPath, options: RawOptions = {}): Promise<unknown> {
     return this.call("DELETE", path, options);
   }
-  /** Preserves native response data without claiming endpoint-specific types. */
+  /**
+   * Validates and snapshots raw inputs before asynchronous authentication begins.
+   * @param method - Native HTTP operation.
+   * @param path - Conventional string or decoded segments.
+   * @param options - Scalar parameters and cancellation.
+   * @returns Authenticated native response promise.
+   */
   private async call(
     method: Method,
     path: ApiPath,
@@ -56,7 +93,17 @@ export class RawApi {
     );
   }
 }
-/** Independent cluster client; construction performs no I/O. */
+/**
+ * Independent cluster client; construction performs no I/O or background polling.
+ * Close it after use to release owned sockets and credential references.
+ * @example
+ * const client = new ProxmoxClient({ endpoint, auth: auth.token({ id, secret }) });
+ * try {
+ *   const version = await client.version();
+ * } finally {
+ *   await client.close();
+ * }
+ */
 export class ProxmoxClient {
   /** Authenticated low-level API; responses remain unknown. */
   readonly raw: RawApi;
@@ -65,7 +112,11 @@ export class ProxmoxClient {
   private readonly session: Session;
   private closed = false;
   private readonly stop = new AbortController();
-  /** Composes one session and transport. @param options - Trusted deployment settings. */
+  /**
+   * Composes one validated credential snapshot and transport.
+   * @param options - Trusted deployment settings; injected transports remain caller-owned.
+   * @throws {ProxmoxValidationError} For malformed JavaScript options or credentials.
+   */
   constructor(options: ClientOptions) {
     requireRecord(options, "request");
     parseEndpoint(options.endpoint);
@@ -86,18 +137,33 @@ export class ProxmoxClient {
     this.session = new Session(authentication, this.transport);
     this.raw = new RawApi(this.send.bind(this));
   }
-  /** Returns native version details from GET /version; requires authentication. */
+  /**
+   * Fetches native version details from GET /version; requires authentication.
+   * @param options - Optional query settings and local cancellation signal.
+   * @returns Unwrapped native version data as unknown; no live compatibility is inferred.
+   * @throws {ProxmoxError} For auth, validation, network, timeout or cancellation failure.
+   */
   version(options: RawOptions = {}): Promise<unknown> {
     return this.raw.get(["version"], options);
   }
-  /** Aborts owned requests and discards credentials; never cancels remote work. */
+  /**
+   * Releases local waiters, drops credentials and destroys owned connections.
+   * Never closes injected transports or cancels remote tasks. Idempotent.
+   * JavaScript cannot guarantee secure memory erasure.
+   * @returns When local shutdown has been requested; remote work may continue.
+   */
   async close(): Promise<void> {
     this.closed = true;
     this.stop.abort();
     this.session.close();
     this.owned?.close();
   }
-  /** Applies authentication once, without retrying rejected requests. */
+  /**
+   * Authenticates once, then checks lifecycle state again before dispatch.
+   * @param options - Validated immutable-by-contract request snapshot.
+   * @returns Native response while respecting local shutdown/cancellation.
+   * @throws {ProxmoxClosedError} If shutdown occurred during authentication.
+   */
   private async send(options: RequestOptions): Promise<unknown> {
     if (this.closed) {
       throw new ProxmoxClosedError();

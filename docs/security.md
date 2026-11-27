@@ -14,6 +14,22 @@ Check `ProxmoxError.code`; certificate failures map to `connection`. Supply your
 CA PEM rather than disabling TLS. `capacity` means reduce caller concurrency.
 An unknown write outcome requires reconciliation before resubmitting.
 
-Known gaps: granular error subclasses, safe field-error preservation, explicit MFA
-response flow, cancellation during shared login and full TLS contract coverage.
-Treat this as an initial implementation, not a production-readiness certification.
+TLS verification is explicitly enabled on the owned agent and each native
+request. Custom trust roots do not disable hostname checks. Local tests exercise
+untrusted roots, trusted custom CA, hostname mismatch, body cancellation and
+write ambiguity. These tests are not live Proxmox integration tests.
+
+Errors have specific subclasses while preserving stable base codes. Local
+validation errors expose fixed field/reason identifiers without values; remote
+error text is withheld. Non-auth HTTP failures on submitted writes are treated
+conservatively as unknown outcomes. Resolve remote state before resubmitting.
+
+Credential helpers and hand-authored authentication objects are validated.
+Session secrets use private fields to reduce accidental object-inspection leaks;
+authentication configuration objects still contain secrets and must not be logged.
+Caller cancellation releases only that login waiter. Client shutdown releases all
+waiters and prevents pending native dispatch; injected transports remain
+caller-owned and must honor signals to stop their own I/O.
+
+Known gaps: explicit MFA response flow and live Proxmox integration remain
+unverified. No production-readiness or secure-memory-erasure claim is made.

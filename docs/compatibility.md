@@ -20,6 +20,6 @@ Cluster, nodes, tasks, QEMU, LXC, storage, Cloud-Init, guest agent, SDN,
 firewall, backups, access management, console, metrics, HA and replication are
 deferred. Their coverage tables will be added with verified implementations.
 
-Runtime targets: Node 24 and 26 LTS. Refactoring checks and packed ESM/CommonJS/TS
-consumers passed locally on Node 24.13.0. Node 26 remains unverified locally;
-the CI matrix includes both targets. No subpath placeholder exports.
+Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed
+tarball ESM/CommonJS/strict-TS consumers passed locally on Node 24.13.0 and
+26.13.1. The CI matrix includes both targets. No subpath placeholder exports.

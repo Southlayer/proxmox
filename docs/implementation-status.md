@@ -1,54 +1,52 @@
-# Foundation plan
+# Foundation hardening status
 
-Hardening slice 2: authentication is split into credential configuration and
-private session state, with a barrel-only auth index. Runtime credentials are
-validated and copied; local login waiters can cancel independently. Close
-releases waiters and prevents dispatch after asynchronous auth. Session timing
-uses named constants; zero runtime dependencies are retained.
+Completed within the approved lightweight client/session/transport architecture:
 
-Slice 2 verification: 28 local/mock tests, typecheck/build, formatting and packed
-ESM/CommonJS/strict TypeScript consumers passed. Tests cover concurrent login,
-independent cancellation, expired tickets/password renewal, MFA rejection,
-credential snapshots, revoked credentials and shutdown with injected transports.
+- Native HTTPS agent and request explicitly verify certificates; custom CA trust
+  preserves hostname checks. Redirects and automatic retries remain disabled.
+- Validated JavaScript options, credentials, headers, scalar parameters and safe
+  path snapshots. Raw paths accept decoded arrays or encoded API-relative strings.
+- Specific error subclasses retain existing base codes. Local validation exposes
+  fixed field/reason details, never input values. Submitted writes with unreadable
+  or ambiguous responses retain unknown outcomes.
+- HTTP validation diagnostics preserve allowlisted ticket-parameter names in an
+  immutable array while omitting arbitrary server keys, values and messages.
+- Authentication configuration and private session state live in cohesive modules;
+  auth index is a barrel. Shared login/refresh survives individual waiter
+  cancellation. Close releases waiters and blocks pending dispatch.
+- Public JSDoc now documents arguments, results, failures and lifecycle limitations.
+  A tested compiler-API guard checks individual declarations across source,
+  scripts, tests and examples.
+- Private development package version is 0.1.0; zero mandatory runtime dependencies.
+  One pinned development-only compiler-API package supports documentation checks.
 
-Hardening slice 1 completed: error subclasses preserve base codes, local validation
-diagnostics use fixed identifiers, submitted writes retain unknown outcomes, TLS
-verification is explicit, raw string paths are normalized safely, and credential
-query filtering uses exact names. Thirteen local/mock tests, typecheck/build and
-packed JS/TS consumer tests passed. Auth waiter cancellation and documentation
-enforcement are the next slices; live PVE remains unverified.
+## Verification
 
-## Focused hardening plan
+31 tests cover mocked authentication and local HTTPS fixtures, including TLS,
+hostname validation, single-flight login/refresh, caller cancellation, shutdown,
+runtime input validation, response consumption failures, safe errors and the
+documentation guard.
 
-1. Harden runtime/path validation, error subclasses and unknown write outcomes;
-   verify HTTPS consumption and cancellation with local fixtures.
-2. Split credential configuration from session management; isolate shared login
-   waiters, validate credentials and prevent dispatch after shutdown.
-3. Improve JSDoc with a supported compiler-API guard; set private version 0.1.0
-   and verify packed consumers. Phase 2 remains paused.
+Node 24.13.0 and 26.13.1 passed typecheck/build, all 31 tests, documentation and
+formatting checks, and installed tarball consumers (JavaScript ESM/CommonJS,
+strict TypeScript ESM/CommonJS, shared error/class identity and bundled JSDoc).
+Reproducible installation, dependency audit (zero reported vulnerabilities), pack
+inspection and whitespace checks were also run. Node 26 was obtained from the
+official distribution and matched its published SHA-256 checksum.
 
-4. Establish strict TypeScript build, package boundary and quality tooling.
-5. Implement bounded HTTPS transport, safe errors and native requests.
-6. Add token/ticket/password sessions and client, then contract/package tests.
-7. Add CI and guarded publishing preparation; record verification results.
+## Limitations and deferred work
 
-Higher-level resource families and their subpath exports are deferred to M2–M8.
-Live Proxmox integration requires an explicitly authorized disposable cluster.
+No live Proxmox installation was contacted; compatibility is not certified.
+API viewer/admin documentation remain inaccessible (403); pinned upstream
+contract revisions are recorded in compatibility.md.
 
-## Readability review
+MFA challenges are rejected safely; explicit MFA response and browser SSO flows
+remain unsupported. Server-provided error messages/field contents are withheld
+because they can echo sensitive data; safe local validation details are available.
+Injected transports remain caller-owned and must honor signals to clean up I/O.
+The documentation guard checks presence, not prose quality. No performance
+benchmark or secure-memory-erasure claim is made.
 
-Transport now separates validation, scalar serialization, URL construction,
-execution, bounded body consumption, envelope parsing and error classification.
-Public request orchestration owns admission, deadline and cleanup. No runtime
-dependency was added. Auth/client/test conditionals use explicit braces.
-
-The initial foundation remains incomplete: MFA response flow, granular error
-subclasses and full cancellation during shared login are deferred. No new SDK
-features will be implemented until the refactored foundation is reviewed.
-
-Verification: Node 24.13.0 typecheck/build, seven tests (mocked auth and local
-HTTPS fixtures), packed ESM/CommonJS/strict-TS consumers, formatting, basic
-documentation presence check, dependency audit (zero vulnerabilities), and
-diff whitespace checks passed. The documentation script is a basic guard;
-it does not yet enforce per-declaration JSDoc with a compiler API. Source JSDoc
-was reviewed manually. No live cluster or performance benchmark was run.
+Phase 2 and all higher-level resource families/subpaths remain deferred pending
+explicit approval. No package publication, remote push or production operation
+was performed.

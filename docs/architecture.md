@@ -15,3 +15,16 @@ TypeScript stable verified via official download page and npm registry.
 
 No license is selected. Package stays private; no remote URL is configured, so no
 repository URL is invented. Source maps are omitted from this initial package.
+
+The documentation guard uses Microsoft's supported TypeScript 6 compiler API via
+the pinned development-only alias `typescript-api@npm:typescript@6.0.3`. TypeScript
+7.0.2 remains the build compiler; it does not expose that JavaScript compiler API.
+Microsoft's [compiler API guide](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API)
+explicitly targets versions below 7. Version 6.0.3
+is Apache-2.0, has no runtime dependencies or install lifecycle script, and its
+registry publisher/repository metadata was reviewed. This one development package
+avoids a linter dependency tree and a homegrown TypeScript parser. It never ships
+as an SDK runtime dependency. Audit and lockfile review remain required.
+Build commands invoke the TypeScript 7 package's compiler explicitly to avoid
+binary-name collisions with the API-only alias. Unstable TypeScript 7 parser APIs
+are deliberately not used for the documentation guard.
