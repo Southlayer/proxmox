@@ -116,7 +116,7 @@ export function normalizeApiPath(path: ApiPath): readonly string[] {
 }
 /**
  * Validates and snapshots requests before asynchronous authentication.
- * @param options - Native method, decoded path, scalar parameters and signal.
+ * @param options - Native method, decoded path, native parameters and signal.
  * @returns Snapshot insulated from caller mutations.
  */
 export function prepareRequest(options: RequestOptions): RequestOptions {
@@ -138,14 +138,21 @@ export function prepareRequest(options: RequestOptions): RequestOptions {
     path,
     ...(options.parameters === undefined
       ? {}
-      : { parameters: { ...options.parameters } }),
+      : {
+          parameters: Object.fromEntries(
+            Object.entries(options.parameters).map(([key, value]) => [
+              key,
+              Array.isArray(value) ? [...value] : value,
+            ]),
+          ),
+        }),
   };
 }
 /**
- * Encodes scalar parameters once, preserving false and zero.
+ * Encodes scalars once, preserving false/zero, and string arrays as ordered repeated keys.
  * @param options - GET/DELETE use query strings; POST/PUT use forms.
  * @returns Form-encoded parameters.
- * @throws {ProxmoxValidationError} For non-scalar values or credential query keys.
+ * @throws {ProxmoxValidationError} For unsupported values, empty arrays or credential query keys.
  */
 export function serializeParameters(
   options: Pick<RequestOptions, "method" | "parameters">,
@@ -156,14 +163,26 @@ export function serializeParameters(
     requireRecord(options.parameters, "parameters");
   }
   for (const [key, value] of Object.entries(options.parameters ?? {})) {
+    if (usesQuery && CREDENTIAL_QUERY_KEYS.has(key.toLowerCase())) {
+      throwValidationError("parameters", "sensitive-query");
+    }
+    if (Array.isArray(value)) {
+      if (
+        value.length === 0 ||
+        value.some((entry: unknown) => typeof entry !== "string")
+      ) {
+        throwValidationError("parameters", "type");
+      }
+      for (const entry of value) {
+        form.append(key, entry);
+      }
+      continue;
+    }
     if (
       !["string", "number", "boolean"].includes(typeof value) ||
       (typeof value === "number" && !Number.isFinite(value))
     ) {
       throwValidationError("parameters", "type");
-    }
-    if (usesQuery && CREDENTIAL_QUERY_KEYS.has(key.toLowerCase())) {
-      throwValidationError("parameters", "sensitive-query");
     }
     let serializedValue = String(value);
     if (typeof value === "boolean") {

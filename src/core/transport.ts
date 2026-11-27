@@ -26,8 +26,10 @@ import {
 
 /** Supported native API verbs. GET alone is treated as a read. */
 export type Method = "GET" | "POST" | "PUT" | "DELETE";
-/** Scalar native parameters; compound fields must use upstream serialization. */
-export type Parameters = Readonly<Record<string, string | number | boolean>>;
+/** Native scalars or string arrays encoded as repeated keys; compound fields remain strings. */
+export type Parameters = Readonly<
+  Record<string, string | number | boolean | readonly string[]>
+>;
 /** Native request settings. RawApi additionally accepts path strings. */
 export interface RequestOptions {
   /** Preserve the native success envelope (including pagination metadata); default false unwraps data. */

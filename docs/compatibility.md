@@ -17,6 +17,10 @@ not live-version certified. Prefix: /nodes/{node}/qemu/{vmid}/agent.
 | networkInterfaces | GET prefix/network-get-interfaces | result array                      | same                                |
 | filesystems       | GET prefix/get-fsinfo             | result array                      | same                                |
 
+Native string arrays use ordered repeated URL-encoded keys, as verified in
+pve-http-server `3d0d58d940d42bce4e5a5020e1f1b776cc437ec5`,
+src/PVE/APIServer/AnyEvent.pm decode_urlencoded. Scalars retain existing encoding.
+
 Only the above Guest Agent methods are implemented at this checkpoint. Further
 Phase 5 operations remain pending; no Phase 6 implementation is claimed.
 
