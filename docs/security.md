@@ -94,3 +94,18 @@ rejected instead of silently submitting an ineffective configuration. Preflight
 and cmd-safety observations are nonbinding and cannot replace external
 coordination or a reviewed operational procedure. Flags never acquire a lease or
 automatically suppress/restore recovery, scrubbing, balancing or I/O.
+
+## Documentation-tool audit limitation
+
+The integrated TypeDoc 0.28.20/Markdown plugin 4.14.1 development chain currently
+has three moderate audit findings through minimatch (including the two dependent
+packages). Production-only auditing reports zero findings. The glob amplification
+denial-of-service issue is tracked in
+[GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+
+A patched minimatch 11.0.9 override was tested in isolation: auditing became clean,
+but TypeDoc generation failed because its required matchOne API was removed. That
+override was discarded; no patch, forced downgrade or audit suppression is used.
+The full audit/CI security gate remains unresolved pending a compatible upstream
+fix or an independently reviewed documentation-tool change. This does not add a
+mandatory SDK runtime dependency. Avoid processing untrusted documentation globs.

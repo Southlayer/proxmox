@@ -193,17 +193,19 @@ responses remain bounded by HTTP limits and are not given fabricated pagination.
 - Developer-focused README, authentication guide, resource documentation and safe
   examples. Public /ceph export plus /storage and /backups; no new SDK dependencies.
 
-Independent Node 24.13.0 and 26.13.1 gates passed: npm ci --ignore-scripts,
-typecheck/build, all 246 tests, docs guard/formatting, installed tarball JavaScript
-ESM/CommonJS and strict TypeScript ESM/CommonJS, export/class identity and README
-package-link checks, and audits with zero reported vulnerabilities. These are
-macOS ARM64 local/mock/HTTPS checks; no live PVE/PBS/Ceph test or benchmark ran.
+Independent Node 24.13.0 and 26.13.1 clean installs passed typecheck/build,
+all 246 tests, documentation guard/formatting, installed JavaScript and strict
+TypeScript ESM/CommonJS consumers, export identity and README package-link checks.
+Integrated TypeDoc generation succeeds with 12 reference warnings. Production
+audits report zero vulnerabilities; full audits report three moderate development
+findings in the owner-added TypeDoc/minimatch chain. This audit gate remains open;
+see security.md. No live PVE/PBS/Ceph test or benchmark ran.
 
-Phase 7 was verified and committed at 933d0d5 before Ceph implementation began.
-Phase 8 checks used an isolated copy of the committed SDK/toolchain because
-concurrent unrelated TypeDoc/GitBook/dependency work replaced the workspace
-compiler. That staged documentation and unstaged package/lockfile work remains
-untouched and was not included in SDK commits or these clean-install results.
+Phase 7 passed its independent 210-test checkpoint at 933d0d5 before Ceph began.
+The original Phase 8 SDK-only snapshot had zero audit findings. Owner documentation
+commits 75d8c6a/71cbe32 were then integrated, preserving the classic documentation
+compiler while routing SDK checks through the native compiler alias. Further
+staged generated documentation and unrelated .idea/ changes remain preserved.
 
 Native limitations: no dedicated REST Ceph install task, speculative OSD reweight/
 existing-class mutation, pool quota write, complete CRUSH/PG administration or

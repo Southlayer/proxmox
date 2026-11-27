@@ -498,12 +498,13 @@ Both raw representations remain available; no storage capacity ratio is guessed.
 
 ### Phase 8 verification checkpoint
 
-The committed SDK/toolchain passed independent clean installs, typecheck/build,
-all 246 local/mock tests, docs/formatting, actual installed tarball JavaScript ESM
-and CommonJS plus strict TypeScript ESM/CommonJS consumers, export identity and
-README package-link checks, and audits (zero reported vulnerabilities) on Node
-24.13.0 and 26.13.1, macOS ARM64. Phase 7 independently passed 210 tests before
-Ceph work started. These are not live PVE, PBS, Ceph, guest, network isolation or
-recovery certifications and include no benchmark result. Concurrent uncommitted
-TypeDoc/GitBook/toolchain changes were preserved outside the verified SDK snapshot;
-see the handoff for that working-tree distinction.
+Independent clean installs passed typecheck/build, all 246 local/mock tests,
+documentation/formatting, installed JavaScript and strict TypeScript ESM/CommonJS
+consumers, exports and README links on Node 24.13.0 and 26.13.1, macOS ARM64.
+Integrated TypeDoc generation succeeds with 12 reference warnings. Production
+audits report zero findings; full audits report three moderate development-only
+findings in the TypeDoc/minimatch chain (see security.md). The earlier SDK-only
+snapshot reported zero findings before owner documentation tools were integrated.
+Phase 7 independently passed 210 tests before Ceph began. These checks do not
+certify live PVE, PBS, Ceph, guest, isolation or recovery compatibility. No
+benchmark ran; further owner-generated documentation changes remain preserved.

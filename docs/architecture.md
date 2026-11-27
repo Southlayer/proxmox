@@ -182,3 +182,12 @@ ignored EC settings and silent reductions/reset behavior; ordinary PG changes
 avoid extra discovery. No native pool digest/transaction is fabricated. The
 pinned stale-minimum updater case is rejected, not worked around with hidden
 multi-write orchestration. Application coordination remains required.
+
+### Integrated documentation toolchain
+
+SDK builds and packed-consumer checks use the existing @typescript/native alias
+(TypeScript 7); the owner's TypeDoc setup retains its compatible classic compiler
+alias. Direct tool versions are pinned. Generated docs/api files are regenerated
+by TypeDoc and excluded from Prettier rather than hand-edited. No SDK runtime
+dependency or second source tree was introduced. See security.md for the remaining
+development-only audit findings; an incompatible transitive override was rejected.

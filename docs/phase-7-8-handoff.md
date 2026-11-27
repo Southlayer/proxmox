@@ -97,29 +97,37 @@ available without pretending every operation has a task.
 
 ### Verification and environment
 
-| Gate                                                 | Node 24.13.0      | Node 26.13.1      |
-| ---------------------------------------------------- | ----------------- | ----------------- |
-| npm ci --ignore-scripts                              | Passed            | Passed            |
-| Typecheck/build                                      | Passed            | Passed            |
-| Complete automated suite                             | 246 passed        | 246 passed        |
-| Documentation/formatting                             | Passed            | Passed            |
-| Installed tarball JavaScript ESM/CommonJS            | Passed            | Passed            |
-| Strict TypeScript ESM/CommonJS                       | Passed            | Passed            |
-| Export identity, README links and package exclusions | Passed            | Passed            |
-| npm audit                                            | 0 vulnerabilities | 0 vulnerabilities |
+| Gate                                                 | Node 24.13.0        | Node 26.13.1        |
+| ---------------------------------------------------- | ------------------- | ------------------- |
+| npm ci --ignore-scripts                              | Passed              | Passed              |
+| Typecheck/build                                      | Passed              | Passed              |
+| Complete automated suite                             | 246 passed          | 246 passed          |
+| Documentation/formatting                             | Passed              | Passed              |
+| Installed tarball JavaScript ESM/CommonJS            | Passed              | Passed              |
+| Strict TypeScript ESM/CommonJS                       | Passed              | Passed              |
+| Export identity, README links and package exclusions | Passed              | Passed              |
+| Production audit                                     | 0 vulnerabilities   | 0 vulnerabilities   |
+| Full development audit                               | 3 moderate findings | 3 moderate findings |
 
 Both runs used macOS ARM64. The existing Linux CI matrix remains configured;
 no hosted GitHub Actions result is claimed. No performance benchmark was run.
 No live PVE, PBS backup/restore, Ceph, guest compatibility or isolation/safety test
 was performed. Authorized disposable integration and recovery drills remain gates.
 
-**Working tree:** concurrent unrelated TypeDoc/GitBook files were staged and the
-package/lockfile/toolchain was being changed independently, temporarily removing
-node_modules/typescript/bin/tsc. This work preserved those files and staging,
-committed only explicit SDK paths, and ran final verification in an isolated copy
-of the committed SDK/toolchain. Results do not certify those unrelated uncommitted
-dependency changes. Unrelated .idea/ remains untracked. No SDK dependencies were
-added; committed package metadata remains private 0.1.0/MIT with zero runtime deps.
+**Integrated toolchain:** the initial SDK-only snapshot passed auditing with zero
+findings. Concurrent documentation/toolchain work was subsequently committed by
+the owner as 75d8c6a and 71cbe32. SDK build and consumer checks now use the existing
+native TypeScript 7 alias; TypeDoc retains its compatible classic compiler alias.
+Direct development versions are pinned without adding runtime dependencies.
+Generated docs/api output is excluded from hand-formatting; navigation formatting
+is normalized. Independent clean-install verification includes these integrated
+tools. Documentation generation succeeds with 12 reference warnings.
+
+The full audit now reports three moderate development-only findings in the
+TypeDoc/minimatch chain; production auditing reports zero. See the security guide
+for the advisory and rejected incompatible override. This outstanding audit gate
+is not suppressed. Further owner-staged generated documentation and unrelated
+.idea/ remain preserved outside SDK commits. Metadata stays private 0.1.0/MIT.
 
 Intentional package entry points: root, /qemu, /cloud-init, /guest-agent, /sdn,
 /firewall, /storage, /backups, /ceph and /tasks. Native ESM/CommonJS class identity
@@ -200,7 +208,7 @@ b2891f3 fix(storage): snapshot upload settings before file access
 a902ba8 feat(ceph): implement native CephFS lifecycle resources
 494b9bb fix(ceph): validate topology and normalize pool utilization
 691d966 docs(readme): redesign developer-facing project documentation
-75d8c6a feat(docs): add type aliases and interfaces for API reference documentation
+e930e30 docs(project): record verified Phase 8 handoff
 ```
 
 Pause after Phase 8. Phase 9 was not started; no push, publication, tag, release,

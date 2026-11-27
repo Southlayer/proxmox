@@ -265,10 +265,11 @@ const taskType: typeof sdk.ProxmoxTask = tasks.ProxmoxTask;
 for (const file of ["consumer.mjs", "consumer.cjs"]) {
   execFileSync(process.execPath, [join(directory, file)]);
 }
+// Documentation owns the classic compiler alias; SDK consumers are checked with native TypeScript 7.
 execFileSync(
   process.execPath,
   [
-    resolve("node_modules/typescript/bin/tsc"),
+    resolve("node_modules/@typescript/native/bin/tsc"),
     "--strict",
     "--ignoreConfig",
     "--noEmit",

@@ -59,8 +59,8 @@
   "scripts": {
     "docs:check": "node scripts/docs-check.mjs",
     "test:package": "npm run build && node scripts/package-test.mjs",
-    "build": "node node_modules/typescript/bin/tsc",
-    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "build": "node node_modules/@typescript/native/bin/tsc",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
     "format": "prettier --write src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
     "lint": "prettier --check src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
@@ -72,11 +72,11 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "26.6.11",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@7.0.2",
     "prettier": "3.10.1",
-    "typedoc": "^0.28.20",
-    "typedoc-plugin-markdown": "^4.14.1",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-api": "npm:typescript@6.0.3"
   }
 }

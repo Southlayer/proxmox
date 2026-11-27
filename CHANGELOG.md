@@ -84,5 +84,9 @@
   authentication guidance and tarball checks for README documentation links.
 - Completed Phase 7 and Phase 8 local checkpoints: 210 then 246 passing tests on
   Node 24.13.0/26.13.1, installed JS/TS ESM/CommonJS consumers, documentation/package
-  link checks and zero reported audit vulnerabilities. No live integration or
-  benchmark certification. Concurrent unrelated toolchain/docs work was preserved.
+  link checks. Integrated owner documentation tooling has three moderate dev-only
+  audit findings; production auditing is clean. The earlier SDK-only snapshot had
+  zero findings. No live integration or benchmark certification.
+- Preserved the documentation compiler alias while routing SDK builds/consumer
+  checks through native TypeScript; pinned direct development tools and excluded
+  generated API output from hand-formatting.
