@@ -73,3 +73,14 @@ replacement must be avoided. A preflight list alone cannot guarantee safety.
 Upload configuration and cancellation options are snapshotted before asynchronous
 local file opening, so caller mutation cannot change validated multipart filenames,
 content categories or byte limits during the request workflow.
+
+### Ceph device administration
+
+OSD creation requires explicit destroy:true and can irreversibly initialize remote
+physical devices. Removal requires separate destroy:true; underlying LV/device
+cleanup additionally requires cleanup:true and otherwise stays false. Marking out
+or observing safe-to-destroy is not a data-loss/quorum safety guarantee. Native
+ownership, in/up and permission checks remain authoritative. The SDK never wipes,
+formats, restarts daemons, changes recovery flags or substitutes privileged
+credentials automatically. Native OSD create/delete use the pinned root@pam
+permission default; that is not equivalent to an arbitrary administrator token.

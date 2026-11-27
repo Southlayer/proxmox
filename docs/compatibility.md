@@ -437,3 +437,20 @@ fallback, health default or generic safe-to-operate guarantee is invented.
 Contracts use pinned Ceph/MON.pm, MGR.pm, MDS.pm, Ceph.pm and
 PVE/Ceph/Services.pm SERVICE_REGEX. Native active-manager removal and quorum
 consequences remain explicit caller decisions; no safety/failover guarantee.
+
+| OSD method                   | Native Ceph endpoint                          | Result                | Permissions on /             | Verification / limits                                                 |
+| ---------------------------- | --------------------------------------------- | --------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| osds.tree/list / osd.status  | GET osd                                       | Native tree/object    | Sys.Audit or Datastore.Audit | Mock; bounded iterative flattening, status selects one leaf           |
+| osds.create                  | POST osd                                      | UPID                  | Native default root@pam      | Mock; explicit destroy:true, BlueStore devices/sizes/encryption/class |
+| osd.metadata                 | GET osd/{id}/metadata                         | osd/devices object    | Sys.Audit                    | Mock; bytes and numeric booleans, remote paths only                   |
+| osd.lvInfo                   | GET osd/{id}/lv-info                          | LV object             | Sys.Audit                    | Mock; block/db/wal filters, bytes preserved                           |
+| osd.markIn / markOut / scrub | POST osd/{id}/in, out, scrub                  | null                  | Sys.Modify                   | Mock; no fabricated task, optional deep scrub                         |
+| osd.start/stop/restart       | POST start, stop, restart with service=osd.ID | UPID                  | Sys.Modify                   | Mock; no automatic flag management                                    |
+| osd.safeToDestroy            | GET cmd-safety with osd/destroy               | Boolean/status object | Sys.Audit                    | Mock; nonbinding, not a deletion reservation                          |
+| osd.delete                   | DELETE osd/{id}                               | UPID                  | Native default root@pam      | Mock; destroy:true and separate cleanup opt-in                        |
+
+Contracts use pinned Ceph/OSD.pm and Ceph.pm. The native missing-permission default
+is verified in pve-access-control `7596eb2310938e19cb64b61e1d0544f5eaeab264`,
+`src/PVE/RPCEnvironment.pm::check_api2_permissions`; root API token identities are
+not treated as the literal root@pam session. No typed reweight/class-change write
+is invented where the pinned REST API only exposes discovery/creation options.

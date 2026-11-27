@@ -1,17 +1,16 @@
+import { CephOSDs } from "./osds.js";
 import { CephDaemons } from "./daemons.js";
 import { operationParameters } from "../qemu/requests.js";
 import {
-  responseObject,
   responseArray,
+  responseObject,
   textField,
-  optionalText,
-  optionalBoolean,
   validateNodeName,
 } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { parseNetwork } from "../../shared/network.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
-import { cephPath, cephWrite, cephServiceId, cephOSDId } from "./requests.js";
+import { cephPath, cephWrite, readCephSafety } from "./requests.js";
 import type { CephScope } from "./requests.js";
 import { parseCephStatus, parseCephRelease } from "./status.js";
 import type {
@@ -25,6 +24,12 @@ import type {
 
 /** Native node-scoped administration of a distributed Ceph cluster. No CLI, SSH or protocol engine. */
 export class Ceph {
+  private osdsResource?: CephOSDs;
+  /** Lazy OSD/CRUSH topology and explicit device operations; no disks are probed or initialized on access. */
+  get osds(): CephOSDs {
+    return (this.osdsResource ??= new CephOSDs(this.scope));
+  }
+
   private monitorsResource?: CephDaemons<"mon">;
   private managersResource?: CephDaemons<"mgr">;
   private metadataResource?: CephDaemons<"mds">;
@@ -149,24 +154,6 @@ export class Ceph {
     action: "stop" | "destroy",
     options: ReadOptions = {},
   ): Promise<CephSafety> {
-    operationParameters(options, {});
-    operationParameters(
-      { service, action },
-      { service: ["osd", "mon", "mds"], action: ["stop", "destroy"] },
-      false,
-    );
-    const identity =
-      service === "osd" ? String(cephOSDId(id)) : cephServiceId(id);
-    const data = responseObject(
-      await this.scope.raw.get(cephPath(this.scope, "cmd-safety"), {
-        parameters: { service, id: identity, action },
-        ...options,
-      }),
-    );
-    const safe = optionalBoolean(data, "safe");
-    if (safe === undefined) {
-      throw new ProxmoxResponseError();
-    }
-    return { safe, status: optionalText(data, "status"), raw: { ...data } };
+    return readCephSafety(this.scope, service, id, action, options);
   }
 }

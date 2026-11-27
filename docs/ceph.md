@@ -76,3 +76,57 @@ active manager, replacement daemon or unrelated cleanup. Native MON removal chec
 remain authoritative; MON removal does not delete a colocated MGR. Safety checks
 are nonbinding, not a promise that the cluster remains available. Reads require
 Sys.Audit/Datastore.Audit; mutations require Sys.Modify on /.
+
+## OSDs and physical devices
+
+`ceph.osds.tree()` reads one native topology and typed OSD leaves; `.list()`
+returns just the leaves without allocating resource handles. Root/bucket topology
+and set flags remain raw/native evidence. Traversal is iterative, detects cycles
+and duplicate OSD IDs, and visits at most 10,000 nodes in addition to the HTTP
+response cap. Scope/response limits can require using raw API or separately
+reviewing native large-cluster scalability; no synthetic pagination is invented.
+
+```ts
+const osds = await ceph.osds.list();
+const osd = ceph.osds.get(3); // Inert; numeric IDs only.
+const state = await osd.status();
+const metadata = await osd.metadata();
+const safety = await osd.safeToDestroy(); // Explicit, nonbinding observation.
+```
+
+OSD state preserves native host, device class/path, in/up-down evidence, CRUSH
+weight/reweight, capacity bytes, utilization, PG count and latency milliseconds.
+Missing capacity is not inferred. Native capacity itself may use upstream fallback
+values and is not a promise about physically usable free space. `.metadata()`
+reads daemon/device details and `.lvInfo('block'|'db'|'wal')` reads native remote
+LVM metadata. Remote paths are never opened on the SDK host. There is no verified
+native reweight mutation or existing-OSD class-change endpoint in this schema;
+these values remain read-only rather than inventing CLI equivalents.
+
+**Destructive creation:** `osds.create({ destroy: true, device: '/dev/sdX', ... })`
+explicitly authorizes native ceph-volume initialization of the selected remote
+devices. Optional dbDevice/dbSizeGiB and walDevice/walSizeGiB use native **binary
+GiB**, including supported fractional sizes. Explicit DB/WAL sizes require their
+devices. OSDs-per-device is incompatible with separate DB/WAL devices. Device class
+and encryption are explicit options. Native physical-device/alias checks remain
+necessary; the SDK never probes or formats devices independently.
+
+`markIn()` / `markOut()` and `scrub({ deep })` return synchronous acknowledgement,
+not fabricated UPIDs. Start/stop/restart return native tasks for that OSD only,
+without automatic noout or recovery flags. **Marked out does not mean safe to
+destroy**: review current health, redundancy, data migration and native safety
+results, then coordinate the explicit stop/removal procedure.
+
+**Destructive removal:** `osd.delete({ destroy: true })` requests native removal,
+with underlying LV/device cleanup explicitly false. `cleanup: true` additionally
+authorizes native ceph-volume zap/PV/device cleanup. Native ownership and in/up
+checks remain authoritative; the SDK does not bypass them or automatically stop,
+mark out, format or wipe anything. Native removal is not a data-loss guarantee,
+even after a nonbinding safe-to-destroy observation.
+
+The pinned OSD create/delete schemas omit an ACL declaration, so native API
+permission checking defaults to **root@pam**, not merely Sys.Modify or an
+administrator-equivalent token. This is preserved, not bypassed; use appropriately
+reviewed native credentials. List/tree requires Sys.Audit or Datastore.Audit;
+metadata/LV/safety require Sys.Audit; in/out/scrub/service lifecycle declare
+Sys.Modify. No automatic retry, hidden cleanup or privileged credential fallback.

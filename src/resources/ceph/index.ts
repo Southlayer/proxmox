@@ -21,3 +21,14 @@ export type {
   CephDaemonInfo,
   CephDaemonDeleteOptions,
 } from "./daemons.js";
+
+export { CephOSDs, CephOSD } from "./osds.js";
+export type {
+  CephOSDInfo,
+  CephOSDTree,
+  CephOSDMetadata,
+  CephOSDDevice,
+  CephOSDConfiguration,
+  CephOSDDeleteOptions,
+  CephOSDLVInfo,
+} from "./osd-types.js";

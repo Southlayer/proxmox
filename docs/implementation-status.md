@@ -193,3 +193,8 @@ CephFS operations and independent Phase 8 quality gates remain in progress.
 Ceph MON/MGR/MDS discovery and explicit daemon lifecycle tasks implemented with
 scope-aware validation, native first-monitor/MGR side effects documented and
 removal acknowledgement required. No automatic quorum repair or failover policy.
+
+OSD tree/discovery/metadata/LVM and explicit BlueStore, in/out/scrub/lifecycle/
+removal operations implemented. Physical cleanup is separate opt-in; native
+root-default permission restrictions are documented. No unverified reweight or
+existing-device-class mutation is fabricated. Pool/flag/CephFS work remains next.

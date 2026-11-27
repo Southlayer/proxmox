@@ -1,9 +1,15 @@
+import {
+  responseObject,
+  optionalText,
+  optionalBoolean,
+} from "../../shared/data.js";
+import type { CephSafety } from "./types.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 import type { ReadOptions } from "../../shared/data.js";
 import type { Parameters } from "../../core/transport.js";
-import { taskResponse } from "../qemu/requests.js";
+import { operationParameters, taskResponse } from "../qemu/requests.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 
 /** Existing client dependencies and requesting node; Ceph data may still be cluster-wide. */
@@ -65,4 +71,33 @@ export async function cephWrite(
   if (value !== null) {
     throw new ProxmoxResponseError(true);
   }
+}
+
+/** Reads verified native heuristic safety without assuming a stable reservation or interpreting remote text. */
+export async function readCephSafety(
+  scope: CephScope,
+  service: "osd" | "mon" | "mds",
+  id: string | number,
+  action: "stop" | "destroy",
+  options: ReadOptions,
+): Promise<CephSafety> {
+  operationParameters(options, {});
+  operationParameters(
+    { service, action },
+    { service: ["osd", "mon", "mds"], action: ["stop", "destroy"] },
+    false,
+  );
+  const identity =
+    service === "osd" ? String(cephOSDId(id)) : cephServiceId(id);
+  const data = responseObject(
+    await scope.raw.get(cephPath(scope, "cmd-safety"), {
+      parameters: { service, id: identity, action },
+      ...options,
+    }),
+  );
+  const safe = optionalBoolean(data, "safe");
+  if (safe === undefined) {
+    throw new ProxmoxResponseError();
+  }
+  return { safe, status: optionalText(data, "status"), raw: { ...data } };
 }

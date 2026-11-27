@@ -69,3 +69,6 @@
   release discovery, explicit native initialization, CRUSH reads and safety evidence.
 - Added typed MON/MGR/MDS discovery, explicit native creation/destruction and
   per-daemon start/stop/restart tasks, preserving scope-specific native evidence.
+- Added bounded OSD/CRUSH topology discovery, remote metadata/LVM details, explicit
+  BlueStore creation, in/out/scrub/service operations and separately confirmed
+  OSD removal/device cleanup. Native root-default permissions remain unchanged.

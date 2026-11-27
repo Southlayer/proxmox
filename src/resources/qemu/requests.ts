@@ -17,7 +17,8 @@ export interface VmScope {
   vmid: number;
 }
 /** Runtime scalar constraints for endpoint-specific option whitelists. */
-export type OptionRule = "string" | "boolean" | "integer" | readonly string[];
+export type OptionRule =
+  "string" | "boolean" | "integer" | "number" | readonly string[];
 /** Native scalar options and optional local cancellation. */
 export interface NativeOptions {
   /** Local cancellation only; does not undo a submitted write. */
@@ -61,6 +62,12 @@ function validateOptionValue(
       !Number.isSafeInteger(value) ||
       value < 0
     ) {
+      throwValidationError("parameters", "range");
+    }
+    return value;
+  }
+  if (rule === "number") {
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
       throwValidationError("parameters", "range");
     }
     return value;

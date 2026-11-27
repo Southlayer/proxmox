@@ -167,6 +167,9 @@ const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gi
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const cephStatus: Promise<CephStatus> = client.nodes.get("pve01").ceph.status();
+const osdTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.osds.create({destroy:true,device:'/dev/sdX',walDevice:'/dev/nvme0n1',walSizeGiB:0.5});
+// @ts-expect-error OSD physical-device initialization requires explicit acknowledgement.
+client.nodes.get("pve01").ceph.osds.create({device:'/dev/sdX'});
 const monitorTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.monitors.create({id:'pve02',addresses:['192.0.2.2']});
 // @ts-expect-error Manager creation cannot accept monitor address configuration.
 client.nodes.get("pve01").ceph.managers.create({id:'pve02',addresses:['192.0.2.2']});
