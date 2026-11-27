@@ -201,3 +201,9 @@ existing-device-class mutation is fabricated. Pool/flag/CephFS work remains next
 
 Explicit native cluster flag reads/single synchronous writes/bulk task changes
 implemented. No automatic noout, recovery suppression, lease or shutdown cleanup.
+
+Pool settings/status/replicated and native EC creation/update/destruction are
+implemented. Registration/profile cleanup default off; explicit replica reduction
+and current-type guards prevent silent native changes/ignored settings. A pinned
+native stale-minimum snapshot bug makes size changes retaining the existing
+minimum unsupported; no unsafe multi-write workaround is introduced.

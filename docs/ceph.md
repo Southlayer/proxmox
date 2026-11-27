@@ -148,3 +148,64 @@ succeed before a worker fails, so reconcile rather than assume atomicity.
 Read requires Sys.Audit; changes require Sys.Modify on /. Native status rates,
 object counts and PG state combinations expose recovery activity without an
 invented completion percentage or ETA.
+
+## Pools and Proxmox storage
+
+```ts
+const create = await ceph.pools.create({
+  name: "vm-nvme",
+  size: 3,
+  minSize: 2,
+});
+await create.wait();
+// Separate explicit registration; creating a pool never registers storage implicitly.
+await client.storage.create({
+  id: "vm-nvme",
+  type: "rbd",
+  pool: "vm-nvme",
+  content: ["images"],
+});
+const diskMove = await vm.disks.get("scsi0").move({ storage: "vm-nvme" });
+await diskMove.wait();
+```
+
+Inspect `ceph.status()` and review actual native health before choosing mutations;
+HEALTH_OK alone does not authorize a destructive action. Pool list/status preserve
+ID, type, replication, PG/autoscaler configuration, CRUSH rule, usage and raw native
+statistics. `.status({ verbose: true })` reads the real status endpoint, including
+statistics/application data; the directory index is not falsely treated as status.
+Optional native null values remain unavailable. Verified decimal integer strings
+in Ceph-derived numeric fields are normalized safely, with wire values preserved
+in raw. `targetSize`/`targetSizeRatio` are autoscaler hints, **not quotas**. No pool
+quota-write endpoint is exposed by this pinned API.
+
+Creation supports native replicated pools and RBD EC settings via erasureCoding
+(dataChunks/codingChunks/failureDomain/deviceClass/profile). Native EC creation
+makes **name-data** and **name-metadata** pools and may create an EC profile;
+replication settings apply to metadata. The SDK explicitly sends add_storages=false
+even though native EC creation otherwise enables registration by default. It does
+not implement erasure coding or implicitly attach/migrate guest disks. Backing
+profile/pool side effects are native and can be partial after a failed task.
+
+`.update(settings)` changes only supplied native settings. Native `size` resets
+`min_size`, so a size update must carry an explicit minimum. Replica/CRUSH updates
+explicitly inspect the native list first (requiring audit privileges in addition
+to mutation privileges); unrelated PG/autoscaler changes avoid that request.
+Reductions require `allowReplicationReduction: true`. EC size/CRUSH settings that
+native code would ignore are rejected before mutation; native EC minimum changes
+remain explicit. No native digest exists; inspection cannot guarantee atomicity
+against concurrent writers. Coordinate applications/administrators externally.
+
+**Pinned native limitation:** `set_pool` skips unchanged fields using its snapshot
+from before changing size. If a requested size change retains the same minimum,
+the worker can skip restoring that minimum after Ceph resets it. The SDK rejects
+that affected combination with unsupported before submitting a write. No hidden
+second task, temporary unsafe minimum or guessed default is used as a workaround.
+Review native version behavior/operator procedures separately for that case.
+
+**Destructive:** `.delete({ destroy: true })` deletes the explicit pool while
+retaining Proxmox storage definitions and EC profiles. `force: true` explicitly
+bypasses native in-use checks; `removeErasureProfile: true` separately authorizes
+native EC profile removal. Storage definitions are never removed through this
+helper. Do not mistake successful task acceptance for confirmed healthy capacity
+or safe data placement. Reads require Sys.Audit/Datastore.Audit, writes Sys.Modify.

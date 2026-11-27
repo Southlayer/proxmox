@@ -1,3 +1,4 @@
+import { CephPools } from "./pools.js";
 import { CephFlags } from "./flags.js";
 import { CephOSDs } from "./osds.js";
 import { CephDaemons } from "./daemons.js";
@@ -25,6 +26,12 @@ import type {
 
 /** Native node-scoped administration of a distributed Ceph cluster. No CLI, SSH or protocol engine. */
 export class Ceph {
+  private poolsResource?: CephPools;
+  /** Lazy native pool management, separate from Proxmox storage registration. */
+  get pools(): CephPools {
+    return (this.poolsResource ??= new CephPools(this.scope));
+  }
+
   private flagsResource?: CephFlags;
   /** Lazy cluster-wide flags; no recovery/scrub suppression or automatic restoration occurs. */
   get flags(): CephFlags {

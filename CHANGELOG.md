@@ -74,3 +74,6 @@
   OSD removal/device cleanup. Native root-default permissions remain unchanged.
 - Added explicit cluster flag reads and single/bulk mutations, preserving native
   synchronous versus task semantics without hidden recovery suppression/restoration.
+- Added native replicated/EC pool management, explicit Proxmox storage integration,
+  guarded replica changes and destructive deletion without implicit storage/profile
+  cleanup. Affected native stale-minimum updates are rejected before submission.

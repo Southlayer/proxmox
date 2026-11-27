@@ -35,3 +35,13 @@ export type {
 
 export { CephFlags } from "./flags.js";
 export type { CephFlagName, CephFlagChanges, CephFlagInfo } from "./flags.js";
+
+export { CephPools, CephPool } from "./pools.js";
+export type {
+  CephPoolSettings,
+  CephErasureCoding,
+  CephPoolConfiguration,
+  CephPoolInfo,
+  CephPoolUpdateOptions,
+  CephPoolDeleteOptions,
+} from "./pool-types.js";

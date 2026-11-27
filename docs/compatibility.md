@@ -464,3 +464,18 @@ is invented where the pinned REST API only exposes discovery/creation options.
 Flag schemas/semantics use pinned `PVE/API2/Cluster/Ceph.pm` and
 `PVE/Ceph/Tools.pm::get_possible_osd_flags`. Node handles do not imply node-local
 flags. No automatic maintenance lease, cleanup or recovery suppression exists.
+
+| Pool method  | Native Ceph endpoint   | Result                     | Permission on /                            | Verification / limits                                                          |
+| ------------ | ---------------------- | -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------ |
+| pools.list   | GET pool               | Settings/usage array       | Sys.Audit or Datastore.Audit               | Mock; plain records, native identity pool/pool_name                            |
+| pool.status  | GET pool/{name}/status | Settings/statistics object | Sys.Audit or Datastore.Audit               | Mock; optional verbose, identity id/name, not directory index                  |
+| pools.create | POST pool              | UPID                       | Sys.Modify                                 | Mock; native replicated/EC pair, add_storages=false                            |
+| pool.update  | PUT pool/{name}        | UPID                       | Sys.Modify; guard reads additionally audit | Mock; no silent reductions/ignored EC size/CRUSH, no digest                    |
+| pool.delete  | DELETE pool/{name}     | UPID                       | Sys.Modify                                 | Mock; destroy:true, force opt-in, remove_storages=false/remove_ecprofile=false |
+
+Pool contracts use pinned Ceph/Pool.pm and Ceph/Tools.pm. The native updater's
+pre-change snapshot can skip restoring an unchanged min_size after size resets
+it; affected combinations are rejected as unsupported without submission. No
+hidden multi-write workaround or atomicity guarantee. Native EC creation generates
+name-data/name-metadata plus an optional profile, but Proxmox storage registration
+is explicitly separate. Pool quota writes have no verified exposed parameter.
