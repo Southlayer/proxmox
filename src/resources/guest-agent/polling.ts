@@ -15,6 +15,12 @@ export interface GuestWaitOptions extends ReadOptions {
   /** Overall local deadline in milliseconds, default 120000. */
   timeoutMs?: number;
 }
+/** Validates local monitoring controls before callers submit remote execution or install timers. */
+export function validateGuestWaitOptions(options: GuestWaitOptions): void {
+  operationParameters(options, { intervalMs: "integer", timeoutMs: "integer" });
+  validatePositiveInteger(options.intervalMs ?? 2000, "timeoutMs");
+  validatePositiveInteger(options.timeoutMs ?? 120_000, "timeoutMs");
+}
 /**
  * Yields sequential observations with one owned deadline and no idle timer.
  * @param read - One bounded observation using the composed cancellation signal.
@@ -30,7 +36,7 @@ export async function* pollGuest<T>(
   options: GuestWaitOptions,
   closeSignal: AbortSignal,
 ): AsyncGenerator<T> {
-  operationParameters(options, { intervalMs: "integer", timeoutMs: "integer" });
+  validateGuestWaitOptions(options);
   const interval = validatePositiveInteger(
     options.intervalMs ?? 2000,
     "timeoutMs",

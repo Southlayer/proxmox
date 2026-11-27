@@ -67,6 +67,16 @@ test("process handles are lazy and reject invalid JavaScript identifiers and com
   try {
     assert.equal(agent.fromPID(1).pid, 1);
     assert.equal(calls.length, 0);
+    for (const options of [
+      { timeoutMs: 0 },
+      { intervalMs: 0 },
+      { timeoutMs: 2147483648 },
+    ]) {
+      await assert.rejects(agent.exec("echo", [], options), {
+        code: "validation",
+      });
+    }
+    assert.equal(calls.length, 0);
     for (const pid of [0, -1, "1", null, 1.5, NaN]) {
       assert.throws(() => agent.fromPID(pid), { code: "validation" });
     }

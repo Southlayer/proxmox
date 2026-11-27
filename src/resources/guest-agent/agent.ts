@@ -6,7 +6,7 @@ import {
 import { GuestFiles } from "./files.js";
 import { GuestProcess, validateGuestPid } from "./process.js";
 import type { GuestProcessStatus, GuestProcessWaitOptions } from "./process.js";
-import { pollGuest } from "./polling.js";
+import { pollGuest, validateGuestWaitOptions } from "./polling.js";
 import type { GuestWaitOptions } from "./polling.js";
 import {
   guestUser,
@@ -139,6 +139,8 @@ export class GuestAgent {
       timeoutMs: "integer",
       throwOnNonZero: "boolean",
     });
+    const { throwOnNonZero: _throwOnNonZero, ...monitoring } = options;
+    validateGuestWaitOptions(monitoring);
     const process = await this.spawn(
       executable,
       args,
