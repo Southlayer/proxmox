@@ -11,7 +11,7 @@ cluster is available. Each phase requires review before advancing.
 | M3        | QEMU/KVM                                                | Implemented; disposable lifecycle/storage tests pending    |
 | M4        | Cloud-Init                                              | Implemented; guest initialization/schema CLI gates pending |
 | M5        | QEMU Guest Agent                                        | Implemented; live guest verification pending               |
-| M6        | SDN, Networking, Firewall and IPAM                      | Approved; starts after Phase 5 checkpoint                  |
+| M6        | SDN, Networking, Firewall and IPAM                      | Implemented; live topology/backend verification pending    |
 | M7        | Storage, Backups and Restore                            | Planned                                                    |
 | M8        | Ceph Management                                         | Planned                                                    |
 | M9        | LXC, Console, HA and Replication                        | Planned                                                    |

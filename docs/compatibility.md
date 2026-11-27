@@ -224,10 +224,11 @@ certified. Response encoding and auth transport still require live verification.
 | password/renewal | POST /access/ticket | synchronous credentials | valid credentials, no API token | mocked                       |
 | raw              | caller-selected     | unknown native data     | endpoint-dependent              | partial local contract tests |
 
-Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC and
-snapshot contracts are listed in Phase 3 above. Host disk/PCI administration,
+Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC,
+snapshot, Guest Agent, SDN, host networking and firewall contracts are listed in
+the corresponding milestone sections. Host disk/PCI administration,
 resource pool management, storage administration, LXC,
-SDN, firewall, backups, access management, console, historical metrics, HA and
+backups, access management, console, historical metrics, HA and
 replication remain deferred.
 
 Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed

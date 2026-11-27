@@ -1,22 +1,41 @@
 # Implementation status
 
-Phases 5 and 6 are approved and in progress, in that order. Phase 5 must complete
-all runtime checks and its committed checkpoint before Phase 6 starts. Phase 7
-remains paused. The package remains private at 0.1.0 under
-the repository's existing MIT license.
+Phases 5 and 6 are implemented, locally verified and committed. Phase 7 has not
+started and requires explicit approval. The package remains private at 0.1.0
+under MIT with zero mandatory runtime dependencies.
 
-## Approved work plan
+## Phase 5 and 6 completion checkpoints
 
-Cloud-Init ownership guard committed as 10d3412. Phase 5 implementation now
-includes typed information, explicit readiness, direct PID process execution and
-monitoring, bounded text/binary files and explicit administration. Native array
-encoding is additive; process output is not Base64-decoded twice. Guest IP fields
-use node:net validation. No dependency, network installation or implicit polling.
+Phase 5 checkpoint cc136ab passed all checks independently on Node 24.13.0 and
+26.13.1 (120 tests) before Phase 6 implementation began. Later regression fixes
+validate exec deadlines before remote submission and preserve ambiguous password
+write outcomes. Exec uses repeated array keys and independently verified direct
+response contracts; PVE-decoded output is never decoded twice.
 
-Phase 5 checkpoint cc136ab passed all checks independently on Node 24/26 (120 tests).
-Live Proxmox/guest integration and benchmarks remain unavailable, not passed.
-Phase 6 follows with verified SDN/IPAM, host networking and scoped firewall slices.
-Phase 7 remains unapproved.
+Phase 5 includes typed information/capabilities, OS/hostname, network/filesystem/
+disk/session/time/memory/vCPU reads, explicit readiness, literal guest argv, lazy
+PID handles with bounded watch/wait, text/binary files and explicit administrative
+operations. Guest IPs use node:net. No network install, shell interpolation,
+implicit VM start or remote process termination is introduced.
+
+Phase 6 includes five native zone types, BGP/EVPN controllers, cluster VNets,
+IPv4/IPv6 subnets/DHCP/DNS/SNAT fields, native IPAM backends and IP/MAC mappings,
+explicit pending/apply/reversion, node zone status, host Linux/OVS/bond/VLAN
+networking and scoped datacenter/node/VM/VNet firewall resources. Shared groups,
+aliases, IP sets, macros/references and pure rule snapshots are implemented.
+Native scope/backend differences and same-zone subnet identities are preserved.
+Existing QEMU NIC management integrates through bridge/VNet names without a
+parallel interface API or automatic guest configuration.
+
+The existing Cloud-Init ownership guard (10d3412) remains regression-tested:
+masked native identity/network updates are rejected unless explicitly replacing
+the relevant custom references; digests protect configuration writes and unrelated
+snippet references/application ownership are preserved. No remote snippet is deleted.
+
+The final Phase 6 matrix passes 158 tests on each supported runtime, including
+all earlier tests, and all quality/package/audit gates below. Detailed public API
+examples, decisions, native provenance, limitations and feature commit hashes are
+in [the handoff](phase-5-6-handoff.md). No live integration or benchmark was run.
 
 ## Resolved Phase 3 findings
 
@@ -64,7 +83,7 @@ Phase 7 remains unapproved.
 
 ## Verification
 
-120 automated tests pass on Node.js 24.13.0 and 26.13.1. Both runtimes passed
+158 automated tests pass on Node.js 24.13.0 and 26.13.1. Both runtimes passed
 typecheck/build, full tests, documentation guard, formatting, installed-tarball
 JavaScript ESM/CommonJS and strict TypeScript ESM/CommonJS consumers, and
 dependency audits (zero reported vulnerabilities). Reproducible npm installation
@@ -105,27 +124,9 @@ Password/custom-user-data combinations are rejected instead of silently losing
 credentials. Unsupported native formats and arbitrary YAML are not fabricated.
 
 Existing task log generation/reset/late-subscriber limits remain in tasks.md.
-Foundation MFA/interactive SSO remain unimplemented. Phases 5 and 6 are approved; later roadmap
+Foundation MFA/interactive SSO remain unimplemented. Phase 7 and later roadmap
 resources require explicit approval.
 
 AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated
 .idea/ files were preserved. No push, publication, release, tag, production
 operation or history rewrite occurred.
-
-Phase 6 SDN slice: five zone types, BGP/EVPN controllers, cluster VNets,
-IPv4/IPv6 subnets/DHCP ranges, backend CRUD, native IP/MAC mappings, explicit
-pending/apply/revert and node zone status are implemented with mock contracts.
-Host networking and scoped firewall are the next independent slices. No live
-cluster was contacted. Existing QEMU NIC integration requires no duplicate API.
-
-Host networking slice implemented: lazy node.network, typed discovery/config,
-shared pending metadata, Linux/OVS/bond/VLAN configuration, explicit apply task and
-pending reversion. No native digest exists; writer coordination is documented.
-Scoped firewall remains the next slice. Live host-network tests are not authorized.
-
-Scoped firewall slice implemented: lazy datacenter/node/VM/VNet rules/options,
-explicit reorder/enablement, shared groups, aliases, IP sets, macros/references and
-pure rule snapshots. Native scope/backend differences are validated/documented.
-Guest exec deadlines are validated before submission, and malformed password
-responses retain unknown outcomes. SDN handles require actual stored subnet IDs.
-The complete Phase 6 runtime matrix is the remaining milestone checkpoint.
