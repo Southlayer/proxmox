@@ -13,10 +13,11 @@ import {
   textField,
   optionalText,
   optionalNumber,
+  validateVmid,
 } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { validateIP, validateMAC, parseNetwork } from "../../shared/network.js";
-import { throwValidationError } from "../../errors.js";
+import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 
 /** Native backend configuration; credentials are sensitive and never logged. */
 export type IPAMSettings =
@@ -137,8 +138,12 @@ function allocation(value: unknown): IPAMAllocation {
   const data = responseObject(value);
   const ip = textField(data, "ip");
   const subnet = textField(data, "subnet");
-  validateIP(ip);
-  parseNetwork(subnet);
+  try {
+    validateIP(ip);
+    parseNetwork(subnet);
+  } catch {
+    throw new ProxmoxResponseError();
+  }
   return {
     ip,
     subnet,
@@ -283,6 +288,9 @@ export class SDNAddresses {
     );
     validateIP(config.ip);
     validateMAC(config.mac);
+    if (config.vmid !== undefined) {
+      validateVmid(config.vmid);
+    }
     await writeNetwork(
       this.scope,
       "put",

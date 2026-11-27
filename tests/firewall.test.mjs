@@ -417,3 +417,14 @@ test("macro/reference discovery preserves native data and malformed writes remai
     await client.close();
   }
 });
+
+test("malformed native rule positions are response errors rather than caller validation errors", async () => {
+  const { client, firewall } = fixture([
+    [{ pos: -1, type: "in", action: "DROP" }],
+  ]);
+  try {
+    await assert.rejects(firewall.rules.list(), { code: "response" });
+  } finally {
+    await client.close();
+  }
+});

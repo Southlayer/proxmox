@@ -11,7 +11,7 @@ import {
 } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { networkInteger } from "../../shared/network.js";
-import { throwValidationError } from "../../errors.js";
+import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import type {
   FirewallScope,
   FirewallRuleInfo,
@@ -30,7 +30,13 @@ function rulePosition(position: number): string {
 function firewallRuleInfo(value: unknown): FirewallRuleInfo {
   const data = responseObject(value);
   const position = numberField(data, "pos");
-  rulePosition(position);
+  if (
+    !Number.isSafeInteger(position) ||
+    position < 0 ||
+    position > 2147483647
+  ) {
+    throw new ProxmoxResponseError();
+  }
   return {
     position,
     direction: textField(data, "type"),

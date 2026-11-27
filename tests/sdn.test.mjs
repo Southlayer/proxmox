@@ -505,3 +505,34 @@ test("SDN validates cancellation, shutdown and digest controls before mutation",
     await client.close();
   }
 });
+
+test("native allocation address errors are remote response failures and invalid VMIDs never dispatch", async () => {
+  const { client, sdn, calls } = fixture([
+    [
+      {
+        ip: "999.0.0.1",
+        subnet: "10.0.0.0/24",
+        zone: "private",
+        vnet: "vnet01",
+      },
+    ],
+  ]);
+  try {
+    await assert.rejects(sdn.ipams.get("pve").allocations(), {
+      code: "response",
+    });
+    await assert.rejects(
+      sdn.vnets
+        .get("vnet01")
+        .addresses.update({
+          ip: "192.0.2.1",
+          mac: "02:00:00:00:00:01",
+          vmid: 0,
+        }),
+      { code: "validation" },
+    );
+    assert.equal(calls.length, 1);
+  } finally {
+    await client.close();
+  }
+});
