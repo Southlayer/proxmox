@@ -64,3 +64,8 @@ Node-side URL downloads can probe privileged host networks. The SDK rejects
 embedded URL credentials and keeps remote certificate verification enabled;
 application-side URL allowlists and native permissions remain necessary. No
 snippet-upload endpoint or automatic orphan/volume cleanup exists.
+
+Native upload replaces existing destination filenames. The typed API requires
+`overwrite:true` to acknowledge this explicitly; native API offers no atomic
+create-only upload. Use application-owned unique names and coordination when
+replacement must be avoided. A preflight list alone cannot guarantee safety.

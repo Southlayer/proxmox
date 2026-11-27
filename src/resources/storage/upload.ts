@@ -118,6 +118,7 @@ export async function uploadStorageContent(
     config,
     {
       path: "string",
+      overwrite: "boolean",
       filename: "string",
       content: ["iso", "vztmpl", "import"],
       maxBytes: "integer",
@@ -133,6 +134,9 @@ export async function uploadStorageContent(
     },
     false,
   );
+  if (config.overwrite !== true) {
+    throwValidationError("parameters", "required");
+  }
   validateTransferFilename(config.filename, config.content);
   checksumParameters({
     checksum: config.checksum,

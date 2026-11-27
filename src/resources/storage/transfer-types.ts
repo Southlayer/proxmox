@@ -18,6 +18,9 @@ export interface StorageDownload extends StorageChecksum {
 }
 /** Explicit local-file upload; the SDK never executes or interprets file contents. */
 export interface StorageUpload extends StorageChecksum {
+  /** Required acknowledgement: native upload unconditionally replaces an existing destination filename. */
+  overwrite: true;
+
   /** Trusted application-controlled local file path; never accept arbitrary tenant paths. */ path: string;
   /** Destination filename, independent from the host file path. */ filename: string;
   /** Native supported content category. */ content: StorageTransferContent;

@@ -383,3 +383,7 @@ and UUIDs from `PVE/VZDump.pm`, bounded to the native 50-character read limit.
 Restore uses pinned qemu-server `2f13e34784c5e0fee0df5d7e9669e732f57ef359`,
 `src/PVE/API2/Qemu.pm` create_vm/archive branch. No speculative restore endpoint,
 implicit start or LXC resource is added. VMID allocation races remain external.
+
+Native upload's worker uses cp/scp and explicitly overwrites an existing target
+(`Status.pm` comment and worker code). Typed uploads require `overwrite:true`;
+there is no fabricated no-clobber guarantee or racy automatic preflight.

@@ -104,8 +104,11 @@ Uploads use the existing authenticated HTTPS pool and a one-shot multipart strea
 with backpressure and 64 KiB file buffers. The total file limit defaults to 16 GiB
 and can be explicitly changed. Exact Content-Length is enforced; changing a file
 during transfer may produce an ambiguous write. Input files must be regular,
-nonempty files and remain application-controlled. No automatic retry or overwrite
-policy is invented: native destination checks and normalization remain authoritative.
+nonempty files and remain application-controlled. No automatic retry is performed. **Native upload unconditionally overwrites an
+existing destination filename.** The SDK therefore requires `overwrite: true` as
+an explicit acknowledgement, even when the caller expects a new filename. There
+is no atomic native no-clobber upload option; a preflight listing cannot eliminate
+that race. Native filename normalization remains authoritative.
 
 The client HTTP deadline includes upload and response consumption. Configure
 `timeoutMs` appropriately for large files; the returned task then tracks native

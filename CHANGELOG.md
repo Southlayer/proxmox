@@ -58,3 +58,5 @@
   creation unless callers explicitly enable native post-backup removal.
 - Added explicit node-scoped QEMU restore using native archive/create semantics,
   with overwrite opt-in and automatic start/live restore disabled.
+- Required explicit upload overwrite acknowledgement after verifying native cp/scp
+  destination replacement; no atomic no-clobber guarantee is claimed.

@@ -81,6 +81,7 @@ test("uploads use ordered native multipart fields and preserve binary file data 
     assert.equal(
       (
         await content.upload({
+          overwrite: true,
           path,
           filename: "debian.iso",
           content: "iso",
@@ -152,6 +153,8 @@ test("transfer validation rejects unsafe URLs, filenames, mismatched checksums a
       );
     }
     for (const changes of [
+      { overwrite: undefined },
+      { overwrite: false },
       { maxBytes: 9 },
       { maxBytes: 0 },
       { path: directory },
@@ -160,7 +163,13 @@ test("transfer validation rejects unsafe URLs, filenames, mismatched checksums a
       { filename: 'evil".iso' },
     ]) {
       await assert.rejects(
-        content.upload({ path, filename: "x.iso", content: "iso", ...changes }),
+        content.upload({
+          overwrite: true,
+          path,
+          filename: "x.iso",
+          content: "iso",
+          ...changes,
+        }),
         (error) =>
           error.code === "validation" &&
           !error.message.includes("missing-secret"),
@@ -171,14 +180,19 @@ test("transfer validation rejects unsafe URLs, filenames, mismatched checksums a
     controller.abort();
     await assert.rejects(
       content.upload(
-        { path, filename: "x.iso", content: "iso" },
+        { path, filename: "x.iso", content: "iso", overwrite: true },
         { signal: controller.signal },
       ),
       { code: "cancelled" },
     );
     await client.close();
     await assert.rejects(
-      content.upload({ path, filename: "x.iso", content: "iso" }),
+      content.upload({
+        overwrite: true,
+        path,
+        filename: "x.iso",
+        content: "iso",
+      }),
       { code: "closed" },
     );
   } finally {
