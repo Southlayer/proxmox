@@ -12,7 +12,11 @@ import { throwValidationError } from "../errors.js";
 /** Existing cluster task access; no background monitoring is started by construction. */
 export class Tasks {
   private readonly monitor: TaskMonitor;
-  /** Shares authenticated native access. @param raw - Client-local raw API. */
+  /**
+   * Creates inert task access.
+   * @param raw - Shared authenticated API.
+   * @param closeSignal - Client shutdown; standalone collections own their lifecycle.
+   */
   constructor(
     private readonly raw: RawApi,
     closeSignal: AbortSignal = new AbortController().signal,

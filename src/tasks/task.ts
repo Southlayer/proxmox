@@ -36,7 +36,13 @@ function validateProgressOptions(options: TaskProgressOptions): void {
 export class ProxmoxTask {
   /** Immutable metadata derived from the validated UPID. */
   readonly info: Readonly<UpidInfo>;
-  /** Creates an inert task handle. @param raw - Authenticated access. @param upid - Existing native identifier. */
+  /**
+   * Creates an inert handle; prefer client.tasks factories for shared lifecycle/polling.
+   * @param raw - Authenticated native access.
+   * @param upid - Existing identifier, not a request to submit work.
+   * @param monitor - Client-local registry; factories supply shared shutdown-aware polling.
+   * @throws {ProxmoxValidationError} For malformed UPIDs.
+   */
   constructor(
     private readonly raw: RawApi,
     upid: string,

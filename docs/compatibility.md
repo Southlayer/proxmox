@@ -17,6 +17,18 @@ Validation/UPID/log helpers use pve-common
 `src/PVE/UPID.pm` and `src/PVE/Tools.pm`.
 Supported schema revision is pinned; no live PVE release is certified.
 
+Reproducible source links:
+
+- [Cluster endpoints](https://github.com/proxmox/pve-manager/blob/e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3/PVE/API2/Cluster.pm)
+- [Node endpoints](https://github.com/proxmox/pve-manager/blob/e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3/PVE/API2/Nodes.pm)
+- [Task endpoints](https://github.com/proxmox/pve-manager/blob/e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3/PVE/API2/Tasks.pm)
+- [UPID grammar and exit semantics](https://github.com/proxmox/pve-common/blob/54925b0ac565c164355f154b7f97d9cc031005cc/src/PVE/UPID.pm)
+
+Guest visibility requires VM.Audit on /vms/{vmid}; other resource types have their
+own ACL checks. Node discovery may omit utilization without node Sys.Audit.
+Recent cluster task visibility follows upstream user/token filtering; it is not
+an authoritative complete task archive. Explicit node task history is available.
+
 | Method                 | Endpoint                 | Response           | Permission                                 | Test/limitation                                                  |
 | ---------------------- | ------------------------ | ------------------ | ------------------------------------------ | ---------------------------------------------------------------- |
 | nodes.list / node.info | GET /nodes               | synchronous array  | authenticated; metrics need node Sys.Audit | mocked; unavailable metrics remain undefined                     |
@@ -45,10 +57,10 @@ certified. Response encoding and auth transport still require live verification.
 | password/renewal | POST /access/ticket | synchronous credentials | valid credentials, no API token | mocked                       |
 | raw              | caller-selected     | unknown native data     | endpoint-dependent              | partial local contract tests |
 
-Cluster, nodes, tasks, QEMU, LXC, storage, Cloud-Init, guest agent, SDN,
-firewall, backups, access management, console, metrics, HA and replication are
-deferred. Their coverage tables will be added with verified implementations.
+Cluster/node/task APIs above implement Phase 2 only. Guest management, disks/PCI,
+resource pools, storage, Cloud-Init, guest agent, SDN, firewall, backups, access
+management, console, historical metrics, HA and replication remain deferred.
 
 Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed
-tarball ESM/CommonJS/strict-TS consumers passed locally on Node 24.13.0 and
+tarball ESM/CommonJS/strict-TS consumers passed on Node 24.13.0 and
 26.13.1. The CI matrix includes both targets. No subpath placeholder exports.

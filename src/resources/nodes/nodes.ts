@@ -51,7 +51,11 @@ function parseNodeStatus(value: unknown): NodeStatus {
 }
 /** Cluster node collection; listing is explicit and handles do not perform I/O. */
 export class Nodes {
-  /** Shares authenticated native access. @param raw - Client-local raw API. */
+  /**
+   * Creates an inert collection.
+   * @param raw - Shared authenticated native access.
+   * @param getTasks - Lazy client-local task resolver; never called by listing.
+   */
   constructor(
     private readonly raw: RawApi,
     private readonly getTasks: () => Tasks,
@@ -87,6 +91,7 @@ export class Node {
    * Creates a local handle without network activity.
    * @param raw - Shared authenticated native access.
    * @param name - Valid cluster node name.
+   * @param getTasks - Lazy client-local task resolver.
    */
   constructor(
     private readonly raw: RawApi,

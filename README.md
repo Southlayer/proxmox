@@ -1,5 +1,22 @@
 # PVEKit
 
+Infrastructure Core preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
+Version 0.1.0 is private pending license and release approval.
+
+```js
+import { ProxmoxClient, auth } from "@southlayer/proxmox";
+
+const client = new ProxmoxClient({
+  endpoint: "https://pve.example.com:8006",
+  auth: auth.token({ id: "sdk@pve!automation", secret: process.env.PVE_TOKEN }),
+});
+try {
+  console.log(await client.version());
+} finally {
+  await client.close();
+}
+```
+
 Infrastructure reads are explicit and lazy:
 
 ```js
@@ -65,23 +82,6 @@ stops when the last observer exits. Timeouts/abort stop local observation;
 remote cancellation remains explicit. See [task contracts and limits](docs/tasks.md)
 for log reset, late-subscriber, parser and backpressure semantics.
 
-Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
-Version 0.1.0 is private pending license and release approval.
-
-```js
-import { ProxmoxClient, auth } from "@southlayer/proxmox";
-
-const client = new ProxmoxClient({
-  endpoint: "https://pve.example.com:8006",
-  auth: auth.token({ id: "sdk@pve!automation", secret: process.env.PVE_TOKEN }),
-});
-try {
-  console.log(await client.version());
-} finally {
-  await client.close();
-}
-```
-
 CommonJS uses `const { ProxmoxClient, auth } = require('@southlayer/proxmox')`.
 Type declarations are bundled; raw responses are `unknown` and need validation.
 Use `client.raw.get(['nodes', nodeName, 'status'])`; each path segment is decoded
@@ -126,7 +126,8 @@ arbitrary upstream keys are omitted. See [error diagnostics](docs/errors.md).
 
 See [compatibility](docs/compatibility.md), [architecture](docs/architecture.md),
 [progress and limitations](docs/implementation-status.md), and
-[security](docs/security.md). Higher-level resource APIs are not exported yet.
+[security](docs/security.md). QEMU, LXC management, storage and Cloud-Init APIs
+remain deferred to later phases.
 
 Development: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`,
 `npm run docs:check`, `npm run lint`, `npm run test:package`.

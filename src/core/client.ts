@@ -163,7 +163,7 @@ export class ProxmoxClient {
   /**
    * Fetches native version details from GET /version; requires authentication.
    * @param options - Optional query settings and local cancellation signal.
-   * @returns Unwrapped native version data as unknown; no live compatibility is inferred.
+   * @returns Validated version fields for the responding node; no live compatibility is inferred.
    * @throws {ProxmoxError} For auth, validation, network, timeout or cancellation failure.
    */
   async version(options: RawOptions = {}): Promise<ProxmoxVersion> {

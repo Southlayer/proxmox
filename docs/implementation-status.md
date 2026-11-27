@@ -1,87 +1,67 @@
-# Foundation hardening status
+# Implementation status
 
-## Phase 2 plan (in progress)
+Phase 2: Infrastructure Core is implemented for the scope below. Phase 3 is
+paused pending explicit review. The package remains private at 0.1.0.
 
-Monitoring slice implemented: lazy shared pollers, independent iterator return/
-abort/timeout, finite retries, terminal log drain, bounded subscribers, observable
-log reset and parser extension contracts. Fourteen focused monitoring tests pass;
-full runtime/consumer verification follows before Phase 2 handoff.
+## Completed APIs
 
-Shared monitoring verification: all 54 tests, typecheck/build, documentation and
-installed package consumers pass. Poller scheduling, bounded queues, observer
-isolation and finite retries were reviewed. No live integration or performance
-benchmark result is claimed.
-
-Task I/O slice completed: validated UPIDs and references, evidence-based status/
-result, explicit DELETE cancellation, recent cluster/node-filtered task lists,
-bounded log pages and native totals. Forty local/mock tests pass with build,
-typecheck and documentation checks. Shared monitoring is the next slice.
-
-Node slice completed: lazy collection/handles, node discovery entries, explicit
-host status and CPU hardware metadata, preserving raw additional fields and
-native metric units. 36 tests plus typecheck/build and documentation checks pass.
-
-Cluster slice completed: typed status/resources/version, ACL-visible guest lookup,
-next VMID and availability assertion. 34 tests, typecheck/build, documentation and
-installed package consumers passed. Native schema revisions and limits are recorded
-in compatibility.md; no live cluster was contacted.
-
-1. Typed cluster status/resources, VM/CT discovery, VMID checks and version.
-2. Lazy node handles and typed node summaries/status/hardware information.
-3. Verified UPID handles, native task status/history/cancellation and log pages.
-4. Shared bounded monitoring, local cancellation/deadlines, incremental log drain,
-   parser extension contracts, package consumers and regression tests.
-
-Official viewer/admin pages still return 403. Phase 2 contracts are being checked
-against pinned pve-manager and pve-common upstream source; no live PVE is certified.
-
-Completed within the approved lightweight client/session/transport architecture:
-
-- Native HTTPS agent and request explicitly verify certificates; custom CA trust
-  preserves hostname checks. Redirects and automatic retries remain disabled.
-- Validated JavaScript options, credentials, headers, scalar parameters and safe
-  path snapshots. Raw paths accept decoded arrays or encoded API-relative strings.
-- Specific error subclasses retain existing base codes. Local validation exposes
-  fixed field/reason details, never input values. Submitted writes with unreadable
-  or ambiguous responses retain unknown outcomes.
-- HTTP validation diagnostics preserve allowlisted ticket-parameter names in an
-  immutable array while omitting arbitrary server keys, values and messages.
-- Authentication configuration and private session state live in cohesive modules;
-  auth index is a barrel. Shared login/refresh survives individual waiter
-  cancellation. Close releases waiters and blocks pending dispatch.
-- Public JSDoc now documents arguments, results, failures and lifecycle limitations.
-  A tested compiler-API guard checks individual declarations across source,
-  scripts, tests and examples.
-- Private development package version is 0.1.0; zero mandatory runtime dependencies.
-  One pinned development-only compiler-API package supports documentation checks.
+- Cluster: typed version, quorum/member status, ACL-filtered resources, QEMU/LXC
+  discovery, fresh guest lookup, next VMID and native availability assertion.
+  Availability is a point-in-time check, not an atomic reservation.
+- Nodes: lazy collection and synchronous handles, discovery entries, explicit
+  host status, CPU model/core/socket/thread information, native uptime and
+  utilization units. Additional kernel/boot/rootfs/load/swap data remains raw.
+- Tasks: strict UPIDs (including nine-digit process-start fields), serializable
+  references, native status/result/exit evidence, recent cluster history,
+  filtered/paginated node history, bounded logs and explicit remote cancellation.
+- Monitoring: lazy async iterators and wait, one shared sequential poller per
+  active client/UPID, independent deadlines/abort/return, terminal log drain,
+  duplicate suppression, observable truncation/reset, finite transient GET
+  retries, bounded queues and subscriber capacity, and serial optional callbacks.
+- Progress: extensible pure evidence parsers; percentages remain null by default.
+  Invalid parsers degrade to unknown, and failed tasks cannot report success.
+- Package: root and /tasks exports, native ESM/CommonJS class identity, strict
+  TypeScript consumers, bundled IntelliSense, barrel indexes and zero mandatory
+  runtime dependencies. No dependency was added during Phase 2.
 
 ## Verification
 
-31 tests cover mocked authentication and local HTTPS fixtures, including TLS,
-hostname validation, single-flight login/refresh, caller cancellation, shutdown,
-runtime input validation, response consumption failures, safe errors and the
-documentation guard.
+56 automated tests use mocked transport data and local HTTPS fixtures, including
+UPID contracts, zero/false/absent fields, malformed responses, lazy handles,
+pagination, references, terminal outcomes, concurrent observers, independent
+deadlines, callback cancellation, queue overflow, finite retries and cursor reset
+when truncation races with terminal log pagination.
 
-Node 24.13.0 and 26.13.1 passed typecheck/build, all 31 tests, documentation and
-formatting checks, and installed tarball consumers (JavaScript ESM/CommonJS,
-strict TypeScript ESM/CommonJS, shared error/class identity and bundled JSDoc).
-Reproducible installation, dependency audit (zero reported vulnerabilities), pack
-inspection and whitespace checks were also run. Node 26 was obtained from the
-official distribution and matched its published SHA-256 checksum.
+Final verification covers Node 24.13.0 and 26.13.1: typecheck, build, all tests,
+documentation guard, formatting, installed tarball JavaScript ESM/CommonJS and
+strict TypeScript ESM/CommonJS consumers, /tasks import/class identity and lazy
+resource construction. Reproducible npm installation, dependency audit and pack
+inspection were also run. No live PVE integration or performance benchmark is
+claimed.
 
-## Limitations and deferred work
+## Contracts and remaining limitations
 
-No live Proxmox installation was contacted; compatibility is not certified.
-API viewer/admin documentation remain inaccessible (403); pinned upstream
-contract revisions are recorded in compatibility.md.
+Exact upstream revisions, endpoints, permissions and response semantics are
+recorded in compatibility.md. API viewer/admin pages returned 403; pinned
+Proxmox upstream source was used. No PVE release or storage backend is certified
+through live tests.
 
-MFA challenges are rejected safely; explicit MFA response and browser SSO flows
-remain unsupported. Server-provided error messages/field contents are withheld
-because they can echo sensitive data; safe local validation details are available.
-Injected transports remain caller-owned and must honor signals to clean up I/O.
-The documentation guard checks presence, not prose quality. No performance
-benchmark or secure-memory-erasure claim is made.
+Discovery is ACL-filtered and migration can stale a saved node snapshot.
+Hardware access covers CPU metadata/status, not PCI or disk management.
+Cluster task history is recent and upstream-filtered; node history provides
+native filters. DELETE acceptance does not prove task termination or a cancelled
+state. Unknown/unavailable task evidence is never reported as success.
 
-Phase 2 and all higher-level resource families/subpaths remain deferred pending
-explicit approval. No package publication, remote push or production operation
-was performed.
+Task log APIs have no generation identifier. Rotation with an unchanged first
+line and no observed total decrease cannot be proven; native placeholder text
+can collide with a genuine first line. Data-only injected transports lack native
+totals. Late observers receive current status/future lines, not historical replay.
+See tasks.md for limits, reset, overflow, callback and parser behavior.
+
+No bundled operation-specific percentage claims exist until their log contracts
+and phase semantics are verified. MFA response/interactive SSO remain foundation
+limitations. QEMU/LXC provisioning, storage, Cloud-Init, guest execution, SDN,
+backups and advanced operations remain later phases.
+
+AGENTS.md remains local and ignored, is not tracked or packaged, and was not
+modified. No production operation, package publication, push or release occurred.

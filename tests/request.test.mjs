@@ -92,6 +92,7 @@ test("runtime request and configuration validation retain safe diagnostics", asy
       {},
       { method: "PATCH", path: [] },
       { method: "GET", path: [], signal: {} },
+      { method: "GET", path: [], responseEnvelope: "yes" },
       { method: "GET", path: [], parameters: null },
       { method: "GET", path: [], parameters: { count: NaN } },
     ]) {

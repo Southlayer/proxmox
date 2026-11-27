@@ -27,8 +27,9 @@ scripts and the lockfile/audit establish the dependency tree. No runtime package
 Node 24 and 26 are LTS per https://nodejs.org/en/about/previous-releases (2026-11-27).
 TypeScript stable verified via official download page and npm registry.
 
-No license is selected. Package stays private; no remote URL is configured, so no
-repository URL is invented. Source maps are omitted from this initial package.
+Existing license and repository metadata are preserved. The package stays private
+until an owner-authorized release; no repository URL is invented. Source maps
+are omitted from this initial package.
 
 The documentation guard uses Microsoft's supported TypeScript 6 compiler API via
 the pinned development-only alias `typescript-api@npm:typescript@6.0.3`. TypeScript
