@@ -79,3 +79,35 @@ to create/clone options, not configuration updates.
 
 Tests use mock contracts/local TLS fixtures. No live PVE lifecycle, storage backend
 or migration compatibility is certified.
+
+## Disks, NICs and snapshots
+
+`vm.disks.get('scsi0')` and `vm.interfaces.get(0)` create inert handles.
+Disk attach/import and NIC add first read desired configuration, reject occupied
+slots, and send the returned SHA1 digest to prevent read/write races. A missing
+digest fails safely. No unsafe overwrite fallback is attempted.
+
+Disk `attach(definition)` allocates or attaches in a vacant slot. `detach()` only
+deletes the attached config field, retaining the volume as unused. `remove({destroy:
+true})` force-deletes the volume; unused0–255 handles support explicit remove/move,
+not detach/resize/attach. `resize({mode:'grow',size:'10GiB'})` adds capacity;
+`mode:'absolute'` asks upstream for a final size. Upstream rejects shrinking;
+the SDK never emits negative sizes. Neither operation grows guest partitions or
+filesystems. `move({storage,delete:false})` keeps the source by default; true
+explicitly authorizes source deletion after copy. Backend capabilities remain
+server-validated. Resize/move return UPIDs.
+
+`import({storage,source,format?})` uses POST config with STORAGE:0,import-from=SOURCE.
+Sources refer to remote PVE volumes or trusted node-local absolute paths, not
+SDK-host files or HTTP uploads. Do not pass tenant-controlled paths or modify the
+source during import. Config/import/attach/detach/remove return null or UPID.
+
+NIC `update(config)` replaces the complete compound field; supply every property
+to retain it. `remove()` deletes only that NIC field. Native hotplug can interrupt
+guest networking; none of these methods changes SDN or host bridge configuration.
+
+Snapshots expose `list()`, `create(name,options)`, `get(name).config()`, `rollback()`
+and `delete()`. Listing retains the native current pseudo-entry; it cannot be used
+as a real snapshot handle. Creation/rollback/deletion return tasks. Rollback can
+discard newer guest state and snapshots with RAM automatically start upstream,
+even with start=false. Forced deletion is explicit and may leave storage artifacts.

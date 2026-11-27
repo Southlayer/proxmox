@@ -15,7 +15,8 @@ import type {
   PendingChange,
   ConfigUpdateOptions,
 } from "./types.js";
-import { operationParameters, vmPath, taskResponse } from "./requests.js";
+import { operationParameters, vmPath } from "./requests.js";
+import { writeConfig } from "./config-write.js";
 import type { VmScope } from "./requests.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 
@@ -226,14 +227,14 @@ export class VMConfigurationResource {
     config: VMConfig,
     options: ConfigUpdateOptions = {},
   ): Promise<ProxmoxTask | null> {
-    return this.write(serializeConfig(config), options);
+    return writeConfig(this.scope, serializeConfig(config), options);
   }
   /** Reverts only named pending fields; does not restore an arbitrary prior active configuration. */
   revert(
     fields: readonly string[],
     options: ConfigUpdateOptions = {},
   ): Promise<ProxmoxTask | null> {
-    return this.write({ revert: fieldList(fields) }, options);
+    return writeConfig(this.scope, { revert: fieldList(fields) }, options);
   }
   /**
    * Removes named configuration fields; disk removal should use the explicit disk API.
@@ -251,27 +252,6 @@ export class VMConfigurationResource {
     ) {
       throwValidationError("parameters", "format");
     }
-    return this.write({ delete: list }, options);
-  }
-  /** Dispatches a validated config write and preserves null/UPID response semantics. */
-  async write(
-    parameters: Parameters,
-    options: ConfigUpdateOptions,
-  ): Promise<ProxmoxTask | null> {
-    const controls = operationParameters(options, { digest: "string" });
-    if (
-      typeof controls.digest === "string" &&
-      !/^[a-f0-9]{40}$/i.test(controls.digest)
-    ) {
-      throwValidationError("parameters", "format");
-    }
-    const response = await this.scope.raw.post(vmPath(this.scope, "config"), {
-      ...options,
-      parameters: { ...parameters, ...controls },
-    });
-    if (response === null) {
-      return null;
-    }
-    return taskResponse(this.scope, response);
+    return writeConfig(this.scope, { delete: list }, options);
   }
 }

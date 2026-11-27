@@ -2,6 +2,22 @@
 
 ## Phase 3 QEMU contracts
 
+Disk/NIC writes share POST /nodes/{node}/qemu/{vmid}/config (null or UPID),
+requiring VM.Config.Disk or VM.Config.Network, plus relevant storage/SDN ACLs.
+Attach/add/import use a prior GET config + digest. Import is the verified
+`import-from` drive property, not a fabricated upload endpoint. Explicit force
+delete destroys volumes; ordinary attached-disk deletion retains unused volumes.
+
+| Method            | Endpoint                                                | Response | Privileges / tests / limitations                                                        |
+| ----------------- | ------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| disk.resize       | PUT /nodes/{node}/qemu/{vmid}/resize                    | UPID     | VM.Config.Disk; native no-shrink guarantee; contract tested                             |
+| disk.move         | POST /nodes/{node}/qemu/{vmid}/move_disk                | UPID     | VM.Config.Disk + Datastore.AllocateSpace; source deletion opt-in; contract tested       |
+| snapshots.list    | GET /nodes/{node}/qemu/{vmid}/snapshot                  | array    | VM.Audit; includes current pseudo-entry; contract tested                                |
+| snapshot.config   | GET /nodes/{node}/qemu/{vmid}/snapshot/{name}/config    | object   | VM.Audit; contract tested                                                               |
+| snapshots.create  | POST /nodes/{node}/qemu/{vmid}/snapshot                 | UPID     | VM.Snapshot; storage support required; contract tested                                  |
+| snapshot.rollback | POST /nodes/{node}/qemu/{vmid}/snapshot/{name}/rollback | UPID     | VM.Snapshot or VM.Snapshot.Rollback; RAM snapshots start automatically; contract tested |
+| snapshot.delete   | DELETE /nodes/{node}/qemu/{vmid}/snapshot/{name}        | UPID     | VM.Snapshot; force opt-in; contract tested                                              |
+
 Authority: [qemu-server at 2f13e34784c5e0fee0df5d7e9669e732f57ef359](https://github.com/proxmox/qemu-server/tree/2f13e34784c5e0fee0df5d7e9669e732f57ef359),
 `src/PVE/API2/Qemu.pm`, configuration in `QemuServer.pm` and `QemuServer/{Drive,Network,Memory,CPUConfig}.pm`.
 This development schema includes PVE 9.2-era behavior; no released PVE version is

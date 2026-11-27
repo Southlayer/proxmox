@@ -12,6 +12,9 @@ import {
 import { throwValidationError } from "../../errors.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 import { VMConfigurationResource } from "./configuration.js";
+import { VMDisks } from "./disks.js";
+import { VMInterfaces } from "./interfaces.js";
+import { VMSnapshots } from "./snapshots.js";
 import { operationParameters, submitTask, vmPath } from "./requests.js";
 import type { VmScope, NativeOptions } from "./requests.js";
 import type {
@@ -48,6 +51,24 @@ export function parseVMStatus(value: unknown): VMStatus {
  */
 export class VirtualMachine {
   private configuration: VMConfigurationResource | undefined;
+  private diskResource: VMDisks | undefined;
+  private interfaceResource: VMInterfaces | undefined;
+  private snapshotResource: VMSnapshots | undefined;
+  /** Creates disk management lazily without listing storage or devices. */
+  get disks(): VMDisks {
+    this.diskResource ??= new VMDisks(this.scope);
+    return this.diskResource;
+  }
+  /** Creates NIC management lazily without reading configuration. */
+  get interfaces(): VMInterfaces {
+    this.interfaceResource ??= new VMInterfaces(this.scope);
+    return this.interfaceResource;
+  }
+  /** Creates snapshot access lazily; storage capability is checked remotely upon submission. */
+  get snapshots(): VMSnapshots {
+    this.snapshotResource ??= new VMSnapshots(this.scope);
+    return this.snapshotResource;
+  }
   /** Creates a validated local scope without checking remote existence. */
   constructor(private readonly scope: VmScope) {
     validateNodeName(scope.node);
