@@ -23,6 +23,22 @@ for (const file of packed[0].files) {
     `Unexpected package entry: ${file.path}`,
   );
 }
+// README documentation links must resolve inside the actual tarball, not just the source checkout.
+const publishedFiles = new Set(packed[0].files.map((file) => file.path));
+const readme = readFileSync("README.md", "utf8");
+for (const match of readme.matchAll(/(?<!!)\[[^\]]+\]\(([^)]+)\)/g)) {
+  const target = match[1];
+  if (/^https?:|^#/.test(target)) {
+    continue;
+  }
+  const path = decodeURIComponent(
+    new URL(target, "https://package.invalid/README.md").pathname.slice(1),
+  );
+  assert.ok(
+    publishedFiles.has(path),
+    `README link is absent from the package: ${path}`,
+  );
+}
 execFileSync("npm", [
   "install",
   "--ignore-scripts",
@@ -167,6 +183,9 @@ const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gi
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const cephStatus: Promise<CephStatus> = client.nodes.get("pve01").ceph.status();
+const poolTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.pools.create({name:'vm-nvme',size:3,minSize:2});
+const filesystemTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.filesystems.create({name:'shared',pgNum:128});
+const flagTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.flags.update({noout:true});
 const osdTask: Promise<ProxmoxTask> = client.nodes.get("pve01").ceph.osds.create({destroy:true,device:'/dev/sdX',walDevice:'/dev/nvme0n1',walSizeGiB:0.5});
 // @ts-expect-error OSD physical-device initialization requires explicit acknowledgement.
 client.nodes.get("pve01").ceph.osds.create({device:'/dev/sdX'});

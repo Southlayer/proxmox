@@ -1,45 +1,111 @@
 # PVEKit
 
-Guest Agent support is available at `vm.agent` and
-`@southlayer/proxmox/guest-agent`: typed information, explicit readiness, guest
-processes, bounded files and administrative operations.
-See [Guest Agent scope](docs/guest-agent.md).
+**The developer-first SDK for Proxmox VE.**
 
-A lightweight, type-safe Proxmox VE SDK for server-side Node.js 24 and 26.
-`@southlayer/proxmox` is private at version 0.1.0; publication requires approval.
-Zero mandatory runtime dependencies. TypeScript declarations, JavaScript ESM and
-native CommonJS loading are supported.
+A lightweight, type-safe TypeScript and JavaScript SDK for building infrastructure
+automation, cloud platforms and virtualization management systems on Proxmox VE.
+An independent Southlayer open-source project, with no official affiliation with
+or endorsement by Proxmox.
 
-Native SDN is available through `client.sdn` and `/sdn`: zones, controllers,
-cluster VNets, IPv4/IPv6 subnets, IPAM and explicit pending/apply operations.
-Configuration writes never implicitly apply shared cluster changes.
-See [SDN](docs/sdn.md) and [IPAM limitations](docs/ipam.md).
-Host networking uses `node.network`; applying changes is explicit and can
-disconnect management access. See [networking](docs/networking.md).
-Scoped firewall resources use `client.firewall`, `node.firewall`, `vm.firewall`
-and `vnet.firewall`; see [firewall usage and backend limits](docs/firewall.md).
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Node.js 24 and 26](https://img.shields.io/badge/Node.js-24%20%7C%2026-339933)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178c6)](docs/architecture.md)
+[![Zero runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-blue)](package.json)
 
-```js
+## Development status and installation
+
+PVEKit is **private and unpublished at version 0.1.0**. Public npm installation is
+not available yet; publication requires an explicitly approved release. The SDK
+covers milestones M1–M8, with documented native API limitations. Live PVE, guest,
+networking, PBS recovery and Ceph integration verification remains outstanding.
+
+Build a source checkout with Node.js 24 or 26. Repository access may be required:
+
+```bash
+git clone https://github.com/southlayer/proxmox.git
+cd proxmox
+npm ci --ignore-scripts
+npm run build
+npm pack
+```
+
+Install the resulting tarball in your application:
+
+```bash
+npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.0.tgz
+```
+
+The package contains JavaScript, declarations and guides. Consumers do not need
+TypeScript tooling to run it. Native CommonJS loading is supported on Node 24/26.
+
+## Quick start
+
+```typescript
 import { ProxmoxClient, auth } from "@southlayer/proxmox";
 
-const client = new ProxmoxClient({
+const secret = process.env.PVE_TOKEN;
+if (!secret) {
+  throw new Error("Set PVE_TOKEN in the application environment.");
+}
+
+const proxmox = new ProxmoxClient({
   endpoint: "https://pve.example.com:8006",
-  auth: auth.token({ id: "sdk@pve!automation", secret: process.env.PVE_TOKEN }),
+  auth: auth.token({ id: "automation@pve!sdk", secret }),
 });
+
 try {
-  const nodes = await client.nodes.list();
-  const vm = await client.qemu.find(100);
-  if (vm) {
-    console.log(await vm.status());
-  }
+  const nodes = await proxmox.nodes.list();
+  console.log(nodes);
 } finally {
-  await client.close();
+  await proxmox.close();
 }
 ```
 
-VM handles are lazy and perform no network requests during construction:
+Use a token with the privileges your application needs. HTTPS certificate and
+hostname verification stay enabled; private deployments can supply a per-client
+trusted CA. See [authentication](docs/authentication.md) and
+[security](docs/security.md).
 
-```js
+## Why PVEKit?
+
+- **Readable resource APIs.** A handle describes what to operate on; an explicit
+  method performs the request. Constructing clients and handles never contacts PVE.
+- **Typed configuration without compound-string bookkeeping.** VM and Cloud-Init
+  builders validate inputs and return defensive, reusable snapshots.
+- **Explicit remote operations.** UPID tasks, guest processes and synchronous
+  acknowledgements keep their actual native semantics.
+- **A small runtime footprint.** Zero mandatory runtime dependencies, shared
+  transport/task infrastructure and bounded local resource use.
+- **An escape hatch.** `proxmox.raw` supports verified native endpoints without
+  waiting for a dedicated high-level wrapper.
+
+## Core capabilities
+
+| Area                | Implemented scope                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| Connection          | API tokens, password/ticket sessions, on-demand renewal, custom CA, cancellation and typed errors    |
+| Cluster and nodes   | Discovery, status, resources, versions and VMID checks                                               |
+| QEMU/KVM            | Lazy VM handles, lifecycle, configuration/pending changes, disks, NICs, migration and snapshots      |
+| Provisioning        | VMConfigBuilder; native Cloud-Init; scripts/YAML and application-owned snippet deployment            |
+| Guest Agent         | Information, readiness, explicit process execution, bounded files and administration                 |
+| Networking          | Native SDN zones/controllers/VNets/subnets, exposed IPAM, host networks and explicit apply           |
+| Firewall            | Scoped rules/options, security groups, aliases, IP sets and native macros where supported            |
+| Storage and backups | Cluster definitions, node capacity/content, transfers, vzdump, schedules, retention and QEMU restore |
+| Ceph                | Health/metrics, MON/MGR/MDS, OSDs, pools, CRUSH/PG evidence, flags and CephFS                        |
+| Operations          | Shared demand-driven task monitoring, incremental logs and source-verified progress parsers          |
+
+This is deliberate typed coverage, not a claim to wrap every Proxmox endpoint.
+See the [versioned contract and limitation tables](docs/compatibility.md).
+
+## Practical examples
+
+The following fragments use an application-owned `proxmox` client. Keep the same
+`try/finally` shutdown pattern as the quick start. Mutating methods explicitly
+request remote work; none of these operations runs when a handle is constructed.
+
+### Create, start and monitor a VM
+
+```typescript
 import {
   VMConfigBuilder,
   cpu,
@@ -48,109 +114,267 @@ import {
   nic,
 } from "@southlayer/proxmox/qemu";
 
-const node = client.nodes.get("pve01");
-const vm = node.qemu.get(104);
+const node = proxmox.nodes.get("pve01");
 const config = new VMConfigBuilder()
   .name("web-01")
   .cpu(cpu.host(4))
   .memory(memory.gib(8))
-  .disk(disk.scsi(0, { storage: "local-lvm", size: "40GiB", discard: true }))
+  .disk(disk.scsi(0, { storage: "local-lvm", size: "40GiB" }))
   .interface(nic.virtio(0, { bridge: "vmbr0", firewall: true }))
   .guestAgent(true)
-  .bootOrder("scsi0", "net0")
   .build();
 
-// Explicit submission allocates a new VM and storage.
-await (await node.qemu.create(104, config, { pool: "dev" })).wait();
+// Explicitly creates a VM and allocates storage. Coordinate VMID allocation.
+await (await node.qemu.create(103, config)).wait();
+const vm = node.qemu.get(103);
+// Start only after supplying a bootable guest image/OS.
 await (await vm.start()).wait();
-
-const active = await vm.config.get();
-const update = await vm.configure({ memory: 16384 }, { digest: active.digest });
-if (update) {
-  await update.wait(); // native config writes may also complete with null
-}
-const pending = await vm.config.pending(); // never automatically reboots
 ```
 
-Implemented: cluster/node discovery and status, VMID checks, shared task monitoring,
-QEMU create/clone/template/migrate/delete, power operations, configuration and
-pending changes, typed disks/NICs and snapshots. Builders accept ordinary typed
-objects and return defensive snapshots. Memory uses MiB; explicit size helpers
-distinguish GiB from decimal GB. Pool placement is a creation/clone option.
+VM start completion is separate from guest readiness. Install or import an
+appropriate guest image/OS before the provisioning examples; Cloud-Init and the
+Guest Agent must be available inside that guest. See [QEMU](docs/qemu.md).
 
-Cloud-Init is available through `vm.cloudInit` and `@southlayer/proxmox/cloud-init`:
+### Configure Cloud-Init and static addressing
 
-```js
+```typescript
 import { CloudInitBuilder } from "@southlayer/proxmox/cloud-init";
-const settings = new CloudInitBuilder()
+
+const cloudConfig = new CloudInitBuilder()
   .username("debian")
   .sshKey(publicKey)
+  .dns(["1.1.1.1"])
   .network(0, {
     ipv4: { address: "192.0.2.100/24", gateway: "192.0.2.1" },
     ipv6: { mode: "auto" },
   })
-  .dns(["1.1.1.1"])
   .build();
-const result = await vm.cloudInit.configure(settings);
-if (result) {
-  await result.wait();
+
+// Explicitly attach a Cloud-Init drive to a vacant, appropriate slot if needed.
+const attached = await vm.cloudInit.attachDrive("ide2", "local-lvm");
+if (attached) {
+  await attached.wait();
 }
-await vm.cloudInit.regenerate(); // no implicit start/reboot or guest-success claim
+const configured = await vm.cloudInit.configure(cloudConfig);
+if (configured) {
+  await configured.wait();
+}
+await vm.cloudInit.regenerate();
 ```
 
-Scripts, packages and files use generated custom user-data through an explicit
-application-owned snippet provider. Arbitrary YAML remains opaque and cannot be
-silently merged. See [Cloud-Init](docs/cloud-init.md) for scripts, local files,
-custom snippets, identity replacement, deployment ownership and provisioning.
+Attach a Cloud-Init drive explicitly when needed; no VM restart is automatic.
+Scripts/YAML use application-owned snippets. Native acceptance is separate from
+guest initialization; see [Cloud-Init](docs/cloud-init.md).
 
-Existing UPIDs can be restored without resubmitting work:
+### Execute through the Guest Agent
 
-```js
-const task = client.tasks.fromUPID(upid);
-const reference = task.toJSON();
-await client.tasks
-  .fromReference(reference)
-  .wait({ timeoutMs: 300_000, signal });
+```typescript
+await vm.agent.waitUntilReady({ timeoutMs: 120_000 });
+const result = await vm.agent.exec("uname", ["-a"], { timeoutMs: 30_000 });
+console.log(result.exitCode, result.stdout); // Explicit Linux guest command/output.
+vm.agent.fromPID(result.pid).release(); // Release after every local observer is done.
 ```
 
-Monitoring is explicit, shared per task and bounded. Local abort/timeout stops
-observation; remote cancellation is a separate `task.cancel()` request. Progress
-remains null without reliable evidence. QEMU parsers expose per-copy
-`phasePercent` separately from overall completion; no migration ETA is invented.
+Arguments are literal, without an implicit shell. Local timeout/cancellation does
+not terminate the guest process. Guest Agent readiness is distinct from Cloud-Init
+and application readiness. See [Guest Agent](docs/guest-agent.md).
 
-CommonJS: `const { ProxmoxClient, auth } = require('@southlayer/proxmox')`.
-Public subpaths are `/qemu`, `/tasks`, `/cloud-init`, `/guest-agent`, `/sdn` and `/firewall`; unimplemented families are not exported.
-Raw access accepts decoded path segments or conventional relative API paths:
-`client.raw.get('/nodes/pve01/status', { signal })`. Raw responses are unknown
-and require validation. Native writes are never automatically retried.
+### Create a private VNet
 
-TLS certificate and hostname verification are enforced. Use a client-local
-`ca` for private trust roots. Authentication supports API tokens, password realms
-and existing tickets; password login/refresh is lazy and single-flight.
-Interactive MFA/SSO is not implemented. Keep endpoints and remote import paths
-under application control. Close clients to release owned sockets and local work.
-Errors with `outcomeUnknown` require reconciliation before resubmission.
-Disk destruction, power resets, snapshot rollback and VM deletion are explicit.
+```typescript
+await proxmox.sdn.zones.create({
+  id: "private",
+  type: "simple",
+  nodes: ["pve01"],
+});
+await proxmox.sdn.vnets.create({
+  id: "vnet01",
+  zone: "private",
+  alias: "application",
+});
 
-Contracts are pinned to upstream source and tested with mocked responses and
-local HTTPS fixtures. **No live Proxmox release, storage backend or migration
-compatibility is certified.** No live guest compatibility is certified.
+// Shared cluster-wide application is an explicit operation.
+const apply = await proxmox.sdn.apply();
+await apply.wait();
+const evidence = await proxmox.sdn.verifyApply(apply);
+```
 
-See [QEMU usage and limitations](docs/qemu.md),
-[task monitoring](docs/tasks.md), [compatibility](docs/compatibility.md),
-[architecture](docs/architecture.md), [security](docs/security.md),
-[errors](docs/errors.md) and [implementation status](docs/implementation-status.md).
-[Roadmap](docs/roadmap.md) records M1–M11 and remaining integration gates.
-Read-only [examples](examples/qemu.mjs) require explicit deployment credentials.
+The simple zone here is restricted to one node. Native backend configuration and
+firewall policy determine isolation; parent apply success alone does not prove
+successful deployment on every node. See [SDN](docs/sdn.md) and [IPAM](docs/ipam.md).
 
-Development: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`,
-`npm run docs:check`, `npm run lint`, `npm run test:package`, `npm audit`.
-CI runs the same checks on Node.js 24 and 26.
+### Add a firewall rule
 
-Storage and backup resources are available through `client.storage`,
-`node.storage`, `vm.backup` and `client.backups.jobs`. Native content transfer,
-explicit retention/pruning and QEMU restore reuse existing transport/task controls.
-See [storage](docs/storage.md), [backups](docs/backups.md) and
-[restore safeguards](docs/restore.md). These APIs have source-contract and local
-verification; live recovery testing is still required. Ceph remains the next
-approved milestone until its implementation and independent checks are complete.
+```typescript
+await vm.firewall.rules.create({
+  direction: "in",
+  action: "ACCEPT",
+  protocol: "tcp",
+  destinationPort: "443",
+  enabled: true,
+  comment: "HTTPS to this guest",
+});
+```
+
+Adding a rule does not activate a firewall or change its default policy. Review
+native scopes/backends and permissions in the [firewall guide](docs/firewall.md).
+
+### Back up a VM
+
+```typescript
+const backup = await vm.backup.create({
+  storage: "backup",
+  mode: "snapshot",
+  compression: "zstd",
+  protected: true,
+});
+if (backup) {
+  await backup.wait();
+}
+```
+
+New backups default pruning off. A native no-task response is not a completed
+backup, and successful creation does not prove recoverability. See
+[backups](docs/backups.md), [storage](docs/storage.md) and [restore](docs/restore.md).
+
+### Read Ceph health
+
+```typescript
+const ceph = proxmox.nodes.get("pve01").ceph;
+const status = await ceph.status();
+console.log(status.health, status.capacity, status.osds);
+```
+
+Missing health remains unknown. Administration, replica changes and destructive
+device/pool operations are explicit; see [Ceph](docs/ceph.md).
+
+## Task monitoring
+
+`task.wait()` reads status only; logs are demand-driven and observers share
+polling. To monitor the backup above with progress, replace its wait with:
+
+```typescript
+import { backupProgress } from "@southlayer/proxmox/backups";
+
+if (backup) {
+  await backup.wait({
+    timeoutMs: 300_000,
+    signal,
+    parser: backupProgress,
+    onProgress(progress) {
+      console.log(progress.phase, progress.phasePercent);
+    },
+  });
+}
+```
+
+Percentages are null when reliable native evidence is unavailable. A phase
+percentage is never silently promoted to an aggregate operation percentage.
+Local cancellation, explicit remote cancellation, task failure and unknown remote
+outcomes remain distinct. See [tasks](docs/tasks.md) and [errors](docs/errors.md).
+
+## Package imports
+
+Use the root or explicit subpaths; ESM imports and CommonJS `require()` share
+class identities on the supported runtimes.
+
+| Import                | Purpose                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| `@southlayer/proxmox` | ProxmoxClient, auth, public resources and errors              |
+| `/qemu`               | VM resources, VMConfigBuilder and device/unit helpers         |
+| `/cloud-init`         | CloudInitBuilder, native configuration and snippet contracts  |
+| `/guest-agent`        | Guest information, processes, files and administration        |
+| `/sdn`                | Native zones, controllers, VNets, subnets and IPAM            |
+| `/firewall`           | Scoped firewall resources and rule builder                    |
+| `/storage`            | Cluster definitions, node storage, volumes and transfer types |
+| `/backups`            | Backup resources, schedules, retention and progress parsers   |
+| `/ceph`               | Native Ceph administration and typed observations             |
+| `/tasks`              | UPID task handles, logs, wait/watch and monitoring types      |
+
+```javascript
+const { ProxmoxClient, auth } = require("@southlayer/proxmox");
+```
+
+## Architecture and runtime guarantees
+
+Server-side Node.js only. No framework, mandatory runtime dependency, telemetry,
+import-time I/O, implicit background polling or SDK-owned scheduler. Builders are
+local configuration tools; explicit file loaders are bounded and never execute
+supplied scripts on the SDK host.
+
+Clients reuse authenticated transport with verified TLS, bounded concurrency and
+responses, and explicit cancellation/shutdown. Large storage uploads use bounded
+streaming. Submitted writes are never automatically retried; ambiguous outcomes
+are surfaced for reconciliation. Raw access remains available:
+
+```typescript
+const native = await proxmox.raw.get("/nodes/pve01/status", { signal });
+```
+
+Shared monitoring and bounded guest-process result retention do not coordinate
+external clients or eliminate native concurrency races. Applications own tenant
+authorization, placement policy and operational coordination.
+
+## Documentation
+
+| Guide                                    | Guide                                                       |
+| ---------------------------------------- | ----------------------------------------------------------- |
+| [Architecture](docs/architecture.md)     | [Compatibility and native contracts](docs/compatibility.md) |
+| [Authentication](docs/authentication.md) | [Security](docs/security.md)                                |
+| [QEMU/KVM](docs/qemu.md)                 | [Cloud-Init](docs/cloud-init.md)                            |
+| [Guest Agent](docs/guest-agent.md)       | [Tasks](docs/tasks.md)                                      |
+| [SDN](docs/sdn.md)                       | [Host networking](docs/networking.md)                       |
+| [Firewall](docs/firewall.md)             | [IPAM](docs/ipam.md)                                        |
+| [Storage](docs/storage.md)               | [Backups](docs/backups.md)                                  |
+| [Restore](docs/restore.md)               | [Ceph](docs/ceph.md)                                        |
+| [Errors](docs/errors.md)                 | [Roadmap](docs/roadmap.md)                                  |
+
+Guides are included in the packed package. The [implementation status](docs/implementation-status.md)
+and [Phase 7/8 handoff](docs/phase-7-8-handoff.md) record verification and remaining gates.
+
+## Compatibility and limitations
+
+Node.js 24 and 26; TypeScript and plain JavaScript; ESM and native CommonJS.
+Contracts are checked against pinned upstream schemas and source revisions,
+with mocked contracts, local TLS fixtures and installed-package consumers.
+**No live Proxmox or Ceph compatibility or production safety certification is claimed.**
+
+Native API differences matter: not every write returns a task, custom snippets
+can replace generated Cloud-Init data, cluster SDN apply can be partial, and thin
+storage availability is not guaranteed physical capacity. Experimental storage
+copy, independent PBS administration, dedicated REST Ceph installation and other
+unexposed capabilities are not fabricated. Consult [compatibility](docs/compatibility.md)
+before relying on a particular release, storage backend or operation.
+
+## Roadmap
+
+M1–M8 cover the foundation through Ceph. Next: **M9** LXC, console, HA and
+replication; **M10** integration testing, benchmarks and stabilization; **M11**
+documentation website, API reference and explicitly approved public release.
+Phase 9 has not been started. See the [complete roadmap](docs/roadmap.md).
+
+## Contributing
+
+Use the supported Node.js versions and a reproducible installation. Relevant
+checks before proposing a change:
+
+```bash
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+npm run docs:check
+npm run lint
+npm run test:package
+npm audit
+```
+
+Keep changes focused, document native contract provenance and add regression
+coverage. Follow the established readable resource architecture, English JSDoc
+and scoped Conventional Commits. Do not run infrastructure mutations or contact a
+production cluster without explicit authorization. Integration checks need a
+separately authorized disposable environment.
+
+## License
+
+[MIT](LICENSE) · PVEKit is an independent project developed by Southlayer.
+Proxmox VE is a product of Proxmox Server Solutions GmbH.

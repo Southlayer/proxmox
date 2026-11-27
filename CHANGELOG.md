@@ -79,3 +79,6 @@
   cleanup. Affected native stale-minimum updates are rejected before submission.
 - Added native CephFS discovery/creation/removal with explicit backing-pool/storage
   cleanup controls and separate MDS/Proxmox storage integration.
+- Reworked README into a developer landing page with honest unpublished/local
+  installation instructions, implemented API examples and resource guides. Added
+  authentication guidance and tarball checks for README documentation links.
