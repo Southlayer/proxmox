@@ -11,6 +11,7 @@ import {
   auth,
   VMConfigBuilder,
   disk,
+  CloudInitBuilder,
 } from "../dist/index.js";
 import {
   ProxmoxError,
@@ -124,6 +125,54 @@ async function startTestServer(handler = respondToTestRequest) {
   const endpoint = `https://localhost:${server.address().port}`;
   return { server, endpoint, ca: certificate.cert.toString("utf8") };
 }
+
+test("native Cloud-Init uses verified HTTPS forms with one key encoding layer and no password query", async () => {
+  const calls = [];
+  /** Returns synchronous native completion while capturing only local fixture requests. */
+  async function respond(request, response) {
+    let body = "";
+    for await (const chunk of request) {
+      body += chunk;
+    }
+    calls.push({
+      url: request.url,
+      method: request.method,
+      parameters: new URLSearchParams(body),
+    });
+    response.end(JSON.stringify({ data: null }));
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const client = new ProxmoxClient({
+    endpoint,
+    ca,
+    auth: auth.token({ id: "sdk@pve!fixture", secret: "fixture" }),
+  });
+  try {
+    const key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixture comment &= +";
+    const config = new CloudInitBuilder()
+      .username("debian")
+      .password("fixture &= + password")
+      .sshKey(key)
+      .network(0, { ipv4: { mode: "dhcp" } })
+      .build();
+    const cloud = client.nodes.get("pve01").qemu.get(100).cloudInit;
+    assert.equal(await cloud.configure(config), null);
+    assert.equal(calls[0].url, "/api2/json/nodes/pve01/qemu/100/config");
+    assert.equal(calls[0].method, "POST");
+    assert.equal(
+      calls[0].parameters.get("cipassword"),
+      "fixture &= + password",
+    );
+    assert.equal(decodeURIComponent(calls[0].parameters.get("sshkeys")), key);
+    assert.equal(calls[0].url.includes("password"), false);
+    await cloud.regenerate();
+    assert.equal(calls[1].method, "PUT");
+    assert.equal(calls[1].url, "/api2/json/nodes/pve01/qemu/100/cloudinit");
+  } finally {
+    await client.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
 
 test("QEMU compounds, digests and UPIDs survive real HTTPS form encoding", async () => {
   const calls = [];

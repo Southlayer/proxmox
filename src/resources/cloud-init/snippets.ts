@@ -42,7 +42,12 @@ export interface SnippetWriteRequest {
  * Never overwrite/delete unrelated files; ensure visibility on migration targets.
  */
 export interface SnippetProvider {
-  /** Writes one exclusive file; returns exactly storage:snippets/name. May have unknown outcome on cancellation. */
+  /**
+   * Writes one exclusive file without logging content or overwriting shared files.
+   * @param request - Explicit storage/node context, sensitive content and shutdown-aware signal.
+   * @returns Exactly storage:snippets/name, only after the exclusive write completes.
+   * @throws Provider-specific failures are sanitized by the SDK; partial writes can have unknown outcome.
+   */
   write(request: SnippetWriteRequest): Promise<string>;
 }
 /** Failed explicit deployment; safe references identify completed uploads for application-owned cleanup. */

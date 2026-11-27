@@ -1,88 +1,99 @@
 # Implementation status
 
-Phase 4 is in progress. The package stays private at 0.1.0.
+Phase 4 implementation and local verification are complete. Phase 5 QEMU Guest
+Agent is paused for explicit review. The package remains private at 0.1.0 under
+the repository's existing MIT license.
 
-## Phase 4 plan
+## Resolved Phase 3 findings
 
-1. Expand typed VM configuration responses; normalize optional QEMU inputs.
-2. Make shared task polling demand-driven, isolate log failures and retain safe progress evidence.
-3. Align package metadata with the existing MIT license.
-4. Add verified native Cloud-Init, a pure builder, bounded local files and explicit snippet deployment.
-5. Verify Node 24/26, installed consumers, security boundaries and documentation.
+- VM configuration exposes CPU/cores/sockets, memory/ballooning, firmware/machine,
+  boot, NUMA, agent, tags/startup and disk/interface maps. Missing values remain
+  undefined; native property strings and unknown fields remain available through raw.
+- wait() uses status-only I/O by default; watch() retains full events. Status,
+  progress and full demands share one poller. Optional log failures cannot turn
+  remote success into failure. Reliable prior evidence is explicitly marked
+  retained, and null/no-evidence is distinct from malformed/explicitly unknown
+  output. Phase changes, resets and terminal failures clear stale percentages.
+- Monitoring capacities are configurable with bounded defaults; HTTP concurrency
+  remains independently bounded. No scheduler, background polling or runtime
+  dependency was introduced.
+- JavaScript QEMU validation rejects invalid boot/device values without native
+  TypeErrors and treats undefined optional properties as omitted. Required values
+  remain required. npm license metadata now matches the existing MIT LICENSE.
 
-Arbitrary YAML will remain opaque and cannot be merged with generated user-data
-without a reviewed external parser. No runtime dependency is planned. Custom
-user-data replacement must explicitly preserve identity or reject conflicting
-native identity fields. No authorized live integration cluster is available.
+## Cloud-Init functionality
 
-## Completed functionality
-
-- Foundation: client-owned verified TLS, token/password/ticket authentication,
-  typed errors, runtime validation, cancellation, bounded transport and raw API.
-- Infrastructure: typed cluster/node status and discovery, VMID checks, strict
-  UPIDs, serializable references, task history/logs and explicit remote cancellation.
-- Monitoring: shared sequential polling, bounded observers, independent
-  cancellation/deadlines, incremental logs/terminal drain and extension parsers.
-- QEMU: lazy node collections/VM handles, fresh cluster-wide VM lookup, node lists,
-  create, clone, template conversion, migration and deletion, plus all seven power
-  operations. Operations returning UPIDs reuse the same client task registry.
-- Config: current/desired/pending reads, null-or-UPID POST updates, digests,
-  selective pending reversion and field removal; no automatic reboot.
-- Builder: typed CPU/RAM/balloon/NUMA/firmware/machine/boot/disk/NIC/agent/tags/
-  startup config, explicit native scalar escape hatch, reusable presets and
-  defensive snapshots. Pool placement is a verified creation/clone option.
-- Disks: attach, detach, explicit destructive remove, additive/absolute grow-only
-  resize, storage move and remote import-from. Attach/import/NIC add use a vacant
-  desired slot and digest guard; no unsafe overwrite fallback.
-- NICs and snapshots: complete NIC add/update/remove, snapshot tree/config reads,
-  creation, rollback and deletion. Native hotplug and RAM rollback behavior is
-  documented rather than hidden.
-- Progress: opt-in QEMU clone/disk-copy/import/migration parsers. Reliable
-  per-volume phasePercent is separate from aggregate percent; migration
-  retransmission and multi-volume totals remain unknown.
-- Packaging: root, /tasks and /qemu exports, JavaScript ESM/CommonJS class identity
-  and strict TypeScript consumers. No mandatory runtime dependencies were added.
+- Lazy vm.cloudInit; native configure, getConfig, pending, generated user/network/
+  meta dump, synchronous regeneration, and digest-guarded drive attachment/
+  detachment. Unrelated disks are rejected by detachDrive. No start/reboot is
+  automatic. Native POST preserves null-or-UPID semantics; PUT regeneration is void.
+- Username/password, decoded SSH keys, DNS/search domains, IPv4/IPv6 CIDR/gateways,
+  DHCP/SLAAC, multiple interfaces, native type/upgrade and all four cicustom families.
+- Pure CloudInitBuilder with defensive snapshots/from/extend, deterministic
+  list/map/conflict policies, structured directives and explicit native ownership.
+- Packages/updates, commands, files/permissions, scripts/environment, trusted
+  synchronous local file loading, complete opaque YAML and network/meta/vendor data.
+  Scripts/files are encoded; an ordered fail-fast runner executes only in the guest.
+- Generated JSON-compatible YAML and single-document MIME export. Arbitrary YAML
+  is never parsed, modified or merged. Native identity is preserved in generated
+  data or conflicting configuration is rejected; custom password migration is
+  intentionally rejected.
+- Existing snippets need no provider. New documents require explicit storage,
+  an application-owned exclusive-write provider and user replacement consent.
+  Unrelated cicustom families are preserved; uploads are sequential and protected
+  by local cancellation/shutdown and subsequent native configuration digests.
+  Partial errors contain safe completed references and stage, never provider causes.
+  Cleanup is application-owned; no shared files are deleted automatically.
+- Root and /cloud-init exports coexist with /qemu and /tasks, including native
+  ESM/CommonJS class identity and declaration IntelliSense. Zero mandatory runtime
+  dependencies were added.
 
 ## Verification
 
-75 automated tests pass on Node.js 24.13.0 and 26.13.1. Tests use injected mock
-contracts and local HTTPS fixtures, including actual form encoding, custom CA/
-hostname enforcement, shutdown, task sharing, cancellation, malformed responses,
-configuration snapshots, units, native compounds, destructive-operation choices
-and source-derived progress evidence.
+99 automated tests pass on Node.js 24.13.0 and 26.13.1. Both runtimes passed
+typecheck/build, full tests, documentation guard, formatting, installed-tarball
+JavaScript ESM/CommonJS and strict TypeScript ESM/CommonJS consumers, and
+dependency audits (zero reported vulnerabilities). Reproducible npm installation
+passed. Package checks exclude AGENTS.md and private files and assert private
+version 0.1.0 with MIT metadata.
 
-Both runtimes passed typecheck, build, complete tests, documentation guard,
-formatting and fresh installed-tarball JavaScript ESM/CommonJS and strict
-TypeScript ESM/CommonJS consumers, including /qemu imports/types/class identity.
-Reproducible npm installation and dependency audits passed with zero reported
-vulnerabilities. Package inspection excludes AGENTS.md and private files.
+Tests use injected native contracts and local HTTPS fixtures, including real
+Cloud-Init form/key/password encoding, cancellation, malformed/null/UPID responses,
+identity/network conflicts, builder snapshots/merges, scripts/argv/environment,
+local file limits, opaque YAML/MIME, provider failures/partial references, shutdown
+and task demand/retention. No live Proxmox or guest operation was executed.
 
-Runnable examples: examples/qemu.mjs only reads explicitly configured deployment
-state; examples/vm-config.mjs builds configuration entirely locally. The latter
-was executed locally. No example contacted a live cluster during verification.
+examples/cloud-init.mjs and examples/vm-config.mjs were executed locally; neither
+performs remote provisioning. Provisioning and deployment examples are in
+cloud-init.md. The M1–M11 roadmap is in roadmap.md.
 
-## Contract provenance and limitations
+## Remaining verification gates and limitations
 
-Exact revisions, endpoint/response/permission tables and parser sources are in
-compatibility.md. QEMU authority is qemu-server revision
-2f13e34784c5e0fee0df5d7e9669e732f57ef359 (a development schema with PVE 9.2-era
-behavior). Official API viewer/admin pages returned HTTP 403. There is no
-live-certified PVE version, storage backend or migration configuration.
+Pinned upstream contracts and privileges are in compatibility.md. Proxmox viewer
+requests returned HTTP 403; the matching source schema was used. No PVE release,
+storage backend, datasource or guest image is live-certified. The cloud-init
+schema CLI and a reference YAML parser were unavailable locally; generated
+structures have JSON/golden/MIME tests, not a claimed guest/schema validation pass.
+Performance budgets remain unmeasured.
 
-Disposable VM lifecycle, storage, snapshot and migration integration gates are
-**not verified**: no authorized integration cluster was available. Local tests
-do not establish production compatibility. Performance budgets were not measured.
-Typed options intentionally cover a deliberate subset; native config/raw access
-remain available. CPU/machine/storage support is server-dependent. Imports are
-remote PVE paths/volumes, not host uploads. Absolute remote paths are trusted
-application input. NIC updates replace entire fields. VM handles can stale after
-migration, and discovery remains ACL-filtered.
+Opaque YAML merging/schema validation requires an external reviewed tool/parser;
+none was added without approval. User-supplied complete documents remain the
+application's validation responsibility. Local reads support bounded regular UTF-8
+files and final-symlink rejection where O_NOFOLLOW exists; hot servers should
+supply bounded asynchronous reads externally. Generated/base64/MIME expansion can
+reduce usable input below the 256 KiB document/snapshot cap.
 
-Aggregate progress and ETAs are unknown unless reliable evidence exists. Existing
-task log generation/reset/late-subscriber limits remain documented in tasks.md.
-MFA/interactive SSO remain unimplemented. Storage administration, LXC, Cloud-Init,
-guest execution, SDN, backups and advanced resource families remain later phases.
+Providers must implement safe permissions, exclusive writes, storage capability,
+migration visibility, bounded I/O/deadlines and signal handling. Unknown partial
+uploads need reconciliation. Native Cloud-Init acceptance/regeneration is not
+guest initialization, first-boot rerun, installed packages or guest agent readiness.
+Password/custom-user-data combinations are rejected instead of silently losing
+credentials. Unsupported native formats and arbitrary YAML are not fabricated.
 
-AGENTS.md remains locally available, ignored, untracked and excluded from npm.
-Unrelated .idea/ content was preserved. No push, publication, tag, remote operation
-or history rewrite occurred. Phase 4 requires explicit review approval.
+Existing task log generation/reset/late-subscriber limits remain in tasks.md.
+Foundation MFA/interactive SSO remain unimplemented. Phase 5 and later roadmap
+resources require explicit approval.
+
+AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated
+.idea/ files were preserved. No push, publication, release, tag, production
+operation or history rewrite occurred.

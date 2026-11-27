@@ -181,7 +181,13 @@ export class CloudInitBuilder {
   writeFile(path: string, options: CloudInitFileOptions): this {
     return this.directives(fileDirective(path, options));
   }
-  /** Writes exact UTF-8 script bytes and appends its guest-only invocation; requires a shebang. */
+  /**
+   * Adds encoded guest file data and an ordered invocation; never executes locally.
+   * @param content - Exact bounded UTF-8 script text with a guest-compatible shebang.
+   * @param options - Literal guest environment values, kept out of automatic logs/errors.
+   * @returns This builder; existing snapshots remain independent.
+   * @throws {ProxmoxValidationError} For invalid data, size or conflicting configuration.
+   */
   script(content: string, options: ScriptOptions = {}): this {
     const previous = this.config;
     const script = scriptDirective(content, options);

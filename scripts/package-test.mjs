@@ -33,11 +33,12 @@ execFileSync("npm", [
 ]);
 writeFileSync(
   join(directory, "consumer.mjs"),
-  `import assert from 'node:assert/strict';
+  String.raw`import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { ProxmoxClient, auth, ProxmoxError, ProxmoxValidationError, ProxmoxTask, ProxmoxTaskFailureError } from '@southlayer/proxmox';
 import * as tasks from '@southlayer/proxmox/tasks';
 import * as qemu from '@southlayer/proxmox/qemu';
+import * as cloudInit from '@southlayer/proxmox/cloud-init';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
@@ -46,6 +47,14 @@ assert.equal(tasks.ProxmoxTask, ProxmoxTask);
 assert.equal(tasks.ProxmoxTaskFailureError, ProxmoxTaskFailureError);
 assert.equal(qemu.VMConfigBuilder, commonjs.VMConfigBuilder);
 assert.equal(qemu.VirtualMachine, commonjs.VirtualMachine);
+assert.equal(cloudInit.CloudInitBuilder, commonjs.CloudInitBuilder);
+assert.equal(cloudInit.CloudInitDeploymentError, commonjs.CloudInitDeploymentError);
+const cloudConfig = new cloudInit.CloudInitBuilder().username('debian').dns(['1.1.1.1'])
+  .network(0, {ipv4:{mode:'dhcp'}, ipv6:{mode:'auto'}}).build();
+assert.equal(cloudConfig.native.username, 'debian');
+const custom = new cloudInit.CloudInitBuilder().packages(['curl']).script('#!/bin/sh\necho guest\n');
+assert.ok(custom.toYaml().startsWith('#cloud-config'));
+assert.ok(custom.toMime().startsWith('MIME-Version: 1.0'));
 const config = new qemu.VMConfigBuilder().cpu(qemu.cpu.host(2)).memory(qemu.memory.gib(2))
   .disk(qemu.disk.scsi(0, {storage:'local-lvm', size:'20G'})).interface(qemu.nic.virtio(0, {firewall:false})).build();
 assert.equal(config.scsi0, 'local-lvm:20');
@@ -70,6 +79,7 @@ assert.equal(node.qemu.get(100) instanceof qemu.VirtualMachine, true);
 void node.qemu.get(100).disks.get('scsi0');
 void node.qemu.get(100).interfaces.get(0);
 void node.qemu.get(100).snapshots.get('before-update');
+assert.equal(node.qemu.get(100).cloudInit instanceof cloudInit.CloudInit, true);
 void client.qemu;
 assert.equal(client.cluster, client.cluster);
 const watch = task.watch();
@@ -88,6 +98,9 @@ writeFileSync(
 const { ProxmoxClient, auth, ProxmoxTask } = require('@southlayer/proxmox');
 assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
 const qemu = require('@southlayer/proxmox/qemu');
+const cloudInit = require('@southlayer/proxmox/cloud-init');
+assert.equal(cloudInit.CloudInitBuilder, require('@southlayer/proxmox').CloudInitBuilder);
+assert.equal(new cloudInit.CloudInitBuilder().username('debian').build().native.username, 'debian');
 assert.equal(qemu.VMConfigBuilder, require('@southlayer/proxmox').VMConfigBuilder);
 assert.equal(new qemu.VMConfigBuilder().memory(qemu.memory.gib(1)).build().memory, 1024);
 if (typeof ProxmoxClient !== 'function' || !auth.token) {
@@ -100,6 +113,7 @@ writeFileSync(
   `import { ProxmoxClient, auth, ProxmoxValidationError, type Transport, type ApiPath, type NodeStatus, type ProxmoxVersion, type ClusterResource } from '@southlayer/proxmox';
 import { type TaskEvent, type TaskStatus, ProxmoxTask } from '@southlayer/proxmox/tasks';
 import { VMConfigBuilder, cpu, disk, nic, memory, type VMConfig, type VirtualMachine, qemuCloneProgress } from '@southlayer/proxmox/qemu';
+import { CloudInitBuilder, type CloudInitConfiguration, type SnippetProvider } from '@southlayer/proxmox/cloud-init';
 const path: ApiPath = '/version';
 const client = new ProxmoxClient({
   endpoint: 'https://example.invalid',
@@ -115,6 +129,17 @@ const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
 const update: Promise<ProxmoxTask | null> = vm.configure(config);
 const create: Promise<ProxmoxTask> = client.nodes.get('pve01').qemu.create(101, config, {pool:'dev'});
 const resize: Promise<ProxmoxTask> = vm.disks.get('scsi0').resize({mode:'grow',size:'1G'});
+const cloudConfig: CloudInitConfiguration = new CloudInitBuilder().username('debian')
+  .network(0, {ipv4:{address:'192.0.2.100/24',gateway:'192.0.2.1'},ipv6:{mode:'auto'}})
+  .dns(['1.1.1.1']).packages(['curl']).runCommand('systemctl','enable','docker').build();
+const provider: SnippetProvider = {
+  /** Compile-only adapter example; no content is deployed by this consumer. */
+  async write(request) { return request.storage + ':snippets/' + request.name; }
+};
+const configured: Promise<ProxmoxTask | null> = vm.cloudInit.configure(cloudConfig, {provider,storage:'local',allowUserDataReplacement:true});
+const regenerated: Promise<void> = vm.cloudInit.regenerate();
+// @ts-expect-error Automatic addressing cannot also specify a static gateway.
+new CloudInitBuilder().network(0, {ipv4:{mode:'dhcp',gateway:'192.0.2.1'}});
 // @ts-expect-error Unknown NIC models must not silently bypass the typed API.
 nic.virtio(0, {model:'imaginary'});
 // @ts-expect-error Destructive disk removal requires explicit consent.
@@ -138,6 +163,8 @@ writeFileSync(
   `import sdk = require('@southlayer/proxmox');
 import tasks = require('@southlayer/proxmox/tasks');
 import qemu = require('@southlayer/proxmox/qemu');
+import cloudInit = require('@southlayer/proxmox/cloud-init');
+const cloudConfig: cloudInit.CloudInitConfiguration = new cloudInit.CloudInitBuilder().username('debian').build();
 const config: qemu.VMConfig = new qemu.VMConfigBuilder().memory(qemu.memory.gib(1)).build();
 const authentication: sdk.Authentication = sdk.auth.token({ id: 'sdk@pve!fixture', secret: 'fixture' });
 const path: sdk.ApiPath = ['version'];
@@ -170,6 +197,11 @@ const metadata = JSON.parse(
 assert.equal(metadata.version, "0.1.0");
 assert.equal(metadata.private, true);
 assert.equal(metadata.license, "MIT");
+assert.ok(
+  readFileSync(join(installedRoot, "LICENSE"), "utf8").startsWith(
+    "MIT License",
+  ),
+);
 assert.deepEqual(metadata.dependencies ?? {}, {});
 const clientDeclarations = readFileSync(
   join(installedRoot, "dist/core/client.d.ts"),

@@ -2,6 +2,12 @@
 
 ## 0.1.0 — private development
 
+- Cloud-Init: verified native configuration, drives, pending/dump/regenerate;
+  pure builder, snapshots, static/DHCP/SLAAC, SSH keys, scripts, files, packages,
+  opaque YAML, MIME and explicit optional snippet deployment without runtime dependencies.
+- Expanded typed VM config responses, normalized optional QEMU inputs and made
+  shared task polling demand-driven with safe progress retention and capacity settings.
+
 - Aligned npm license metadata with the existing MIT LICENSE; publication remains private.
 
 - QEMU/KVM: lazy VM discovery/handles, create/clone/template/migration/deletion,
@@ -18,7 +24,7 @@
   universal percentages or live Proxmox compatibility claims.
 
 - Strict package foundation and initial HTTPS/client/auth implementation.
-- Cloud-Init and later resource families remain deferred; the package stays private.
+- Guest Agent and later resource families await review; the package stays private.
 - Hardened TLS, runtime validation, safe paths and unknown write outcome reporting.
 - Added specific error subclasses and independent cancellation of shared login waiters.
 - Split authentication into credential and session modules; added declaration-level

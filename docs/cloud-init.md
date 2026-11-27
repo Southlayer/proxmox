@@ -1,5 +1,11 @@
 # Cloud-Init
 
+Addressing configures existing guest NIC indexes; it does not create VM interfaces.
+Generated cloud-config targets Cloud-Init guests; Cloudbase-Init/other guest-specific
+behavior is not live-verified. Providers should record successful writes (or read
+getConfig().raw.cicustom) for later application-owned cleanup. HTTP timeoutMs does
+not govern an external adapter: pass a deadline signal and bound provider I/O.
+
 Generated identities retain the default-user stanza for a selected non-root user.
 Selecting root explicitly mirrors native disable_root:false behavior. Native
 identity plus a custom users list must retain the default entry, otherwise the
@@ -101,6 +107,55 @@ reference. Reconcile partial uploads before retrying. Cleanup is always applicat
 owned; the SDK never deletes uploads, shared references or unrelated files.
 Cancellation releases local waiters; adapters must honor signals for their own I/O.
 No successful configure/regenerate result proves first-boot or guest initialization.
+
+## Provisioning workflow
+
+This explicit write workflow assumes an application-verified bootable Cloud-Init
+template with an attached Cloud-Init drive and an unused, externally coordinated
+target VMID. It was not executed against a live cluster during SDK verification.
+
+```js
+const node = client.nodes.get("pve01");
+await (
+  await node.qemu.get(templateVmid).clone({ newid: targetVmid, full: true })
+).wait();
+const vm = node.qemu.get(targetVmid);
+const settings = new CloudInitBuilder()
+  .username("debian")
+  .sshKey(publicKey)
+  .network(0, {
+    ipv4: { address: "192.0.2.100/24", gateway: "192.0.2.1" },
+    ipv6: { mode: "auto" },
+  })
+  .dns(["1.1.1.1"])
+  .build();
+const configured = await vm.cloudInit.configure(settings);
+if (configured) {
+  await configured.wait();
+}
+await vm.cloudInit.regenerate();
+await (await vm.start()).wait(); // hypervisor start is not guest initialization
+```
+
+For custom YAML, use a separate complete document rather than merging it:
+
+```js
+const custom = new CloudInitBuilder()
+  .loadYaml("./cloud-init/user-data.yaml")
+  .build();
+const configured = await vm.cloudInit.configure(custom, {
+  provider: applicationSnippetProvider,
+  storage: "local",
+  allowUserDataReplacement: true,
+});
+if (configured) {
+  await configured.wait();
+}
+```
+
+The application must validate arbitrary YAML externally and preserve all desired
+identity directives inside that complete document. Existing remote snippets can
+instead be referenced directly through native custom settings, with no provider.
 
 ## Native operations
 

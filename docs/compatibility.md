@@ -2,6 +2,13 @@
 
 ## Phase 4 Cloud-Init contracts
 
+Generated cloud-config references: [Cloud-init 26.2 examples](https://docs.cloud-init.io/en/latest/reference/examples.html)
+and [user-data formats](https://docs.cloud-init.io/en/latest/explanation/format/index.html).
+Generated YAML is a narrowly supported JSON-compatible subset; opaque YAML is
+never parsed/merged. Guest runner/file/identity semantics have golden tests only;
+the cloud-init schema CLI, guest boot and datasource/backend interoperability
+remain unverified. Providers are application-owned, not native API implementations.
+
 Same pinned qemu-server revision 2f13e34784c5e0fee0df5d7e9669e732f57ef359:
 QemuServer.pm cloudinit schemas, QemuServer/Network.pm ipconfig, Drive.pm
 Cloud-Init drive recognition, and API2/Qemu.pm methods below. Official viewer
@@ -140,7 +147,7 @@ certified. Response encoding and auth transport still require live verification.
 
 Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC and
 snapshot contracts are listed in Phase 3 above. Host disk/PCI administration,
-resource pool management, storage administration, LXC, Cloud-Init, guest agent,
+resource pool management, storage administration, LXC, guest agent,
 SDN, firewall, backups, access management, console, historical metrics, HA and
 replication remain deferred.
 

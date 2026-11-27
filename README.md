@@ -64,6 +64,31 @@ pending changes, typed disks/NICs and snapshots. Builders accept ordinary typed
 objects and return defensive snapshots. Memory uses MiB; explicit size helpers
 distinguish GiB from decimal GB. Pool placement is a creation/clone option.
 
+Cloud-Init is available through `vm.cloudInit` and `@southlayer/proxmox/cloud-init`:
+
+```js
+import { CloudInitBuilder } from "@southlayer/proxmox/cloud-init";
+const settings = new CloudInitBuilder()
+  .username("debian")
+  .sshKey(publicKey)
+  .network(0, {
+    ipv4: { address: "192.0.2.100/24", gateway: "192.0.2.1" },
+    ipv6: { mode: "auto" },
+  })
+  .dns(["1.1.1.1"])
+  .build();
+const result = await vm.cloudInit.configure(settings);
+if (result) {
+  await result.wait();
+}
+await vm.cloudInit.regenerate(); // no implicit start/reboot or guest-success claim
+```
+
+Scripts, packages and files use generated custom user-data through an explicit
+application-owned snippet provider. Arbitrary YAML remains opaque and cannot be
+silently merged. See [Cloud-Init](docs/cloud-init.md) for scripts, local files,
+custom snippets, identity replacement, deployment ownership and provisioning.
+
 Existing UPIDs can be restored without resubmitting work:
 
 ```js
@@ -80,7 +105,7 @@ remains null without reliable evidence. QEMU parsers expose per-copy
 `phasePercent` separately from overall completion; no migration ETA is invented.
 
 CommonJS: `const { ProxmoxClient, auth } = require('@southlayer/proxmox')`.
-Public subpaths are `/qemu` and `/tasks`; unimplemented families are not exported.
+Public subpaths are `/qemu`, `/tasks` and `/cloud-init`; unimplemented families are not exported.
 Raw access accepts decoded path segments or conventional relative API paths:
 `client.raw.get('/nodes/pve01/status', { signal })`. Raw responses are unknown
 and require validation. Native writes are never automatically retried.
@@ -95,12 +120,13 @@ Disk destruction, power resets, snapshot rollback and VM deletion are explicit.
 
 Contracts are pinned to upstream source and tested with mocked responses and
 local HTTPS fixtures. **No live Proxmox release, storage backend or migration
-compatibility is certified.** Cloud-Init and subsequent phases are deferred.
+compatibility is certified.** Guest Agent and subsequent phases await review.
 
 See [QEMU usage and limitations](docs/qemu.md),
 [task monitoring](docs/tasks.md), [compatibility](docs/compatibility.md),
 [architecture](docs/architecture.md), [security](docs/security.md),
 [errors](docs/errors.md) and [implementation status](docs/implementation-status.md).
+[Roadmap](docs/roadmap.md) records M1–M11 and remaining integration gates.
 Read-only [examples](examples/qemu.mjs) require explicit deployment credentials.
 
 Development: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`,
