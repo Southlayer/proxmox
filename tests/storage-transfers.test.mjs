@@ -200,3 +200,31 @@ test("transfer validation rejects unsafe URLs, filenames, mismatched checksums a
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("upload configuration is snapshotted before asynchronous local file opening", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "pvekit-upload-snapshot-"));
+  const path = join(directory, "source.iso");
+  writeFileSync(path, Buffer.from("fixture"));
+  const { client, content, calls } = fixture();
+  try {
+    const config = {
+      overwrite: true,
+      path,
+      filename: "original.iso",
+      content: "iso",
+      maxBytes: 7,
+    };
+    const operation = content.upload(config);
+    config.filename = 'changed"\r\ninjected.iso';
+    config.content = "snippets";
+    config.maxBytes = 0;
+    await operation;
+    const text = calls[0].upload.toString("latin1");
+    assert.ok(text.includes('filename="original.iso"'));
+    assert.equal(text.includes("injected"), false);
+    assert.equal(text.includes("snippets"), false);
+  } finally {
+    await client.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

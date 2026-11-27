@@ -114,8 +114,10 @@ export async function uploadStorageContent(
   options: ReadOptions,
 ): Promise<ProxmoxTask> {
   operationParameters(options, {});
+  const read = { ...options };
+  const settings = { ...config };
   operationParameters(
-    config,
+    settings,
     {
       path: "string",
       overwrite: "boolean",
@@ -134,33 +136,33 @@ export async function uploadStorageContent(
     },
     false,
   );
-  if (config.overwrite !== true) {
+  if (settings.overwrite !== true) {
     throwValidationError("parameters", "required");
   }
-  validateTransferFilename(config.filename, config.content);
+  validateTransferFilename(settings.filename, settings.content);
   checksumParameters({
-    checksum: config.checksum,
-    checksumAlgorithm: config.checksumAlgorithm,
+    checksum: settings.checksum,
+    checksumAlgorithm: settings.checksumAlgorithm,
   });
   if (
-    typeof config.path !== "string" ||
-    !config.path ||
-    /[\x00-\x1f\x7f]/.test(config.path)
+    typeof settings.path !== "string" ||
+    !settings.path ||
+    /[\x00-\x1f\x7f]/.test(settings.path)
   ) {
     throwValidationError("parameters", "format");
   }
   if (scope.tasks().closeSignal.aborted) {
     throw new ProxmoxClosedError();
   }
-  if (options.signal?.aborted) {
+  if (read.signal?.aborted) {
     throw new ProxmoxCancellationError();
   }
-  const file = await openUploadFile(config.path);
+  const file = await openUploadFile(settings.path);
   try {
-    const body = await uploadBody(file, config);
+    const body = await uploadBody(file, settings);
     return taskResponse(
       scope,
-      await scope.raw.post(storagePath(scope, "upload"), { body, ...options }),
+      await scope.raw.post(storagePath(scope, "upload"), { body, ...read }),
     );
   } finally {
     await file.close();

@@ -69,3 +69,7 @@ Native upload replaces existing destination filenames. The typed API requires
 `overwrite:true` to acknowledge this explicitly; native API offers no atomic
 create-only upload. Use application-owned unique names and coordination when
 replacement must be avoided. A preflight list alone cannot guarantee safety.
+
+Upload configuration and cancellation options are snapshotted before asynchronous
+local file opening, so caller mutation cannot change validated multipart filenames,
+content categories or byte limits during the request workflow.
