@@ -124,60 +124,62 @@ Password/custom-user-data combinations are rejected instead of silently losing
 credentials. Unsupported native formats and arbitrary YAML are not fabricated.
 
 Existing task log generation/reset/late-subscriber limits remain in tasks.md.
-Foundation MFA/interactive SSO remain unimplemented. Phase 7 and later roadmap
-resources require explicit approval.
+Foundation MFA/interactive SSO remain unimplemented. Phases 7 and 8 are approved
+in order; Phase 9 and later implementation require further explicit approval.
 
 AGENTS.md remains local, ignored, untracked and excluded from npm. Unrelated
 .idea/ files were preserved. No push, publication, release, tag, production
 operation or history rewrite occurred.
 
-## Approved Phase 7/8 implementation plan
+## Phase 5/6 hardening — complete
 
-1. Coordinate native reaping guest process reads and bounded terminal retention;
-   enforce an overall exec deadline and add verified CPU/disk/load statistics.
-2. Verify native SDN token lock lifecycle and expose explicit apply evidence.
-3. Phase 7 vertical slices: cluster storage definitions, node status/content,
-   verified volume/transfer operations, backup jobs/retention and QEMU restore.
-4. Independently verify Node 24/26, package consumers and audits; commit the
-   Phase 7 checkpoint before any Ceph implementation.
-5. Phase 8: native Ceph health, daemons, OSDs, pools/topology, flags and CephFS.
-6. Rewrite README around verified developer workflows and local installation;
-   finish full runtime gates, handoff and local commits; pause before Phase 9.
+- Client-local guest PID generations coordinate concurrent status/wait/watch calls;
+  bounded terminal retention requires explicit release. External consumers, guest
+  restarts and PID identity limitations are documented; no guest kill is inferred.
+- Convenience exec uses an overall validated deadline, including submission, with
+  acknowledged PID evidence; independent spawn and process monitoring remain.
+- Verified native guest CPU/disk/load statistics preserve units and optional data.
+- Explicit native SDN lock acquisition/release/token-aware writes. No fabricated
+  TTL, ownership lease or transaction guarantee; native expiry is not exposed.
+- Explicit apply evidence reports parent/log attempts and current node SDN status.
+  Worker outcomes remain unknown because native parent logs omit worker UPIDs.
 
-Zero mandatory runtime dependencies remain the default. Large uploads require
-bounded streaming through the existing transport; no second HTTP stack, SSH
-fallback, automatic destructive actions or live infrastructure access is planned.
+## Phase 7 — complete with documented native limitations
 
-Phase 7 in progress: cluster storage definitions implemented with backend-specific
-validation, optional digest guards and preservation of native generated responses.
-Verified against pinned pve-storage sources and mocked contracts; node capacity,
-content transfer, backups and restore remain in progress. No live storage access.
+- Cluster storage definitions with typed directory/LVM/LVM-Thin/ZFS/NFS/CIFS/RBD/
+  CephFS/PBS/iSCSI settings, native digests and generated response preservation.
+- Separate lazy node storage capacity, content filters, metadata and volume handles.
+  Exact/approximate sizes remain distinct. Allocation returns a synchronous volume
+  ID; explicit destruction preserves native task/null acknowledgement behavior.
+- Ordered multipart upload through the existing HTTPS transport, backpressure,
+  exact length checks, bounded file buffers and total limits. Native overwrite
+  requires explicit acknowledgement. No snippet endpoint, SSH adapter or retries.
+- Explicit native URL/template downloads with checksum validation and certificate
+  verification. URLs and local paths remain trusted application inputs.
+- VM/node vzdump, native cluster calendar jobs, protection/retention preferences,
+  explicit nonbinding prune preview and destructive prune task. Pruning is disabled
+  on new backups/jobs unless explicitly enabled; partial updates preserve policy.
+- QEMU restoration with explicit target/overwrite and start/live-restore disabled.
+- Source-verified per-guest backup and per-image PBS restore progress; native unit
+  strings remain rounded evidence, not exact bytes or invented aggregate progress.
+- Dedicated storage/backup/restore documentation, safe read-only and opt-in examples,
+  package subpaths /storage and /backups; no mandatory runtime dependencies.
 
-Node-local storage status/content and explicit volume allocation, attributes and
-protected deletion are now implemented with mock regressions. Synchronous volume
-IDs and optional task deletion outcomes remain distinct. Experimental upstream
-storage copying is deliberately unavailable through the typed API; QEMU disk move
-and import-from remain the verified alternatives. Transfer/backups/restore pending.
+Independent Node 24.13.0 and 26.13.1 gates: reproducible npm ci --ignore-scripts,
+typecheck, build, all 210 tests, docs guard, formatting, installed tarball ESM/CJS
+and strict TS ESM/CJS consumers, export identity checks, and audits passed. Audits
+reported zero vulnerabilities. Tests are mocks/local TLS, not live PVE/PBS/storage
+or recovery verification. No performance benchmark or production claim is made.
 
-Verified native upload, URL download and appliance catalogue/download contracts
-are implemented. Uploads use bounded streaming through the existing owned HTTPS
-transport, with total file limits, checksum pairing, cancellation and no retries.
-No snippet upload or experimental storage copy helper is fabricated. Tests include
-mock contracts and local TLS streaming; no live uploads or benchmark claims.
+Known native/verification limits: experimental/do-not-use storage copy has no
+supported typed helper; arbitrary plugin fields remain raw access. No invented
+standalone volume import, snippet upload, backup-job run/digest, PBS administration,
+VMA/wget percentage parser or atomic upload no-clobber operation. Native list
+responses remain bounded by HTTP limits and are not given fabricated pagination.
 
-Native VM/node backup submissions, cluster backup schedules, retention/protection
-preferences and explicit native prune preview/destruction implemented with mocked
-contracts. New backup/job creation defaults native pruning off; existing schedules
-preserve their removal setting on partial updates. Native OK/no-task remains null,
-not fabricated completion. Restore and verified progress parsers remain pending.
+## Approved next work
 
-QEMU restore now submits the verified archive branch of the existing native
-create endpoint, with explicit target VMID/storage, overwrite opt-in and no guest
-start/live restore. Contract/cancellation/malformed-response tests are mocked;
-live recovery validation and LXC restoration remain separate gates/phases.
-
-Verified backup/PBS restore/import/download progress parsers implemented with
-source-derived fixtures. Exact bytes and rounded native unit/rate strings remain
-separate; no aggregate percentage, ETA, wget or unsupported VMA/copy parser is
-invented. All 209 current local/mock tests pass on Node 24; independent milestone
-Node 24/26 installation/package/audit gates are next, before any Ceph work.
+Phase 8 Ceph is next, after this verified Phase 7 checkpoint is committed. Then
+complete the professional README overhaul, final runtime gates and Phase 7/8
+handoff. Do not begin Phase 9. No live infrastructure access, publication, push,
+tag, release, dependency addition or history rewrite is authorized by this work.

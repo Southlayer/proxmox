@@ -33,3 +33,11 @@ Convenience Guest Agent exec errors preserve timeout/cancellation subclass
 identity and include an optional acknowledged PID. No PID with outcomeUnknown
 means command submission must be reconciled rather than retried. A known PID is
 submission evidence only, never proof of termination after local abort/deadline.
+
+Storage, backup and restore writes retain the same unknown-outcome rules, including
+multipart stream interruption, exact-length mismatch and malformed task or mutation
+acknowledgements. Never retry a partially submitted upload/restore/backup/prune
+blindly. Explicit volume destruction requires destroy:true; upload requires
+acknowledgement of native overwrite behavior. A native vzdump OK/no-task response
+returns null and never implies successful backup completion or integrity. These
+are native acceptance/lifecycle distinctions, not fabricated task failures.

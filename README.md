@@ -146,3 +146,11 @@ Read-only [examples](examples/qemu.mjs) require explicit deployment credentials.
 Development: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`,
 `npm run docs:check`, `npm run lint`, `npm run test:package`, `npm audit`.
 CI runs the same checks on Node.js 24 and 26.
+
+Storage and backup resources are available through `client.storage`,
+`node.storage`, `vm.backup` and `client.backups.jobs`. Native content transfer,
+explicit retention/pruning and QEMU restore reuse existing transport/task controls.
+See [storage](docs/storage.md), [backups](docs/backups.md) and
+[restore safeguards](docs/restore.md). These APIs have source-contract and local
+verification; live recovery testing is still required. Ceph remains the next
+approved milestone until its implementation and independent checks are complete.

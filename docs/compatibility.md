@@ -227,9 +227,9 @@ certified. Response encoding and auth transport still require live verification.
 Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC,
 snapshot, Guest Agent, SDN, host networking and firewall contracts are listed in
 the corresponding milestone sections. Host disk/PCI administration,
-resource pool management, storage administration, LXC,
-backups, access management, console, historical metrics, HA and
-replication remain deferred.
+resource pool management, LXC, access management, console, historical metrics,
+HA and replication remain deferred. Storage/backup/restore contracts are listed
+in Phase 7 below.
 
 Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed
 tarball ESM/CommonJS/strict-TS consumers passed on Node 24.13.0 and

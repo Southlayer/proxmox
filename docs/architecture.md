@@ -134,3 +134,21 @@ success retains normal keep-alive reuse. The storage resource owns the opened
 file descriptor and closes it on completion/failure. No second HTTP stack or
 mandatory runtime dependency is added. Custom transports receive the same explicit
 stream descriptor and must consume it; they must not retry a submitted stream.
+
+### Phase 7 resource boundaries
+
+Cluster StorageDefinitions owns configuration, while NodeStorages/Storage owns
+node-local availability and content. Content listing returns data rather than a
+handle per volume. Explicit volume handles expose attributes and destruction;
+existing QEMU disks remain the authority for guest attachment, move and import.
+Backend validation uses a small verified whitelist rather than a generic plugin
+framework. Native generated credential/configuration responses remain caller-owned
+and sensitive, with no automatic logging.
+
+Backups separates node/guest vzdump submission from cluster BackupJobs schedules.
+Retention serialization is shared with storage configuration and explicit native
+prune preview/execution. New backups/schedules disable native automatic pruning
+unless callers explicitly enable it; schedule updates preserve existing policies.
+Restore shares native QEMU create/archive and task infrastructure, with no live
+restore or start. All handles remain lazy, with no caches or local scheduler.
+Experimental native copying is documented rather than presented as stable support.
