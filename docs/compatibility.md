@@ -454,3 +454,13 @@ is verified in pve-access-control `7596eb2310938e19cb64b61e1d0544f5eaeab264`,
 `src/PVE/RPCEnvironment.pm::check_api2_permissions`; root API token identities are
 not treated as the literal root@pam session. No typed reweight/class-change write
 is invented where the pinned REST API only exposes discovery/creation options.
+
+| Flag method         | Native endpoint                                 | Result          | Permission on / | Verification / limits                                 |
+| ------------------- | ----------------------------------------------- | --------------- | --------------- | ----------------------------------------------------- |
+| flags.list / status | GET /cluster/ceph/flags[/{flag}]                | Array / boolean | Sys.Audit       | Mock; numeric native booleans accepted                |
+| flags.set           | PUT /cluster/ceph/flags/{flag} with value       | null            | Sys.Modify      | Mock; explicit synchronous change                     |
+| flags.update        | PUT /cluster/ceph/flags with top-level booleans | UPID            | Sys.Modify      | Mock; omitted flags untouched, no atomicity guarantee |
+
+Flag schemas/semantics use pinned `PVE/API2/Cluster/Ceph.pm` and
+`PVE/Ceph/Tools.pm::get_possible_osd_flags`. Node handles do not imply node-local
+flags. No automatic maintenance lease, cleanup or recovery suppression exists.

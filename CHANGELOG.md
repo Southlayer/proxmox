@@ -72,3 +72,5 @@
 - Added bounded OSD/CRUSH topology discovery, remote metadata/LVM details, explicit
   BlueStore creation, in/out/scrub/service operations and separately confirmed
   OSD removal/device cleanup. Native root-default permissions remain unchanged.
+- Added explicit cluster flag reads and single/bulk mutations, preserving native
+  synchronous versus task semantics without hidden recovery suppression/restoration.

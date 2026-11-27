@@ -32,3 +32,6 @@ export type {
   CephOSDDeleteOptions,
   CephOSDLVInfo,
 } from "./osd-types.js";
+
+export { CephFlags } from "./flags.js";
+export type { CephFlagName, CephFlagChanges, CephFlagInfo } from "./flags.js";

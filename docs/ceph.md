@@ -130,3 +130,21 @@ administrator-equivalent token. This is preserved, not bypassed; use appropriate
 reviewed native credentials. List/tree requires Sys.Audit or Datastore.Audit;
 metadata/LV/safety require Sys.Audit; in/out/scrub/service lifecycle declare
 Sys.Modify. No automatic retry, hidden cleanup or privileged credential fallback.
+
+## Cluster flags and recovery
+
+`ceph.flags` uses the native **cluster** `/cluster/ceph/flags` API, even when
+accessed through a node handle. `.list()` and `.status(name)` read native states.
+`.set(name, boolean)` changes one flag synchronously; `.update({ noout: true })`
+uses the native bulk worker and returns a task. Omitted flags are untouched.
+No timer, lease, automatic suppression or future restoration is introduced.
+
+Flags can stop I/O (`pause`), prevent OSD state transitions (`noup`, `nodown`,
+`noout`, `noin`), suspend recovery/backfill/rebalance, disable scrub/deep-scrub,
+or suppress tiering/PG autoscaling. **Setting or clearing a flag is an explicit
+infrastructure decision.** Plan operational ownership and reversal externally;
+client shutdown does not silently alter cluster state. Bulk changes may partially
+succeed before a worker fails, so reconcile rather than assume atomicity.
+Read requires Sys.Audit; changes require Sys.Modify on /. Native status rates,
+object counts and PG state combinations expose recovery activity without an
+invented completion percentage or ETA.

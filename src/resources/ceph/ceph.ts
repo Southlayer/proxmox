@@ -1,3 +1,4 @@
+import { CephFlags } from "./flags.js";
 import { CephOSDs } from "./osds.js";
 import { CephDaemons } from "./daemons.js";
 import { operationParameters } from "../qemu/requests.js";
@@ -24,6 +25,12 @@ import type {
 
 /** Native node-scoped administration of a distributed Ceph cluster. No CLI, SSH or protocol engine. */
 export class Ceph {
+  private flagsResource?: CephFlags;
+  /** Lazy cluster-wide flags; no recovery/scrub suppression or automatic restoration occurs. */
+  get flags(): CephFlags {
+    return (this.flagsResource ??= new CephFlags(this.scope));
+  }
+
   private osdsResource?: CephOSDs;
   /** Lazy OSD/CRUSH topology and explicit device operations; no disks are probed or initialized on access. */
   get osds(): CephOSDs {

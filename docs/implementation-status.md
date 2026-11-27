@@ -198,3 +198,6 @@ OSD tree/discovery/metadata/LVM and explicit BlueStore, in/out/scrub/lifecycle/
 removal operations implemented. Physical cleanup is separate opt-in; native
 root-default permission restrictions are documented. No unverified reweight or
 existing-device-class mutation is fabricated. Pool/flag/CephFS work remains next.
+
+Explicit native cluster flag reads/single synchronous writes/bulk task changes
+implemented. No automatic noout, recovery suppression, lease or shutdown cleanup.
