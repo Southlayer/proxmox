@@ -9,7 +9,9 @@ export type ErrorCode =
   | "cancelled"
   | "closed"
   | "capacity"
-  | "response";
+  | "response"
+  | "task-failed"
+  | "task-unknown";
 /** Fixed input locations, never derived from sensitive values or remote text. */
 export type ValidationField =
   | "request"

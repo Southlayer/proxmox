@@ -2,6 +2,8 @@ import { throwValidationError } from "../errors.js";
 import { requireRecord } from "../core/validation.js";
 import type { UpidInfo, TaskReference } from "./types.js";
 
+/** SDK input-size limit, not an upstream maximum. */
+const MAX_UPID_LENGTH = 8192;
 /** Pinned PVE::UPID::decode grammar; process-start is 8–9 hex digits. */
 const UPID_PATTERN =
   /^UPID:([a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?):([0-9A-Fa-f]{8}):([0-9A-Fa-f]{8,9}):([0-9A-Fa-f]{8}):([^:\s/]+):([^:\s/]*):([^:\s/]+):$/;
@@ -15,7 +17,7 @@ const UPID_PATTERN =
 export function parseUPID(upid: string): Readonly<UpidInfo> {
   if (
     typeof upid !== "string" ||
-    upid.length > 8192 ||
+    upid.length > MAX_UPID_LENGTH ||
     /[\\\u0000-\u001f\u007f]/u.test(upid)
   ) {
     throwValidationError("parameters", "format");

@@ -121,7 +121,7 @@ export class ProxmoxClient {
   private tasksResource: Tasks | undefined;
   /** Creates inert task access lazily; no task is polled until explicitly requested. */
   get tasks(): Tasks {
-    this.tasksResource ??= new Tasks(this.raw);
+    this.tasksResource ??= new Tasks(this.raw, this.stop.signal);
     return this.tasksResource;
   }
   /** Returns the lazy node collection; accessing it performs no I/O. */

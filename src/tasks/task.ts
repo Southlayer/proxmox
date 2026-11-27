@@ -10,6 +10,27 @@ import type {
   TaskLogOptions,
   TaskLogPage,
 } from "./types.js";
+import { TaskMonitor } from "./monitor.js";
+import { TaskObserver } from "./observer.js";
+import { parseTaskProgress } from "./progress.js";
+import { ProxmoxTaskFailureError, ProxmoxTaskUnknownError } from "./errors.js";
+import { requireRecord } from "../core/validation.js";
+import { throwValidationError } from "../errors.js";
+import type {
+  TaskEvent,
+  TaskWatchOptions,
+  TaskWaitOptions,
+  TaskProgress,
+  TaskProgressOptions,
+} from "./monitor-types.js";
+
+/** Validates optional evidence parsers without weakening the public callback type. */
+function validateProgressOptions(options: TaskProgressOptions): void {
+  requireRecord(options, "request");
+  if (options.parser !== undefined && typeof options.parser !== "function") {
+    throwValidationError("parameters", "type");
+  }
+}
 
 /** Handle for an existing remote operation; construction never submits or polls work. */
 export class ProxmoxTask {
@@ -19,6 +40,7 @@ export class ProxmoxTask {
   constructor(
     private readonly raw: RawApi,
     upid: string,
+    private readonly monitor = new TaskMonitor(new AbortController().signal),
   ) {
     this.info = parseUPID(upid);
   }
@@ -80,5 +102,69 @@ export class ProxmoxTask {
   /** Returns credential-free identity only, without endpoint/session/log data. */
   toJSON(): TaskReference {
     return { version: 1, upid: this.upid, node: this.node };
+  }
+  /**
+   * Creates an idle iterator; polling starts only on its first next().
+   * @param options - Local cadence, deadline, cancellation and evidence parser.
+   * @returns Local subscription sharing one poller per active task.
+   */
+  watch(options: TaskWatchOptions = {}): AsyncIterableIterator<TaskEvent> {
+    return new TaskObserver(this, this.monitor, options);
+  }
+  /**
+   * Waits for reliable success and terminal log drain; never cancels remote work.
+   * @param options - Local settings and optional serial application callbacks.
+   * @returns Final success, including native warning success.
+   * @throws {ProxmoxTaskFailureError} For failed remote execution.
+   * @throws {ProxmoxTaskUnknownError} For terminal state without reliable exit evidence.
+   */
+  async wait(options: TaskWaitOptions = {}): Promise<TaskStatus> {
+    requireRecord(options, "request");
+    if (
+      (options.onLog !== undefined && typeof options.onLog !== "function") ||
+      (options.onProgress !== undefined &&
+        typeof options.onProgress !== "function")
+    ) {
+      throwValidationError("parameters", "type");
+    }
+    const observer = new TaskObserver(this, this.monitor, options, true);
+    try {
+      for await (const event of observer) {
+        if (event.type === "log" && options.onLog) {
+          await observer.invoke(Promise.resolve(options.onLog(event.data)));
+        }
+        if (event.type === "progress" && options.onProgress) {
+          await observer.invoke(
+            Promise.resolve(options.onProgress(event.data)),
+          );
+        }
+        if (event.type === "terminal") {
+          if (event.data.state === "succeeded") {
+            return event.data;
+          }
+          if (event.data.state === "failed") {
+            throw new ProxmoxTaskFailureError(this.toJSON());
+          }
+          throw new ProxmoxTaskUnknownError(this.toJSON());
+        }
+      }
+      throw new ProxmoxTaskUnknownError(this.toJSON());
+    } finally {
+      await observer.return();
+    }
+  }
+  /**
+   * Reads progress once; log evidence is fetched only when a parser is supplied.
+   * @param options - Optional operation-specific parser and bounded log page.
+   * @returns Null percentage unless reliable evidence is supplied.
+   */
+  async progress(options: TaskProgressOptions = {}): Promise<TaskProgress> {
+    validateProgressOptions(options);
+    const status = await this.status(options);
+    const logs = options.parser ? (await this.logs(options)).lines : [];
+    return parseTaskProgress(
+      { reference: this.toJSON(), status, logs },
+      options.parser,
+    );
   }
 }

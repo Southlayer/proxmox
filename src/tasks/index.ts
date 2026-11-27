@@ -1,6 +1,21 @@
 export { ProxmoxTask } from "./task.js";
 export { Tasks, NodeTasks } from "./collection.js";
 export { parseUPID } from "./upid.js";
+export { parseTaskProgress } from "./progress.js";
+export {
+  ProxmoxTaskFailureError,
+  ProxmoxTaskUnknownError,
+  ProxmoxTaskObserverOverflowError,
+} from "./errors.js";
+export type {
+  TaskProgress,
+  TaskProgressContext,
+  TaskProgressParser,
+  TaskWatchOptions,
+  TaskWaitOptions,
+  TaskProgressOptions,
+  TaskEvent,
+} from "./monitor-types.js";
 export type {
   UpidInfo,
   TaskReference,

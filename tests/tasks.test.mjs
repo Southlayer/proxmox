@@ -39,6 +39,13 @@ test("references and node history scopes remain lazy", async () => {
   );
   await client.tasks.list();
   assert.deepEqual(calls.at(-1).path, ["cluster", "tasks"]);
+  await assert.rejects(client.tasks.list({ type: "vzdump" }), {
+    code: "validation",
+  });
+  await assert.rejects(
+    client.tasks.forNode("pve01").list({ unsupported: true }),
+    { code: "validation" },
+  );
   await client.nodes.get("pve01").tasks.list({
     offset: 0,
     limit: 0,

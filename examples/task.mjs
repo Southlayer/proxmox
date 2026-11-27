@@ -13,6 +13,9 @@ try {
   const page = await task.logs({ offset: 0, limit: 50 });
   // Logs may be sensitive; this example prints pagination metadata only.
   console.log({ nextOffset: page.nextOffset, total: page.total });
+  if (process.env.PVE_WAIT === "1") {
+    console.log(await task.wait({ interval: 2000, timeout: 300_000 }));
+  }
 } finally {
   await client.close();
 }

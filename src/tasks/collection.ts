@@ -5,14 +5,23 @@ import { ProxmoxTask } from "./task.js";
 import { parseTaskReference } from "./upid.js";
 import { parseTaskEntry, listParameters } from "./contracts.js";
 import type { TaskEntry, TaskListOptions, TaskReference } from "./types.js";
+import { TaskMonitor } from "./monitor.js";
+import { requireRecord } from "../core/validation.js";
+import { throwValidationError } from "../errors.js";
 
 /** Existing cluster task access; no background monitoring is started by construction. */
 export class Tasks {
+  private readonly monitor: TaskMonitor;
   /** Shares authenticated native access. @param raw - Client-local raw API. */
-  constructor(private readonly raw: RawApi) {}
+  constructor(
+    private readonly raw: RawApi,
+    closeSignal: AbortSignal = new AbortController().signal,
+  ) {
+    this.monitor = new TaskMonitor(closeSignal);
+  }
   /** Restores a task without resubmitting work. @param upid - Native task identifier. */
   fromUPID(upid: string): ProxmoxTask {
-    return new ProxmoxTask(this.raw, upid);
+    return new ProxmoxTask(this.raw, upid, this.monitor);
   }
   /** Validates persisted identity and restores an inert handle. */
   fromReference(reference: TaskReference): ProxmoxTask {
@@ -20,6 +29,10 @@ export class Tasks {
   }
   /** Lists recent visible cluster tasks; upstream supports no pagination or filters here. */
   async list(options: ReadOptions = {}): Promise<TaskEntry[]> {
+    requireRecord(options, "request");
+    if (Object.keys(options).some((key) => key !== "signal")) {
+      throwValidationError("parameters", "format");
+    }
     return responseArray(
       await this.raw.get(["cluster", "tasks"], options),
       parseTaskEntry,

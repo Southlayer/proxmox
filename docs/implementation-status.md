@@ -2,6 +2,16 @@
 
 ## Phase 2 plan (in progress)
 
+Monitoring slice implemented: lazy shared pollers, independent iterator return/
+abort/timeout, finite retries, terminal log drain, bounded subscribers, observable
+log reset and parser extension contracts. Fourteen focused monitoring tests pass;
+full runtime/consumer verification follows before Phase 2 handoff.
+
+Shared monitoring verification: all 54 tests, typecheck/build, documentation and
+installed package consumers pass. Poller scheduling, bounded queues, observer
+isolation and finite retries were reviewed. No live integration or performance
+benchmark result is claimed.
+
 Task I/O slice completed: validated UPIDs and references, evidence-based status/
 result, explicit DELETE cancellation, recent cluster/node-filtered task lists,
 bounded log pages and native totals. Forty local/mock tests pass with build,

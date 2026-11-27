@@ -1,5 +1,13 @@
 # Architecture decisions
 
+Shared task monitoring has four focused pieces: an active-task registry, a
+sequential poller, a bounded observer queue and an iterator that owns local
+deadline/cancellation. Application callbacks never run in the poller. Consumers
+share frozen evidence; parser snapshots prevent lifecycle mutation. The registry
+contains no terminal history cache and starts no idle timers. A cooperative
+event-loop yield between pages prevents fast local transports from starving
+active readers without waiting indefinitely for slow readers.
+
 Phase 2 validates unknown response fields before exposing typed data. Handles
 remain inert; no migration-sensitive discovery cache is retained. Log requests
 opt into native envelope metadata to retain total; ordinary raw calls still unwrap

@@ -114,10 +114,10 @@ export function parseLogPage(
       total = value.total;
     }
   }
-  const lines = responseArray(data, parseLogLine);
-  if (lines.length > limit) {
+  if (!Array.isArray(data) || data.length > limit) {
     throw new ProxmoxResponseError();
   }
+  const lines = responseArray(data, parseLogLine);
   const first = lines[0];
   const placeholder =
     lines.length === 1 &&
@@ -155,6 +155,22 @@ export function logParameters(options: TaskLogOptions): {
 /** Maps explicit node history filters to verified native query parameter names. */
 export function listParameters(options: TaskListOptions): Parameters {
   requireRecord(options, "request");
+  const supported = [
+    "signal",
+    "offset",
+    "limit",
+    "vmid",
+    "since",
+    "until",
+    "user",
+    "type",
+    "errors",
+    "source",
+    "statuses",
+  ];
+  if (Object.keys(options).some((key) => !supported.includes(key))) {
+    throwValidationError("parameters", "format");
+  }
   const parameters: Record<string, string | number | boolean> = {};
   if (options.offset !== undefined) {
     parameters.start = taskInteger(options.offset, 0);

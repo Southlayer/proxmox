@@ -47,6 +47,24 @@ empty/unreadable-file placeholders are not emitted as real output. Log/exit text
 may contain secrets. Raw `responseEnvelope: true` preserves native pagination
 metadata; data-only injected transports work but totals are unavailable.
 
+```js
+const task = client.tasks.fromUPID(upid);
+await task.wait({
+  interval: 2000,
+  timeout: 300_000,
+  signal,
+  onProgress: (progress) => console.log(progress.percent), // null unless reliable evidence exists
+});
+for await (const event of task.watch({ signal })) {
+  if (event.type === "terminal") console.log(event.data.state);
+}
+```
+
+Monitoring shares one active poller per task, has bounded observer queues and
+stops when the last observer exits. Timeouts/abort stop local observation;
+remote cancellation remains explicit. See [task contracts and limits](docs/tasks.md)
+for log reset, late-subscriber, parser and backpressure semantics.
+
 Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
 Version 0.1.0 is private pending license and release approval.
 
