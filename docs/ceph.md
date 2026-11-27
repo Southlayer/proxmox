@@ -209,3 +209,27 @@ bypasses native in-use checks; `removeErasureProfile: true` separately authorize
 native EC profile removal. Storage definitions are never removed through this
 helper. Do not mistake successful task acceptance for confirmed healthy capacity
 or safe data placement. Reads require Sys.Audit/Datastore.Audit, writes Sys.Modify.
+
+## CephFS and MDS
+
+`ceph.filesystems.list()` exposes native metadata/data pool associations, including
+the complete data-pool set when available. `.get(name)` is inert; `.info()` reads
+the list because the pinned API has no individual filesystem GET endpoint.
+Metadata daemons use the separate `ceph.metadataServers` collection.
+
+`filesystems.create({ name: 'shared', pgNum: 128 })` explicitly requests native
+filesystem creation, including **shared_data** and **shared_metadata** backing
+pools. Native creation requires running/standby MDS and rejects existing backing
+pools; it does not accept arbitrary existing pool references. The SDK does not
+implicitly create daemons or register storage. After the task succeeds, register
+CephFS separately using `client.storage.create({ id: 'shared', type: 'cephfs',
+'fs-name': 'shared', content: ['images', 'rootdir'] })` when appropriate.
+
+**Destructive:** `filesystem.delete({ destroy: true })` removes the filesystem
+while explicitly retaining pools/storage definitions. `removePools: true` separately
+authorizes destruction of associated metadata/data pools; `removeStorageDefinitions:
+true` separately authorizes native managed-storage cleanup. Native disabled-storage
+and reference checks remain enforced. No automatic pool deletion, mounting,
+guest filesystem access, POSIX service or distributed file protocol is implemented.
+Reads require Sys.Audit/Datastore.Audit; mutations require Sys.Modify, with additional
+native allocation permissions for explicitly requested storage cleanup as applicable.

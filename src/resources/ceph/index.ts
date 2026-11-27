@@ -45,3 +45,10 @@ export type {
   CephPoolUpdateOptions,
   CephPoolDeleteOptions,
 } from "./pool-types.js";
+
+export { CephFilesystems, CephFilesystem } from "./filesystems.js";
+export type {
+  CephFilesystemInfo,
+  CephFilesystemConfiguration,
+  CephFilesystemDeleteOptions,
+} from "./filesystems.js";

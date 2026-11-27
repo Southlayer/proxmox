@@ -207,3 +207,7 @@ implemented. Registration/profile cleanup default off; explicit replica reductio
 and current-type guards prevent silent native changes/ignored settings. A pinned
 native stale-minimum snapshot bug makes size changes retaining the existing
 minimum unsupported; no unsafe multi-write workaround is introduced.
+
+CephFS native pool associations and explicit create/remove tasks implemented,
+with backing pool/storage destruction separately opt-in and no fabricated
+individual GET, custom existing-pool creation or POSIX/mount service.

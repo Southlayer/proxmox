@@ -77,3 +77,5 @@
 - Added native replicated/EC pool management, explicit Proxmox storage integration,
   guarded replica changes and destructive deletion without implicit storage/profile
   cleanup. Affected native stale-minimum updates are rejected before submission.
+- Added native CephFS discovery/creation/removal with explicit backing-pool/storage
+  cleanup controls and separate MDS/Proxmox storage integration.

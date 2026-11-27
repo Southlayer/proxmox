@@ -479,3 +479,13 @@ it; affected combinations are rejected as unsupported without submission. No
 hidden multi-write workaround or atomicity guarantee. Native EC creation generates
 name-data/name-metadata plus an optional profile, but Proxmox storage registration
 is explicitly separate. Pool quota writes have no verified exposed parameter.
+
+| CephFS method                      | Native Ceph endpoint | Result        | Permission on /                                      | Verification / limits                                                                        |
+| ---------------------------------- | -------------------- | ------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| filesystems.list / filesystem.info | GET fs               | Mapping array | Sys.Audit or Datastore.Audit                         | Mock; info selects one native association, no invented individual GET                        |
+| filesystems.create                 | POST fs/{name}       | UPID          | Sys.Modify                                           | Mock; native name_data/name_metadata pools, add-storage=false, existing standby MDS required |
+| filesystem.delete                  | DELETE fs/{name}     | UPID          | Sys.Modify; native cleanup permissions as applicable | Mock; destroy:true and separate pool/storage cleanup opt-ins                                 |
+
+Contracts use pinned `PVE/API2/Ceph/FS.pm`. Existing metadata/data-pool references
+are readable; custom existing-pool selection on creation has no exposed parameter.
+No mounting/file-service API or implicit MDS/pool/storage destruction is invented.

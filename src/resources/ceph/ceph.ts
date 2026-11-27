@@ -1,3 +1,4 @@
+import { CephFilesystems } from "./filesystems.js";
 import { CephPools } from "./pools.js";
 import { CephFlags } from "./flags.js";
 import { CephOSDs } from "./osds.js";
@@ -26,6 +27,12 @@ import type {
 
 /** Native node-scoped administration of a distributed Ceph cluster. No CLI, SSH or protocol engine. */
 export class Ceph {
+  private filesystemsResource?: CephFilesystems;
+  /** Lazy native CephFS/pool associations and explicit lifecycle; no mounts or pool changes occur on access. */
+  get filesystems(): CephFilesystems {
+    return (this.filesystemsResource ??= new CephFilesystems(this.scope));
+  }
+
   private poolsResource?: CephPools;
   /** Lazy native pool management, separate from Proxmox storage registration. */
   get pools(): CephPools {
