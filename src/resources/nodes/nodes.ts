@@ -1,3 +1,4 @@
+import { Ceph } from "../ceph/ceph.js";
 import { NodeBackups } from "../backups/backups.js";
 import { NodeStorages } from "../storage/storage.js";
 import type { RawApi } from "../../core/client.js";
@@ -86,6 +87,16 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private cephResource?: Ceph;
+  /** Lazy Ceph administration through this requesting node; distributed status is cluster-wide. */
+  get ceph(): Ceph {
+    return (this.cephResource ??= new Ceph({
+      raw: this.raw,
+      tasks: this.getTasks,
+      node: this.name,
+    }));
+  }
+
   private backupsResource?: NodeBackups;
   /** Lazy explicit backup submission for this node, separate from cluster schedules. */
   get backups(): NodeBackups {

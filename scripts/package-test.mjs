@@ -44,6 +44,7 @@ import * as sdn from '@southlayer/proxmox/sdn';
 import * as firewall from '@southlayer/proxmox/firewall';
 import * as storage from '@southlayer/proxmox/storage';
 import * as backups from '@southlayer/proxmox/backups';
+import * as ceph from '@southlayer/proxmox/ceph';
 const commonjs = createRequire(import.meta.url)('@southlayer/proxmox');
 assert.equal(commonjs.ProxmoxClient, ProxmoxClient);
 assert.equal(commonjs.ProxmoxError, ProxmoxError);
@@ -60,6 +61,7 @@ assert.equal(storage.StorageDefinitions, commonjs.StorageDefinitions);
 assert.equal(storage.StorageDefinition, commonjs.StorageDefinition);
 assert.equal(storage.Storage, commonjs.Storage);
 assert.equal(backups.BackupJob, commonjs.BackupJob);
+assert.equal(ceph.Ceph, commonjs.Ceph);
 assert.equal(backups.VMBackup, commonjs.VMBackup);
 assert.equal(storage.StorageVolume, commonjs.StorageVolume);
 assert.equal(firewall.FirewallRuleBuilder, commonjs.FirewallRuleBuilder);
@@ -96,6 +98,7 @@ void node.qemu.get(100).interfaces.get(0);
 void node.qemu.get(100).snapshots.get('before-update');
 assert.equal(node.qemu.get(100).cloudInit instanceof cloudInit.CloudInit, true);
 void node.storage.get("local").content;
+assert.equal(node.ceph instanceof ceph.Ceph,true);
 void client.qemu;
 assert.equal(client.cluster, client.cluster);
 const watch = task.watch();
@@ -114,6 +117,7 @@ writeFileSync(
 const { ProxmoxClient, auth, ProxmoxTask } = require('@southlayer/proxmox');
 assert.equal(require('@southlayer/proxmox/tasks').ProxmoxTask, ProxmoxTask);
 const qemu = require('@southlayer/proxmox/qemu');
+assert.equal(require('@southlayer/proxmox/ceph').Ceph, require('@southlayer/proxmox').Ceph);
 const cloudInit = require('@southlayer/proxmox/cloud-init');
 assert.equal(require('@southlayer/proxmox/storage').Storage, require('@southlayer/proxmox').Storage);
 assert.equal(require('@southlayer/proxmox/backups').BackupJob, require('@southlayer/proxmox').BackupJob);
@@ -140,6 +144,7 @@ import { SDN, type ZoneConfiguration, type ControllerConfiguration, type SubnetC
 import { Firewall, FirewallRuleBuilder, type FirewallRuleConfiguration } from '@southlayer/proxmox/firewall';
 import { type StorageConfiguration, type StorageStatus, type StorageUpload } from '@southlayer/proxmox/storage';
 import { type BackupJob, backupProgress, restoreProgress } from '@southlayer/proxmox/backups';
+import { type CephStatus, type Ceph } from '@southlayer/proxmox/ceph';
 const storageConfig: StorageConfiguration = {id:'pbs',type:'pbs',server:'pbs.example',datastore:'backup',content:['backup']};
 const uploadConfig: StorageUpload = {path:'./debian.iso',filename:'debian.iso',content:'iso',overwrite:true};
 // @ts-expect-error PBS storage cannot accept LVM-specific settings.
@@ -161,6 +166,7 @@ const resources: Promise<ClusterResource[]> = client.cluster.guests();
 const config: VMConfig = new VMConfigBuilder().cpu(cpu.host(4)).memory(memory.gib(8))
   .disk(disk.scsi(0, {storage:'local', size:'40GiB'})).interface(nic.virtio(0)).build();
 const vm: VirtualMachine = client.nodes.get('pve01').qemu.get(100);
+const cephStatus: Promise<CephStatus> = client.nodes.get("pve01").ceph.status();
 const storageStatus: Promise<StorageStatus> = client.nodes.get('pve01').storage.get('local').status();
 const job: Promise<BackupJob> = client.backups.jobs.create({id:'daily',storage:'backup',all:true,schedule:'02:00'});
 const backupTask: Promise<ProxmoxTask | null> = vm.backup.create({storage:'backup',mode:'snapshot',compression:'zstd'});
@@ -218,6 +224,8 @@ writeFileSync(
 import tasks = require('@southlayer/proxmox/tasks');
 import storage = require('@southlayer/proxmox/storage');
 import backups = require('@southlayer/proxmox/backups');
+import ceph = require('@southlayer/proxmox/ceph');
+const cephType: typeof sdk.Ceph = ceph.Ceph;
 const storageType: typeof sdk.Storage = storage.Storage;
 const backupType: typeof sdk.BackupJob = backups.BackupJob;
 import qemu = require('@southlayer/proxmox/qemu');

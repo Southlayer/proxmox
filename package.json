@@ -41,6 +41,10 @@
     "./backups": {
       "types": "./dist/resources/backups/index.d.ts",
       "default": "./dist/resources/backups/index.js"
+    },
+    "./ceph": {
+      "types": "./dist/resources/ceph/index.d.ts",
+      "default": "./dist/resources/ceph/index.js"
     }
   },
   "files": [

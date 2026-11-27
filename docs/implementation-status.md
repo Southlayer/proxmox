@@ -183,3 +183,9 @@ Phase 8 Ceph is next, after this verified Phase 7 checkpoint is committed. Then
 complete the professional README overhaul, final runtime gates and Phase 7/8
 handoff. Do not begin Phase 9. No live infrastructure access, publication, push,
 tag, release, dependency addition or history rewrite is authorized by this work.
+
+Phase 8 in progress after Phase 7 checkpoint 933d0d5: lazy node Ceph status,
+explicit initialization, release discovery, native metrics/PG/CRUSH reads and
+heuristic safety evidence implemented against pinned source contracts. Installation
+has no dedicated native REST task and remains operator-managed. Daemon/OSD/pool/
+CephFS operations and independent Phase 8 quality gates remain in progress.

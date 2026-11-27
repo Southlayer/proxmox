@@ -62,3 +62,8 @@
   destination replacement; no atomic no-clobber guarantee is claimed.
 - Added source-verified per-guest backup and per-image PBS restore progress,
   bounded transfer evidence, and native storage import/download phase parsers.
+
+### Phase 8 Ceph
+
+- Added lazy node-scoped distributed Ceph health/capacity/rate/PG observations,
+  release discovery, explicit native initialization, CRUSH reads and safety evidence.

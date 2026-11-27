@@ -403,3 +403,26 @@ there is no fabricated no-clobber guarantee or racy automatic preflight.
   phases use pve-common `54925b0ac565c164355f154b7f97d9cc031005cc`, Tools.pm;
   external wget output is left unparsed. VMA/third-party restore and experimental
   storage copy progress remain unverified rather than guessed.
+
+## Phase 8 Ceph provenance
+
+Native PVE administration uses pve-manager 9.3.1,
+`e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`, `PVE/API2/Ceph.pm`, related
+`PVE/API2/Ceph/*`, `PVE/Ceph/Tools.pm` and the corresponding manager UI models.
+Status PG capacity/count/state fields are independently verified in Ceph v20.2.0,
+`69f84cc2651aa259a15bc192ddaabd3baba07489`, `src/mon/PGMap.cc` print_summary;
+PVE preserves its open native status/health/MON/MGR maps. This is a pinned source
+baseline, not certification of a live PVE or Ceph deployment/version combination.
+
+| Ceph method                        | Native endpoint under /nodes/{node}/ceph | Result                    | Permissions on /             | Verification / limits                                                    |
+| ---------------------------------- | ---------------------------------------- | ------------------------- | ---------------------------- | ------------------------------------------------------------------------ |
+| status / metrics / placementGroups | GET status                               | Distributed status object | Sys.Audit or Datastore.Audit | Mock; optional native fields, no invented recovery ETA                   |
+| releases                           | GET releases                             | Release metadata array    | Sys.Audit or Datastore.Audit | Mock; discovery only, newer schema capability                            |
+| initialize                         | POST init                                | null                      | Sys.Modify                   | Mock; explicit config/symlinks, existing global preserved, Cephx enabled |
+| crush                              | GET crush                                | Plain map text            | Sys.Audit or Datastore.Audit | Mock; no speculative topology parser                                     |
+| rules                              | GET rules                                | Rule-name array           | Sys.Audit or Datastore.Audit | Mock; read-only                                                          |
+| safety                             | GET cmd-safety                           | safe/status object        | Sys.Audit                    | Mock; heuristic, no atomic safety reservation                            |
+
+The pinned install command is exposed through the interactive node console flow,
+not a dedicated REST package-install task. No installation endpoint, SSH/CLI
+fallback, health default or generic safe-to-operate guarantee is invented.
