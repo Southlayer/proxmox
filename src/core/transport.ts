@@ -30,6 +30,8 @@ export type Method = "GET" | "POST" | "PUT" | "DELETE";
 export type Parameters = Readonly<Record<string, string | number | boolean>>;
 /** Native request settings. RawApi additionally accepts path strings. */
 export interface RequestOptions {
+  /** Preserve the native success envelope (including pagination metadata); default false unwraps data. */
+  responseEnvelope?: boolean;
   /** HTTP operation; writes are never retried. */
   method: Method;
   /** Decoded individual path segments. */
@@ -163,9 +165,14 @@ function classifyHttpError(
  * Distinguishes empty success, null data and missing/malformed data envelopes.
  * @param body - Bounded response bytes.
  * @param isWrite - Submitted write may have executed despite an unreadable response.
+ * @param envelope - Whether to retain native pagination metadata.
  * @returns Native data, or undefined for an empty response.
  */
-function parseResponseBody(body: Buffer, isWrite: boolean): unknown {
+function parseResponseBody(
+  body: Buffer,
+  isWrite: boolean,
+  envelope: boolean,
+): unknown {
   if (body.length === 0) {
     return undefined;
   }
@@ -178,7 +185,7 @@ function parseResponseBody(body: Buffer, isWrite: boolean): unknown {
     ) {
       throw new Error();
     }
-    return Reflect.get(parsed, "data");
+    return envelope ? parsed : Reflect.get(parsed, "data");
   } catch {
     throw new ProxmoxResponseError(isWrite);
   }
@@ -370,18 +377,20 @@ export class HttpsTransport implements Transport {
    * Consumes the body before interpreting HTTP status so rejected responses release sockets.
    * @param response - Native response stream.
    * @param isWrite - Submitted write whose outcome may be unknown.
+   * @param envelope - Whether to retain native pagination metadata.
    * @returns Parsed data on success.
    */
   private async consumeResponse(
     response: IncomingMessage,
     isWrite: boolean,
+    envelope: boolean,
   ): Promise<unknown> {
     const body = await readResponseBody(response, this.limit, isWrite);
     const status = response.statusCode ?? 0;
     if (status < 200 || status >= 300) {
       throw classifyHttpError(status, isWrite, body);
     }
-    return parseResponseBody(body, isWrite);
+    return parseResponseBody(body, isWrite, envelope);
   }
   /**
    * Bridges native HTTPS events while preserving cancellation during response reads.
@@ -414,10 +423,11 @@ export class HttpsTransport implements Transport {
         });
         // The response workflow stays separate from native event wiring.
         outgoingRequest.once("response", (response) => {
-          this.consumeResponse(response, options.method !== "GET").then(
-            resolve,
-            reject,
-          );
+          this.consumeResponse(
+            response,
+            options.method !== "GET",
+            options.responseEnvelope === true,
+          ).then(resolve, reject);
         });
         outgoingRequest.once("error", reject);
         outgoingRequest.end(body);

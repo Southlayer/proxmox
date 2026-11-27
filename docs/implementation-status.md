@@ -2,6 +2,11 @@
 
 ## Phase 2 plan (in progress)
 
+Task I/O slice completed: validated UPIDs and references, evidence-based status/
+result, explicit DELETE cancellation, recent cluster/node-filtered task lists,
+bounded log pages and native totals. Forty local/mock tests pass with build,
+typecheck and documentation checks. Shared monitoring is the next slice.
+
 Node slice completed: lazy collection/handles, node discovery entries, explicit
 host status and CPU hardware metadata, preserving raw additional fields and
 native metric units. 36 tests plus typecheck/build and documentation checks pass.

@@ -125,6 +125,12 @@ export function prepareRequest(options: RequestOptions): RequestOptions {
     throwValidationError("request", "format");
   }
   validateSignal(options.signal);
+  if (
+    options.responseEnvelope !== undefined &&
+    typeof options.responseEnvelope !== "boolean"
+  ) {
+    throwValidationError("request", "type");
+  }
   const path = normalizeApiPath(options.path);
   serializeParameters(options);
   return {

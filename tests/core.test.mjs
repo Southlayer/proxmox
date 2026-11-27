@@ -34,7 +34,11 @@ test("token requests and close", async () => {
   const { client, calls } = fixture(
     auth.token({ id: "sdk@pve!test", secret: "fixture" }),
   );
-  assert.deepEqual(await client.version(), { version: "fixture", release: "fixture", repoid: "fixture" });
+  assert.deepEqual(await client.version(), {
+    version: "fixture",
+    release: "fixture",
+    repoid: "fixture",
+  });
   assert.deepEqual(calls[0].headers, {
     Authorization: "PVEAPIToken=sdk@pve!test=fixture",
   });

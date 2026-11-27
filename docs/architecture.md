@@ -1,5 +1,11 @@
 # Architecture decisions
 
+Phase 2 validates unknown response fields before exposing typed data. Handles
+remain inert; no migration-sensitive discovery cache is retained. Log requests
+opt into native envelope metadata to retain total; ordinary raw calls still unwrap
+data. UPIDs use the pinned upstream grammar, including nine-digit process-start
+fields. No mandatory runtime dependency was added.
+
 The core composes authentication, a transport interface and a small client. Native
 Node HTTPS provides an owned keep-alive agent, custom CA trust and deterministic
 destruction without a runtime dependency. No retries, logging or idle timers.

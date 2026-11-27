@@ -44,6 +44,18 @@ export type {
   ProxmoxVersion,
 } from "./resources/cluster/index.js";
 export type { ReadOptions } from "./shared/data.js";
+export { ProxmoxTask, Tasks, NodeTasks, parseUPID } from "./tasks/index.js";
+export type {
+  UpidInfo,
+  TaskReference,
+  TaskState,
+  TaskStatus,
+  TaskEntry,
+  TaskLogLine,
+  TaskLogPage,
+  TaskLogOptions,
+  TaskListOptions,
+} from "./tasks/index.js";
 export { Node, Nodes } from "./resources/nodes/index.js";
 export type {
   NodeInfo,

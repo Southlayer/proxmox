@@ -2,6 +2,14 @@
 
 ## Phase 2 pinned contracts
 
+| Method             | Endpoint                              | Response                  | Permission                           | Test/limitation                                    |
+| ------------------ | ------------------------------------- | ------------------------- | ------------------------------------ | -------------------------------------------------- |
+| tasks.list         | GET /cluster/tasks                    | synchronous recent array  | own tasks; Sys.Audit on / for all    | mocked; no upstream filters/pagination             |
+| node.tasks.list    | GET /nodes/{node}/tasks               | synchronous history array | own tasks; node Sys.Audit for others | mocked; native pagination/filter parameters        |
+| task.status/result | GET /nodes/{node}/tasks/{upid}/status | synchronous object        | owner or node Sys.Audit              | mocked; missing history is an error, never success |
+| task.logs          | GET /nodes/{node}/tasks/{upid}/log    | synchronous array + total | owner or node Sys.Audit              | mocked; bounded pages and normalized placeholders  |
+| task.cancel        | DELETE /nodes/{node}/tasks/{upid}     | synchronous null          | owner or node Sys.Modify             | mocked; acceptance is not proof of termination     |
+
 Read from pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`:
 `PVE/API2/Cluster.pm`, `PVE/API2/Nodes.pm`, `PVE/API2/Tasks.pm`, `PVE/API2.pm`.
 Validation/UPID/log helpers use pve-common

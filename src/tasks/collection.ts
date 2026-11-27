@@ -1,0 +1,58 @@
+import type { RawApi } from "../core/client.js";
+import type { ReadOptions } from "../shared/data.js";
+import { responseArray, validateNodeName } from "../shared/data.js";
+import { ProxmoxTask } from "./task.js";
+import { parseTaskReference } from "./upid.js";
+import { parseTaskEntry, listParameters } from "./contracts.js";
+import type { TaskEntry, TaskListOptions, TaskReference } from "./types.js";
+
+/** Existing cluster task access; no background monitoring is started by construction. */
+export class Tasks {
+  /** Shares authenticated native access. @param raw - Client-local raw API. */
+  constructor(private readonly raw: RawApi) {}
+  /** Restores a task without resubmitting work. @param upid - Native task identifier. */
+  fromUPID(upid: string): ProxmoxTask {
+    return new ProxmoxTask(this.raw, upid);
+  }
+  /** Validates persisted identity and restores an inert handle. */
+  fromReference(reference: TaskReference): ProxmoxTask {
+    return this.fromUPID(parseTaskReference(reference).upid);
+  }
+  /** Lists recent visible cluster tasks; upstream supports no pagination or filters here. */
+  async list(options: ReadOptions = {}): Promise<TaskEntry[]> {
+    return responseArray(
+      await this.raw.get(["cluster", "tasks"], options),
+      parseTaskEntry,
+    );
+  }
+  /** Creates a node history scope without fetching anything. */
+  forNode(node: string): NodeTasks {
+    validateNodeName(node);
+    return new NodeTasks(this.raw, node);
+  }
+}
+/** Node task history with native pagination and filters. */
+export class NodeTasks {
+  /** Creates a node scope. @param raw - Shared native access. @param node - Validated node name. */
+  constructor(
+    private readonly raw: RawApi,
+    private readonly node: string,
+  ) {
+    validateNodeName(node);
+  }
+  /**
+   * Lists visible archived/active tasks; defaults follow the native archive endpoint.
+   * @param options - Explicit native filters mapped to query parameters.
+   * @returns One task history page; limit zero remains zero.
+   */
+  async list(options: TaskListOptions = {}): Promise<TaskEntry[]> {
+    const parameters = listParameters(options);
+    return responseArray(
+      await this.raw.get(["nodes", this.node, "tasks"], {
+        ...options,
+        parameters,
+      }),
+      parseTaskEntry,
+    );
+  }
+}

@@ -46,6 +46,10 @@ function createTestCertificate() {
 
 /** Implements deliberately varied upstream responses without external traffic. */
 async function respondToTestRequest(incomingRequest, response) {
+  if (incomingRequest.url.endsWith("/pagination")) {
+    response.end('{"data":[],"total":0}');
+    return;
+  }
   if (incomingRequest.url.endsWith("/slow-body")) {
     response.writeHead(200);
     response.flushHeaders();
@@ -140,6 +144,13 @@ async function verifyRequestCapacity(endpoint, ca) {
 
 /** Distinguishes null data, empty success and malformed envelopes. */
 async function verifyResponseEnvelopes(transport) {
+  assert.deepEqual(
+    await transport.request(
+      { method: "GET", path: ["pagination"], responseEnvelope: true },
+      {},
+    ),
+    { data: [], total: 0 },
+  );
   // Empty, null and malformed responses have deliberately distinct meanings.
   assert.equal(
     await transport.request({ method: "GET", path: ["null"] }, {}),

@@ -26,6 +26,27 @@ Memory values are bytes, uptime is seconds, and CPU utilization is a ratio.
 Additional status data (kernel, boot, rootfs, load and swap) remains in `status.raw`.
 PCI, disk and guest management are outside this phase.
 
+Existing tasks are restored without resubmitting work:
+
+```js
+const task = client.tasks.fromUPID(upid);
+const restored = client.tasks.fromReference(task.toJSON());
+const status = await restored.status();
+const page = await restored.logs({ offset: 0, limit: 50 });
+const next = await restored.logs({ offset: page.nextOffset, limit: 50 });
+const recent = await client.tasks.list(); // recent cluster snapshot; no upstream filters
+const history = await client.nodes
+  .get("pve01")
+  .tasks.list({ vmid: 100, source: "all" });
+// await restored.cancel(); // explicit remote DELETE; does not guarantee the task stopped
+```
+
+Stopped tasks require exit evidence: OK and WARNINGS succeed; missing or unreadable
+exit evidence remains unknown. Log pages are bounded to 1–1000 lines; native
+empty/unreadable-file placeholders are not emitted as real output. Log/exit text
+may contain secrets. Raw `responseEnvelope: true` preserves native pagination
+metadata; data-only injected transports work but totals are unavailable.
+
 Foundation preview of `@southlayer/proxmox`, a server-side Node 24/26 SDK.
 Version 0.1.0 is private pending license and release approval.
 

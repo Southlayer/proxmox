@@ -17,6 +17,7 @@ import { waitForOperation } from "./cancellation.js";
 import { Cluster, parseVersion } from "../resources/cluster/cluster.js";
 import type { ProxmoxVersion } from "../resources/cluster/types.js";
 import { Nodes } from "../resources/nodes/nodes.js";
+import { Tasks } from "../tasks/collection.js";
 
 /** Cluster connection settings. Keep endpoint/CA configuration under application control. */
 export interface ClientOptions extends TransportOptions {
@@ -117,9 +118,16 @@ export class ProxmoxClient {
   private readonly stop = new AbortController();
   private clusterResource: Cluster | undefined;
   private nodesResource: Nodes | undefined;
+  private tasksResource: Tasks | undefined;
+  /** Creates inert task access lazily; no task is polled until explicitly requested. */
+  get tasks(): Tasks {
+    this.tasksResource ??= new Tasks(this.raw);
+    return this.tasksResource;
+  }
   /** Returns the lazy node collection; accessing it performs no I/O. */
   get nodes(): Nodes {
-    this.nodesResource ??= new Nodes(this.raw);
+    // Task scopes are resolved only when explicitly requested.
+    this.nodesResource ??= new Nodes(this.raw, () => this.tasks);
     return this.nodesResource;
   }
   /** Creates a cluster resource lazily without network activity. */

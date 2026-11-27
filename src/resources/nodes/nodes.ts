@@ -9,6 +9,7 @@ import {
 } from "../../shared/data.js";
 import type { ReadOptions } from "../../shared/data.js";
 import type { NodeInfo, NodeStatus, CpuInfo } from "./types.js";
+import type { Tasks, NodeTasks } from "../../tasks/collection.js";
 
 /** Validates one node discovery record, retaining unavailable fields as undefined. */
 function parseNodeInfo(value: unknown): NodeInfo {
@@ -51,7 +52,10 @@ function parseNodeStatus(value: unknown): NodeStatus {
 /** Cluster node collection; listing is explicit and handles do not perform I/O. */
 export class Nodes {
   /** Shares authenticated native access. @param raw - Client-local raw API. */
-  constructor(private readonly raw: RawApi) {}
+  constructor(
+    private readonly raw: RawApi,
+    private readonly getTasks: () => Tasks,
+  ) {}
   /**
    * Lists nodes; utilization is ACL-sensitive and offline data may be missing.
    * @param options - Local cancellation.
@@ -68,11 +72,17 @@ export class Nodes {
    */
   get(name: string): Node {
     validateNodeName(name);
-    return new Node(this.raw, name);
+    return new Node(this.raw, name, this.getTasks);
   }
 }
 /** Lightweight node scope. Migration-sensitive guest management is deferred to Phase 3. */
 export class Node {
+  private nodeTasks: NodeTasks | undefined;
+  /** Returns node-scoped task history lazily using shared client task access. */
+  get tasks(): NodeTasks {
+    this.nodeTasks ??= this.getTasks().forNode(this.name);
+    return this.nodeTasks;
+  }
   /**
    * Creates a local handle without network activity.
    * @param raw - Shared authenticated native access.
@@ -82,6 +92,7 @@ export class Node {
     private readonly raw: RawApi,
     /** Stable node name; handle creation does not prove remote existence. */
     public readonly name: string,
+    private readonly getTasks: () => Tasks,
   ) {
     validateNodeName(name);
   }
@@ -91,7 +102,7 @@ export class Node {
    * @returns Entry if listed; absence is not an authorization-independent existence check.
    */
   async info(options: ReadOptions = {}): Promise<NodeInfo | undefined> {
-    return (await new Nodes(this.raw).list(options)).find(
+    return (await new Nodes(this.raw, this.getTasks).list(options)).find(
       (entry) => entry.node === this.name,
     );
   }
