@@ -1,5 +1,13 @@
 # Cloud-Init
 
+Generated identities retain the default-user stanza for a selected non-root user.
+Selecting root explicitly mirrors native disable_root:false behavior. Native
+identity plus a custom users list must retain the default entry, otherwise the
+builder rejects the combination. Unrelated disk slots cannot be detached through
+cloudInit.detachDrive; identity and digest are verified before removal.
+Provider/storage validation identifies snippetProvider/snippetStorage without
+echoing values. A failed submitted snippet stage conservatively has unknown outcome.
+
 ## Builder and custom data
 
 ```js

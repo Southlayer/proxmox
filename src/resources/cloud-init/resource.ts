@@ -12,7 +12,11 @@ import type { ReadOptions } from "../../shared/data.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
 import { operationParameters, vmPath } from "../qemu/requests.js";
 import type { VmScope } from "../qemu/requests.js";
-import { writeConfig, vacantSlotOptions } from "../qemu/config-write.js";
+import {
+  writeConfig,
+  vacantSlotOptions,
+  configControls,
+} from "../qemu/config-write.js";
 import { validateDeviceKey } from "../qemu/configuration.js";
 import type { DiskId } from "../qemu/device-types.js";
 import type { ConfigUpdateOptions } from "../qemu/types.js";
@@ -186,12 +190,36 @@ export class CloudInit {
       guarded,
     );
   }
-  /** Explicitly detaches a selected disk slot, retaining the volume as unused; never force-deletes it. */
-  detachDrive(
+  /** Verifies and detaches a Cloud-Init slot using a digest; rejects unrelated disks and never force-deletes volumes. */
+  async detachDrive(
     slot: DiskId,
     options: ConfigUpdateOptions = {},
   ): Promise<ProxmoxTask | null> {
     validateDeviceKey(slot);
-    return writeConfig(this.scope, { delete: slot }, options);
+    configControls(options);
+    const controls = { ...options };
+    const data = responseObject(
+      await this.scope.raw.get(vmPath(this.scope, "config"), {
+        ...(controls.signal ? { signal: controls.signal } : {}),
+      }),
+    );
+    const drive = data[slot];
+    if (
+      typeof drive !== "string" ||
+      !/[:/](?:vm-\d+-)?cloudinit(?:\.(?:raw|qcow2|vmdk))?(?:,|$)/.test(drive)
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    if (
+      typeof data.digest !== "string" ||
+      !/^[a-f0-9]{40}$/i.test(data.digest)
+    ) {
+      throw new ProxmoxResponseError();
+    }
+    return writeConfig(
+      this.scope,
+      { delete: slot },
+      { ...controls, digest: controls.digest ?? data.digest },
+    );
   }
 }

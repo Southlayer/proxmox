@@ -64,7 +64,7 @@ export class CloudInitDeploymentError extends ProxmoxError {
       safe?.code ?? "connection",
       "Cloud-Init deployment did not complete; reconcile snippets before retrying.",
       safe?.status,
-      safe?.outcomeUnknown ?? true,
+      stage === "snippet" || (safe?.outcomeUnknown ?? true),
     );
     this.references = Object.freeze([...references]);
   }
@@ -125,26 +125,22 @@ function existingReferences(value: unknown): SnippetReferences {
   }
   return references;
 }
-/**
- * Deploys bounded documents sequentially, merges existing snippet families and posts with a digest.
- * Does not remove uploaded files on failure. Exclusive names and safe errors support reconciliation.
- */
-export async function configureSnippets(
-  scope: VmScope,
+/** Bounded document families; undefined means preserve the existing family. */
+type SnippetPayloads = Readonly<Record<SnippetKind, string | undefined>>;
+/** Validates deployment ownership before any network or provider write. */
+function validatePayloads(
+  payloads: SnippetPayloads,
   config: CloudInitConfiguration,
   options: CloudInitConfigureOptions,
-): Promise<ProxmoxTask | null> {
-  const payloads = {
-    user: generatedUserData(config),
-    network: config.networkData,
-    meta: config.metaData,
-    vendor: config.vendorData,
-  };
+): void {
   const hasPayload = Object.values(payloads).some(
     (payload) => payload !== undefined,
   );
-  if (hasPayload && (!options.provider || !options.storage)) {
-    throwValidationError("parameters", "required");
+  if (hasPayload && !options.provider) {
+    throwValidationError("snippetProvider", "required");
+  }
+  if (hasPayload && !options.storage) {
+    throwValidationError("snippetStorage", "required");
   }
   if (
     (payloads.user !== undefined || config.native.custom?.user !== undefined) &&
@@ -160,21 +156,80 @@ export async function configureSnippets(
       throwValidationError("parameters", "format");
     }
   }
+}
+/** Reads current desired reference ownership and requires a digest before uploading. */
+async function referenceState(
+  scope: VmScope,
+  options: CloudInitConfigureOptions,
+): Promise<{
+  /** Previously configured families, retained unless explicitly replaced. */
+  references: SnippetReferences;
+  /** Verified native digest used for the subsequent write. */
+  digest: string;
+}> {
   const data = responseObject(
     await scope.raw.get(vmPath(scope, "config"), {
       ...(options.signal ? { signal: options.signal } : {}),
     }),
   );
-  const references = {
-    ...existingReferences(data.cicustom),
-    ...config.native.custom,
-  };
   if (typeof data.digest !== "string" || !/^[a-f0-9]{40}$/i.test(data.digest)) {
     throw new ProxmoxResponseError();
   }
   if (options.digest !== undefined && options.digest !== data.digest) {
     throwValidationError("parameters", "format");
   }
+  return { references: existingReferences(data.cicustom), digest: data.digest };
+}
+/** Performs one exclusive provider write, preserving cancellation and rejecting changed storage/name ownership. */
+async function uploadSnippet(
+  scope: VmScope,
+  kind: SnippetKind,
+  content: string,
+  options: CloudInitConfigureOptions,
+  signal: AbortSignal,
+  closeSignal: AbortSignal,
+): Promise<string> {
+  const provider = options.provider;
+  const storage = options.storage;
+  if (!provider || !storage) {
+    throwValidationError("snippetProvider", "required");
+  }
+  if (signal.aborted) {
+    await waitForOperation(Promise.resolve(), options.signal, closeSignal);
+  }
+  const name = `pvekit-${scope.vmid}-${randomUUID()}-${kind}.yaml`;
+  const operation = Promise.resolve(
+    provider.write({ node: scope.node, storage, name, kind, content, signal }),
+  );
+  const result = await waitForOperation(
+    operation,
+    options.signal,
+    closeSignal,
+    true,
+  );
+  if (snippetReference(result) !== `${storage}:snippets/${name}`) {
+    throw new ProxmoxResponseError(true);
+  }
+  return result;
+}
+/**
+ * Deploys documents sequentially, preserving unrelated families and digest guards.
+ * Uploaded files are never automatically removed; safe references permit reconciliation.
+ */
+export async function configureSnippets(
+  scope: VmScope,
+  config: CloudInitConfiguration,
+  options: CloudInitConfigureOptions,
+): Promise<ProxmoxTask | null> {
+  const payloads: SnippetPayloads = {
+    user: generatedUserData(config),
+    network: config.networkData,
+    meta: config.metaData,
+    vendor: config.vendorData,
+  };
+  validatePayloads(payloads, config, options);
+  const current = await referenceState(scope, options);
+  const references = { ...current.references, ...config.native.custom };
   const closeSignal = scope.tasks().closeSignal;
   const signal = AbortSignal.any([
     closeSignal,
@@ -188,49 +243,22 @@ export async function configureSnippets(
       if (content === undefined) {
         continue;
       }
-      const name = `pvekit-${scope.vmid}-${randomUUID()}-${kind}.yaml`;
-      const provider = options.provider;
-      const storage = options.storage;
-      if (!provider || !storage) {
-        throwValidationError("parameters", "required");
-      }
-      if (signal.aborted) {
-        await waitForOperation(Promise.resolve(), options.signal, closeSignal);
-      }
-      const operation = Promise.resolve().then(() => {
-        if (signal.aborted) {
-          return waitForOperation(
-            Promise.resolve(""),
-            options.signal,
-            closeSignal,
-          );
-        }
-        return provider.write({
-          node: scope.node,
-          storage,
-          name,
-          kind,
-          content,
-          signal,
-        });
-      });
-      const result = await waitForOperation(
-        operation,
-        options.signal,
+      const reference = await uploadSnippet(
+        scope,
+        kind,
+        content,
+        options,
+        signal,
         closeSignal,
-        true,
       );
-      if (snippetReference(result) !== `${storage}:snippets/${name}`) {
-        throw new ProxmoxResponseError(true);
-      }
-      uploaded.push(result);
-      references[kind] = result;
+      uploaded.push(reference);
+      references[kind] = reference;
     }
     stage = "configure";
     return await writeConfig(
       scope,
       serializeNative({ ...config.native, custom: references }),
-      { digest: data.digest, signal },
+      { digest: current.digest, signal },
     );
   } catch (error) {
     throw new CloudInitDeploymentError(error, uploaded, stage);

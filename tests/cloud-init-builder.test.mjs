@@ -48,6 +48,7 @@ test("generated cloud-config has deterministic package/key merge and preserves n
     timezone: "Europe/Berlin",
     hostname: "web-01",
     user: "debian",
+    users: ["default"],
     ssh_authorized_keys: [key],
     package_upgrade: false,
   });
@@ -152,6 +153,86 @@ test("MIME export encodes exact cloud-config content and large/deep generated in
     deep = { child: deep };
   }
   assert.throws(() => new CloudInitBuilder().cloudConfig(deep));
+});
+
+test("identity and network replacement conflicts fail before writes; sparse/invalid inputs stay sanitized", () => {
+  assert.throws(
+    () =>
+      new CloudInitBuilder()
+        .username("debian")
+        .cloudConfig({ users: [{ name: "other" }] }),
+    { code: "validation" },
+  );
+  assert.throws(
+    () =>
+      new CloudInitBuilder()
+        .network(0, { ipv4: { mode: "dhcp" } })
+        .networkData("opaque"),
+    { code: "validation" },
+  );
+  assert.throws(
+    () => CloudInitBuilder.from({ native: {}, cloudConfig: null }),
+    { code: "validation" },
+  );
+  assert.throws(
+    () => CloudInitBuilder.from({ native: {}, commands: new Array(1) }),
+    { code: "validation" },
+  );
+  assert.throws(() => new CloudInitBuilder().sshKeys(new Array(1)), {
+    code: "validation",
+  });
+  const config = generated(
+    new CloudInitBuilder().username("root").packages(["curl"]),
+  );
+  assert.equal(config.disable_root, false);
+  assert.equal(config.user, "root");
+  const unicode = new CloudInitBuilder().cloudConfig({
+    text: "before\u0085\u2028\u2029after",
+  });
+  assert.ok(unicode.toYaml().includes("\\u2028"));
+  assert.equal(generated(unicode).text, "before\u0085\u2028\u2029after");
+});
+
+test("malformed provider responses and config failures preserve safe partial-upload diagnostics", async () => {
+  const { client, cloud, state } = cloudFixture();
+  state.response = { digest: "a".repeat(40) };
+  const config = new CloudInitBuilder().packages(["curl"]).build();
+  await assert.rejects(
+    cloud.configure(config, {
+      provider: {
+        /** Simulates an adapter returning an unrelated or unsafe volume. */
+        async write() {
+          return "outside:snippets/../sensitive-fixture";
+        },
+      },
+      storage: "local",
+      allowUserDataReplacement: true,
+    }),
+    (error) =>
+      error instanceof CloudInitDeploymentError &&
+      error.outcomeUnknown &&
+      error.references.length === 0 &&
+      !error.stack.includes("sensitive-fixture"),
+  );
+  state.responses = [{ digest: "a".repeat(40) }, {}];
+  await assert.rejects(
+    cloud.configure(config, {
+      provider: {
+        /** Models a successful exclusive upload followed by a malformed Proxmox config response. */
+        async write(request) {
+          return `${request.storage}:snippets/${request.name}`;
+        },
+      },
+      storage: "local",
+      allowUserDataReplacement: true,
+    }),
+    (error) =>
+      error instanceof CloudInitDeploymentError &&
+      error.stage === "configure" &&
+      error.references.length === 1 &&
+      error.outcomeUnknown,
+  );
+  await client.close();
 });
 test("local loads are explicit, bounded UTF-8 reads; missing paths, URLs, symlinks and oversize files fail safely", () => {
   const directory = mkdtempSync(join(tmpdir(), "pvekit-cloud-files-"));

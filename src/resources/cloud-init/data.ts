@@ -1,3 +1,4 @@
+import { validateConfigurationPolicy } from "./configuration-policy.js";
 import { isRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import { boundedText, objectKeys, serializeNative } from "./native.js";
@@ -103,41 +104,17 @@ export function copyConfiguration(
     "vendorData",
   ]);
   serializeNative(config.native);
-  if (
-    config.cloudConfig !== undefined &&
-    config.native.username !== undefined &&
-    config.cloudConfig.user !== undefined &&
-    config.cloudConfig.user !== config.native.username
-  ) {
-    throwValidationError("parameters", "format");
-  }
-  if (
-    config.cloudConfig !== undefined &&
-    config.native.upgrade !== undefined &&
-    config.cloudConfig.package_upgrade !== undefined &&
-    config.cloudConfig.package_upgrade !== config.native.upgrade
-  ) {
-    throwValidationError("parameters", "format");
-  }
-  if (
-    config.networkData !== undefined &&
-    (config.native.networks !== undefined ||
-      config.native.dns !== undefined ||
-      config.native.searchDomains !== undefined)
-  ) {
-    throwValidationError("parameters", "format");
+  if (config.cloudConfig !== undefined && !isRecord(config.cloudConfig)) {
+    throwValidationError("parameters", "type");
   }
   if (config.commands !== undefined) {
     if (
       !Array.isArray(config.commands) ||
-      config.commands.some((command) => !Array.isArray(command))
+      Array.from(config.commands).some((command) => !Array.isArray(command))
     ) {
       throwValidationError("parameters", "type");
     }
     commandDirectives(config.commands);
-  }
-  if (config.cloudConfig !== undefined && !isRecord(config.cloudConfig)) {
-    throwValidationError("parameters", "type");
   }
   for (const key of [
     "userData",
@@ -149,27 +126,7 @@ export function copyConfiguration(
       boundedText(config[key]);
     }
   }
-  if (
-    config.userData !== undefined &&
-    (config.cloudConfig !== undefined || config.commands !== undefined)
-  ) {
-    throwValidationError("parameters", "format");
-  }
-  if (
-    config.userData !== undefined &&
-    (config.native.username !== undefined ||
-      config.native.password !== undefined ||
-      config.native.sshKeys !== undefined ||
-      config.native.upgrade !== undefined)
-  ) {
-    throwValidationError("parameters", "format");
-  }
-  if (
-    (config.cloudConfig !== undefined || config.commands !== undefined) &&
-    config.native.password !== undefined
-  ) {
-    throwValidationError("parameters", "format");
-  }
+  validateConfigurationPolicy(config);
   return copyData(config);
 }
 /** Merges native lists/maps with collision checks rather than overwriting preset identities/addressing. */
@@ -305,6 +262,11 @@ export function generatedUserData(
   }
   if (config.native.username !== undefined) {
     data = mergeDocuments(data, { user: config.native.username });
+    if (config.native.username === "root") {
+      data = mergeDocuments(data, { disable_root: false });
+    } else if (data.users === undefined) {
+      data = mergeDocuments(data, { users: ["default"] });
+    }
   }
   if (config.native.sshKeys !== undefined) {
     data = mergeDocuments(data, { ssh_authorized_keys: config.native.sshKeys });
@@ -312,5 +274,9 @@ export function generatedUserData(
   if (config.native.upgrade !== undefined) {
     data = mergeDocuments(data, { package_upgrade: config.native.upgrade });
   }
-  return boundedText(`#cloud-config\n${JSON.stringify(data, null, 2)}\n`);
+  const json = JSON.stringify(data, null, 2)
+    .replaceAll("\u0085", "\\u0085")
+    .replaceAll("\u2028", "\\u2028")
+    .replaceAll("\u2029", "\\u2029");
+  return boundedText(`#cloud-config\n${json}\n`);
 }

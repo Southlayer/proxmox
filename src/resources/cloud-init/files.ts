@@ -47,7 +47,7 @@ export function readCloudInitFile(path: string): string {
     if (length > MAX_CLOUD_INIT_BYTES) {
       throwValidationError("parameters", "range");
     }
-    return new TextDecoder("utf-8", { fatal: true }).decode(
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
       buffer.subarray(0, length),
     );
   } catch {

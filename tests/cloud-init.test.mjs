@@ -3,6 +3,26 @@ import assert from "node:assert/strict";
 import { ProxmoxTask } from "../dist/index.js";
 import { cloudFixture, cloudUpid } from "./cloud-init-fixture.mjs";
 
+test("Cloud-Init detach checks native drive identity and protects the removal with a digest", async () => {
+  const { client, cloud, state, calls } = cloudFixture();
+  state.response = {
+    digest: "a".repeat(40),
+    scsi0: "local:vm-100-disk-0,size=20G",
+  };
+  await assert.rejects(cloud.detachDrive("scsi0"), { code: "validation" });
+  assert.equal(calls.length, 1);
+  state.responses = [
+    { digest: "b".repeat(40), ide2: "local:vm-100-cloudinit,media=cdrom" },
+    null,
+  ];
+  assert.equal(await cloud.detachDrive("ide2"), null);
+  assert.deepEqual(calls.at(-1).parameters, {
+    delete: "ide2",
+    digest: "b".repeat(40),
+  });
+  await client.close();
+});
+
 test("native Cloud-Init serializes decoded keys, DNS and multiple static/automatic IP families", async () => {
   const { client, calls, cloud, state } = cloudFixture();
   assert.equal(calls.length, 0);

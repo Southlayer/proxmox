@@ -25,7 +25,9 @@ export type ValidationField =
   | "maxResponseBytes"
   | "concurrency"
   | "ca"
-  | "transport";
+  | "transport"
+  | "snippetProvider"
+  | "snippetStorage";
 /** Safe local validation categories. */
 export type ValidationReason =
   "required" | "type" | "format" | "range" | "sensitive-query";

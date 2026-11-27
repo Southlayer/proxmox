@@ -39,7 +39,7 @@ export function publicKeys(value: unknown): string[] {
   if (!Array.isArray(value)) {
     throwValidationError("parameters", "type");
   }
-  const keys = value.map((key: unknown) => {
+  const keys = Array.from(value).map((key: unknown) => {
     const text = boundedText(key);
     if (
       !/^(?:ssh-(?:rsa|ed25519)|ecdsa-sha2-nistp(?:256|384|521)|sk-ssh-ed25519@openssh.com|sk-ecdsa-sha2-nistp256@openssh.com) [A-Za-z0-9+/]+={0,3}(?: [^\r\n]*)?$/.test(
