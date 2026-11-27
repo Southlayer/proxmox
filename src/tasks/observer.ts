@@ -169,8 +169,10 @@ export class TaskObserver
       // Deadline ownership is per observer, never per shared remote operation.
       this.timer = setTimeout(() => this.deadline.abort(), timeout);
     }
-    if (this.signal.aborted || performance.now() >= this.deadlineAt) {
+    if (performance.now() >= this.deadlineAt) {
       this.deadline.abort();
+    }
+    if (this.signal.aborted) {
       this.end(this.abortError());
       return;
     }
@@ -194,6 +196,9 @@ export class TaskObserver
     ProxmoxClosedError | ProxmoxTimeoutError | ProxmoxCancellationError {
     if (this.monitor.closeSignal.aborted) {
       return new ProxmoxClosedError();
+    }
+    if (this.options.signal?.aborted) {
+      return new ProxmoxCancellationError();
     }
     if (this.deadline.signal.aborted) {
       return new ProxmoxTimeoutError();

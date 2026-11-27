@@ -221,6 +221,22 @@ test("monitoring validates runtime options and contradictory aliases", () => {
   }
 });
 
+// A caller signal aborted before the first next() must not be mislabeled as a timeout.
+test("pre-aborted observation performs no I/O and retains cancellation semantics", async () => {
+  const { client, task, calls } = taskFixture();
+  const watch = task.watch({ signal: AbortSignal.abort("sensitive-fixture") });
+  await assert.rejects(watch.next(), {
+    code: "cancelled",
+    outcomeUnknown: false,
+  });
+  await assert.rejects(task.wait({ signal: AbortSignal.abort() }), {
+    code: "cancelled",
+  });
+  assert.equal(calls.length, 0);
+  await watch.return();
+  await client.close();
+});
+
 // A timed-out subscriber does not abort a shared read needed by a surviving waiter.
 test("shared monitoring deadlines are independent", async () => {
   const { client, task, fixture } = taskFixture();
