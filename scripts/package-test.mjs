@@ -11,6 +11,11 @@ const packed = JSON.parse(
   }),
 );
 for (const file of packed[0].files) {
+  assert.notEqual(
+    file.path.split("/").at(-1),
+    "AGENTS.md",
+    "Local agent instructions must not ship.",
+  );
   assert.ok(
     !/(^|\/)(\.env|\.idea|tests|node_modules)(\/|$)|\.pem$|\.log$/.test(
       file.path,
