@@ -62,10 +62,19 @@ export interface Transport {
     headers: Readonly<Record<string, string>>,
   ): Promise<unknown>;
 }
+/** Explicit client-local TLS trust policy. */
+export interface TlsOptions {
+  /** PEM trust roots replacing system defaults; cannot be combined with top-level ca. */
+  ca?: string;
+  /** Verify certificates and hostnames by default. False is only for isolated test infrastructure. */
+  rejectUnauthorized?: boolean;
+}
 /** Client-local HTTPS settings. Endpoint and CA are trusted deployment configuration. */
 export interface TransportOptions {
   /** HTTPS origin or exact /api2/json base; no credentials, query or fragment. */
   endpoint: string;
+  /** Owned transport TLS policy; never changes process-global trust. */
+  tls?: TlsOptions;
   /** PEM trust roots replacing defaults; hostname verification is still required. */
   ca?: string;
   /** Deadline covering connection and response consumption; default 15000 milliseconds. */
@@ -233,6 +242,7 @@ async function readResponseBody(
 /** Owned HTTPS pool with explicit trust verification, bounded admission and no retries. */
 export class HttpsTransport implements Transport {
   private readonly agent: Agent;
+  private readonly rejectUnauthorized: boolean;
   private readonly base: URL;
   private readonly stop = new AbortController();
   private active = 0;
@@ -264,17 +274,13 @@ export class HttpsTransport implements Transport {
         : options.concurrency,
       "concurrency",
     );
-    if (
-      options.ca !== undefined &&
-      (typeof options.ca !== "string" || !options.ca.trim())
-    ) {
-      throwValidationError("ca", "format");
-    }
+    const tls = resolveTlsOptions(options);
+    this.rejectUnauthorized = tls.rejectUnauthorized;
     this.agent = new Agent({
       keepAlive: true,
       maxSockets: this.concurrency,
-      rejectUnauthorized: true,
-      ...(options.ca === undefined ? {} : { ca: options.ca }),
+      rejectUnauthorized: this.rejectUnauthorized,
+      ...(tls.ca === undefined ? {} : { ca: tls.ca }),
     });
   }
   /** Aborts local requests and destroys owned sockets; never cancels remote tasks. Idempotent. */
@@ -429,7 +435,7 @@ export class HttpsTransport implements Transport {
         agent: this.agent,
         signal,
         headers,
-        rejectUnauthorized: true,
+        rejectUnauthorized: this.rejectUnauthorized,
       });
       let completed = false;
       try {
@@ -472,4 +478,46 @@ export class HttpsTransport implements Transport {
       throw new ProxmoxConnectionError(outcomeUnknown);
     }
   }
+}
+
+/**
+ * Validates trust settings before allocating an agent; errors never retain PEM values.
+ * @param options - Trusted application transport configuration.
+ * @returns An independent TLS policy snapshot with verification enabled by default.
+ */
+export function resolveTlsOptions(options: TransportOptions): {
+  /** Validated PEM roots, if supplied. */
+  ca?: string;
+  /** Explicit verification policy. */
+  rejectUnauthorized: boolean;
+} {
+  if (options.tls !== undefined) {
+    requireRecord(options.tls, "tls");
+    for (const key of Object.keys(options.tls)) {
+      if (key !== "ca" && key !== "rejectUnauthorized") {
+        throwValidationError("tls", "format");
+      }
+    }
+    if (
+      options.tls.rejectUnauthorized !== undefined &&
+      typeof options.tls.rejectUnauthorized !== "boolean"
+    ) {
+      throwValidationError("tls", "type");
+    }
+  }
+  if (options.ca !== undefined && options.tls?.ca !== undefined) {
+    throwValidationError("tls", "format");
+  }
+  const ca = options.ca ?? options.tls?.ca;
+  if (ca !== undefined && (typeof ca !== "string" || !ca.trim())) {
+    throwValidationError("ca", "format");
+  }
+  const rejectUnauthorized = options.tls?.rejectUnauthorized ?? true;
+  if (typeof rejectUnauthorized !== "boolean") {
+    throwValidationError("tls", "type");
+  }
+  if (ca !== undefined && !rejectUnauthorized) {
+    throwValidationError("tls", "format");
+  }
+  return { ...(ca === undefined ? {} : { ca }), rejectUnauthorized };
 }

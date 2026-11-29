@@ -20,7 +20,7 @@ project, with no official affiliation with or endorsement by Proxmox.
 
 ## Installation
 
-Install PVEKit from the public npm registry once the release is available:
+Install PVEKit from the public npm registry:
 
 ```bash
 npm install @southlayer/proxmox
@@ -372,7 +372,7 @@ before relying on a particular release, storage backend or operation.
 M1–M8 cover the foundation through Ceph. Next: **M9** LXC, console, HA and
 replication; **M10** integration testing, benchmarks and stabilization; **M11**
 documentation and API reference improvements and public-release stabilization.
-Phase 9 has not been started. See the [complete roadmap](docs/roadmap.md).
+M9, M9.1 and M10 implementation is in progress. See the [complete roadmap](docs/roadmap.md).
 
 ## Contributing
 

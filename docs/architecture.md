@@ -80,8 +80,8 @@ scripts and the lockfile/audit establish the dependency tree. No runtime package
 Node 24 and 26 are LTS per https://nodejs.org/en/about/previous-releases (2026-11-27).
 TypeScript stable verified via official download page and npm registry.
 
-Existing license and repository metadata are preserved. The package stays private
-until an owner-authorized release; no repository URL is invented. Source maps
+Existing license and repository metadata are preserved. The initial public release
+has occurred; subsequent external releases still require owner authorization. Source maps
 are omitted from this initial package.
 
 The documentation guard uses Microsoft's supported TypeScript 6 compiler API via
@@ -208,3 +208,14 @@ Source links use main rather than an advancing commit hash, keeping regeneration
 stable across documentation-only commits. GitBook uses docs as its content root.
 CI has read-only permissions and uploads artifacts; it never commits or pushes.
 No new documentation dependency or runtime dependency was introduced.
+
+### Client-scoped TLS policy
+
+`tls.ca` aliases the existing top-level CA capability; supplying both is rejected.
+`tls.rejectUnauthorized` defaults to true on both the owned agent and each request,
+including streaming storage uploads. False explicitly disables certificate and
+hostname verification for that client only. Combining custom CA trust with false
+is rejected to avoid implying trust enforcement. Injected transports reject TLS/CA
+options because their trust and lifecycle remain caller-owned. No new dependency,
+global mutation, insecure retry or automatic certificate discovery is introduced.
+Fingerprint pinning and console connection transport remain unimplemented.

@@ -186,7 +186,7 @@ Creates inert task access lazily; no task is polled until explicitly requested.
 
 > **close**(): `Promise`\<`void`\>
 
-Defined in: [src/core/client.ts:235](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L235)
+Defined in: [src/core/client.ts:242](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L242)
 
 Releases local waiters, drops credentials and destroys owned connections.
 Never closes injected transports or cancels remote tasks. Idempotent.
@@ -204,7 +204,7 @@ When local shutdown has been requested; remote work may continue.
 
 > **version**(`options?`): `Promise`\<[`ProxmoxVersion`](../interfaces/ProxmoxVersion.md)\>
 
-Defined in: [src/core/client.ts:226](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L226)
+Defined in: [src/core/client.ts:233](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L233)
 
 Fetches native version details from GET /version; requires authentication.
 

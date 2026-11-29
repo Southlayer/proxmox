@@ -317,6 +317,7 @@
 - [Interface: TaskWaitOptions](api/@southlayer/proxmox/interfaces/TaskWaitOptions.md)
 - [Interface: TaskWatchOptions](api/@southlayer/proxmox/interfaces/TaskWatchOptions.md)
 - [Interface: TicketCredentials](api/@southlayer/proxmox/interfaces/TicketCredentials.md)
+- [Interface: TlsOptions](api/@southlayer/proxmox/interfaces/TlsOptions.md)
 - [Interface: TokenCredentials](api/@southlayer/proxmox/interfaces/TokenCredentials.md)
 - [Interface: Transport](api/@southlayer/proxmox/interfaces/Transport.md)
 - [Interface: TransportOptions](api/@southlayer/proxmox/interfaces/TransportOptions.md)

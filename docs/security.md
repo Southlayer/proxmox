@@ -3,7 +3,7 @@
 Endpoints and CA roots are trusted application deployment settings. Applications
 must authorize tenant requests and restrict deployment origins to prevent SSRF.
 Never accept arbitrary customer endpoints, paths, credentials or raw API actions.
-TLS and hostname validation cannot be disabled through the SDK. No redirects,
+TLS and hostname validation are enabled by default. No redirects,
 automatic retries, telemetry, logging or global dispatcher mutations occur.
 
 Use least-privilege, privilege-separated API tokens. Keep credentials in a secret
@@ -109,3 +109,14 @@ override was discarded; no patch, forced downgrade or audit suppression is used.
 The full audit/CI security gate remains unresolved pending a compatible upstream
 fix or an independently reviewed documentation-tool change. This does not add a
 mandatory SDK runtime dependency. Avoid processing untrusted documentation globs.
+
+### Explicit isolated-test TLS opt-out
+
+Prefer top-level `ca` or `tls: { ca: trustedPem }` for private certificates.
+`tls: { rejectUnauthorized: false }` disables certificate and hostname verification
+for one owned client, allowing impersonation and credential interception. Use only
+in isolated disposable infrastructure. Never derive trust from an unverified peer.
+CA plus disabled verification, duplicate CA settings and unknown TLS options are
+rejected. Injected transports own trust and cannot accept these SDK TLS options.
+No failed verified connection is retried insecurely. Storage uploads share this
+policy; node-side URL downloads have their own remote trust semantics.

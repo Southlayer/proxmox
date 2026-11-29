@@ -3,7 +3,7 @@ import { StorageDefinitions } from "../resources/storage/definitions.js";
 import { Session } from "../auth/session.js";
 import { validateAuthentication } from "../auth/credentials.js";
 import type { Authentication } from "../auth/index.js";
-import { HttpsTransport } from "./transport.js";
+import { HttpsTransport, resolveTlsOptions } from "./transport.js";
 import type {
   Transport,
   TransportOptions,
@@ -197,6 +197,13 @@ export class ProxmoxClient {
   constructor(options: ClientOptions) {
     requireRecord(options, "request");
     parseEndpoint(options.endpoint);
+    resolveTlsOptions(options);
+    if (
+      options.transport &&
+      (options.ca !== undefined || options.tls !== undefined)
+    ) {
+      throwValidationError("transport", "format");
+    }
     // Validate before creating transport resources; retain only the small immutable settings snapshot.
     new TaskMonitor(this.stop.signal, options.taskMonitoring);
     this.taskMonitoring = { ...options.taskMonitoring };

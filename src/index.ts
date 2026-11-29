@@ -12,6 +12,7 @@ export { HttpsTransport } from "./core/transport.js";
 export type {
   Transport,
   TransportOptions,
+  TlsOptions,
   RequestOptions,
   Parameters,
   Method,

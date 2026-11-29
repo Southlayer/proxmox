@@ -1,8 +1,21 @@
 # Implementation status
 
-Phases 5 and 6 are implemented. Phases 7 and 8 are approved and in progress;
-Phase 9 is not approved. The package remains private at 0.1.0
-under MIT with zero mandatory runtime dependencies.
+M1–M8 are implemented and the initial public npm release has occurred. The
+working package version is 0.1.1 (owner change). M9, M9.1 and M10 are authorized
+and in progress; none is complete. Zero mandatory runtime dependencies remain.
+
+## Current implementation plan
+
+1. Inspect architecture and establish local baseline (250 tests pass on Node 24).
+2. Implement client-scoped TLS policy with local HTTPS regression coverage.
+3. Verify pinned upstream contracts before LXC, console, HA and replication slices.
+4. Continue access/tokens, metrics, nodes, certificates and passthrough slices.
+5. Produce PBS proposal, opt-in integration harness, benchmarks and package review.
+6. Generate documentation and independently verify supported runtimes.
+
+Live infrastructure verification is blocked by unavailable authorized lab settings
+and credentials. No infrastructure has been contacted. TLS fingerprint verification
+is deferred pending a precise additional-trust policy; no pinning API is exported.
 
 ## Phase 5 and 6 completion checkpoints
 
@@ -217,8 +230,7 @@ operational safety verification remains outstanding.
 
 ## Review boundary
 
-Phases 7 and 8 and the README overhaul are ready for explicit review. Phase 9 has
-not started. Keep private version 0.1.0/MIT and zero mandatory runtime dependencies.
+Phases 7 and 8 and the README overhaul are ready for explicit review. This historical checkpoint predates the public release and current M9 authorization.
 No push, publication, tag, release, production access, destructive live test or
 history rewrite occurred. See phase-7-8-handoff.md for APIs, provenance, verification,
 limitations and local commit hashes.

@@ -269,6 +269,7 @@ Public @southlayer/proxmox package entry point.
 - [TaskWaitOptions](interfaces/TaskWaitOptions.md)
 - [TaskWatchOptions](interfaces/TaskWatchOptions.md)
 - [TicketCredentials](interfaces/TicketCredentials.md)
+- [TlsOptions](interfaces/TlsOptions.md)
 - [TokenCredentials](interfaces/TokenCredentials.md)
 - [Transport](interfaces/Transport.md)
 - [TransportOptions](interfaces/TransportOptions.md)

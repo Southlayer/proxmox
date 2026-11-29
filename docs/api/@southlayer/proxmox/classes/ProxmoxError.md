@@ -1,6 +1,6 @@
 # Class: ProxmoxError
 
-Defined in: [src/errors.ts:50](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L50)
+Defined in: [src/errors.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L51)
 
 Base SDK failure. Native errors and remote bodies are deliberately omitted.
 
@@ -34,7 +34,7 @@ Base SDK failure. Native errors and remote bodies are deliberately omitted.
 
 > **new ProxmoxError**(`code`, `message`, `status?`, `outcomeUnknown?`): `ProxmoxError`
 
-Defined in: [src/errors.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L58)
+Defined in: [src/errors.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L59)
 
 Creates an SDK error; caller-created messages must also be non-sensitive.
 
@@ -90,7 +90,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es2022.error.d.ts:24
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md)
 
-Defined in: [src/errors.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L60)
+Defined in: [src/errors.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L61)
 
 Stable machine-readable failure category.
 
@@ -124,7 +124,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1074
 
 > `readonly` **outcomeUnknown**: `boolean` = `false`
 
-Defined in: [src/errors.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L65)
+Defined in: [src/errors.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L66)
 
 Submitted write may have taken effect remotely.
 
@@ -146,7 +146,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1076
 
 > `readonly` `optional` **status?**: `number`
 
-Defined in: [src/errors.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L63)
+Defined in: [src/errors.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L64)
 
 HTTP status, when received.
 

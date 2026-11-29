@@ -94,3 +94,8 @@
 - Preserved the documentation compiler alias while routing SDK builds/consumer
   checks through native TypeScript; pinned direct development tools and excluded
   generated API output from hand-formatting.
+
+## Unreleased
+
+- Add explicit client-local `tls.rejectUnauthorized` and `tls.ca` settings with
+  secure defaults and validation of ambiguous or ignored trust configuration.

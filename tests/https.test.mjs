@@ -754,3 +754,70 @@ test("upload deadlines and cancellation destroy local streams without retrying r
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+// Verify opt-out is confined to one owned pool and never falls back on trust failure.
+test("explicit TLS opt-out is client-local and nested CA retains hostname checks", async () => {
+  const { server, endpoint, ca } = await startTestServer();
+  const insecure = new HttpsTransport({
+    endpoint,
+    tls: { rejectUnauthorized: false },
+  });
+  const secure = new HttpsTransport({ endpoint });
+  const trusted = new HttpsTransport({ endpoint, tls: { ca } });
+  const address = server.address().address;
+  const hostname = address.includes(":") ? `[${address}]` : address;
+  const mismatch = new HttpsTransport({
+    endpoint: `https://${hostname}:${server.address().port}`,
+    tls: { ca },
+  });
+  const previous = process.env.NODE_TLS_REJECT_UNAUTHORIZED;
+  try {
+    await insecure.request({ method: "GET", path: ["null"] }, {});
+    await assert.rejects(
+      secure.request({ method: "GET", path: ["null"] }, {}),
+      ProxmoxConnectionError,
+    );
+    assert.equal(
+      await trusted.request({ method: "GET", path: ["null"] }, {}),
+      null,
+    );
+    await assert.rejects(
+      mismatch.request({ method: "GET", path: ["null"] }, {}),
+      ProxmoxConnectionError,
+    );
+    assert.equal(process.env.NODE_TLS_REJECT_UNAUTHORIZED, previous);
+  } finally {
+    for (const transport of [insecure, secure, trusted, mismatch]) {
+      transport.close();
+    }
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+// Reject ambiguous JavaScript configuration synchronously without copying sensitive values.
+test("TLS rejects conflicting trust, malformed policies and ignored injected settings", () => {
+  const endpoint = "https://localhost:8006";
+  for (const options of [
+    { tls: null },
+    { tls: { rejectUnauthorized: "false" } },
+    { tls: { ca: "" } },
+    { ca: "sensitive-pem", tls: { ca: "sensitive-pem" } },
+    { tls: { ca: "sensitive-pem", rejectUnauthorized: false } },
+    { tls: { fingerprint: "unsupported" } },
+  ]) {
+    assert.throws(() => new HttpsTransport({ endpoint, ...options }), {
+      code: "validation",
+    });
+  }
+  assert.throws(
+    () =>
+      new ProxmoxClient({
+        endpoint,
+        auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+        tls: {},
+        transport: { request: async () => null },
+      }),
+    { code: "validation", field: "transport" },
+  );
+});

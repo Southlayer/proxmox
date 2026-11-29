@@ -1,6 +1,6 @@
 # Class: ProxmoxUnsupportedError
 
-Defined in: [src/errors.ts:72](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L72)
+Defined in: [src/errors.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L73)
 
 Native capability is not exposed at the selected resource scope.
 
@@ -14,7 +14,7 @@ Native capability is not exposed at the selected resource scope.
 
 > **new ProxmoxUnsupportedError**(): `ProxmoxUnsupportedError`
 
-Defined in: [src/errors.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L74)
+Defined in: [src/errors.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L75)
 
 Creates a safe local capability failure without echoing caller values.
 
@@ -44,7 +44,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es2022.error.d.ts:24
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md)
 
-Defined in: [src/errors.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L60)
+Defined in: [src/errors.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L61)
 
 Stable machine-readable failure category.
 
@@ -82,7 +82,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1074
 
 > `readonly` **outcomeUnknown**: `boolean` = `false`
 
-Defined in: [src/errors.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L65)
+Defined in: [src/errors.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L66)
 
 Submitted write may have taken effect remotely.
 
@@ -108,7 +108,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1076
 
 > `readonly` `optional` **status?**: `number`
 
-Defined in: [src/errors.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L63)
+Defined in: [src/errors.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L64)
 
 HTTP status, when received.
 

@@ -1,6 +1,6 @@
 # Class: ProxmoxApiError
 
-Defined in: [src/errors.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L113)
+Defined in: [src/errors.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L114)
 
 Other HTTP failures; status alone does not establish resource semantics.
 
@@ -14,7 +14,7 @@ Other HTTP failures; status alone does not establish resource semantics.
 
 > **new ProxmoxApiError**(`status`, `outcomeUnknown?`, `validationFields?`): `ProxmoxApiError`
 
-Defined in: [src/errors.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L122)
+Defined in: [src/errors.ts:123](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L123)
 
 Records an HTTP failure without remote text.
 
@@ -64,7 +64,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es2022.error.d.ts:24
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md)
 
-Defined in: [src/errors.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L60)
+Defined in: [src/errors.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L61)
 
 Stable machine-readable failure category.
 
@@ -102,7 +102,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1074
 
 > `readonly` **outcomeUnknown**: `boolean` = `false`
 
-Defined in: [src/errors.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L65)
+Defined in: [src/errors.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L66)
 
 Submitted write may have taken effect remotely.
 
@@ -128,7 +128,7 @@ Defined in: node\_modules/@typescript/old/lib/lib.es5.d.ts:1076
 
 > `readonly` `optional` **status?**: `number`
 
-Defined in: [src/errors.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L63)
+Defined in: [src/errors.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L64)
 
 HTTP status, when received.
 
@@ -142,7 +142,7 @@ HTTP status, when received.
 
 > `readonly` **validationFields**: readonly [`ApiValidationField`](../type-aliases/ApiValidationField.md)[]
 
-Defined in: [src/errors.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L115)
+Defined in: [src/errors.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/errors.ts#L116)
 
 Fixed parameter names rejected upstream; values and remote messages are omitted.
 

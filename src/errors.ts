@@ -27,6 +27,7 @@ export type ValidationField =
   | "timeoutMs"
   | "maxResponseBytes"
   | "concurrency"
+  | "tls"
   | "ca"
   | "transport"
   | "snippetProvider"
