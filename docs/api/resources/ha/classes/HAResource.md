@@ -1,6 +1,6 @@
 # Class: HAResource
 
-Defined in: [src/resources/ha/index.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L115)
+Defined in: [src/resources/ha/index.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L119)
 
 One native HA registration, independent of a node-scoped guest handle.
 
@@ -10,7 +10,7 @@ One native HA registration, independent of a node-scoped guest handle.
 
 > `readonly` **sid**: `string`
 
-Defined in: [src/resources/ha/index.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L119)
+Defined in: [src/resources/ha/index.ts:123](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L123)
 
 Explicit vm:VMID or ct:VMID.
 
@@ -20,7 +20,7 @@ Explicit vm:VMID or ct:VMID.
 
 > **configure**(`config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/ha/index.ts:130](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L130)
+Defined in: [src/resources/ha/index.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L134)
 
 Updates native desired state; no SDK failover loop or convergence guarantee.
 
@@ -44,7 +44,7 @@ Updates native desired state; no SDK failover loop or convergence guarantee.
 
 > **delete**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/ha/index.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L140)
+Defined in: [src/resources/ha/index.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L144)
 
 Removes HA registration only; does not delete the guest.
 
@@ -52,7 +52,7 @@ Removes HA registration only; does not delete the guest.
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -64,7 +64,7 @@ Removes HA registration only; does not delete the guest.
 
 > **info**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/ha/index.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L124)
+Defined in: [src/resources/ha/index.ts:128](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L128)
 
 Reads desired resource policy and config digest.
 
@@ -72,7 +72,7 @@ Reads desired resource policy and config digest.
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -84,7 +84,7 @@ Reads desired resource policy and config digest.
 
 > **migrate**(`node`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/ha/index.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L144)
+Defined in: [src/resources/ha/index.ts:148](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L148)
 
 Requests native online migration; returns native acknowledgement, not a task or completed relocation.
 
@@ -96,7 +96,7 @@ Requests native online migration; returns native acknowledgement, not a task or 
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -108,7 +108,7 @@ Requests native online migration; returns native acknowledgement, not a task or 
 
 > **relocate**(`node`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/ha/index.ts:152](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L152)
+Defined in: [src/resources/ha/index.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L156)
 
 Requests stop-and-start relocation; native affinity can affect other resources.
 
@@ -120,7 +120,7 @@ Requests stop-and-start relocation; native affinity can affect other resources.
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

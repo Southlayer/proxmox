@@ -202,3 +202,6 @@ export type {
 
 export { inspectCertificateChain } from "./resources/certificates/index.js";
 export type { CertificateChainEntry } from "./resources/certificates/index.js";
+
+export { HAGroups } from "./resources/ha/index.js";
+export type { HAGroupConfig } from "./resources/ha/index.js";

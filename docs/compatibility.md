@@ -660,3 +660,11 @@ list/register/read/update/deactivate; mutations return native worker UPIDs and
 have root-default schema permissions. EAB paired fields are sensitive. Local
 serialization, operation-type and chain-inspection fixtures only; live CA and
 management-connectivity verification remains outstanding.
+
+HA lifecycle completion uses the same pinned HA source: GET/POST
+/cluster/ha/groups and GET/PUT/DELETE /cluster/ha/groups/{group};
+GET/PUT/DELETE /cluster/ha/rules/{rule}. Writes return synchronous null and require
+Sys.Console on /; reads require Sys.Audit. Legacy groups are rejected after native
+migration; rules require that migration. Update rule disable=false is serialized
+as delete=disable because update_rule removes false input before updating stored
+configuration. Tests cover this source-specific re-enable regression and digests.

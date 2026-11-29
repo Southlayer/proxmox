@@ -27,9 +27,10 @@ apart. Strict node rules may stop guests when no eligible node remains. Source
 contracts include newer rule features which are not necessarily available on
 older releases. Legacy groups and migrated rules are not interchangeable: the
 pinned server rejects rule use before group migration, and rejects group use after
-migration. The SDK never migrates groups implicitly. Group wrappers and rule
-update/delete/read handles remain outstanding in this slice; use verified raw
-native calls where necessary.
+migration. The SDK never migrates groups implicitly. Legacy groups expose list/info/create/configure/delete. Rules expose
+list/info/create/configure/delete. Neither API converts legacy groups.
+Rule configure({ disable: false }) deletes the persisted disable key because the
+pinned native updater discards false values; optional digests protect updates.
 
 Deleting an HA registration does not delete the guest. Native HA recovery,
 fencing, quorum, affinity conflicts, migration/storage restrictions and operational

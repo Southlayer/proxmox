@@ -1,6 +1,6 @@
 # Interface: CertificateInfo
 
-Defined in: src/resources/certificates/index.ts:17
+Defined in: [src/resources/certificates/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L17)
 
 Native certificate metadata; validity timestamps do not prove a trusted chain.
 
@@ -10,7 +10,7 @@ Native certificate metadata; validity timestamps do not prove a trusted chain.
 
 > `optional` **filename?**: `string`
 
-Defined in: src/resources/certificates/index.ts:18
+Defined in: [src/resources/certificates/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L18)
 
 Native certificate filename.
 
@@ -20,7 +20,7 @@ Native certificate filename.
 
 > `optional` **fingerprint?**: `string`
 
-Defined in: src/resources/certificates/index.ts:21
+Defined in: [src/resources/certificates/index.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L21)
 
 SHA-256 fingerprint; observation only, never automatically trusted.
 
@@ -30,7 +30,7 @@ SHA-256 fingerprint; observation only, never automatically trusted.
 
 > `optional` **issuer?**: `string`
 
-Defined in: src/resources/certificates/index.ts:20
+Defined in: [src/resources/certificates/index.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L20)
 
 Issuer distinguished name.
 
@@ -40,7 +40,7 @@ Issuer distinguished name.
 
 > `optional` **notAfter?**: `number`
 
-Defined in: src/resources/certificates/index.ts:24
+Defined in: [src/resources/certificates/index.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L24)
 
 notAfter Unix seconds.
 
@@ -50,7 +50,7 @@ notAfter Unix seconds.
 
 > `optional` **notBefore?**: `number`
 
-Defined in: src/resources/certificates/index.ts:23
+Defined in: [src/resources/certificates/index.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L23)
 
 notBefore Unix seconds.
 
@@ -60,7 +60,7 @@ notBefore Unix seconds.
 
 > `optional` **pem?**: `string`
 
-Defined in: src/resources/certificates/index.ts:25
+Defined in: [src/resources/certificates/index.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L25)
 
 Native PEM certificate, when returned.
 
@@ -70,7 +70,7 @@ Native PEM certificate, when returned.
 
 > **raw**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/certificates/index.ts:26
+Defined in: [src/resources/certificates/index.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L26)
 
 Additional native metadata including SAN/public-key information.
 
@@ -80,6 +80,6 @@ Additional native metadata including SAN/public-key information.
 
 > `optional` **subject?**: `string`
 
-Defined in: src/resources/certificates/index.ts:19
+Defined in: [src/resources/certificates/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L19)
 
 Subject distinguished name.

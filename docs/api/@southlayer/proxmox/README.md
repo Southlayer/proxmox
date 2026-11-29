@@ -40,6 +40,8 @@ Public @southlayer/proxmox package entry point.
 - [GuestAgent](classes/GuestAgent.md)
 - [GuestFiles](classes/GuestFiles.md)
 - [GuestProcess](classes/GuestProcess.md)
+- [HAGroups](classes/HAGroups.md)
+- [HARules](classes/HARules.md)
 - [HostNetwork](classes/HostNetwork.md)
 - [HostNetworkInterface](classes/HostNetworkInterface.md)
 - [HttpsTransport](classes/HttpsTransport.md)
@@ -209,6 +211,8 @@ Public @southlayer/proxmox package entry point.
 - [GuestTimezone](interfaces/GuestTimezone.md)
 - [GuestUser](interfaces/GuestUser.md)
 - [GuestWaitOptions](interfaces/GuestWaitOptions.md)
+- [HAGroupConfig](interfaces/HAGroupConfig.md)
+- [HARuleBase](interfaces/HARuleBase.md)
 - [HostNetworkConfiguration](interfaces/HostNetworkConfiguration.md)
 - [HostNetworkInfo](interfaces/HostNetworkInfo.md)
 - [HostNetworkPending](interfaces/HostNetworkPending.md)
@@ -351,6 +355,7 @@ Public @southlayer/proxmox package entry point.
 - [FirewallRuleConfiguration](type-aliases/FirewallRuleConfiguration.md)
 - [FirewallRuleUpdate](type-aliases/FirewallRuleUpdate.md)
 - [FirewallScope](type-aliases/FirewallScope.md)
+- [HARule](type-aliases/HARule.md)
 - [HostNetworkType](type-aliases/HostNetworkType.md)
 - [IPAMConfiguration](type-aliases/IPAMConfiguration.md)
 - [IPAMSettings](type-aliases/IPAMSettings.md)
@@ -473,55 +478,37 @@ Re-exports [ConsoleSession](console/classes/ConsoleSession.md)
 
 ### HA
 
-Re-exports [HA](ha/classes/HA.md)
+Re-exports [HA](../../resources/ha/classes/HA.md)
 
 ***
 
 ### HAConfig
 
-Re-exports [HAConfig](ha/interfaces/HAConfig.md)
+Re-exports [HAConfig](../../resources/ha/interfaces/HAConfig.md)
 
 ***
 
 ### HAResource
 
-Re-exports [HAResource](ha/classes/HAResource.md)
+Re-exports [HAResource](../../resources/ha/classes/HAResource.md)
 
 ***
 
 ### HAResources
 
-Re-exports [HAResources](ha/classes/HAResources.md)
-
-***
-
-### HARule
-
-Re-exports [HARule](ha/type-aliases/HARule.md)
-
-***
-
-### HARuleBase
-
-Re-exports [HARuleBase](ha/interfaces/HARuleBase.md)
-
-***
-
-### HARules
-
-Re-exports [HARules](ha/classes/HARules.md)
+Re-exports [HAResources](../../resources/ha/classes/HAResources.md)
 
 ***
 
 ### HAState
 
-Re-exports [HAState](ha/type-aliases/HAState.md)
+Re-exports [HAState](../../resources/ha/type-aliases/HAState.md)
 
 ***
 
 ### HAWriteOptions
 
-Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
+Re-exports [HAWriteOptions](../../resources/ha/interfaces/HAWriteOptions.md)
 
 ***
 

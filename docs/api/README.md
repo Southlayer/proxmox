@@ -11,7 +11,6 @@
 - [@southlayer/proxmox/console](@southlayer/proxmox/console/README.md)
 - [@southlayer/proxmox/firewall](@southlayer/proxmox/firewall/README.md)
 - [@southlayer/proxmox/guest-agent](@southlayer/proxmox/guest-agent/README.md)
-- [@southlayer/proxmox/ha](@southlayer/proxmox/ha/README.md)
 - [@southlayer/proxmox/lxc](@southlayer/proxmox/lxc/README.md)
 - [@southlayer/proxmox/metrics](@southlayer/proxmox/metrics/README.md)
 - [@southlayer/proxmox/placement](@southlayer/proxmox/placement/README.md)
@@ -20,3 +19,4 @@
 - [@southlayer/proxmox/sdn](@southlayer/proxmox/sdn/README.md)
 - [@southlayer/proxmox/storage](@southlayer/proxmox/storage/README.md)
 - [@southlayer/proxmox/tasks](@southlayer/proxmox/tasks/README.md)
+- [resources/ha](resources/ha/README.md)

@@ -1,6 +1,6 @@
 # Interface: CertificateChainEntry
 
-Defined in: src/resources/certificates/chain.ts:4
+Defined in: [src/resources/certificates/chain.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L4)
 
 Parsed chain entry; inspection never adds trust or verifies a deployment hostname.
 
@@ -10,7 +10,7 @@ Parsed chain entry; inspection never adds trust or verifies a deployment hostnam
 
 > **ca**: `boolean`
 
-Defined in: src/resources/certificates/chain.ts:10
+Defined in: [src/resources/certificates/chain.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L10)
 
 Whether native parsing marks this certificate as a CA.
 
@@ -20,7 +20,7 @@ Whether native parsing marks this certificate as a CA.
 
 > **fingerprint**: `string`
 
-Defined in: src/resources/certificates/chain.ts:7
+Defined in: [src/resources/certificates/chain.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L7)
 
 SHA-256 fingerprint.
 
@@ -30,7 +30,7 @@ SHA-256 fingerprint.
 
 > **issuer**: `string`
 
-Defined in: src/resources/certificates/chain.ts:6
+Defined in: [src/resources/certificates/chain.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L6)
 
 Issuer distinguished name.
 
@@ -40,7 +40,7 @@ Issuer distinguished name.
 
 > **notAfter**: `number`
 
-Defined in: src/resources/certificates/chain.ts:9
+Defined in: [src/resources/certificates/chain.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L9)
 
 notAfter Unix milliseconds.
 
@@ -50,7 +50,7 @@ notAfter Unix milliseconds.
 
 > **notBefore**: `number`
 
-Defined in: src/resources/certificates/chain.ts:8
+Defined in: [src/resources/certificates/chain.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L8)
 
 notBefore Unix milliseconds.
 
@@ -60,6 +60,6 @@ notBefore Unix milliseconds.
 
 > **subject**: `string`
 
-Defined in: src/resources/certificates/chain.ts:5
+Defined in: [src/resources/certificates/chain.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/chain.ts#L5)
 
 Subject distinguished name.

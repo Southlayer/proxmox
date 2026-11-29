@@ -1,6 +1,6 @@
 # Class: Certificates
 
-Defined in: src/resources/certificates/index.ts:60
+Defined in: [src/resources/certificates/index.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L60)
 
 Node certificate administration; privileges and connectivity impact remain explicit.
 
@@ -10,7 +10,7 @@ Node certificate administration; privileges and connectivity impact remain expli
 
 > **configureACME**(`config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/certificates/index.ts:153
+Defined in: [src/resources/certificates/index.ts:153](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L153)
 
 Configures native ACME account/domain compounds without ordering a certificate or restarting services.
 
@@ -50,7 +50,7 @@ Native domain slots 0–4.
 
 > **install**(`config`, `options?`): `Promise`\<[`CertificateInfo`](../interfaces/CertificateInfo.md)\>
 
-Defined in: src/resources/certificates/index.ts:77
+Defined in: [src/resources/certificates/index.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L77)
 
 Installs an explicit certificate chain/key; requires Sys.Modify on node certificates.
 
@@ -74,7 +74,7 @@ Installs an explicit certificate chain/key; requires Sys.Modify on node certific
 
 > **list**(`options?`): `Promise`\<[`CertificateInfo`](../interfaces/CertificateInfo.md)[]\>
 
-Defined in: src/resources/certificates/index.ts:70
+Defined in: [src/resources/certificates/index.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L70)
 
 Reads native certificate metadata/PEM observations; requires authentication, not implicit trust.
 
@@ -94,7 +94,7 @@ Reads native certificate metadata/PEM observations; requires authentication, not
 
 > **order**(`options?`): `Promise`\<[`ProxmoxTask`](../../classes/ProxmoxTask.md)\>
 
-Defined in: src/resources/certificates/index.ts:123
+Defined in: [src/resources/certificates/index.ts:123](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L123)
 
 Orders a native ACME certificate and returns its task; native worker restarts pveproxy.
 
@@ -114,7 +114,7 @@ Orders a native ACME certificate and returns its task; native worker restarts pv
 
 > **remove**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/certificates/index.ts:111
+Defined in: [src/resources/certificates/index.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L111)
 
 Removes the custom chain/key. Optional restart is explicit and can interrupt management access.
 
@@ -134,7 +134,7 @@ Removes the custom chain/key. Optional restart is explicit and can interrupt man
 
 > **renew**(`options?`): `Promise`\<[`ProxmoxTask`](../../classes/ProxmoxTask.md)\>
 
-Defined in: src/resources/certificates/index.ts:138
+Defined in: [src/resources/certificates/index.ts:138](https://github.com/Southlayer/proxmox/blob/main/src/resources/certificates/index.ts#L138)
 
 Renews native ACME certificate; the remote worker can restart pveproxy and break local waiting.
 

@@ -138,7 +138,7 @@ Lazy datacenter firewall; no activation or default policy change is implicit.
 
 #### Get Signature
 
-> **get** **ha**(): [`HA`](../ha/classes/HA.md)
+> **get** **ha**(): [`HA`](../../../resources/ha/classes/HA.md)
 
 Defined in: [src/core/client.ts:152](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L152)
 
@@ -146,7 +146,7 @@ Native HA policies and observations; never an SDK scheduler.
 
 ##### Returns
 
-[`HA`](../ha/classes/HA.md)
+[`HA`](../../../resources/ha/classes/HA.md)
 
 ***
 

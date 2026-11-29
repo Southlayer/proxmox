@@ -1,3 +1,5 @@
+import { HARules } from "./rules.js";
+import { HAGroups } from "./groups.js";
 /** Native HA orchestration requests. @module @southlayer/proxmox/ha */
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
@@ -54,10 +56,12 @@ function resourceParameters(
 }
 /** Native cluster HA facade; Proxmox owns placement, recovery and scheduling. */
 export class HA {
+  /** Legacy native groups; no implicit migration to rules. */ readonly groups: HAGroups;
   /** Inert native resource collection. */ readonly resources: HAResources;
   /** Inert native affinity-rule collection; version/backend prerequisites apply. */ readonly rules: HARules;
   /** Creates shared-resource access without remote discovery. @internal */
   constructor(private readonly raw: RawApi) {
+    this.groups = new HAGroups(raw);
     this.resources = new HAResources(raw);
     this.rules = new HARules(raw);
   }
@@ -157,74 +161,8 @@ export class HAResource {
     });
   }
 }
-/** Common native affinity policy. */
-export interface HARuleBase {
-  /** Native comma-separated HA resource IDs. */ resources: string;
-  /** Disable this rule. */ disable?: boolean;
-  /** Description. */ comment?: string;
-}
-/** Verified native node/resource affinity definitions. */
-export type HARule = HARuleBase &
-  (
-    | {
-        /** Node affinity policy. */ type: "node-affinity";
-        /** Native nodes with optional priorities. */ nodes: string;
-        /** Prefer or avoid selected nodes. */ affinity?:
-          "positive" | "negative";
-        /** Restrict placement; can stop resources if no eligible nodes remain. */ strict?: boolean;
-      }
-    | {
-        /** Resource affinity policy. */ type: "resource-affinity";
-        /** Keep resources together or apart. */ affinity:
-          "positive" | "negative";
-      }
-  );
-/** Native HA rules; deliberately separate from deprecated HA groups. */
-export class HARules {
-  /** Stores shared access without evaluating cluster policies. @internal */
-  constructor(private readonly raw: RawApi) {}
-  /** Lists rules; native server rejects use until legacy groups are migrated. */
-  async list(options: ReadOptions = {}): Promise<Record<string, unknown>[]> {
-    return responseArray(
-      await this.raw.get(["cluster", "ha", "rules"], options),
-      responseObject,
-    );
-  }
-  /** Creates affinity policy explicitly; requires Sys.Console on /. */
-  create(
-    rule: string,
-    config: HARule,
-    options: ReadOptions = {},
-  ): Promise<unknown> {
-    if (!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(rule)) {
-      throwValidationError("parameters", "format");
-    }
-    const parameters = operationParameters(
-      config,
-      {
-        type: ["node-affinity", "resource-affinity"],
-        resources: "string",
-        nodes: "string",
-        affinity: ["positive", "negative"],
-        strict: "boolean",
-        disable: "boolean",
-        comment: "string",
-      },
-      false,
-    );
-    if (
-      !parameters.resources ||
-      (parameters.type === "node-affinity" && !parameters.nodes) ||
-      (parameters.type === "resource-affinity" &&
-        (!parameters.affinity ||
-          parameters.nodes !== undefined ||
-          parameters.strict !== undefined))
-    ) {
-      throwValidationError("parameters", "required");
-    }
-    return this.raw.post(["cluster", "ha", "rules"], {
-      ...options,
-      parameters: { ...parameters, rule },
-    });
-  }
-}
+export { HAGroups } from "./groups.js";
+export type { HAGroupConfig } from "./groups.js";
+
+export { HARules } from "./rules.js";
+export type { HARule, HARuleBase } from "./rules.js";

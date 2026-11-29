@@ -1,6 +1,6 @@
 # Class: HAResources
 
-Defined in: [src/resources/ha/index.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L86)
+Defined in: [src/resources/ha/index.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L90)
 
 HA registrations; reads require Sys.Audit and mutations Sys.Console on /.
 
@@ -10,7 +10,7 @@ HA registrations; reads require Sys.Audit and mutations Sys.Console on /.
 
 > **create**(`sid`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/ha/index.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L102)
+Defined in: [src/resources/ha/index.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L106)
 
 Registers a guest with Proxmox HA; default native desired state can start the guest.
 
@@ -26,7 +26,7 @@ Registers a guest with Proxmox HA; default native desired state can start the gu
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -38,7 +38,7 @@ Registers a guest with Proxmox HA; default native desired state can start the gu
 
 > **get**(`sid`): [`HAResource`](HAResource.md)
 
-Defined in: [src/resources/ha/index.ts:97](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L97)
+Defined in: [src/resources/ha/index.ts:101](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L101)
 
 Creates a resource handle; vm and ct types remain explicit.
 
@@ -58,7 +58,7 @@ Creates a resource handle; vm and ct types remain explicit.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: [src/resources/ha/index.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L90)
+Defined in: [src/resources/ha/index.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L94)
 
 Lists configured HA resources, including desired policy rather than completed failover.
 
@@ -66,7 +66,7 @@ Lists configured HA resources, including desired policy rather than completed fa
 
 ##### options?
 
-[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

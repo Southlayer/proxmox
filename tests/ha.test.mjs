@@ -66,3 +66,46 @@ test("HA keeps native orchestration acknowledgements and desired state explicit"
     await client.close();
   }
 });
+
+// Source update_rule discards disable=false; deletion of the persisted key is necessary to re-enable.
+test("HA legacy groups and rule lifecycle preserve native concurrency and re-enable behavior", async () => {
+  const calls = [];
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Acknowledges local policy writes without native scheduling. */ async request(
+        request,
+      ) {
+        calls.push(request);
+        return null;
+      },
+    },
+  });
+  try {
+    await client.ha.groups.create("legacy", {
+      nodes: "pve01:2,pve02:1",
+      restricted: true,
+    });
+    assert.equal(calls.at(-1).parameters.group, "legacy");
+    await client.ha.groups.configure(
+      "legacy",
+      { nofailback: false },
+      { digest: "a".repeat(40) },
+    );
+    assert.equal(calls.at(-1).parameters.nofailback, false);
+    await client.ha.rules.configure(
+      "separate",
+      { disable: false },
+      { digest: "a".repeat(40) },
+    );
+    assert.equal(calls.at(-1).parameters.delete, "disable");
+    assert.equal(calls.at(-1).parameters.disable, undefined);
+    await client.ha.rules.delete("separate");
+    assert.equal(calls.at(-1).method, "DELETE");
+    await client.ha.groups.delete("legacy");
+    assert.equal(calls.at(-1).method, "DELETE");
+  } finally {
+    await client.close();
+  }
+});
