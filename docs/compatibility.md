@@ -618,3 +618,17 @@ GET/POST/PUT/DELETE /access/users/{userid}/token/{tokenid}; creation returns inf
 full-tokenid and a one-time value. Token writes are never retried. Required native
 permissions and caveats are in access.md. Local request/secret-handling tests only;
 no live authorization certification.
+
+### Comprehensive QEMU metrics evidence
+
+Same qemu-server pin, src/PVE/API2/Qemu.pm status/current (GET, VM.Audit) calls
+vmstatus(vmid, 1). src/PVE/QemuServer.pm vmstatus_return_properties and callbacks
+verify memhost host bytes, mem balloon-or-host bytes, maxmem allocation bytes,
+netin/netout and diskread/diskwrite cumulative bytes, nics counters, QMP blockstat
+rd_bytes/wr_bytes, pressure{cpu,memory,io}{some,full} avg10 percentages and
+ballooninfo total_mem/free_mem subtraction. Full status has no guaranteed guest
+application-memory estimate. History reuses rrddata and preserves existing rrd().
+Current timestamp is local milliseconds; RRD time is native seconds. Local tests
+cover provenance, overhead exceeding allocation, gaps, per-device data, rates,
+reset/restart/identity boundaries, cancellation, return and shutdown. No live
+counter accuracy, balloon availability or monitoring certification is claimed.

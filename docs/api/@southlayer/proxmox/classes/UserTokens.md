@@ -1,6 +1,6 @@
 # Class: UserTokens
 
-Defined in: src/resources/access/users.ts:50
+Defined in: [src/resources/access/users.ts:50](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L50)
 
 Native per-user token administration.
 
@@ -10,7 +10,7 @@ Native per-user token administration.
 
 > **configure**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:111
+Defined in: [src/resources/access/users.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L111)
 
 Changes expiry/separation/description; never rotates the secret implicitly.
 
@@ -38,7 +38,7 @@ Changes expiry/separation/description; never rotates the secret implicitly.
 
 > **create**(`id`, `config?`, `options?`): `Promise`\<[`CreatedToken`](CreatedToken.md)\>
 
-Defined in: src/resources/access/users.ts:66
+Defined in: [src/resources/access/users.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L66)
 
 Creates a token once; privilege separation defaults true. No ACL is automatically assigned.
 
@@ -66,7 +66,7 @@ Creates a token once; privilege separation defaults true. No ACL is automaticall
 
 > **delete**(`id`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:127
+Defined in: [src/resources/access/users.ts:127](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L127)
 
 Revokes a token explicitly.
 
@@ -90,7 +90,7 @@ Revokes a token explicitly.
 
 > **info**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/access/users.ts:98
+Defined in: [src/resources/access/users.ts:98](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L98)
 
 Reads metadata for a known token ID.
 
@@ -114,7 +114,7 @@ Reads metadata for a known token ID.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/access/users.ts:59
+Defined in: [src/resources/access/users.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L59)
 
 Lists token metadata only, never existing secret values.
 

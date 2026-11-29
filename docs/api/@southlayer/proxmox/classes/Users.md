@@ -1,6 +1,6 @@
 # Class: Users
 
-Defined in: src/resources/access/users.ts:136
+Defined in: [src/resources/access/users.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L136)
 
 Native user collection; membership is changed through explicit user configuration.
 
@@ -10,7 +10,7 @@ Native user collection; membership is changed through explicit user configuratio
 
 > **configure**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:184
+Defined in: [src/resources/access/users.ts:184](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L184)
 
 Updates membership and metadata; append=true adds groups rather than replacing them.
 
@@ -38,7 +38,7 @@ Updates membership and metadata; append=true adds groups rather than replacing t
 
 > **create**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:159
+Defined in: [src/resources/access/users.ts:159](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L159)
 
 Creates a user with optional initial password; native realm and group permissions apply.
 
@@ -66,7 +66,7 @@ Creates a user with optional initial password; native realm and group permission
 
 > **delete**(`id`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:203
+Defined in: [src/resources/access/users.ts:203](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L203)
 
 Deletes a user explicitly; PAM OS accounts are governed by native realm semantics.
 
@@ -90,7 +90,7 @@ Deletes a user explicitly; PAM OS accounts are governed by native realm semantic
 
 > **info**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/access/users.ts:147
+Defined in: [src/resources/access/users.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L147)
 
 Reads user configuration.
 
@@ -114,7 +114,7 @@ Reads user configuration.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/access/users.ts:140
+Defined in: [src/resources/access/users.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L140)
 
 Lists ACL-visible users; no secrets are requested.
 
@@ -134,7 +134,7 @@ Lists ACL-visible users; no secrets are requested.
 
 > **password**(`id`, `password`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/access/users.ts:208
+Defined in: [src/resources/access/users.ts:208](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L208)
 
 Changes password through the native realm operation. API tokens cannot perform this operation upstream.
 
@@ -162,7 +162,7 @@ Changes password through the native realm operation. API tokens cannot perform t
 
 > **tokens**(`id`): [`UserTokens`](UserTokens.md)
 
-Defined in: src/resources/access/users.ts:155
+Defined in: [src/resources/access/users.ts:155](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L155)
 
 Returns inert per-user token access.
 

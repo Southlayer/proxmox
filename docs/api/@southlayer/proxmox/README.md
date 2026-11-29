@@ -45,6 +45,7 @@ Public @southlayer/proxmox package entry point.
 - [HttpsTransport](classes/HttpsTransport.md)
 - [LXC](classes/LXC.md)
 - [LXCConfigBuilder](classes/LXCConfigBuilder.md)
+- [Metrics](classes/Metrics.md)
 - [Node](classes/Node.md)
 - [NodeBackups](classes/NodeBackups.md)
 - [Nodes](classes/Nodes.md)
@@ -102,6 +103,7 @@ Public @southlayer/proxmox package entry point.
 - [VMDisk](classes/VMDisk.md)
 - [VMDisks](classes/VMDisks.md)
 - [VMInterfaces](classes/VMInterfaces.md)
+- [VMMetrics](classes/VMMetrics.md)
 - [VMNetworkInterface](classes/VMNetworkInterface.md)
 - [VMSnapshot](classes/VMSnapshot.md)
 - [VMSnapshots](classes/VMSnapshots.md)
@@ -167,6 +169,7 @@ Public @southlayer/proxmox package entry point.
 - [DeleteVMOptions](interfaces/DeleteVMOptions.md)
 - [DHCPRange](interfaces/DHCPRange.md)
 - [DiskEntry](interfaces/DiskEntry.md)
+- [DiskMetrics](interfaces/DiskMetrics.md)
 - [DiskProperties](interfaces/DiskProperties.md)
 - [FirewallAliasInfo](interfaces/FirewallAliasInfo.md)
 - [FirewallIPSetEntry](interfaces/FirewallIPSetEntry.md)
@@ -212,6 +215,7 @@ Public @southlayer/proxmox package entry point.
 - [LXCCreateOptions](interfaces/LXCCreateOptions.md)
 - [LXCMigrateOptions](interfaces/LXCMigrateOptions.md)
 - [LXCWriteOptions](interfaces/LXCWriteOptions.md)
+- [MetricsWatchOptions](interfaces/MetricsWatchOptions.md)
 - [MigrationOptions](interfaces/MigrationOptions.md)
 - [MoveDiskOptions](interfaces/MoveDiskOptions.md)
 - [NativeCloudInitConfig](interfaces/NativeCloudInitConfig.md)
@@ -227,6 +231,7 @@ Public @southlayer/proxmox package entry point.
 - [PBSStorageSettings](interfaces/PBSStorageSettings.md)
 - [PendingChange](interfaces/PendingChange.md)
 - [PowerOptions](interfaces/PowerOptions.md)
+- [PressureMetrics](interfaces/PressureMetrics.md)
 - [ProxmoxVersion](interfaces/ProxmoxVersion.md)
 - [ReadOptions](interfaces/ReadOptions.md)
 - [RemoveDiskOptions](interfaces/RemoveDiskOptions.md)
@@ -236,6 +241,7 @@ Public @southlayer/proxmox package entry point.
 - [ResourceOptions](interfaces/ResourceOptions.md)
 - [RestoreVMConfiguration](interfaces/RestoreVMConfiguration.md)
 - [RoleConfig](interfaces/RoleConfig.md)
+- [RRDOptions](interfaces/RRDOptions.md)
 - [ScriptOptions](interfaces/ScriptOptions.md)
 - [SDNApplyEvidence](interfaces/SDNApplyEvidence.md)
 - [SDNApplyOptions](interfaces/SDNApplyOptions.md)
@@ -288,12 +294,16 @@ Public @southlayer/proxmox package entry point.
 - [TlsOptions](interfaces/TlsOptions.md)
 - [TokenConfig](interfaces/TokenConfig.md)
 - [TokenCredentials](interfaces/TokenCredentials.md)
+- [TrafficMetrics](interfaces/TrafficMetrics.md)
 - [Transport](interfaces/Transport.md)
 - [TransportOptions](interfaces/TransportOptions.md)
 - [UpidInfo](interfaces/UpidInfo.md)
 - [UserConfig](interfaces/UserConfig.md)
 - [VMConfig](interfaces/VMConfig.md)
 - [VMConfiguration](interfaces/VMConfiguration.md)
+- [VmHistoryOptions](interfaces/VmHistoryOptions.md)
+- [VmHistoryPoint](interfaces/VmHistoryPoint.md)
+- [VmMetrics](interfaces/VmMetrics.md)
 - [VMSnapshotInfo](interfaces/VMSnapshotInfo.md)
 - [VMStatus](interfaces/VMStatus.md)
 - [VNetConfiguration](interfaces/VNetConfiguration.md)
@@ -343,6 +353,7 @@ Public @southlayer/proxmox package entry point.
 - [PartialBackendSettings](type-aliases/PartialBackendSettings.md)
 - [QemuProgressEvidence](type-aliases/QemuProgressEvidence.md)
 - [RawOptions](type-aliases/RawOptions.md)
+- [RRDPoint](type-aliases/RRDPoint.md)
 - [SnippetKind](type-aliases/SnippetKind.md)
 - [StorageConfiguration](type-aliases/StorageConfiguration.md)
 - [StorageContentType](type-aliases/StorageContentType.md)
@@ -370,6 +381,7 @@ Public @southlayer/proxmox package entry point.
 ## Functions
 
 - [backupProgress](functions/backupProgress.md)
+- [counterRate](functions/counterRate.md)
 - [parseTaskProgress](functions/parseTaskProgress.md)
 - [parseUPID](functions/parseUPID.md)
 - [qemuCloneProgress](functions/qemuCloneProgress.md)
@@ -467,12 +479,6 @@ Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
 
 ***
 
-### Metrics
-
-Re-exports [Metrics](metrics/classes/Metrics.md)
-
-***
-
 ### Replication
 
 Re-exports [Replication](replication/classes/Replication.md)
@@ -494,18 +500,6 @@ Re-exports [ReplicationJob](replication/classes/ReplicationJob.md)
 ### ReplicationWriteOptions
 
 Re-exports [ReplicationWriteOptions](replication/interfaces/ReplicationWriteOptions.md)
-
-***
-
-### RRDOptions
-
-Re-exports [RRDOptions](metrics/interfaces/RRDOptions.md)
-
-***
-
-### RRDPoint
-
-Re-exports [RRDPoint](metrics/type-aliases/RRDPoint.md)
 
 ***
 

@@ -8,7 +8,6 @@ Read-only I/O options for typed resources.
 
 - [`ReplicationWriteOptions`](../replication/interfaces/ReplicationWriteOptions.md)
 - [`HAWriteOptions`](../ha/interfaces/HAWriteOptions.md)
-- [`RRDOptions`](../metrics/interfaces/RRDOptions.md)
 - [`ResourceOptions`](ResourceOptions.md)
 - [`TaskWatchOptions`](TaskWatchOptions.md)
 - [`TaskLogOptions`](TaskLogOptions.md)
@@ -18,6 +17,9 @@ Read-only I/O options for typed resources.
 - [`LXCCloneOptions`](LXCCloneOptions.md)
 - [`LXCMigrateOptions`](LXCMigrateOptions.md)
 - [`LXCWriteOptions`](LXCWriteOptions.md)
+- [`RRDOptions`](RRDOptions.md)
+- [`VmHistoryOptions`](VmHistoryOptions.md)
+- [`MetricsWatchOptions`](MetricsWatchOptions.md)
 - [`GuestWaitOptions`](GuestWaitOptions.md)
 - [`GuestFileReadOptions`](GuestFileReadOptions.md)
 - [`SDNApplyVerificationOptions`](SDNApplyVerificationOptions.md)

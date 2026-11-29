@@ -31,3 +31,60 @@ separate API. LXC shares the host kernel. Storage utilization and capacity may
 represent logical/thin capacity rather than guaranteed physical space. An
 unavailable metric is never replaced with zero. No live monitoring certification
 or measured monitoring performance is claimed.
+
+## Current VM observations and explicit sampling
+
+```ts
+const current = await vm.metrics.current();
+const history = await vm.metrics.history({ timeframe: "hour", cf: "AVERAGE" });
+const controller = new AbortController();
+for await (const observation of vm.metrics.watch({
+  interval: 2000,
+  signal: controller.signal,
+})) {
+  console.log(
+    observation.network.bytesInPerSecond,
+    observation.disk.readBytesPerSecond,
+  );
+  if (observation.uptime && observation.uptime > 3600) {
+    break;
+  }
+}
+```
+
+Current uses a single full native status read. timestamp is local Unix milliseconds;
+history timestamps retain native Unix seconds. CPU usage is a ratio relative to
+assigned virtual CPUs. Network and block status fields are cumulative byte counters;
+history fields are already consolidated bytes/second. No guest command or extra
+Guest Agent request is made. Per-interface nics and QMP blockstat records are
+exposed only when provided. Pressure fields retain native avg10 percentages.
+Disk capacity is the native root disk capacity, never invented aggregate capacity.
+
+Memory used retains native mem: balloon total_mem minus free_mem when available,
+otherwise host fallback. hostUsed is memhost including QEMU overhead. guestUsed is
+unavailable without both balloon total/free observations; enabling an agent is not
+proof of accurate guest memory. usage divides used by allocated and can exceed
+one. Values are never clamped. Raw nested evidence is copied independently.
+Stopped guests may report absent or zero observations; no synthetic running usage.
+
+Watchers are polling, not server streaming. One request occurs per requested next
+sample, with a minimum delay after the previous sample. Slow consumers reduce
+request frequency. Rates use actual monotonic elapsed time, not wall-clock changes
+or configured interval. Initial, missing, reset, restarted, PID-changed and
+identity-changed counters have no rate. A migration can stale a node-scoped handle;
+resolve a new handle explicitly after errors rather than silently rediscovering.
+CPU averageUsage is a trapezoidal time-weighted estimate across consecutive valid
+samples since the last identity/CPU-capacity reset; missing CPU samples reset it.
+It is an estimate between sampled ratios, not an additional native measurement.
+
+Each watcher retains one defensive sample and constant-size averaging state.
+Equivalent watchers remain independent: the existing task monitor has different
+subscription semantics and cannot safely share arbitrary demand timing. Budget
+one status read per active watcher per requested interval. Read failures terminate
+without retry; caller cancellation, client shutdown and iterator return interrupt
+pending local work. Concurrent next calls reject with capacity rather than queue
+without bound. Break/return releases the timer without cancelling remote tasks.
+For multiple VMs use a bounded application worker pool. Do not average CPU ratios
+without capacity weighting or double-count shared storage in aggregation. Cluster
+and future Fleet aggregation must retain qualified identities, missing/stale
+observations and partial failures; no Fleet API is introduced here.

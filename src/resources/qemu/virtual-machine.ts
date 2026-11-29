@@ -1,4 +1,4 @@
-import { Metrics } from "../metrics/index.js";
+import { VMMetrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { VMBackup } from "../backups/backups.js";
 import type { ReadOptions } from "../../shared/data.js";
@@ -60,8 +60,14 @@ export function parseVMStatus(value: unknown): VMStatus {
  */
 export class VirtualMachine {
   /** Explicit native historical data access; no collection starts on access. */
-  get metrics(): Metrics {
-    return new Metrics(this.scope.raw, vmPath(this.scope));
+  get metrics(): VMMetrics {
+    return new VMMetrics(
+      this.scope.raw,
+      vmPath(this.scope),
+      this.scope.node,
+      this.scope.vmid,
+      () => this.scope.tasks().closeSignal,
+    );
   }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {

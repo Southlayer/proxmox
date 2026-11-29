@@ -1,6 +1,6 @@
 # Interface: UserConfig
 
-Defined in: src/resources/access/types.ts:2
+Defined in: [src/resources/access/types.ts:2](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L2)
 
 Native user settings. Groups replace membership unless append is requested on update.
 
@@ -10,7 +10,7 @@ Native user settings. Groups replace membership unless append is requested on up
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/access/types.ts:8
+Defined in: [src/resources/access/types.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L8)
 
 Description.
 
@@ -20,7 +20,7 @@ Description.
 
 > `optional` **email?**: `string`
 
-Defined in: src/resources/access/types.ts:7
+Defined in: [src/resources/access/types.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L7)
 
 Email address.
 
@@ -30,7 +30,7 @@ Email address.
 
 > `optional` **enable?**: `boolean`
 
-Defined in: src/resources/access/types.ts:3
+Defined in: [src/resources/access/types.ts:3](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L3)
 
 Enable login; false disables the account.
 
@@ -40,7 +40,7 @@ Enable login; false disables the account.
 
 > `optional` **expire?**: `number`
 
-Defined in: src/resources/access/types.ts:4
+Defined in: [src/resources/access/types.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L4)
 
 Expiry in Unix seconds; zero means no expiry.
 
@@ -50,7 +50,7 @@ Expiry in Unix seconds; zero means no expiry.
 
 > `optional` **firstname?**: `string`
 
-Defined in: src/resources/access/types.ts:5
+Defined in: [src/resources/access/types.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L5)
 
 First name.
 
@@ -60,7 +60,7 @@ First name.
 
 > `optional` **groups?**: `string`
 
-Defined in: src/resources/access/types.ts:9
+Defined in: [src/resources/access/types.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L9)
 
 Native comma-separated group IDs.
 
@@ -70,7 +70,7 @@ Native comma-separated group IDs.
 
 > `optional` **keys?**: `string`
 
-Defined in: src/resources/access/types.ts:10
+Defined in: [src/resources/access/types.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L10)
 
 Native authentication key settings.
 
@@ -80,6 +80,6 @@ Native authentication key settings.
 
 > `optional` **lastname?**: `string`
 
-Defined in: src/resources/access/types.ts:6
+Defined in: [src/resources/access/types.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/types.ts#L6)
 
 Last name.

@@ -1,12 +1,12 @@
 # Interface: RRDOptions
 
-Defined in: [src/resources/metrics/index.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/index.ts#L9)
+Defined in: src/resources/metrics/rrd.ts:9
 
 Native historical data request; no polling, caching or persistence.
 
 ## Extends
 
-- [`ReadOptions`](../../interfaces/ReadOptions.md)
+- [`ReadOptions`](ReadOptions.md)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Native historical data request; no polling, caching or persistence.
 
 > `optional` **aggregation?**: `"max"` \| `"average"`
 
-Defined in: [src/resources/metrics/index.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/index.ts#L12)
+Defined in: src/resources/metrics/rrd.ts:12
 
 Native consolidation function; defaults to upstream AVERAGE.
 
@@ -30,7 +30,7 @@ Cancels local I/O without cancelling remote operations.
 
 #### Inherited from
 
-[`ReadOptions`](../../interfaces/ReadOptions.md).[`signal`](../../interfaces/ReadOptions.md#signal)
+[`ReadOptions`](ReadOptions.md).[`signal`](ReadOptions.md#signal)
 
 ***
 
@@ -38,6 +38,6 @@ Cancels local I/O without cancelling remote operations.
 
 > **timeframe**: `"day"` \| `"hour"` \| `"month"` \| `"year"` \| `"week"` \| `"decade"`
 
-Defined in: [src/resources/metrics/index.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/index.ts#L10)
+Defined in: src/resources/metrics/rrd.ts:10
 
 Historical window; decade is available only for nodes in the pinned source.

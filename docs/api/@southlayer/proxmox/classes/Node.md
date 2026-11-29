@@ -134,7 +134,7 @@ Lazy native container collection; construction performs no I/O.
 
 #### Get Signature
 
-> **get** **metrics**(): [`Metrics`](../metrics/classes/Metrics.md)
+> **get** **metrics**(): [`Metrics`](Metrics.md)
 
 Defined in: [src/resources/nodes/nodes.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L94)
 
@@ -142,7 +142,7 @@ Explicit native historical data access; no collection starts on access.
 
 ##### Returns
 
-[`Metrics`](../metrics/classes/Metrics.md)
+[`Metrics`](Metrics.md)
 
 ***
 

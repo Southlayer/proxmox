@@ -161,3 +161,14 @@ export type {
   TokenConfig,
   ACLConfig,
 } from "./resources/access/index.js";
+
+export { VMMetrics, counterRate } from "./resources/metrics/index.js";
+export type {
+  VmMetrics,
+  VmHistoryPoint,
+  VmHistoryOptions,
+  MetricsWatchOptions,
+  TrafficMetrics,
+  DiskMetrics,
+  PressureMetrics,
+} from "./resources/metrics/index.js";

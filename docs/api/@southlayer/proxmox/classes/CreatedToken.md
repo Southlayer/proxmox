@@ -1,6 +1,6 @@
 # Class: CreatedToken
 
-Defined in: src/resources/access/users.ts:21
+Defined in: [src/resources/access/users.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L21)
 
 One-time token secret container; automatic inspection/JSON exclude the secret.
 
@@ -10,7 +10,7 @@ One-time token secret container; automatic inspection/JSON exclude the secret.
 
 > `readonly` **id**: `string`
 
-Defined in: src/resources/access/users.ts:25
+Defined in: [src/resources/access/users.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L25)
 
 Full user@realm!token identity.
 
@@ -20,7 +20,7 @@ Full user@realm!token identity.
 
 > `readonly` **info**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/access/users.ts:27
+Defined in: [src/resources/access/users.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L27)
 
 Native token metadata, excluding the secret.
 
@@ -30,7 +30,7 @@ Native token metadata, excluding the secret.
 
 > **close**(): `void`
 
-Defined in: src/resources/access/users.ts:38
+Defined in: [src/resources/access/users.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L38)
 
 Drops local references; JavaScript cannot promise secure memory erasure.
 
@@ -44,7 +44,7 @@ Drops local references; JavaScript cannot promise secure memory erasure.
 
 > **secret**(): `string`
 
-Defined in: src/resources/access/users.ts:34
+Defined in: [src/resources/access/users.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L34)
 
 Explicit sensitive secret access; caller owns safe delivery and storage.
 
@@ -58,7 +58,7 @@ Explicit sensitive secret access; caller owns safe delivery and storage.
 
 > **toJSON**(): `object`
 
-Defined in: src/resources/access/users.ts:42
+Defined in: [src/resources/access/users.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/users.ts#L42)
 
 Safe metadata-only serialization.
 

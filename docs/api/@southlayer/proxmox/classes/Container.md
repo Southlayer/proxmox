@@ -78,7 +78,7 @@ Creates native guest firewall access without activating it.
 
 #### Get Signature
 
-> **get** **metrics**(): [`Metrics`](../metrics/classes/Metrics.md)
+> **get** **metrics**(): [`Metrics`](Metrics.md)
 
 Defined in: [src/resources/lxc/container.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L47)
 
@@ -86,7 +86,7 @@ Explicit native historical data access; no collection starts on access.
 
 ##### Returns
 
-[`Metrics`](../metrics/classes/Metrics.md)
+[`Metrics`](Metrics.md)
 
 ## Methods
 
