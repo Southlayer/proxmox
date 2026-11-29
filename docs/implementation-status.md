@@ -1,7 +1,7 @@
 # Implementation status
 
 M1–M8 are implemented and the initial public npm release has occurred. The
-working package version is 0.1.1 (owner change). M9, M9.1 and M10 are authorized
+working package version is 0.1.2 (owner change). M9, M9.1 and M10 are authorized
 and in progress; none is complete. Zero mandatory runtime dependencies remain.
 
 ## Current implementation plan
@@ -251,3 +251,18 @@ files total), with local file and heading links checked. Repeated generation was
 byte-identical and preserved authored guides. GitHub Actions/GitBook hosted runs
 were not performed. Existing development-tool audit limitations remain unchanged;
 no dependency or lockfile change was required.
+
+## M9 continuation checkpoint
+
+Implemented initial LXC provisioning/lifecycle, console descriptors, HA resource
+policy/status and rule creation, replication jobs, and node/guest/storage RRD.
+M9 remains incomplete: LXC typed compounds/snapshots and HA group/rule lifecycle
+need further work. M9.1 access/tokens, advanced node administration, certificate
+management and passthrough are still outstanding. PBS preparation is a documented
+separate-package proposal. No claimed complete milestones or live certification.
+
+M10 now has an opt-in read-only integration harness, local microbenchmarks and
+all-export packed checks. Destructive integration scenarios and full architecture
+review remain outstanding. Both Node 24.13.0 and 26.13.1 pass 260 local tests,
+typecheck/build, JSDoc, formatting and packed consumers. Three moderate TypeDoc
+chain advisories remain unresolved; no audit suppression or incompatible override.

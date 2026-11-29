@@ -99,3 +99,8 @@
 
 - Add explicit client-local `tls.rejectUnauthorized` and `tls.ca` settings with
   secure defaults and validation of ambiguous or ignored trust configuration.
+
+- Add initial LXC provisioning/lifecycle/configuration, native console descriptors,
+  HA resource policies/observations, replication job management and historical RRD.
+- Add explicit package subpaths, all-export packed checks, an opt-in read-only lab
+  harness and reproducible local benchmarks. Comprehensive milestones remain open.

@@ -30,7 +30,7 @@ npm install @southlayer/proxmox
 TypeScript declarations and guides. No TypeScript tooling is required at runtime.
 ESM and native CommonJS loading are supported on the specified Node.js versions.
 
-PVEKit 0.1.0 is an early release covering milestones M1–M8. Live Proxmox VE,
+PVEKit is an early public release covering milestones M1–M8. Live Proxmox VE,
 guest, networking, PBS recovery and Ceph integration verification remains
 outstanding. Evaluate the SDK in a disposable environment before production use.
 
@@ -47,7 +47,7 @@ npm pack
 Repository access may be required. To install the resulting tarball locally:
 
 ```bash
-npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.0.tgz
+npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.2.tgz
 ```
 
 ## Quick start
@@ -290,18 +290,23 @@ outcomes remain distinct. See [tasks](docs/tasks.md) and [errors](docs/errors.md
 Use the root or explicit subpaths; ESM imports and CommonJS `require()` share
 class identities on the supported runtimes.
 
-| Import                | Purpose                                                       |
-| --------------------- | ------------------------------------------------------------- |
-| `@southlayer/proxmox` | ProxmoxClient, auth, public resources and errors              |
-| `/qemu`               | VM resources, VMConfigBuilder and device/unit helpers         |
-| `/cloud-init`         | CloudInitBuilder, native configuration and snippet contracts  |
-| `/guest-agent`        | Guest information, processes, files and administration        |
-| `/sdn`                | Native zones, controllers, VNets, subnets and IPAM            |
-| `/firewall`           | Scoped firewall resources and rule builder                    |
-| `/storage`            | Cluster definitions, node storage, volumes and transfer types |
-| `/backups`            | Backup resources, schedules, retention and progress parsers   |
-| `/ceph`               | Native Ceph administration and typed observations             |
-| `/tasks`              | UPID task handles, logs, wait/watch and monitoring types      |
+| Import                | Purpose                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| `@southlayer/proxmox` | ProxmoxClient, auth, public resources and errors                   |
+| `/qemu`               | VM resources, VMConfigBuilder and device/unit helpers              |
+| `/cloud-init`         | CloudInitBuilder, native configuration and snippet contracts       |
+| `/guest-agent`        | Guest information, processes, files and administration             |
+| `/sdn`                | Native zones, controllers, VNets, subnets and IPAM                 |
+| `/firewall`           | Scoped firewall resources and rule builder                         |
+| `/storage`            | Cluster definitions, node storage, volumes and transfer types      |
+| `/backups`            | Backup resources, schedules, retention and progress parsers        |
+| `/ceph`               | Native Ceph administration and typed observations                  |
+| `/lxc`                | Container provisioning, lifecycle and configuration builder        |
+| `/console`            | Native console descriptors; caller-owned authenticated connections |
+| `/ha`                 | Initial native HA policy and status                                |
+| `/replication`        | Native storage replication jobs and observations                   |
+| `/metrics`            | Explicit node, guest and storage historical RRD reads              |
+| `/tasks`              | UPID task handles, logs, wait/watch and monitoring types           |
 
 ```javascript
 const { ProxmoxClient, auth } = require("@southlayer/proxmox");
@@ -399,3 +404,9 @@ separately authorized disposable environment.
 
 [MIT](LICENSE) · PVEKit is an independent project developed by SOUTHLayer.
 Proxmox VE is a product of Proxmox Server Solutions GmbH.
+
+New resource guides: [LXC](docs/lxc.md), [consoles](docs/console.md),
+[HA](docs/ha.md), [replication](docs/replication.md), [metrics](docs/metrics.md),
+[integration testing](docs/integration-testing.md), [benchmarks](docs/benchmarks.md)
+and [PBS SDK proposal](docs/pbs-sdk-proposal.md). These are partial milestone
+slices; the guides state outstanding coverage and verification limits.

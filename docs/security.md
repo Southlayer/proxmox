@@ -120,3 +120,13 @@ CA plus disabled verification, duplicate CA settings and unknown TLS options are
 rejected. Injected transports own trust and cannot accept these SDK TLS options.
 No failed verified connection is retried insecurely. Storage uploads share this
 policy; node-side URL downloads have their own remote trust semantics.
+
+### Current advisory review (2026-11-29)
+
+Registry and upstream release review still identify TypeDoc 0.28.20 as latest.
+Its declared minimatch range is ^10.2.5, while the advisory fix starts at 11.0.1.
+The previous incompatible matchOne override remains excluded. Full audit continues
+to report three moderate development-only findings; production runtime has no
+mandatory dependencies. No forced downgrade, audit exception or security-gate
+reduction was introduced. Keep documentation inputs trusted until an upstream
+compatible fix or separately verified replacement is available.
