@@ -27,7 +27,8 @@
     "src/resources/declarative/index.ts",
     "src/resources/provisioning/index.ts",
     "src/resources/topology/index.ts",
-    "src/resources/events/index.ts"
+    "src/resources/events/index.ts",
+    "src/resources/notifications/index.ts"
   ],
   "plugin": [
     "typedoc-plugin-markdown"

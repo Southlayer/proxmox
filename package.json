@@ -120,6 +120,10 @@
     "./events": {
       "types": "./dist/resources/events/index.d.ts",
       "default": "./dist/resources/events/index.js"
+    },
+    "./notifications": {
+      "types": "./dist/resources/notifications/index.d.ts",
+      "default": "./dist/resources/notifications/index.js"
     }
   },
   "files": [

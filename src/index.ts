@@ -322,3 +322,9 @@ export type {
   InfluxDBSettings,
   GraphiteSettings,
 } from "./resources/metrics/servers.js";
+
+export {
+  Notifications,
+  NotificationConfiguration,
+  notificationValue,
+} from "./resources/notifications/index.js";

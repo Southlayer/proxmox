@@ -1,3 +1,4 @@
+import { Notifications } from "../resources/notifications/index.js";
 import { MetricServers } from "../resources/metrics/servers.js";
 import { Pools } from "../resources/pools/index.js";
 import { Bulk } from "../resources/bulk/index.js";
@@ -131,6 +132,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Native notification configuration; never sends messages during construction. */
+  get notifications(): Notifications {
+    return new Notifications(this.raw);
+  }
+
   /** Native external metric exporter configuration; no SDK-owned export loop. */
   get metricServers(): MetricServers {
     return new MetricServers(this.raw);
