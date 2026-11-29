@@ -277,3 +277,6 @@ export type { BulkOptions, BulkResult } from "./resources/bulk/index.js";
 
 export { summarizeCapacity } from "./resources/capacity/index.js";
 export type { CapacityTotals } from "./resources/capacity/index.js";
+
+export { Pools, Pool } from "./resources/pools/index.js";
+export type { PoolUpdate } from "./resources/pools/index.js";

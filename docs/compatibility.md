@@ -729,3 +729,20 @@ LvmThinPlugin.pm alloc_image establish only LVM thick and LVM-thin thin evidence
 other backends remain unknown. Local template identity comes from native template
 flags or requested native content inventory. No CPU model catalog is misrepresented
 as hardware/migration compatibility proof.
+
+## Resource pool extension
+
+Pinned pve-manager e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3,
+`PVE/API2/Pool.pm`, and access-control 7596eb2310938e19cb64b61e1d0544f5eaeab264
+`verify_poolname` establish nested pool grammar (at most three levels).
+
+| SDK                                   | Native endpoint | Parameters / response                                            | Privileges / evidence                                                       |
+| ------------------------------------- | --------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| pools.list / pool.info / members.list | GET /pools      | Optional poolid query; array of pool records including members   | Pool.Audit; source/local; live pending                                      |
+| pools.create                          | POST /pools     | poolid, comment; null acknowledgement                            | Pool.Allocate; source/local; live pending                                   |
+| pool.configure                        | PUT /pools      | poolid, comment, vms, storage, network, delete, allow-move; null | Pool.Allocate plus native resource restrictions; source/local; live pending |
+| pool.delete                           | DELETE /pools   | poolid; null, does not delete guest/storage resources            | Pool.Allocate; source/local; live pending                                   |
+
+Modern collection endpoints support nested pool IDs without deprecated child
+path ambiguity. Network memberships are version-dependent; no older-version
+support is inferred from the pinned current source.

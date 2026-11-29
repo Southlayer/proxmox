@@ -100,6 +100,10 @@
     "./capacity": {
       "types": "./dist/resources/capacity/index.d.ts",
       "default": "./dist/resources/capacity/index.js"
+    },
+    "./pools": {
+      "types": "./dist/resources/pools/index.d.ts",
+      "default": "./dist/resources/pools/index.js"
     }
   },
   "files": [

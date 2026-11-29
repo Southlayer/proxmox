@@ -22,7 +22,8 @@
     "src/tasks/index.ts",
     "src/resources/fleet/index.ts",
     "src/resources/bulk/index.ts",
-    "src/resources/capacity/index.ts"
+    "src/resources/capacity/index.ts",
+    "src/resources/pools/index.ts"
   ],
   "plugin": [
     "typedoc-plugin-markdown"

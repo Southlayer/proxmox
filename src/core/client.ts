@@ -1,3 +1,4 @@
+import { Pools } from "../resources/pools/index.js";
 import { Bulk } from "../resources/bulk/index.js";
 import { Hardware } from "../resources/hardware/index.js";
 import { ACMEAccounts } from "../resources/certificates/index.js";
@@ -129,6 +130,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Inert native resource pool collection. */
+  get pools(): Pools {
+    return new Pools(this.raw);
+  }
+
   /** Explicit bounded operations; each callback uses the existing client transport limits. */
   get bulk(): Bulk {
     return new Bulk();
