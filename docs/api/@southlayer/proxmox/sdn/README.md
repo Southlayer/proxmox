@@ -106,6 +106,12 @@ Re-exports [RoutePolicyEntry](../interfaces/RoutePolicyEntry.md)
 
 ***
 
+### RoutingReadOptions
+
+Re-exports [RoutingReadOptions](../interfaces/RoutingReadOptions.md)
+
+***
+
 ### RoutingWriteOptions
 
 Re-exports [RoutingWriteOptions](../interfaces/RoutingWriteOptions.md)

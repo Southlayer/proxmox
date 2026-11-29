@@ -482,6 +482,7 @@
 - [Interface: RestoreVMConfiguration](api/@southlayer/proxmox/interfaces/RestoreVMConfiguration.md)
 - [Interface: RoleConfig](api/@southlayer/proxmox/interfaces/RoleConfig.md)
 - [Interface: RoutePolicyEntry](api/@southlayer/proxmox/interfaces/RoutePolicyEntry.md)
+- [Interface: RoutingReadOptions](api/@southlayer/proxmox/interfaces/RoutingReadOptions.md)
 - [Interface: RoutingWriteOptions](api/@southlayer/proxmox/interfaces/RoutingWriteOptions.md)
 - [Interface: SDNApplyEvidence](api/@southlayer/proxmox/interfaces/SDNApplyEvidence.md)
 - [Interface: SDNApplyOptions](api/@southlayer/proxmox/interfaces/SDNApplyOptions.md)

@@ -14,6 +14,10 @@ export interface RoutingWriteOptions extends ReadOptions {
   /** Native config digest where the endpoint supports it. */ digest?: string;
   /** Existing native SDN lock ownership token. */ lockToken?: string;
 }
+/** Native routing inventory views; verbose prefix lists expose entry metadata and the native digest. */
+export interface RoutingReadOptions extends SDNReadOptions {
+  /** Prefix lists only; route-map top-level inventory does not accept this parameter. */ verbose?: boolean;
+}
 /** Native prefix-list item, without inventing a route execution engine. */
 export interface PrefixPolicyEntry {
   /** Permit or deny the prefix. */ action: "permit" | "deny";
@@ -71,15 +75,29 @@ export class SDNRouting {
     private readonly kind: "prefix-lists" | "route-maps",
   ) {}
   /** Lists desired/running/pending policy observations with raw native fields retained. */
-  async list(options: SDNReadOptions = {}): Promise<Record<string, unknown>[]> {
+  async list(
+    options: RoutingReadOptions = {},
+  ): Promise<Record<string, unknown>[]> {
     requireRecord(options as unknown, "parameters");
-    if (this.kind === "route-maps" && options.pending !== undefined) {
+    if (
+      this.kind === "route-maps" &&
+      (options.pending !== undefined || options.verbose !== undefined)
+    ) {
       throwValidationError("parameters", "format");
     }
+    const { verbose, ...view } = options;
+    const parameters = {
+      ...sdnReadParameters(view),
+      ...operationParameters(
+        verbose === undefined ? {} : { verbose },
+        { verbose: "boolean" },
+        false,
+      ),
+    };
     return responseArray(
       await this.raw.get(["cluster", "sdn", this.kind], {
         ...(options.signal ? { signal: options.signal } : {}),
-        parameters: sdnReadParameters(options),
+        parameters,
       }),
       responseObject,
     );

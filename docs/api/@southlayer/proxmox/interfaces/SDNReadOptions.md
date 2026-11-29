@@ -8,6 +8,10 @@ Explicit native configuration view; desired is the default.
 
 - [`ReadOptions`](ReadOptions.md)
 
+## Extended by
+
+- [`RoutingReadOptions`](RoutingReadOptions.md)
+
 ## Properties
 
 ### pending?

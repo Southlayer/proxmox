@@ -76,3 +76,7 @@ An empty whole-prefix replacement explicitly sends native `delete=entries`; it
 does not send an empty repeated form array, which would disappear on the wire.
 Use the explicit `delete` array to clear route-map set/match fields; empty set/match
 arrays are rejected instead of silently becoming an unmanaged no-op.
+
+`prefixLists.list({verbose:true})` retrieves native entry metadata and the config
+digest needed for optimistic concurrency. Route-map top-level inventory rejects
+verbose; its per-map `info` entries already contain native digest observations.

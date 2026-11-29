@@ -315,6 +315,7 @@ Public @southlayer/proxmox package entry point.
 - [RestoreVMConfiguration](interfaces/RestoreVMConfiguration.md)
 - [RoleConfig](interfaces/RoleConfig.md)
 - [RoutePolicyEntry](interfaces/RoutePolicyEntry.md)
+- [RoutingReadOptions](interfaces/RoutingReadOptions.md)
 - [RoutingWriteOptions](interfaces/RoutingWriteOptions.md)
 - [RRDOptions](interfaces/RRDOptions.md)
 - [ScriptOptions](interfaces/ScriptOptions.md)

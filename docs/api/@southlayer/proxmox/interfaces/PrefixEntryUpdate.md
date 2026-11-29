@@ -14,7 +14,7 @@ Explicit partial update of an existing prefix-list sequence; omissions remain un
 
 > `optional` **action?**: `"permit"` \| `"deny"`
 
-Defined in: [src/resources/sdn/routing.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L19)
+Defined in: [src/resources/sdn/routing.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L23)
 
 Permit or deny the prefix.
 
@@ -38,7 +38,7 @@ Explicit optional fields to remove, never combined with supplied values.
 
 > `optional` **ge?**: `number`
 
-Defined in: [src/resources/sdn/routing.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L22)
+Defined in: [src/resources/sdn/routing.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L26)
 
 Minimum matching prefix length.
 
@@ -52,7 +52,7 @@ Minimum matching prefix length.
 
 > `optional` **le?**: `number`
 
-Defined in: [src/resources/sdn/routing.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L21)
+Defined in: [src/resources/sdn/routing.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L25)
 
 Maximum matching prefix length.
 
@@ -66,7 +66,7 @@ Maximum matching prefix length.
 
 > `optional` **prefix?**: `string`
 
-Defined in: [src/resources/sdn/routing.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L20)
+Defined in: [src/resources/sdn/routing.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L24)
 
 IPv4/IPv6 native prefix.
 
@@ -80,7 +80,7 @@ IPv4/IPv6 native prefix.
 
 > `optional` **seq?**: `number`
 
-Defined in: [src/resources/sdn/routing.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L23)
+Defined in: [src/resources/sdn/routing.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L27)
 
 Native sequence, 1–4294967295.
 

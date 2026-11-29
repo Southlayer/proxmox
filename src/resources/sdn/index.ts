@@ -52,6 +52,7 @@ export type {
 export { SDNRouting, prefixPolicyEntry } from "./routing.js";
 export type {
   RoutingWriteOptions,
+  RoutingReadOptions,
   PrefixPolicyEntry,
   RoutePolicyEntry,
 } from "./routing.js";
