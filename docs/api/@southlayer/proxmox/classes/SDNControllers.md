@@ -1,6 +1,6 @@
 # Class: SDNControllers
 
-Defined in: [src/resources/sdn/controllers.ts:118](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L118)
+Defined in: [src/resources/sdn/controllers.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L156)
 
 Explicit cluster controller configuration, not a BGP/EVPN operational routing engine.
 
@@ -10,7 +10,7 @@ Explicit cluster controller configuration, not a BGP/EVPN operational routing en
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/controllers.ts:138](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L138)
+Defined in: [src/resources/sdn/controllers.ts:176](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L176)
 
 Stages a native controller; does not apply shared configuration.
 
@@ -18,7 +18,7 @@ Stages a native controller; does not apply shared configuration.
 
 ##### config
 
-[`ControllerConfiguration`](../type-aliases/ControllerConfiguration.md)
+[`ISISControllerConfiguration`](../interfaces/ISISControllerConfiguration.md) \| [`ControllerConfiguration`](../type-aliases/ControllerConfiguration.md)
 
 ##### options?
 
@@ -34,7 +34,7 @@ Stages a native controller; does not apply shared configuration.
 
 > **get**(`id`): [`SDNController`](SDNController.md)
 
-Defined in: [src/resources/sdn/controllers.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L134)
+Defined in: [src/resources/sdn/controllers.ts:172](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L172)
 
 Returns an inert controller handle.
 
@@ -54,7 +54,7 @@ Returns an inert controller handle.
 
 > **list**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)[]\>
 
-Defined in: [src/resources/sdn/controllers.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L124)
+Defined in: [src/resources/sdn/controllers.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L162)
 
 Lists native desired/running/pending controllers, without creating handles for each row.
 

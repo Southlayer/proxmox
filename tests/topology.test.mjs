@@ -163,8 +163,39 @@ test("routing and storage topology uses native IDs and projects only dependency 
         keyring: "private-storage-key",
       },
     ],
-    ["cluster/sdn/zones", []],
+    [
+      "cluster/sdn/zones",
+      [{ zone: "zone01", type: "evpn", controller: "core" }],
+    ],
     ["cluster/sdn/vnets", []],
+    [
+      "cluster/sdn/controllers",
+      [
+        {
+          controller: "core",
+          type: "evpn",
+          fabric: "mesh-01",
+          "route-map-in": "outbound",
+        },
+      ],
+    ],
+    [
+      "cluster/sdn/fabrics/all",
+      {
+        fabrics: [
+          {
+            id: "mesh-01",
+            route_filter: "public",
+            zone: "zone01",
+            redistribute: ["source=static,route-map=outbound"],
+          },
+        ],
+        nodes: [
+          { fabric_id: "mesh-01", node_id: "pve01", interfaces: ["name=eno1"] },
+          { fabric_id: "mesh-01", node_id: "remote", role: "external" },
+        ],
+      },
+    ],
     ["cluster/sdn/prefix-lists", [{ id: "public" }]],
     ["cluster/sdn/route-maps", [{ id: "outbound" }]],
     [
@@ -192,7 +223,7 @@ test("routing and storage topology uses native IDs and projects only dependency 
   });
   try {
     const graph = await discoverTopology(client, "fra", {
-      include: ["storage", "sdn"],
+      include: ["storage", "sdn", "fabrics"],
       strict: true,
     });
     const json = graph.toJSON();
@@ -203,6 +234,11 @@ test("routing and storage topology uses native IDs and projects only dependency 
       "native-rbd-pool-reference",
       "matches-prefix-list",
       "calls-route-map",
+      "uses-controller",
+      "uses-underlay-fabric",
+      "route-map-in",
+      "redistributes-with-route-map",
+      "uses-interface",
     ]) {
       assert.ok(
         json.edges.some((edge) => edge.type === relation),
@@ -215,6 +251,11 @@ test("routing and storage topology uses native IDs and projects only dependency 
         .some((node) => node.resource === "outbound"),
     );
     assert.ok(!JSON.stringify(json).includes("private-storage-key"));
+    assert.ok(
+      !json.nodes.some(
+        (node) => node.type === "node" && node.resource === "node/remote",
+      ),
+    );
     assert.ok(
       json.nodes.some(
         (node) => node.resource === "rbd/rbd-data" && node.data.referenceOnly,

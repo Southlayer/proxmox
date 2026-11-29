@@ -256,3 +256,82 @@ test("routing rejects malformed JavaScript options and collections with typed va
     await client.close();
   }
 });
+
+test("native BGP and EVPN controllers bind route policies and Fabric underlays explicitly", async () => {
+  const calls = [];
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Records pending native controller definitions without applying routes. */
+      async request(request) {
+        calls.push(request);
+        return null;
+      },
+    },
+  });
+  try {
+    await client.sdn.controllers.create({
+      id: "bgp01",
+      type: "bgp",
+      asn: 65001,
+      node: "pve01",
+      peers: ["192.0.2.1"],
+      "route-map-in": "inbound",
+      "route-map-out": "outbound",
+    });
+    assert.equal(calls.at(-1).parameters["route-map-in"], "inbound");
+    await client.sdn.controllers.create({
+      id: "evpn01",
+      type: "evpn",
+      asn: 65001,
+      fabric: "mesh-01",
+      "route-map-out": "outbound",
+    });
+    assert.equal(calls.at(-1).parameters.fabric, "mesh-01");
+    await assert.rejects(
+      client.sdn.controllers.create({
+        id: "evpn01",
+        type: "evpn",
+        asn: 65001,
+        fabric: "mesh-01",
+        peers: ["192.0.2.1"],
+      }),
+      { code: "validation" },
+    );
+    await assert.rejects(
+      client.sdn.controllers.create({
+        id: "bgp01",
+        type: "bgp",
+        asn: 65001,
+        node: "pve01",
+        peers: ["192.0.2.1"],
+        "route-map-in": "pve_reserved",
+      }),
+      { code: "validation" },
+    );
+    await client.sdn.controllers.create({
+      id: "isis01",
+      type: "isis",
+      node: "pve01",
+      "isis-domain": "underlay",
+      "isis-net": "49.0001.0000.0001.00",
+      "isis-ifaces": ["eno1", "eno2"],
+    });
+    assert.equal(calls.at(-1).parameters["isis-ifaces"], "eno1,eno2");
+    await assert.rejects(
+      client.sdn.controllers.create({
+        id: "isis02",
+        type: "isis",
+        node: "pve01",
+        "isis-domain": "underlay",
+        "isis-net": "invalid",
+        "isis-ifaces": ["eno1"],
+      }),
+      { code: "validation" },
+    );
+    assert.equal(calls.length, 3);
+  } finally {
+    await client.close();
+  }
+});

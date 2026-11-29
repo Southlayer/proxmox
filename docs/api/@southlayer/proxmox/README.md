@@ -257,6 +257,8 @@ Public @southlayer/proxmox package entry point.
 - [ImportDiskOptions](interfaces/ImportDiskOptions.md)
 - [InfluxDBSettings](interfaces/InfluxDBSettings.md)
 - [IPAMAllocation](interfaces/IPAMAllocation.md)
+- [ISISControllerConfiguration](interfaces/ISISControllerConfiguration.md)
+- [ISISControllerSettings](interfaces/ISISControllerSettings.md)
 - [LXCCloneOptions](interfaces/LXCCloneOptions.md)
 - [LXCConfig](interfaces/LXCConfig.md)
 - [LXCConfiguration](interfaces/LXCConfiguration.md)

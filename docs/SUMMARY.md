@@ -419,6 +419,8 @@
 - [Interface: HostNetworkPending](api/@southlayer/proxmox/interfaces/HostNetworkPending.md)
 - [Interface: HostNetworkWriteOptions](api/@southlayer/proxmox/interfaces/HostNetworkWriteOptions.md)
 - [Interface: IPAMAllocation](api/@southlayer/proxmox/interfaces/IPAMAllocation.md)
+- [Interface: ISISControllerConfiguration](api/@southlayer/proxmox/interfaces/ISISControllerConfiguration.md)
+- [Interface: ISISControllerSettings](api/@southlayer/proxmox/interfaces/ISISControllerSettings.md)
 - [Interface: ImageCatalogOptions](api/@southlayer/proxmox/interfaces/ImageCatalogOptions.md)
 - [Interface: ImageDescriptor](api/@southlayer/proxmox/interfaces/ImageDescriptor.md)
 - [Interface: ImportDiskOptions](api/@southlayer/proxmox/interfaces/ImportDiskOptions.md)

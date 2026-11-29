@@ -1,6 +1,6 @@
 # Class: SDNController
 
-Defined in: [src/resources/sdn/controllers.ts:153](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L153)
+Defined in: [src/resources/sdn/controllers.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L191)
 
 Lazy controller handle with explicit native writes.
 
@@ -10,7 +10,7 @@ Lazy controller handle with explicit native writes.
 
 > `readonly` **id**: `string`
 
-Defined in: [src/resources/sdn/controllers.ts:159](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L159)
+Defined in: [src/resources/sdn/controllers.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L197)
 
 Native controller ID.
 
@@ -20,7 +20,7 @@ Native controller ID.
 
 > **config**(`options?`): `Promise`\<[`SDNRecord`](../interfaces/SDNRecord.md)\>
 
-Defined in: [src/resources/sdn/controllers.ts:164](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L164)
+Defined in: [src/resources/sdn/controllers.ts:202](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L202)
 
 Reads native selected-view controller data and digest.
 
@@ -40,7 +40,7 @@ Reads native selected-view controller data and digest.
 
 > **delete**(`options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/controllers.ts:187](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L187)
+Defined in: [src/resources/sdn/controllers.ts:225](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L225)
 
 Explicitly stages controller removal; never applies configuration.
 
@@ -60,7 +60,7 @@ Explicitly stages controller removal; never applies configuration.
 
 > **update**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/controllers.ts:174](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L174)
+Defined in: [src/resources/sdn/controllers.ts:212](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/controllers.ts#L212)
 
 Updates verified fields of the specified type; use digest for optimistic concurrency.
 
@@ -68,7 +68,7 @@ Updates verified fields of the specified type; use digest for optimistic concurr
 
 ##### config
 
-[`ControllerSettings`](../type-aliases/ControllerSettings.md)
+[`ControllerSettings`](../type-aliases/ControllerSettings.md) \| [`ISISControllerSettings`](../interfaces/ISISControllerSettings.md)
 
 ##### options?
 

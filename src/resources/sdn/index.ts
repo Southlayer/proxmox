@@ -58,3 +58,8 @@ export type {
 
 export { PrefixListEntries } from "./prefix-entries.js";
 export type { PrefixEntryUpdate } from "./prefix-entries.js";
+
+export type {
+  ISISControllerSettings,
+  ISISControllerConfiguration,
+} from "./controllers.js";

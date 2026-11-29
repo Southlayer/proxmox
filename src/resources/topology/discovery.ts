@@ -264,7 +264,24 @@ export async function discoverTopology(
     await section("sdn", async () => {
       const zones = await client.sdn.zones.list(read);
       for (const zone of zones) {
-        graph.vertex("sdn-zone", zone.id);
+        const id = graph.vertex("sdn-zone", zone.id);
+        if (typeof zone.raw.controller === "string") {
+          graph.link(
+            id,
+            graph.vertex("sdn-controller", zone.raw.controller, true),
+            "uses-controller",
+          );
+        }
+        const secondary = zone.raw["secondary-controllers"];
+        if (typeof secondary === "string") {
+          for (const controller of secondary.split(/[,\s]+/).filter(Boolean)) {
+            graph.link(
+              id,
+              graph.vertex("sdn-controller", controller, true),
+              "uses-secondary-controller",
+            );
+          }
+        }
       }
       for (const vnet of await client.sdn.vnets.list(read)) {
         const id = graph.vertex("vnet", vnet.id);
@@ -291,6 +308,53 @@ export async function discoverTopology(
     });
   }
   if (selected.has("sdn")) {
+    await section("controller-relationships", async () => {
+      for (const controller of await client.sdn.controllers.list(read)) {
+        const id = graph.vertex("sdn-controller", controller.id);
+        for (const key of ["route-map-in", "route-map-out"]) {
+          const map = controller.raw[key];
+          if (typeof map === "string") {
+            graph.link(id, graph.vertex("route-map", map, true), key);
+          }
+        }
+        if (typeof controller.raw.fabric === "string") {
+          graph.link(
+            id,
+            graph.vertex("fabric", controller.raw.fabric, true),
+            "uses-underlay-fabric",
+          );
+        }
+        if (typeof controller.raw.node === "string") {
+          const node = controller.raw.node;
+          const interfaces = controller.raw["isis-ifaces"];
+          if (typeof interfaces === "string") {
+            for (const name of interfaces.split(/[,\s]+/).filter(Boolean)) {
+              graph.link(
+                id,
+                graph.vertex("network", `${node}/${name}`, true),
+                "uses-interface",
+              );
+            }
+          }
+          if (typeof controller.raw.loopback === "string") {
+            graph.link(
+              id,
+              graph.vertex(
+                "network",
+                `${node}/${controller.raw.loopback}`,
+                true,
+              ),
+              "uses-loopback",
+            );
+          }
+          graph.link(
+            id,
+            graph.vertex("node", `node/${controller.raw.node}`, true),
+            "configured-on",
+          );
+        }
+      }
+    });
     await section("routing-policy-relationships", async () => {
       for (const policy of await client.sdn.prefixLists.list(read)) {
         if (typeof policy.id === "string") {
@@ -569,6 +633,24 @@ export async function discoverTopology(
                 "filters-routes",
               );
             }
+            if (
+              "redistribute" in fabric &&
+              Array.isArray(fabric.redistribute)
+            ) {
+              for (const rule of fabric.redistribute) {
+                const map =
+                  typeof rule === "string"
+                    ? compound(rule, "route-map")
+                    : undefined;
+                if (map) {
+                  graph.link(
+                    id,
+                    graph.vertex("route-map", map, true),
+                    "redistributes-with-route-map",
+                  );
+                }
+              }
+            }
             if ("zone" in fabric && typeof fabric.zone === "string") {
               graph.link(
                 id,
@@ -589,11 +671,43 @@ export async function discoverTopology(
             typeof node.fabric_id === "string" &&
             typeof node.node_id === "string"
           ) {
-            graph.link(
-              graph.vertex("node", `node/${node.node_id}`, true),
-              graph.vertex("fabric", node.fabric_id, true),
-              "fabric-member",
+            const external = "role" in node && node.role === "external";
+            const member = graph.vertex(
+              "fabric-node",
+              `${node.fabric_id}/${node.node_id}`,
             );
+            graph.link(
+              member,
+              graph.vertex("fabric", node.fabric_id, true),
+              "belongs-to-fabric",
+            );
+            if (!external) {
+              graph.link(
+                graph.vertex("node", `node/${node.node_id}`, true),
+                graph.vertex("fabric", node.fabric_id, true),
+                "fabric-member",
+              );
+              graph.link(
+                member,
+                graph.vertex("node", `node/${node.node_id}`, true),
+                "configured-on",
+              );
+              if ("interfaces" in node && Array.isArray(node.interfaces)) {
+                for (const entry of node.interfaces) {
+                  const name =
+                    typeof entry === "string"
+                      ? compound(entry, "name")
+                      : undefined;
+                  if (name) {
+                    graph.link(
+                      member,
+                      graph.vertex("network", `${node.node_id}/${name}`, true),
+                      "uses-interface",
+                    );
+                  }
+                }
+              }
+            }
           }
         }
       }

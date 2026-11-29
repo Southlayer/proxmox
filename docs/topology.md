@@ -2,8 +2,9 @@
 
 `fleet.topology.get(options)` constructs cluster-qualified graphs from existing
 native aggregate discovery. Unreachable clusters become explicit graph warnings.
-Only native resource membership and current node-placement edges are constructed;
-missing disk/network/SDN/HA/backend relationships are not guessed.
+The default collects native membership and node placement. Additional verified
+disk/network/SDN/HA/backend relationships require an explicit include selection;
+unobserved relationships are never guessed.
 
 `resourceTopology(cluster, resources)` is a pure graph constructor.
 `InfrastructureTopology(nodes, edges, warnings)` accepts additional verified
@@ -40,3 +41,9 @@ Qualified `impact({type:"node",cluster:"fra",id:"pve01"})`, dependencies(),
 relationships() and impactAnalysis() retain edge provenance. filterEdges() can
 exclude inferred relationships. Impact is a potential maintenance dependency
 observation, never a guarantee of an outage. Partial graphs remain partial.
+
+Detailed routing/storage discovery additionally links route-map calls and prefix
+matches, Fabric route filters and native VRF zones. RBD/CephFS references use
+storage-qualified backend vertices distinct from node-local Ceph observations;
+equal pool names do not establish a shared external cluster. Raw storage settings
+are never copied into the graph. See [native catalog/routing contracts](catalog-routing.md).

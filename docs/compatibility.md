@@ -226,9 +226,8 @@ certified. Response encoding and auth transport still require live verification.
 
 Cluster/node/task contracts remain the Phase 2 base. QEMU guest, VM disk/NIC,
 snapshot, Guest Agent, SDN, host networking and firewall contracts are listed in
-the corresponding milestone sections. Host disk/PCI administration,
-resource pool management, LXC, access management, console, historical metrics,
-HA and replication remain deferred. Storage/backup/restore contracts are listed
+the corresponding milestone sections. Host disk/PCI, pools, LXC, access, console, historical metrics, HA and replication
+were added in subsequent sections and are no longer deferred. Storage/backup/restore contracts are listed
 in Phase 7 below.
 
 Runtime targets: Node 24 and 26 LTS. Foundation hardening checks and installed
@@ -845,3 +844,22 @@ explicitly authorized environment. No support claim for older routing APIs.
 All policy changes affect native desired SDN configuration; apply and convergence
 are separate. Reserved built-ins cannot be mutated. Native reference validation
 remains authoritative; there is no SDK routing engine or shell fallback.
+
+The same pinned `Controllers/{Plugin,BgpPlugin,EvpnPlugin}.pm` schemas verify
+`route-map-in`/`route-map-out` for BGP/EVPN and `fabric` for EVPN, on existing
+POST `/cluster/sdn/controllers` and PUT `/controllers/{id}`. Writes are synchronous
+null acknowledgements; SDN.Allocate and native SDN.Use/Allocate references apply.
+EVPN's native hook requires peers or a Fabric underlay, not both. Fabrics.pm
+verifies redistribution `route-map` compounds and per-node interface `name`
+compounds. Topology projects these literal references without inferring packet
+reachability, peering state or arbitrary IP-to-node identities. Mocked contract
+and graph regressions cover these fields; live convergence remains unverified.
+
+`Controllers/IsisPlugin.pm` at the same network revision verifies type=isis,
+node, isis-domain, isis-net and isis-ifaces, optional loopback on the existing
+controller collection/item endpoints; there is no ASN field. NET format is two
+hex digits, 3–9 dotted four-digit groups, then two hex digits (20–50 characters).
+Interface format comes from pinned pve-common JSONSchema.pm. Existing SDN
+controller allocation/audit privileges and synchronous null writes apply. Native
+node/controller conflict and loopback constraints remain authoritative; no FRR
+commands are executed by the SDK. Source-only support is not live peering evidence.

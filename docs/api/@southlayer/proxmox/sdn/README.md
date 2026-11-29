@@ -64,6 +64,18 @@ Re-exports [IPAMSettings](../type-aliases/IPAMSettings.md)
 
 ***
 
+### ISISControllerConfiguration
+
+Re-exports [ISISControllerConfiguration](../interfaces/ISISControllerConfiguration.md)
+
+***
+
+### ISISControllerSettings
+
+Re-exports [ISISControllerSettings](../interfaces/ISISControllerSettings.md)
+
+***
+
 ### PrefixEntryUpdate
 
 Re-exports [PrefixEntryUpdate](../interfaces/PrefixEntryUpdate.md)

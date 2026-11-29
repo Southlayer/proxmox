@@ -54,3 +54,20 @@ an external backend into the local Ceph graph.
 verified per-map entry views. These views are supported on `/entries/{id}` even
 though the top-level map list lacks pending. `entryInfo(id,order)` reads a single
 native desired entry; prefix-list item/sequence reads do not accept these views.
+
+BGP and EVPN controller configuration also accepts `route-map-in` and
+`route-map-out`. EVPN accepts a native `fabric` underlay instead of peers; explicitly
+supplying both is rejected. These are verified plugin properties on the existing
+controller POST/PUT endpoints, not new routing APIs. Native SDN.Use/Allocate
+reference checks and a separately requested apply remain authoritative.
+Detailed topology links zones to their declared controllers, controllers to native
+policy/underlay references, redistribution compounds to route maps and internal
+Fabric membership records to declared host interfaces. External WireGuard Fabric
+members are not invented as Proxmox nodes. Peer IPs do not imply node identity.
+
+The native IS-IS controller plugin is also exposed through the existing collection:
+`controllers.create({id:"isis01",type:"isis",node:"pve01","isis-domain":"underlay","isis-net":"49.0001.0000.0001.00","isis-ifaces":["eno1"]})`.
+The SDK validates the pinned NET/domain/interface formats and sends the native
+comma-separated interface list. IS-IS has no BGP ASN requirement. Its dedicated
+public settings/configuration types preserve the existing BGP/EVPN type aliases.
+It is distinct from OpenFabric, and applies only after explicit native SDN apply.

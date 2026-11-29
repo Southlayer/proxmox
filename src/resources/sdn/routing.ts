@@ -271,7 +271,7 @@ export class SDNRouting {
   }
 }
 /** Validates native policy names and rejects reserved built-in identifiers for mutation. */
-function routingId(id: string, map: boolean): void {
+export function routingId(id: string, map: boolean): void {
   if (
     typeof id !== "string" ||
     !/^[a-z0-9][a-z0-9_-]{0,30}[a-z0-9]?$/i.test(id) ||
