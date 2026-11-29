@@ -130,6 +130,9 @@ function realmParameters(
       false,
     );
   }
+  if (type === "ldap" && config.domain !== undefined) {
+    throwValidationError("parameters", "format");
+  }
   return operationParameters(
     fields,
     {

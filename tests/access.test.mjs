@@ -138,3 +138,28 @@ test("realm management preserves plugin schemas and secure directory creation de
     await client.close();
   }
 });
+
+// LDAP and AD share transport mechanics but must retain different native plugin schemas.
+test("LDAP rejects the AD-only domain field before dispatch", async () => {
+  const { RealmDefinitions } = await import("../dist/index.js");
+  let writes = 0;
+  const realms = new RealmDefinitions({
+    /** Detects accidental native submission of an invalid plugin field. */
+    async post() {
+      writes++;
+      return null;
+    },
+  });
+  assert.throws(
+    () =>
+      realms.create("directory", {
+        type: "ldap",
+        server1: "ldap.example.invalid",
+        base_dn: "dc=example",
+        user_attr: "uid",
+        domain: "ad-only",
+      }),
+    { code: "validation" },
+  );
+  assert.equal(writes, 0);
+});
