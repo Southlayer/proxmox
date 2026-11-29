@@ -376,16 +376,40 @@ Public @southlayer/proxmox package entry point.
 
 ### ConsoleCredentials
 
-Re-exports [ConsoleCredentials](../../resources/console/interfaces/ConsoleCredentials.md)
+Re-exports [ConsoleCredentials](console/interfaces/ConsoleCredentials.md)
 
 ***
 
 ### Consoles
 
-Re-exports [Consoles](../../resources/console/classes/Consoles.md)
+Re-exports [Consoles](console/classes/Consoles.md)
 
 ***
 
 ### ConsoleSession
 
-Re-exports [ConsoleSession](../../resources/console/classes/ConsoleSession.md)
+Re-exports [ConsoleSession](console/classes/ConsoleSession.md)
+
+***
+
+### Replication
+
+Re-exports [Replication](replication/classes/Replication.md)
+
+***
+
+### ReplicationConfig
+
+Re-exports [ReplicationConfig](replication/interfaces/ReplicationConfig.md)
+
+***
+
+### ReplicationJob
+
+Re-exports [ReplicationJob](replication/classes/ReplicationJob.md)
+
+***
+
+### ReplicationWriteOptions
+
+Re-exports [ReplicationWriteOptions](replication/interfaces/ReplicationWriteOptions.md)

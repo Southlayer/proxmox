@@ -1,3 +1,4 @@
+/** Native console descriptors. @module @southlayer/proxmox/console */
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import {

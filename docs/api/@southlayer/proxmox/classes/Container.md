@@ -46,7 +46,7 @@ Creates explicit vzdump backup access; no pruning or restore occurs on access.
 
 #### Get Signature
 
-> **get** **console**(): [`Consoles`](../../../resources/console/classes/Consoles.md)
+> **get** **console**(): [`Consoles`](../console/classes/Consoles.md)
 
 Defined in: [src/resources/lxc/container.ts:46](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L46)
 
@@ -54,7 +54,7 @@ Native console creation; caller owns authenticated connection and cleanup.
 
 ##### Returns
 
-[`Consoles`](../../../resources/console/classes/Consoles.md)
+[`Consoles`](../console/classes/Consoles.md)
 
 ***
 

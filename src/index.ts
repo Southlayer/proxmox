@@ -126,3 +126,9 @@ export type {
 
 export { Consoles, ConsoleSession } from "./resources/console/index.js";
 export type { ConsoleCredentials } from "./resources/console/index.js";
+
+export { Replication, ReplicationJob } from "./resources/replication/index.js";
+export type {
+  ReplicationConfig,
+  ReplicationWriteOptions,
+} from "./resources/replication/index.js";

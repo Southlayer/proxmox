@@ -551,3 +551,22 @@ returned as a descriptor only, never invoked as an ordinary JSON GET.
 Local descriptor tests verify paths, private credentials and local disposal.
 Actual WebSocket/terminal/RFB interoperability, session expiry and TLS for a
 caller-owned adapter await authorized integration tests. No live certification.
+
+## M9 replication
+
+Authority: pinned pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`,
+PVE/API2/{Replication,ReplicationConfig}.pm and pve-guest-common
+`17c2695a747051d10641392c3608046046197d13`, src/PVE/ReplicationConfig.pm.
+Target source is PVE 9; live backend compatibility remains unverified.
+
+| Method           | Native endpoint                                            | Result                                                                            | Privilege              |
+| ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------- |
+| list/info        | GET /cluster/replication[/{id}]                            | array/object                                                                      | VM.Audit, ACL-filtered |
+| create/configure | POST /cluster/replication; PUT /cluster/replication/{id}   | null                                                                              | VM.Replicate           |
+| enable/disable   | PUT /cluster/replication/{id}, disable=0/1                 | null                                                                              | VM.Replicate           |
+| delete           | DELETE /cluster/replication/{id}, keep=1 by default in SDK | null; background removal                                                          | VM.Replicate           |
+| status           | GET /nodes/{node}/replication/{id}/status                  | object                                                                            | VM.Audit               |
+| scheduleNow      | POST /nodes/{node}/replication/{id}/schedule_now           | native acknowledgement; schema string, implementation has no explicit UPID return | VM.Replicate           |
+
+Local tests cover serialization, immutable target, native acknowledgement semantics,
+identifier validation and explicit target-volume destruction policy.

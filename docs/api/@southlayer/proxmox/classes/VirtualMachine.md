@@ -75,7 +75,7 @@ Lazily creates config access without I/O.
 
 #### Get Signature
 
-> **get** **console**(): [`Consoles`](../../../resources/console/classes/Consoles.md)
+> **get** **console**(): [`Consoles`](../console/classes/Consoles.md)
 
 Defined in: [src/resources/qemu/virtual-machine.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L62)
 
@@ -83,7 +83,7 @@ Native console creation; caller owns authenticated connection and cleanup.
 
 ##### Returns
 
-[`Consoles`](../../../resources/console/classes/Consoles.md)
+[`Consoles`](../console/classes/Consoles.md)
 
 ***
 

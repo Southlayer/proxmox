@@ -6,6 +6,7 @@ Read-only I/O options for typed resources.
 
 ## Extended by
 
+- [`ReplicationWriteOptions`](../replication/interfaces/ReplicationWriteOptions.md)
 - [`ResourceOptions`](ResourceOptions.md)
 - [`TaskWatchOptions`](TaskWatchOptions.md)
 - [`TaskLogOptions`](TaskLogOptions.md)

@@ -1,4 +1,6 @@
-# resources/console
+# @southlayer/proxmox/console
+
+Native console descriptors.
 
 ## Classes
 

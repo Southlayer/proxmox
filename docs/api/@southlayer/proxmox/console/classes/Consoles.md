@@ -1,6 +1,6 @@
 # Class: Consoles
 
-Defined in: src/resources/console/index.ts:62
+Defined in: [src/resources/console/index.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L63)
 
 Native guest/node console creation; no frontend, handshake workaround or socket ownership.
 
@@ -10,7 +10,7 @@ Native guest/node console creation; no frontend, handshake workaround or socket 
 
 > **spice**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/console/index.ts:103
+Defined in: [src/resources/console/index.ts:104](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L104)
 
 Requests sensitive QEMU remote-viewer configuration. SPICE password expires after 30 seconds upstream.
 
@@ -18,7 +18,7 @@ Requests sensitive QEMU remote-viewer configuration. SPICE password expires afte
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -30,7 +30,7 @@ Requests sensitive QEMU remote-viewer configuration. SPICE password expires afte
 
 > **terminal**(`options?`): `Promise`\<[`ConsoleSession`](ConsoleSession.md)\>
 
-Defined in: src/resources/console/index.ts:83
+Defined in: [src/resources/console/index.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L84)
 
 Creates a guest or privileged host terminal proxy; serial selection is QEMU-only.
 
@@ -38,7 +38,7 @@ Creates a guest or privileged host terminal proxy; serial selection is QEMU-only
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) & `object` = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) & `object` = `{}`
 
 #### Returns
 
@@ -50,7 +50,7 @@ Creates a guest or privileged host terminal proxy; serial selection is QEMU-only
 
 > **vnc**(`options?`): `Promise`\<[`ConsoleSession`](ConsoleSession.md)\>
 
-Defined in: src/resources/console/index.ts:70
+Defined in: [src/resources/console/index.ts:71](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L71)
 
 Creates a noVNC-compatible QEMU proxy; requires VM.Console and an existing display.
 
@@ -58,7 +58,7 @@ Creates a noVNC-compatible QEMU proxy; requires VM.Console and an existing displ
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

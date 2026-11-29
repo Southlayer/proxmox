@@ -1,3 +1,4 @@
+import { Replication } from "../resources/replication/index.js";
 import { ClusterLXC } from "../resources/lxc/collection.js";
 import { Backups } from "../resources/backups/backups.js";
 import { StorageDefinitions } from "../resources/storage/definitions.js";
@@ -119,6 +120,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private replicationResource?: Replication;
+  /** Native replication configuration; never starts a local scheduler. */
+  get replication(): Replication {
+    return (this.replicationResource ??= new Replication(this.raw));
+  }
   private lxcResource?: ClusterLXC;
   /** On-demand cluster container discovery without caching node placement. */
   get lxc(): ClusterLXC {

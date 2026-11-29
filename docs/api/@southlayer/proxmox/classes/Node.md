@@ -86,7 +86,7 @@ Lazy Ceph administration through this requesting node; distributed status is clu
 
 #### Get Signature
 
-> **get** **console**(): [`Consoles`](../../../resources/console/classes/Consoles.md)
+> **get** **console**(): [`Consoles`](../console/classes/Consoles.md)
 
 Defined in: [src/resources/nodes/nodes.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L93)
 
@@ -94,7 +94,7 @@ Native console creation; caller owns authenticated connection and cleanup.
 
 ##### Returns
 
-[`Consoles`](../../../resources/console/classes/Consoles.md)
+[`Consoles`](../console/classes/Consoles.md)
 
 ***
 

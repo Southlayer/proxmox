@@ -1,6 +1,6 @@
 # Class: ConsoleSession
 
-Defined in: src/resources/console/index.ts:22
+Defined in: [src/resources/console/index.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L23)
 
 Sensitive native proxy descriptor; owns no WebSocket, polling or remote cleanup.
 
@@ -10,7 +10,7 @@ Sensitive native proxy descriptor; owns no WebSocket, polling or remote cleanup.
 
 > **close**(): `void`
 
-Defined in: src/resources/console/index.ts:53
+Defined in: [src/resources/console/index.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L54)
 
 Drops local credential references; does not terminate a remote task or caller-owned connection.
 
@@ -24,7 +24,7 @@ Drops local credential references; does not terminate a remote task or caller-ow
 
 > **credentials**(): [`ConsoleCredentials`](../interfaces/ConsoleCredentials.md)
 
-Defined in: src/resources/console/index.ts:32
+Defined in: [src/resources/console/index.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L33)
 
 Returns a fresh sensitive snapshot for an application-owned authenticated proxy.
 
@@ -38,7 +38,7 @@ Returns a fresh sensitive snapshot for an application-owned authenticated proxy.
 
 > **toJSON**(): `Record`\<`string`, `never`\>
 
-Defined in: src/resources/console/index.ts:57
+Defined in: [src/resources/console/index.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L58)
 
 Prevents automatic JSON serialization of credentials.
 
@@ -52,7 +52,7 @@ Prevents automatic JSON serialization of credentials.
 
 > **websocket**(): `object`
 
-Defined in: src/resources/console/index.ts:39
+Defined in: [src/resources/console/index.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/console/index.ts#L40)
 
 Returns the decoded upgrade path and sensitive query; caller supplies trusted origin, HTTP auth and TLS.
 
