@@ -1,0 +1,63 @@
+# @southlayer/proxmox/lxc
+
+LXC provisioning and lifecycle API.
+
+## References
+
+### ClusterLXC
+
+Re-exports [ClusterLXC](../classes/ClusterLXC.md)
+
+***
+
+### Container
+
+Re-exports [Container](../classes/Container.md)
+
+***
+
+### LXC
+
+Re-exports [LXC](../classes/LXC.md)
+
+***
+
+### LXCCloneOptions
+
+Re-exports [LXCCloneOptions](../interfaces/LXCCloneOptions.md)
+
+***
+
+### LXCConfig
+
+Re-exports [LXCConfig](../interfaces/LXCConfig.md)
+
+***
+
+### LXCConfigBuilder
+
+Re-exports [LXCConfigBuilder](../classes/LXCConfigBuilder.md)
+
+***
+
+### LXCCreateOptions
+
+Re-exports [LXCCreateOptions](../interfaces/LXCCreateOptions.md)
+
+***
+
+### LXCMigrateOptions
+
+Re-exports [LXCMigrateOptions](../interfaces/LXCMigrateOptions.md)
+
+***
+
+### LXCWriteOptions
+
+Re-exports [LXCWriteOptions](../interfaces/LXCWriteOptions.md)
+
+***
+
+### memory
+
+Re-exports [memory](../variables/memory.md)

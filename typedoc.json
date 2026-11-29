@@ -3,6 +3,7 @@
   "entryPoints": [
     "src/index.ts",
     "src/resources/qemu/index.ts",
+    "src/resources/lxc/index.ts",
     "src/resources/cloud-init/index.ts",
     "src/resources/guest-agent/index.ts",
     "src/resources/sdn/index.ts",

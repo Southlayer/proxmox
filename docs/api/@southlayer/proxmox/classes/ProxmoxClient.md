@@ -1,6 +1,6 @@
 # Class: ProxmoxClient
 
-Defined in: [src/core/client.ts:120](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L120)
+Defined in: [src/core/client.ts:121](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L121)
 
 Independent cluster client; construction performs no I/O or background polling.
 Close it after use to release owned sockets and credential references.
@@ -22,7 +22,7 @@ try {
 
 > **new ProxmoxClient**(`options`): `ProxmoxClient`
 
-Defined in: [src/core/client.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L197)
+Defined in: [src/core/client.ts:206](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L206)
 
 Composes one validated credential snapshot and transport.
 
@@ -48,7 +48,7 @@ For malformed JavaScript options or credentials.
 
 > `readonly` **raw**: [`RawApi`](RawApi.md)
 
-Defined in: [src/core/client.ts:153](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L153)
+Defined in: [src/core/client.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L162)
 
 Authenticated low-level API; responses remain unknown.
 
@@ -60,7 +60,7 @@ Authenticated low-level API; responses remain unknown.
 
 > **get** **backups**(): [`Backups`](Backups.md)
 
-Defined in: [src/core/client.ts:123](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L123)
+Defined in: [src/core/client.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L132)
 
 Lazy native backup schedules; no local scheduler or remote work starts on access.
 
@@ -76,7 +76,7 @@ Lazy native backup schedules; no local scheduler or remote work starts on access
 
 > **get** **cluster**(): [`Cluster`](Cluster.md)
 
-Defined in: [src/core/client.ts:188](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L188)
+Defined in: [src/core/client.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L197)
 
 Creates a cluster resource lazily without network activity.
 
@@ -92,7 +92,7 @@ Creates a cluster resource lazily without network activity.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/core/client.ts:138](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L138)
+Defined in: [src/core/client.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L147)
 
 Lazy datacenter firewall; no activation or default policy change is implicit.
 
@@ -102,13 +102,29 @@ Lazy datacenter firewall; no activation or default policy change is implicit.
 
 ***
 
+### lxc
+
+#### Get Signature
+
+> **get** **lxc**(): [`ClusterLXC`](ClusterLXC.md)
+
+Defined in: [src/core/client.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L124)
+
+On-demand cluster container discovery without caching node placement.
+
+##### Returns
+
+[`ClusterLXC`](ClusterLXC.md)
+
+***
+
 ### nodes
 
 #### Get Signature
 
 > **get** **nodes**(): [`Nodes`](Nodes.md)
 
-Defined in: [src/core/client.ts:182](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L182)
+Defined in: [src/core/client.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L191)
 
 Returns the lazy node collection; accessing it performs no I/O.
 
@@ -124,7 +140,7 @@ Returns the lazy node collection; accessing it performs no I/O.
 
 > **get** **qemu**(): [`ClusterQemu`](ClusterQemu.md)
 
-Defined in: [src/core/client.ts:165](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L165)
+Defined in: [src/core/client.ts:174](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L174)
 
 Returns inert cluster-wide discovery; node placement is fetched only by list/find.
 
@@ -140,7 +156,7 @@ Returns inert cluster-wide discovery; node placement is fetched only by list/fin
 
 > **get** **sdn**(): [`SDN`](SDN.md)
 
-Defined in: [src/core/client.ts:146](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L146)
+Defined in: [src/core/client.ts:155](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L155)
 
 Returns inert cluster SDN access; mutations never implicitly apply configuration.
 
@@ -156,7 +172,7 @@ Returns inert cluster SDN access; mutations never implicitly apply configuration
 
 > **get** **storage**(): [`StorageDefinitions`](StorageDefinitions.md)
 
-Defined in: [src/core/client.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L132)
+Defined in: [src/core/client.ts:141](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L141)
 
 Lazy cluster storage definitions; node-local capacity is exposed through node.storage.
 
@@ -172,7 +188,7 @@ Lazy cluster storage definitions; node-local capacity is exposed through node.st
 
 > **get** **tasks**(): [`Tasks`](Tasks.md)
 
-Defined in: [src/core/client.ts:173](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L173)
+Defined in: [src/core/client.ts:182](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L182)
 
 Creates inert task access lazily; no task is polled until explicitly requested.
 
@@ -186,7 +202,7 @@ Creates inert task access lazily; no task is polled until explicitly requested.
 
 > **close**(): `Promise`\<`void`\>
 
-Defined in: [src/core/client.ts:242](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L242)
+Defined in: [src/core/client.ts:251](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L251)
 
 Releases local waiters, drops credentials and destroys owned connections.
 Never closes injected transports or cancels remote tasks. Idempotent.
@@ -204,7 +220,7 @@ When local shutdown has been requested; remote work may continue.
 
 > **version**(`options?`): `Promise`\<[`ProxmoxVersion`](../interfaces/ProxmoxVersion.md)\>
 
-Defined in: [src/core/client.ts:233](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L233)
+Defined in: [src/core/client.ts:242](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L242)
 
 Fetches native version details from GET /version; requires authentication.
 

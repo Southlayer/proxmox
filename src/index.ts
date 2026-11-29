@@ -109,3 +109,17 @@ export type { RequestBody } from "./core/body-types.js";
 export * from "./resources/backups/index.js";
 
 export * from "./resources/ceph/index.js";
+
+export {
+  LXC,
+  ClusterLXC,
+  Container,
+  LXCConfigBuilder,
+} from "./resources/lxc/index.js";
+export type {
+  LXCConfig,
+  LXCCreateOptions,
+  LXCCloneOptions,
+  LXCMigrateOptions,
+  LXCWriteOptions,
+} from "./resources/lxc/index.js";

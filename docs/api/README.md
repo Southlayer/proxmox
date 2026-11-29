@@ -8,6 +8,7 @@
 - [@southlayer/proxmox/cloud-init](@southlayer/proxmox/cloud-init/README.md)
 - [@southlayer/proxmox/firewall](@southlayer/proxmox/firewall/README.md)
 - [@southlayer/proxmox/guest-agent](@southlayer/proxmox/guest-agent/README.md)
+- [@southlayer/proxmox/lxc](@southlayer/proxmox/lxc/README.md)
 - [@southlayer/proxmox/qemu](@southlayer/proxmox/qemu/README.md)
 - [@southlayer/proxmox/sdn](@southlayer/proxmox/sdn/README.md)
 - [@southlayer/proxmox/storage](@southlayer/proxmox/storage/README.md)

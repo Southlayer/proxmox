@@ -508,3 +508,25 @@ snapshot reported zero findings before owner documentation tools were integrated
 Phase 7 independently passed 210 tests before Ceph began. These checks do not
 certify live PVE, PBS, Ceph, guest, isolation or recovery compatibility. No
 benchmark ran; further owner-generated documentation changes remain preserved.
+
+## M9 LXC initial slice
+
+Authority: [pve-container](https://github.com/proxmox/pve-container), revision
+`44a1c931b6e66ce55b75e49b0daf0028d8426e88`, src/PVE/API2/LXC.pm,
+LXC/{Config,Status}.pm and src/PVE/LXC/Config.pm. This is a source contract pin,
+not live release certification. Local request tests only; target PVE 9 source.
+
+| Method                                    | Native endpoint under /nodes/{node}/lxc | Result      | Privileges/limitations                                   |
+| ----------------------------------------- | --------------------------------------- | ----------- | -------------------------------------------------------- |
+| list/create                               | GET/POST collection                     | array/UPID  | VM.Audit / VM.Allocate + storage + feature checks        |
+| configuration/configure                   | GET/PUT {vmid}/config                   | object/null | VM.Audit / per-field VM.Config.*, bind mounts restricted |
+| pending                                   | GET {vmid}/pending                      | array       | VM.Audit; native fields retained                         |
+| start/stop/shutdown/reboot/suspend/resume | POST {vmid}/status/{verb}               | UPID        | VM.PowerMgmt; container semantics                        |
+| template                                  | POST {vmid}/template                    | null        | VM.Allocate; stopped container required                  |
+| clone                                     | POST {vmid}/clone                       | UPID        | VM.Clone + target allocation/storage                     |
+| migrate                                   | POST {vmid}/migrate                     | UPID        | VM.Migrate; no fabricated live migration                 |
+| resize                                    | PUT {vmid}/resize                       | UPID        | VM.Config.Disk; volume backend growth only               |
+| delete                                    | DELETE {vmid}                           | UPID        | VM.Allocate; explicit destruction intent                 |
+
+Cluster discovery reuses verified GET /cluster/resources?type=vm and filters lxc.
+Creation accepts explicit template/archive and disables start, force and ha-managed.

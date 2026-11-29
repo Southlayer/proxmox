@@ -1,3 +1,4 @@
+import { ClusterLXC } from "../resources/lxc/collection.js";
 import { Backups } from "../resources/backups/backups.js";
 import { StorageDefinitions } from "../resources/storage/definitions.js";
 import { Session } from "../auth/session.js";
@@ -118,6 +119,14 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private lxcResource?: ClusterLXC;
+  /** On-demand cluster container discovery without caching node placement. */
+  get lxc(): ClusterLXC {
+    return (this.lxcResource ??= new ClusterLXC(
+      () => this.cluster,
+      (node) => this.nodes.get(node).lxc,
+    ));
+  }
   private backupsResource?: Backups;
   /** Lazy native backup schedules; no local scheduler or remote work starts on access. */
   get backups(): Backups {

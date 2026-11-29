@@ -1,3 +1,4 @@
+import { LXC } from "../lxc/collection.js";
 import { Ceph } from "../ceph/ceph.js";
 import { NodeBackups } from "../backups/backups.js";
 import { NodeStorages } from "../storage/storage.js";
@@ -87,6 +88,11 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  private lxcResource?: LXC;
+  /** Lazy native container collection; construction performs no I/O. */
+  get lxc(): LXC {
+    return (this.lxcResource ??= new LXC(this.raw, this.name, this.getTasks));
+  }
   private cephResource?: Ceph;
   /** Lazy Ceph administration through this requesting node; distributed status is cluster-wide. */
   get ceph(): Ceph {
