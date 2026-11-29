@@ -1,3 +1,4 @@
+import { SDNFabrics } from "./fabrics.js";
 import {
   responseArray,
   responseObject,
@@ -31,6 +32,11 @@ export interface SDNPending {
 }
 /** Lazy cluster SDN configuration resources; every apply and rollback is explicit. */
 export class SDN {
+  /** Verified native Fabric configuration; never applies networking implicitly. */
+  get fabrics(): SDNFabrics {
+    return new SDNFabrics(this.scope.raw);
+  }
+
   /** Explicitly observes parent attempts and current node state; never certifies unpublished worker outcomes. */
   verifyApply(
     reference: string | ProxmoxTask,

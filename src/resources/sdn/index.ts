@@ -35,3 +35,16 @@ export type {
 } from "./ipam.js";
 export type { SDNRecord, SDNReadOptions, SDNWriteOptions } from "./requests.js";
 export type { SDNLockReference } from "./locking.js";
+
+export {
+  SDNFabrics,
+  SDNFabric,
+  SDNFabricNodes,
+  SDNFabricNode,
+} from "./fabrics.js";
+export type {
+  FabricConfig,
+  FabricNodeConfig,
+  FabricProtocol,
+  FabricWriteOptions,
+} from "./fabric-types.js";

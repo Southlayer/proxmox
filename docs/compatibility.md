@@ -764,3 +764,44 @@ Ports follow the pinned schema range 1–65536 (actual transport may reject an
 unusable port); MTU 512–65536 bytes, Graphite timeout nonnegative integer seconds,
 InfluxDB max-body-size positive bytes. No earlier-release support is inferred.
 OpenTelemetry exists in the pinned source but is not part of this typed subset.
+
+## Native notifications
+
+Pinned pve-manager e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3,
+`PVE/API2/Cluster/Notifications.pm` verifies the following synchronous contracts:
+
+| Native endpoint                                                 | Methods / parameters                                              | Response                          | Privileges / evidence                                                                                              |
+| --------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| /cluster/notifications/endpoints/{sendmail,smtp,gotify,webhook} | GET, POST with name and backend fields                            | array / null                      | Mapping.Audit/Modify read; endpoint-write Mapping.Modify plus native network condition; source/local, live pending |
+| /cluster/notifications/endpoints/{type}/{name}                  | GET, PUT with optional fields/digest/repeated delete keys, DELETE | config object / null              | Same native endpoint restrictions; source/local, live pending                                                      |
+| /cluster/notifications/matchers and /matchers/{name}            | GET/POST; GET/PUT/DELETE; native legacy arrays or expression      | config arrays/object, null writes | Mapping.Audit/Modify reads, Mapping.Modify writes; source/local, live pending                                      |
+| /cluster/notifications/targets                                  | GET                                                               | safe target summary array         | Mapping.Audit/Modify/Use; source/local, live pending                                                               |
+| /cluster/notifications/targets/{name}/test                      | POST, no body                                                     | null; sends a real notification   | Mapping.Audit/Modify/Use; source/local, live pending                                                               |
+| /cluster/notifications/matcher-fields                           | GET                                                               | field metadata array              | Native mapping permissions; source/local, live pending                                                             |
+
+Arrays use repeated native form keys; secrets are sensitive writes. Expression
+support uses upstream's cluster compatibility guard (pve-manager 9.2.26 threshold
+in this revision); support on older releases is not fabricated. Native notification
+backend validation is authoritative; acknowledgements never guarantee delivery.
+
+## SDN Fabrics
+
+Pinned pve-network 024540f0a61c90d4a39045c1ebbb3e5883a30e84,
+`src/PVE/API2/Network/SDN/Fabrics{,/Fabric,/Node,/FabricNode}.pm` and
+`src/PVE/Network/SDN/Fabrics.pm` provide the native schemas. Protocols in this
+revision: openfabric, ospf, bgp, wireguard. Support is version-dependent; no older
+PVE release is inferred from this current source.
+
+| Endpoint                                        | Methods / contract                                                        | Privileges and semantics                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| /cluster/sdn/fabrics/fabric                     | GET running/pending, POST id/protocol/native fields/digest/lock-token     | ACL-filtered SDN.Audit/Allocate read; SDN.Allocate on /sdn/fabrics create; array/null |
+| /cluster/sdn/fabrics/fabric/{id}                | GET, PUT protocol/native fields/digest/lock-token/repeated delete, DELETE | SDN.Audit/Allocate read; SDN.Allocate on Fabric write; config/null                    |
+| /cluster/sdn/fabrics/node                       | GET running/pending                                                       | ACL-filtered Fabric plus node privileges; array                                       |
+| /cluster/sdn/fabrics/node/{fabric_id}           | GET running/pending, POST node_id/protocol/native fields                  | Fabric SDN.Allocate plus node Sys.Modify for writes; array/null                       |
+| /cluster/sdn/fabrics/node/{fabric_id}/{node_id} | GET, PUT protocol/native fields/digest/lock-token/delete, DELETE          | Native Fabric and node privilege checks; config/null                                  |
+| /cluster/sdn/fabrics/all                        | GET running/pending                                                       | ACL-filtered object with fabrics/nodes arrays                                         |
+
+All writes are synchronous pending-config acknowledgements, never apply tasks.
+Native existing sdn.apply remains explicit. VRF references require SDN.Use/Allocate
+on the zone. Delete schemas omit digest/lock-token despite implementation references;
+SDK does not fabricate those controls. Source/local verified; live routing pending.
