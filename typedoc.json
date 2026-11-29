@@ -9,6 +9,7 @@
     "src/resources/ha/index.ts",
     "src/resources/metrics/index.ts",
     "src/resources/access/index.ts",
+    "src/resources/placement/index.ts",
     "src/resources/cloud-init/index.ts",
     "src/resources/guest-agent/index.ts",
     "src/resources/sdn/index.ts",

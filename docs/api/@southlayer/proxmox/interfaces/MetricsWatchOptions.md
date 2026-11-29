@@ -1,6 +1,6 @@
 # Interface: MetricsWatchOptions
 
-Defined in: src/resources/metrics/vm-types.ts:95
+Defined in: [src/resources/metrics/vm-types.ts:95](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L95)
 
 Explicit demand-driven sampling; no retry or overlapping requests.
 
@@ -14,7 +14,7 @@ Explicit demand-driven sampling; no retry or overlapping requests.
 
 > `optional` **interval?**: `number`
 
-Defined in: src/resources/metrics/vm-types.ts:96
+Defined in: [src/resources/metrics/vm-types.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L96)
 
 Minimum delay between requests in milliseconds; default 2000, range 10–2147483647.
 

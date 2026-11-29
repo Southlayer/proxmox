@@ -51,6 +51,7 @@ Public @southlayer/proxmox package entry point.
 - [Nodes](classes/Nodes.md)
 - [NodeStorages](classes/NodeStorages.md)
 - [NodeTasks](classes/NodeTasks.md)
+- [PlacementPolicyBuilder](classes/PlacementPolicyBuilder.md)
 - [ProxmoxApiError](classes/ProxmoxApiError.md)
 - [ProxmoxAuthenticationError](classes/ProxmoxAuthenticationError.md)
 - [ProxmoxCancellationError](classes/ProxmoxCancellationError.md)
@@ -72,6 +73,7 @@ Public @southlayer/proxmox package entry point.
 - [ProxmoxTimeoutError](classes/ProxmoxTimeoutError.md)
 - [ProxmoxUnsupportedError](classes/ProxmoxUnsupportedError.md)
 - [ProxmoxValidationError](classes/ProxmoxValidationError.md)
+- [PveCapacityProvider](classes/PveCapacityProvider.md)
 - [Qemu](classes/Qemu.md)
 - [RawApi](classes/RawApi.md)
 - [SDN](classes/SDN.md)
@@ -120,6 +122,8 @@ Public @southlayer/proxmox package entry point.
 - [BackupPruneOptions](interfaces/BackupPruneOptions.md)
 - [BackupRetention](interfaces/BackupRetention.md)
 - [BackupSelection](interfaces/BackupSelection.md)
+- [CapacityProvider](interfaces/CapacityProvider.md)
+- [CapacitySnapshot](interfaces/CapacitySnapshot.md)
 - [CephCapacity](interfaces/CephCapacity.md)
 - [CephDaemonConfiguration](interfaces/CephDaemonConfiguration.md)
 - [CephDaemonDeleteOptions](interfaces/CephDaemonDeleteOptions.md)
@@ -223,6 +227,7 @@ Public @southlayer/proxmox package entry point.
 - [NativeOptions](interfaces/NativeOptions.md)
 - [NetworkEntry](interfaces/NetworkEntry.md)
 - [NetworkInterfaceConfig](interfaces/NetworkInterfaceConfig.md)
+- [NodeCapacity](interfaces/NodeCapacity.md)
 - [NodeInfo](interfaces/NodeInfo.md)
 - [NodeMemory](interfaces/NodeMemory.md)
 - [NodeStatus](interfaces/NodeStatus.md)
@@ -230,6 +235,10 @@ Public @southlayer/proxmox package entry point.
 - [PasswordCredentials](interfaces/PasswordCredentials.md)
 - [PBSStorageSettings](interfaces/PBSStorageSettings.md)
 - [PendingChange](interfaces/PendingChange.md)
+- [PlacementCandidate](interfaces/PlacementCandidate.md)
+- [PlacementPolicy](interfaces/PlacementPolicy.md)
+- [PlacementRequest](interfaces/PlacementRequest.md)
+- [PlacementReservation](interfaces/PlacementReservation.md)
 - [PowerOptions](interfaces/PowerOptions.md)
 - [PressureMetrics](interfaces/PressureMetrics.md)
 - [ProxmoxVersion](interfaces/ProxmoxVersion.md)
@@ -264,6 +273,7 @@ Public @southlayer/proxmox package entry point.
 - [SnippetReferences](interfaces/SnippetReferences.md)
 - [SnippetWriteRequest](interfaces/SnippetWriteRequest.md)
 - [StartupConfig](interfaces/StartupConfig.md)
+- [StorageCapacity](interfaces/StorageCapacity.md)
 - [StorageChecksum](interfaces/StorageChecksum.md)
 - [StorageContentOptions](interfaces/StorageContentOptions.md)
 - [StorageDefinitionInfo](interfaces/StorageDefinitionInfo.md)
@@ -351,6 +361,8 @@ Public @southlayer/proxmox package entry point.
 - [NodeBackupConfiguration](type-aliases/NodeBackupConfiguration.md)
 - [Parameters](type-aliases/Parameters.md)
 - [PartialBackendSettings](type-aliases/PartialBackendSettings.md)
+- [PlacementRejection](type-aliases/PlacementRejection.md)
+- [PlacementStrategy](type-aliases/PlacementStrategy.md)
 - [QemuProgressEvidence](type-aliases/QemuProgressEvidence.md)
 - [RawOptions](type-aliases/RawOptions.md)
 - [RRDPoint](type-aliases/RRDPoint.md)
@@ -373,6 +385,7 @@ Public @southlayer/proxmox package entry point.
 
 - [auth](variables/auth.md)
 - [cpu](variables/cpu.md)
+- [defaultPlacementPolicy](variables/defaultPlacementPolicy.md)
 - [disk](variables/disk.md)
 - [memory](variables/memory.md)
 - [nic](variables/nic.md)
@@ -382,6 +395,7 @@ Public @southlayer/proxmox package entry point.
 
 - [backupProgress](functions/backupProgress.md)
 - [counterRate](functions/counterRate.md)
+- [evaluatePlacement](functions/evaluatePlacement.md)
 - [parseTaskProgress](functions/parseTaskProgress.md)
 - [parseUPID](functions/parseUPID.md)
 - [qemuCloneProgress](functions/qemuCloneProgress.md)
@@ -476,6 +490,12 @@ Re-exports [HAState](ha/type-aliases/HAState.md)
 ### HAWriteOptions
 
 Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
+
+***
+
+### Placement
+
+Re-exports [Placement](placement/classes/Placement.md)
 
 ***
 

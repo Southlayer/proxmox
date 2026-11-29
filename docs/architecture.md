@@ -219,3 +219,16 @@ is rejected to avoid implying trust enforcement. Injected transports reject TLS/
 options because their trust and lifecycle remain caller-owned. No new dependency,
 global mutation, insecure retry or automatic certificate discovery is introduced.
 Fingerprint pinning and console connection transport remain unimplemented.
+
+### Metrics and placement observation boundaries
+
+QEMU metrics extends the existing RRD resource; status normalization, counter math
+and demand-driven sampling are separate. A watcher retains one copied baseline
+and constant-size averaging state; no idle polling, daemon or retry is introduced.
+Placement separates CapacityProvider, pure eligibility/ranking and explicit caller
+execution. It uses qualified identities and application reservations without
+persistence. Missing required evidence fails closed. Fleet can reuse the provider
+boundary/engine rather than duplicating algorithms or coupling independent clients.
+Access administration reuses RawApi and explicit native schemas; token secrets are
+privately retained only in a caller-owned one-time result container. No new runtime
+or development dependencies were introduced by these features.

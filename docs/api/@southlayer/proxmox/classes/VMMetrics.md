@@ -1,6 +1,6 @@
 # Class: VMMetrics
 
-Defined in: src/resources/metrics/vm.ts:16
+Defined in: [src/resources/metrics/vm.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm.ts#L16)
 
 QEMU-specific observations over the existing RRD transport; no guest commands or hidden agent reads.
 
@@ -14,7 +14,7 @@ QEMU-specific observations over the existing RRD transport; no guest commands or
 
 > **current**(`options?`): `Promise`\<[`VmMetrics`](../interfaces/VmMetrics.md)\>
 
-Defined in: src/resources/metrics/vm.ts:29
+Defined in: [src/resources/metrics/vm.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm.ts#L29)
 
 Reads one full native status response; requires VM.Audit. No polling or extra guest-agent requests.
 
@@ -34,7 +34,7 @@ Reads one full native status response; requires VM.Audit. No polling or extra gu
 
 > **history**(`options`): `Promise`\<[`VmHistoryPoint`](../interfaces/VmHistoryPoint.md)[]\>
 
-Defined in: src/resources/metrics/vm.ts:39
+Defined in: [src/resources/metrics/vm.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm.ts#L39)
 
 Reads consolidated historical buckets in chronological order; untimed gaps sort last, stably.
 
@@ -54,7 +54,7 @@ Reads consolidated historical buckets in chronological order; untimed gaps sort 
 
 > **rrd**(`options`): `Promise`\<`Readonly`\<`Record`\<`string`, `number` \| `null`\>\>[]\>
 
-Defined in: src/resources/metrics/rrd.ts:44
+Defined in: [src/resources/metrics/rrd.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L44)
 
 Reads native buckets once; requires the resource's audit privilege. Cancellation stops local waiting only.
 
@@ -78,7 +78,7 @@ Reads native buckets once; requires the resource's audit privilege. Cancellation
 
 > **watch**(`options?`): `AsyncIterableIterator`\<[`VmMetrics`](../interfaces/VmMetrics.md)\>
 
-Defined in: src/resources/metrics/vm.ts:57
+Defined in: [src/resources/metrics/vm.ts:57](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm.ts#L57)
 
 Starts an explicit demand-driven polling iterator; failures terminate without retry, and break releases local resources.
 

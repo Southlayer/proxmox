@@ -1,6 +1,6 @@
 # Interface: VmHistoryOptions
 
-Defined in: src/resources/metrics/vm-types.ts:87
+Defined in: [src/resources/metrics/vm-types.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L87)
 
 Native historical window and consolidation; existing rrd options remain supported.
 
@@ -14,7 +14,7 @@ Native historical window and consolidation; existing rrd options remain supporte
 
 > `optional` **cf?**: `"MAX"` \| `"AVERAGE"`
 
-Defined in: src/resources/metrics/vm-types.ts:92
+Defined in: [src/resources/metrics/vm-types.ts:92](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L92)
 
 Native consolidation; default AVERAGE.
 
@@ -38,6 +38,6 @@ Cancels local I/O without cancelling remote operations.
 
 > **timeframe**: `"day"` \| `"hour"` \| `"month"` \| `"year"` \| `"week"`
 
-Defined in: src/resources/metrics/vm-types.ts:88
+Defined in: [src/resources/metrics/vm-types.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L88)
 
 Native window, excluding node-only decade.

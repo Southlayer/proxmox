@@ -1,0 +1,91 @@
+# @southlayer/proxmox/placement
+
+Read-only capacity planning.
+
+## Classes
+
+- [Placement](classes/Placement.md)
+
+## References
+
+### CapacityProvider
+
+Re-exports [CapacityProvider](../interfaces/CapacityProvider.md)
+
+***
+
+### CapacitySnapshot
+
+Re-exports [CapacitySnapshot](../interfaces/CapacitySnapshot.md)
+
+***
+
+### defaultPlacementPolicy
+
+Re-exports [defaultPlacementPolicy](../variables/defaultPlacementPolicy.md)
+
+***
+
+### evaluatePlacement
+
+Re-exports [evaluatePlacement](../functions/evaluatePlacement.md)
+
+***
+
+### NodeCapacity
+
+Re-exports [NodeCapacity](../interfaces/NodeCapacity.md)
+
+***
+
+### PlacementCandidate
+
+Re-exports [PlacementCandidate](../interfaces/PlacementCandidate.md)
+
+***
+
+### PlacementPolicy
+
+Re-exports [PlacementPolicy](../interfaces/PlacementPolicy.md)
+
+***
+
+### PlacementPolicyBuilder
+
+Re-exports [PlacementPolicyBuilder](../classes/PlacementPolicyBuilder.md)
+
+***
+
+### PlacementRejection
+
+Re-exports [PlacementRejection](../type-aliases/PlacementRejection.md)
+
+***
+
+### PlacementRequest
+
+Re-exports [PlacementRequest](../interfaces/PlacementRequest.md)
+
+***
+
+### PlacementReservation
+
+Re-exports [PlacementReservation](../interfaces/PlacementReservation.md)
+
+***
+
+### PlacementStrategy
+
+Re-exports [PlacementStrategy](../type-aliases/PlacementStrategy.md)
+
+***
+
+### PveCapacityProvider
+
+Re-exports [PveCapacityProvider](../classes/PveCapacityProvider.md)
+
+***
+
+### StorageCapacity
+
+Re-exports [StorageCapacity](../interfaces/StorageCapacity.md)

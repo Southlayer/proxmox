@@ -632,3 +632,14 @@ Current timestamp is local milliseconds; RRD time is native seconds. Local tests
 cover provenance, overhead exceeding allocation, gaps, per-device data, rates,
 reset/restart/identity boundaries, cancellation, return and shutdown. No live
 counter accuracy, balloon availability or monitoring certification is claimed.
+
+## Placement observation contracts
+
+Placement introduces no mutation endpoint. Default provider reuses existing pinned
+GET /nodes, /cluster/resources?type=vm, /cluster/ha/status/current and per-node
+status, storage and network endpoints. Native guest maxcpu/maxmem describe visible
+configured allocation; node status separates cpuinfo.cores/cpus and host memory.
+Native permissions/ACL filtering remain authoritative. Unknown thickness,
+maintenance, template, hardware or label evidence is never invented. Pure provider
+fixtures test planning independently from live infrastructure. No live capacity,
+compatibility or provisioning guarantee is claimed.

@@ -1,6 +1,6 @@
 # Class: Metrics
 
-Defined in: src/resources/metrics/rrd.ts:36
+Defined in: [src/resources/metrics/rrd.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L36)
 
 Reusable native numeric-series boundary, retaining resource-specific semantics and metric keys.
 
@@ -14,7 +14,7 @@ Reusable native numeric-series boundary, retaining resource-specific semantics a
 
 > **rrd**(`options`): `Promise`\<`Readonly`\<`Record`\<`string`, `number` \| `null`\>\>[]\>
 
-Defined in: src/resources/metrics/rrd.ts:44
+Defined in: [src/resources/metrics/rrd.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L44)
 
 Reads native buckets once; requires the resource's audit privilege. Cancellation stops local waiting only.
 

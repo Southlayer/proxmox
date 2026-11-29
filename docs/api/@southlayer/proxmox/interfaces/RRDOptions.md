@@ -1,6 +1,6 @@
 # Interface: RRDOptions
 
-Defined in: src/resources/metrics/rrd.ts:9
+Defined in: [src/resources/metrics/rrd.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L9)
 
 Native historical data request; no polling, caching or persistence.
 
@@ -14,7 +14,7 @@ Native historical data request; no polling, caching or persistence.
 
 > `optional` **aggregation?**: `"max"` \| `"average"`
 
-Defined in: src/resources/metrics/rrd.ts:12
+Defined in: [src/resources/metrics/rrd.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L12)
 
 Native consolidation function; defaults to upstream AVERAGE.
 
@@ -38,6 +38,6 @@ Cancels local I/O without cancelling remote operations.
 
 > **timeframe**: `"day"` \| `"hour"` \| `"month"` \| `"year"` \| `"week"` \| `"decade"`
 
-Defined in: src/resources/metrics/rrd.ts:10
+Defined in: [src/resources/metrics/rrd.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/rrd.ts#L10)
 
 Historical window; decade is available only for nodes in the pinned source.

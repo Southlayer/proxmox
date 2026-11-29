@@ -1,3 +1,7 @@
+import {
+  Placement,
+  PveCapacityProvider,
+} from "../resources/placement/index.js";
 import { Access } from "../resources/access/index.js";
 import { HA } from "../resources/ha/index.js";
 import { Replication } from "../resources/replication/index.js";
@@ -122,6 +126,13 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private placementResource?: Placement;
+  /** Read-only capacity discovery and ranking; does not reserve resources. */
+  get placement(): Placement {
+    return (this.placementResource ??= new Placement(
+      new PveCapacityProvider(this),
+    ));
+  }
   private accessResource?: Access;
   /** Explicit native account/permission administration. */
   get access(): Access {

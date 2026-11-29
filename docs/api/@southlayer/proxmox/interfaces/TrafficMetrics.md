@@ -1,6 +1,6 @@
 # Interface: TrafficMetrics
 
-Defined in: src/resources/metrics/vm-types.ts:4
+Defined in: [src/resources/metrics/vm-types.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L4)
 
 Native counter observations in bytes, optionally augmented by watcher-derived rates.
 
@@ -10,7 +10,7 @@ Native counter observations in bytes, optionally augmented by watcher-derived ra
 
 > `optional` **bytesIn?**: `number`
 
-Defined in: src/resources/metrics/vm-types.ts:5
+Defined in: [src/resources/metrics/vm-types.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L5)
 
 Bytes received since guest start; history uses rates instead.
 
@@ -20,7 +20,7 @@ Bytes received since guest start; history uses rates instead.
 
 > `optional` **bytesInPerSecond?**: `number`
 
-Defined in: src/resources/metrics/vm-types.ts:8
+Defined in: [src/resources/metrics/vm-types.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L8)
 
 Derived bytes/second from two valid samples.
 
@@ -30,7 +30,7 @@ Derived bytes/second from two valid samples.
 
 > `optional` **bytesOut?**: `number`
 
-Defined in: src/resources/metrics/vm-types.ts:7
+Defined in: [src/resources/metrics/vm-types.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L7)
 
 Bytes sent since guest start.
 
@@ -40,6 +40,6 @@ Bytes sent since guest start.
 
 > `optional` **bytesOutPerSecond?**: `number`
 
-Defined in: src/resources/metrics/vm-types.ts:10
+Defined in: [src/resources/metrics/vm-types.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/vm-types.ts#L10)
 
 Derived bytes/second from two valid samples.

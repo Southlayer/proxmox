@@ -20,6 +20,7 @@ Read-only I/O options for typed resources.
 - [`RRDOptions`](RRDOptions.md)
 - [`VmHistoryOptions`](VmHistoryOptions.md)
 - [`MetricsWatchOptions`](MetricsWatchOptions.md)
+- [`PlacementRequest`](PlacementRequest.md)
 - [`GuestWaitOptions`](GuestWaitOptions.md)
 - [`GuestFileReadOptions`](GuestFileReadOptions.md)
 - [`SDNApplyVerificationOptions`](SDNApplyVerificationOptions.md)

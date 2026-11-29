@@ -172,3 +172,23 @@ export type {
   DiskMetrics,
   PressureMetrics,
 } from "./resources/metrics/index.js";
+
+export {
+  Placement,
+  PlacementPolicyBuilder,
+  defaultPlacementPolicy,
+  evaluatePlacement,
+  PveCapacityProvider,
+} from "./resources/placement/index.js";
+export type {
+  CapacityProvider,
+  CapacitySnapshot,
+  NodeCapacity,
+  StorageCapacity,
+  PlacementReservation,
+  PlacementPolicy,
+  PlacementStrategy,
+  PlacementRequest,
+  PlacementCandidate,
+  PlacementRejection,
+} from "./resources/placement/index.js";
