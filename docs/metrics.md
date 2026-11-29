@@ -97,3 +97,8 @@ snapshot rather than unsafe summed storage or averaged utilization. These resour
 retain rrd() unchanged where native endpoints exist. Counter-derived rates are
 unavailable above JavaScript safe-integer precision; raw numeric evidence remains.
 Node/container watchers and Fleet aggregation are not exposed as implemented APIs.
+
+Watcher-derived rates also apply to matching per-interface and per-device counters.
+New, missing or reset device counters have no synthetic baseline. Collection delay
+and irregular consumption are included in monotonic elapsed time; wall-clock
+corrections affect timestamps only, never throughput denominators.

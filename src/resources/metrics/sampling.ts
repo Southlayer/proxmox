@@ -173,6 +173,34 @@ export class MetricsSampler implements AsyncIterableIterator<VmMetrics> {
       current.disk.bytesWritten,
       seconds,
     );
+    for (const [id, currentInterface] of Object.entries(
+      current.interfaces ?? {},
+    )) {
+      const old = previous.interfaces?.[id];
+      currentInterface.bytesInPerSecond = counterRate(
+        old?.bytesIn,
+        currentInterface.bytesIn,
+        seconds,
+      );
+      currentInterface.bytesOutPerSecond = counterRate(
+        old?.bytesOut,
+        currentInterface.bytesOut,
+        seconds,
+      );
+    }
+    for (const [id, currentDevice] of Object.entries(current.devices ?? {})) {
+      const old = previous.devices?.[id];
+      currentDevice.readBytesPerSecond = counterRate(
+        old?.bytesRead,
+        currentDevice.bytesRead,
+        seconds,
+      );
+      currentDevice.writeBytesPerSecond = counterRate(
+        old?.bytesWritten,
+        currentDevice.bytesWritten,
+        seconds,
+      );
+    }
     if (
       seconds > 0 &&
       previous.cpu.usage !== undefined &&

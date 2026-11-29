@@ -275,3 +275,55 @@ test("node container and cluster metrics preserve their distinct observation sou
     undefined,
   );
 });
+
+// Network latency and wall-clock corrections must not corrupt throughput denominators.
+test("watching uses actual irregular monotonic time and independent device baselines", async () => {
+  let time = 0;
+  let wall = 100000;
+  let reads = 0;
+  const resource = new VMMetrics(
+    {
+      /** Supplies coherent per-interface and per-device cumulative evidence. */ async get() {
+        reads++;
+        return status({
+          netin: reads * 1000,
+          nics: { eth0: { netin: reads * 500, netout: 0 } },
+          blockstat: {
+            scsi0: { rd_bytes: reads * 750, wr_bytes: reads * 250 },
+          },
+        });
+      },
+    },
+    ["fixture"],
+    "pve01",
+    100,
+    () => new AbortController().signal,
+    {
+      /** Deliberately moves wall-clock time backwards. */ wall() {
+        wall -= 10000;
+        return wall;
+      },
+      /** Independent monotonic measurement clock. */ monotonic() {
+        return time;
+      },
+      /** Simulates 500 ms latency/jitter beyond the requested 2-second interval. */ async wait() {
+        time += 2500;
+      },
+    },
+  );
+  const watcher = resource.watch({ interval: 2000 });
+  const first = (await watcher.next()).value;
+  const second = (await watcher.next()).value;
+  assert.ok(second.timestamp < first.timestamp);
+  assert.equal(second.network.bytesInPerSecond, 400);
+  assert.equal(second.interfaces.eth0.bytesInPerSecond, 200);
+  assert.equal(second.devices.scsi0.readBytesPerSecond, 300);
+  assert.equal(second.devices.scsi0.writeBytesPerSecond, 100);
+  await watcher.return();
+  const nextWatcher = resource.watch();
+  for await (const sample of nextWatcher) {
+    assert.equal(sample.network.bytesInPerSecond, undefined);
+    break;
+  }
+  assert.equal((await nextWatcher.next()).done, true);
+});
