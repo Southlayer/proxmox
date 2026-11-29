@@ -1,10 +1,16 @@
 /** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
+import { randomUUID } from "node:crypto";
+
 import { FleetMetrics } from "./metrics.js";
 import { FleetInventory } from "./inventory.js";
 import { fleetOptions } from "./validation.js";
 import { mapBounded } from "../../shared/concurrency.js";
 import { InfrastructureEvents } from "../events/index.js";
-import { resourceTopology, InfrastructureTopology } from "../topology/index.js";
+import {
+  discoverTopology,
+  InfrastructureTopology,
+  topologyIdentity,
+} from "../topology/index.js";
 
 import { waitForOperation } from "../../core/cancellation.js";
 import { ProxmoxTimeoutError } from "../../errors.js";
@@ -54,31 +60,90 @@ export class ProxmoxFleet {
   get topology() {
     return {
       /** Collects only native observed aggregate placement relationships. */
-      get: async (options: FleetOptions = {}) => {
+      get: async (
+        options: FleetOptions &
+          import("../topology/discovery.js").TopologyDiscoveryOptions = {},
+      ) => {
+        const registry = this.list();
         const results = await this.observe(
-          (client, readOptions) => client.cluster.resources(readOptions),
+          (client, readOptions, cluster) =>
+            discoverTopology(client, cluster, { ...options, ...readOptions }),
           options,
         );
         const graphs = results.flatMap((result) =>
-          result.available
-            ? [
-                resourceTopology(
-                  result.cluster,
-                  result.value,
-                  result.timestamp,
-                ).toJSON(),
-              ]
-            : [],
+          result.available ? [result.value.toJSON()] : [],
         );
-        return new InfrastructureTopology(
-          graphs.flatMap((graph) => graph.nodes),
-          graphs.flatMap((graph) => graph.edges),
-          results.flatMap((result) =>
+        const nodes = graphs.flatMap((graph) => graph.nodes);
+        const edges = graphs.flatMap((graph) => graph.edges);
+        const ids = new Set(nodes.map((node) => node.id));
+        const timestamp = Date.now();
+        const fleet = topologyIdentity("", "fleet", this.id);
+        nodes.push({
+          id: fleet,
+          type: "fleet",
+          cluster: "",
+          resource: this.id,
+          timestamp,
+        });
+        ids.add(fleet);
+        for (const result of results) {
+          const metadata = registry.find(
+            (entry) => entry.id === result.cluster,
+          )?.metadata;
+          const root = topologyIdentity(
+            result.cluster,
+            "cluster",
+            result.cluster,
+          );
+          if (!ids.has(root)) {
+            ids.add(root);
+            nodes.push({
+              id: root,
+              type: "cluster",
+              cluster: result.cluster,
+              resource: result.cluster,
+              timestamp: result.timestamp,
+              data: { available: result.available, source: "registration" },
+            });
+          }
+          let parent = fleet;
+          if (metadata?.region !== undefined) {
+            parent = topologyIdentity("", "region", metadata.region);
+            if (!ids.has(parent)) {
+              ids.add(parent);
+              nodes.push({
+                id: parent,
+                type: "region",
+                cluster: "",
+                resource: metadata.region,
+                timestamp,
+                data: { source: "registration" },
+              });
+              edges.push({
+                from: parent,
+                to: fleet,
+                type: "registered-in-fleet",
+                provenance: "observed",
+                timestamp,
+              });
+            }
+          }
+          edges.push({
+            from: root,
+            to: parent,
+            type: "registered-membership",
+            provenance: "observed",
+            timestamp,
+          });
+        }
+        return new InfrastructureTopology(nodes, edges, [
+          ...graphs.flatMap((graph) => graph.warnings),
+          ...results.flatMap((result) =>
             result.available
               ? []
               : [`cluster-unavailable:${result.cluster}:${result.code}`],
           ),
-        );
+        ]);
       },
     };
   }
@@ -210,7 +275,13 @@ export class ProxmoxFleet {
   private closed = false;
   private closing: Promise<void> | undefined;
   /** Validates bounded cluster concurrency; performs no network operations. */
-  constructor(private readonly concurrency = 4) {
+  constructor(
+    private readonly concurrency = 4,
+    /** Stable application Fleet identity; default random per registry. */ readonly id: string = randomUUID(),
+  ) {
+    if (typeof id !== "string" || !id) {
+      throwValidationError("parameters", "format");
+    }
     if (
       !Number.isSafeInteger(concurrency) ||
       concurrency < 1 ||

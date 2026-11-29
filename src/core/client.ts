@@ -1,3 +1,5 @@
+import { discoverTopology } from "../resources/topology/index.js";
+import { InfrastructureEvents } from "../resources/events/index.js";
 import { Notifications } from "../resources/notifications/index.js";
 import { MetricServers } from "../resources/metrics/servers.js";
 import { Pools } from "../resources/pools/index.js";
@@ -132,6 +134,36 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Explicit single-cluster topology; detailed native reads require include selectors. */
+  get topology() {
+    return {
+      /** Collects an ACL-filtered graph without background activity. */ get: (
+        options: import("../resources/topology/discovery.js").TopologyDiscoveryOptions = {},
+      ) => discoverTopology(this, "local", options),
+    };
+  }
+  /** Explicit single-cluster polling source; construction performs no I/O. */
+  get events(): InfrastructureEvents {
+    return new InfrastructureEvents(async (signal, options) => {
+      if (
+        options.region !== undefined ||
+        options.clusters !== undefined ||
+        options.location !== undefined ||
+        options.labels !== undefined
+      ) {
+        throwValidationError("parameters", "format");
+      }
+      return [
+        {
+          cluster: "local",
+          timestamp: Date.now(),
+          available: true,
+          value: await this.cluster.resources({ signal }),
+        },
+      ];
+    }, this.stop.signal);
+  }
+
   /** Native notification configuration; never sends messages during construction. */
   get notifications(): Notifications {
     return new Notifications(this.raw);

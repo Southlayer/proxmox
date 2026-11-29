@@ -21,10 +21,16 @@ export interface TopologyEdge {
     "observed" | "inferred";
   /** Wall-clock observation milliseconds. */ timestamp: number;
 }
+/** Explicit cluster-qualified graph lookup; numeric guest IDs resolve native type/VMID keys. */
+export interface TopologyIdentity {
+  /** Application cluster identity. */ cluster: string;
+  /** Native graph resource type. */ type: string;
+  /** Native resource identifier or guest VMID. */ id: string | number;
+}
 /** Immutable snapshot graph; impact is potential dependency reachability, never outage prediction. */
 export class InfrastructureTopology {
   private readonly vertices: readonly TopologyNode[];
-  private readonly relationships: readonly TopologyEdge[];
+  private readonly relationshipData: readonly TopologyEdge[];
   /** Copies a finite graph and validates identities and edge endpoints. */
   constructor(
     nodes: readonly TopologyNode[],
@@ -43,24 +49,24 @@ export class InfrastructureTopology {
       throwValidationError("parameters", "format");
     }
     this.vertices = structuredClone(nodes);
-    this.relationships = structuredClone(edges);
+    this.relationshipData = structuredClone(edges);
     this.warnings = [...warnings];
   }
   /** Returns a defensive JSON-compatible graph and partial-observation diagnostics. */
   toJSON() {
     return {
       nodes: structuredClone(this.vertices),
-      edges: structuredClone(this.relationships),
+      edges: structuredClone(this.relationshipData),
       warnings: [...this.warnings],
     };
   }
   /** Traverses dependency direction with bounded visited state and cycle protection. */
-  dependencies(id: string): TopologyNode[] {
-    return this.traverse(id, false);
+  dependencies(id: string | TopologyIdentity): TopologyNode[] {
+    return this.traverse(this.resolve(id), false);
   }
   /** Traverses reverse dependencies for potential maintenance impact, not guaranteed outages. */
-  impact(id: string): TopologyNode[] {
-    return this.traverse(id, true);
+  impact(id: string | TopologyIdentity): TopologyNode[] {
+    return this.traverse(this.resolve(id), true);
   }
   /** Returns an induced subgraph; removes edges whose endpoints were filtered out. */
   filter(predicate: (node: TopologyNode) => boolean): InfrastructureTopology {
@@ -70,16 +76,67 @@ export class InfrastructureTopology {
     const ids = new Set(nodes.map((node) => node.id));
     return new InfrastructureTopology(
       nodes,
-      this.relationships.filter(
+      this.relationshipData.filter(
         (edge) => ids.has(edge.from) && ids.has(edge.to),
       ),
       this.warnings,
     );
   }
+  /** Returns incident relationships so callers can inspect native/inferred provenance. */
+  relationships(id: string | TopologyIdentity): TopologyEdge[] {
+    const key = this.resolve(id);
+    return this.relationshipData
+      .filter((edge) => edge.from === key || edge.to === key)
+      .map((edge) => structuredClone(edge));
+  }
+  /** Reports potential impact with relationship evidence, never guaranteed outage prediction. */
+  impactAnalysis(id: string | TopologyIdentity) {
+    const key = this.resolve(id);
+    const nodes = this.traverse(key, true);
+    const identities = new Set([key, ...nodes.map((node) => node.id)]);
+    return {
+      nodes,
+      edges: this.relationshipData
+        .filter((edge) => identities.has(edge.from) && identities.has(edge.to))
+        .map((edge) => structuredClone(edge)),
+      warnings: [...this.warnings, "potential-impact-not-outage-prediction"],
+    };
+  }
+  /** Filters relationships while preserving explicit isolated vertices and diagnostics. */
+  filterEdges(
+    predicate: (edge: TopologyEdge) => boolean,
+  ): InfrastructureTopology {
+    return new InfrastructureTopology(
+      this.vertices,
+      this.relationshipData.filter((edge) => predicate(structuredClone(edge))),
+      this.warnings,
+    );
+  }
+  /** Resolves a qualified identity without matching an ambiguous resource in another cluster. */
+  private resolve(identity: string | TopologyIdentity): string {
+    if (typeof identity === "string") {
+      return identity;
+    }
+    const resource = String(identity.id);
+    const matches = this.vertices.filter(
+      (node) =>
+        node.cluster === identity.cluster &&
+        node.type === identity.type &&
+        (node.resource === resource ||
+          node.resource === `${identity.type}/${resource}`),
+    );
+    if (matches.length > 1) {
+      throwValidationError("parameters", "format");
+    }
+    return (
+      matches[0]?.id ??
+      topologyIdentity(identity.cluster, identity.type, resource)
+    );
+  }
   /** Builds a finite adjacency index for one explicitly requested traversal. */
   private traverse(id: string, reverse: boolean): TopologyNode[] {
     const adjacency = new Map<string, string[]>();
-    for (const edge of this.relationships) {
+    for (const edge of this.relationshipData) {
       const from = reverse ? edge.to : edge.from;
       const to = reverse ? edge.from : edge.to;
       const next = adjacency.get(from) ?? [];
@@ -153,3 +210,6 @@ export function resourceTopology(
     "unobserved-relationships-omitted",
   ]);
 }
+
+export { discoverTopology } from "./discovery.js";
+export type { TopologyDiscoveryOptions, TopologySection } from "./discovery.js";
