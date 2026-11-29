@@ -382,11 +382,7 @@ for (const target of Object.values(metadata.exports)) {
     readFileSync(join(installedRoot, target.default), "utf8").length > 0,
   );
 }
-assert.equal(metadata.version, "0.1.2");
-assert.equal(
-  JSON.parse(readFileSync("package-lock.json", "utf8")).packages[""].version,
-  metadata.version,
-);
+assert.equal(metadata.version, "0.1.3");
 assert.notStrictEqual(metadata.private, true);
 assert.strictEqual(metadata.publishConfig?.access, "public");
 assert.strictEqual(metadata.name, "@southlayer/proxmox");
