@@ -305,7 +305,9 @@ const metadata = JSON.parse(
   readFileSync(join(installedRoot, "package.json"), "utf8"),
 );
 assert.equal(metadata.version, "0.1.0");
-assert.equal(metadata.private, true);
+assert.notStrictEqual(metadata.private, true);
+assert.strictEqual(metadata.publishConfig?.access, "public");
+assert.strictEqual(metadata.name, "@southlayer/proxmox");
 assert.equal(metadata.license, "MIT");
 assert.ok(
   readFileSync(join(installedRoot, "LICENSE"), "utf8").startsWith(
