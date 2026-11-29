@@ -1,3 +1,4 @@
+import { Access } from "../resources/access/index.js";
 import { HA } from "../resources/ha/index.js";
 import { Replication } from "../resources/replication/index.js";
 import { ClusterLXC } from "../resources/lxc/collection.js";
@@ -121,6 +122,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private accessResource?: Access;
+  /** Explicit native account/permission administration. */
+  get access(): Access {
+    return (this.accessResource ??= new Access(this.raw));
+  }
   private haResource?: HA;
   /** Native HA policies and observations; never an SDK scheduler. */
   get ha(): HA {

@@ -603,3 +603,18 @@ VM.Audit, or storage Datastore.Audit/Datastore.AllocateSpace as appropriate.
 Local tests verify all four paths, native query serialization, scope limitations,
 malformed measurements and preserved gaps/zero. Live metric availability and
 release/backend-specific field sets remain unverified; no normalized usage claim.
+
+## Native access administration
+
+Authority: pve-access-control revision `7596eb2310938e19cb64b61e1d0544f5eaeab264`,
+src/PVE/API2/{User,Group,Role,ACL,AccessControl,Domains}.pm. PVE 9 source contracts.
+GET/POST /access/users, GET/PUT/DELETE /access/users/{userid}; native null writes.
+Groups/roles use the equivalent native family paths; roles accept privs and group
+membership uses user groups/append. ACL GET/PUT /access/acl uses delete=1 for removal,
+not DELETE. Password PUT /access/password disallows token authentication. GET
+/access/permissions accepts userid (including full token ID) and optional path.
+GET /access/domains discovers realms. Per-user token GET collection and
+GET/POST/PUT/DELETE /access/users/{userid}/token/{tokenid}; creation returns info,
+full-tokenid and a one-time value. Token writes are never retried. Required native
+permissions and caveats are in access.md. Local request/secret-handling tests only;
+no live authorization certification.

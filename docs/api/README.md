@@ -3,6 +3,7 @@
 ## Modules
 
 - [@southlayer/proxmox](@southlayer/proxmox/README.md)
+- [@southlayer/proxmox/access](@southlayer/proxmox/access/README.md)
 - [@southlayer/proxmox/backups](@southlayer/proxmox/backups/README.md)
 - [@southlayer/proxmox/ceph](@southlayer/proxmox/ceph/README.md)
 - [@southlayer/proxmox/cloud-init](@southlayer/proxmox/cloud-init/README.md)

@@ -6,6 +6,7 @@
 
 ## Guides
 
+- [Native access administration](access.md)
 - [Architecture decisions](architecture.md)
 - [Authentication](authentication.md)
 - [Backups](backups.md)
@@ -30,6 +31,7 @@
 - [Phase 7/8 handoff](phase-7-8-handoff.md)
 - [QEMU/KVM management](qemu.md)
 - [Native storage replication](replication.md)
+- [Outstanding implementation cycle checklist](requirements-cycle.md)
 - [QEMU restore](restore.md)
 - [Roadmap](roadmap.md)
 - [Native SDN](sdn.md)
@@ -41,6 +43,7 @@
 
 - [PVEKit API Reference](api/README.md)
 - [@southlayer/proxmox](api/@southlayer/proxmox/README.md)
+- [@southlayer/proxmox/access](api/@southlayer/proxmox/access/README.md)
 - [@southlayer/proxmox/backups](api/@southlayer/proxmox/backups/README.md)
 - [@southlayer/proxmox/ceph](api/@southlayer/proxmox/ceph/README.md)
 - [@southlayer/proxmox/cloud-init](api/@southlayer/proxmox/cloud-init/README.md)
@@ -58,6 +61,10 @@
 
 ### Declarations
 
+- [Class: ACLs](api/@southlayer/proxmox/access/classes/ACLs.md)
+- [Class: Access](api/@southlayer/proxmox/access/classes/Access.md)
+- [Function: validateACLPath()](api/@southlayer/proxmox/access/functions/validateACLPath.md)
+- [Class: AccessEntries\<Config\>](api/@southlayer/proxmox/classes/AccessEntries.md)
 - [Class: BackupJob](api/@southlayer/proxmox/classes/BackupJob.md)
 - [Class: BackupJobs](api/@southlayer/proxmox/classes/BackupJobs.md)
 - [Class: Backups](api/@southlayer/proxmox/classes/Backups.md)
@@ -78,6 +85,7 @@
 - [Class: ClusterLXC](api/@southlayer/proxmox/classes/ClusterLXC.md)
 - [Class: ClusterQemu](api/@southlayer/proxmox/classes/ClusterQemu.md)
 - [Class: Container](api/@southlayer/proxmox/classes/Container.md)
+- [Class: CreatedToken](api/@southlayer/proxmox/classes/CreatedToken.md)
 - [Class: Firewall](api/@southlayer/proxmox/classes/Firewall.md)
 - [Class: FirewallAlias](api/@southlayer/proxmox/classes/FirewallAlias.md)
 - [Class: FirewallAliases](api/@southlayer/proxmox/classes/FirewallAliases.md)
@@ -145,6 +153,8 @@
 - [Class: StorageDefinitions](api/@southlayer/proxmox/classes/StorageDefinitions.md)
 - [Class: StorageVolume](api/@southlayer/proxmox/classes/StorageVolume.md)
 - [Class: Tasks](api/@southlayer/proxmox/classes/Tasks.md)
+- [Class: UserTokens](api/@southlayer/proxmox/classes/UserTokens.md)
+- [Class: Users](api/@southlayer/proxmox/classes/Users.md)
 - [Class: VMBackup](api/@southlayer/proxmox/classes/VMBackup.md)
 - [Class: VMConfigBuilder](api/@southlayer/proxmox/classes/VMConfigBuilder.md)
 - [Class: VMConfigurationResource](api/@southlayer/proxmox/classes/VMConfigurationResource.md)
@@ -178,6 +188,7 @@
 - [Interface: HAWriteOptions](api/@southlayer/proxmox/ha/interfaces/HAWriteOptions.md)
 - [Type Alias: HARule](api/@southlayer/proxmox/ha/type-aliases/HARule.md)
 - [Type Alias: HAState](api/@southlayer/proxmox/ha/type-aliases/HAState.md)
+- [Interface: ACLConfig](api/@southlayer/proxmox/interfaces/ACLConfig.md)
 - [Interface: BackupJobConfiguration](api/@southlayer/proxmox/interfaces/BackupJobConfiguration.md)
 - [Interface: BackupJobInfo](api/@southlayer/proxmox/interfaces/BackupJobInfo.md)
 - [Interface: BackupJobWriteOptions](api/@southlayer/proxmox/interfaces/BackupJobWriteOptions.md)
@@ -246,6 +257,7 @@
 - [Interface: FirewallRuleInfo](api/@southlayer/proxmox/interfaces/FirewallRuleInfo.md)
 - [Interface: FirewallRuleMatch](api/@southlayer/proxmox/interfaces/FirewallRuleMatch.md)
 - [Interface: FirewallWriteOptions](api/@southlayer/proxmox/interfaces/FirewallWriteOptions.md)
+- [Interface: GroupConfig](api/@southlayer/proxmox/interfaces/GroupConfig.md)
 - [Interface: GuestAgentConfig](api/@southlayer/proxmox/interfaces/GuestAgentConfig.md)
 - [Interface: GuestCPUStatistics](api/@southlayer/proxmox/interfaces/GuestCPUStatistics.md)
 - [Interface: GuestCapabilities](api/@southlayer/proxmox/interfaces/GuestCapabilities.md)
@@ -303,6 +315,7 @@
 - [Interface: ResizeDiskOptions](api/@southlayer/proxmox/interfaces/ResizeDiskOptions.md)
 - [Interface: ResourceOptions](api/@southlayer/proxmox/interfaces/ResourceOptions.md)
 - [Interface: RestoreVMConfiguration](api/@southlayer/proxmox/interfaces/RestoreVMConfiguration.md)
+- [Interface: RoleConfig](api/@southlayer/proxmox/interfaces/RoleConfig.md)
 - [Interface: SDNApplyEvidence](api/@southlayer/proxmox/interfaces/SDNApplyEvidence.md)
 - [Interface: SDNApplyOptions](api/@southlayer/proxmox/interfaces/SDNApplyOptions.md)
 - [Interface: SDNApplyVerificationOptions](api/@southlayer/proxmox/interfaces/SDNApplyVerificationOptions.md)
@@ -353,10 +366,12 @@
 - [Interface: TaskWatchOptions](api/@southlayer/proxmox/interfaces/TaskWatchOptions.md)
 - [Interface: TicketCredentials](api/@southlayer/proxmox/interfaces/TicketCredentials.md)
 - [Interface: TlsOptions](api/@southlayer/proxmox/interfaces/TlsOptions.md)
+- [Interface: TokenConfig](api/@southlayer/proxmox/interfaces/TokenConfig.md)
 - [Interface: TokenCredentials](api/@southlayer/proxmox/interfaces/TokenCredentials.md)
 - [Interface: Transport](api/@southlayer/proxmox/interfaces/Transport.md)
 - [Interface: TransportOptions](api/@southlayer/proxmox/interfaces/TransportOptions.md)
 - [Interface: UpidInfo](api/@southlayer/proxmox/interfaces/UpidInfo.md)
+- [Interface: UserConfig](api/@southlayer/proxmox/interfaces/UserConfig.md)
 - [Interface: VMConfig](api/@southlayer/proxmox/interfaces/VMConfig.md)
 - [Interface: VMConfiguration](api/@southlayer/proxmox/interfaces/VMConfiguration.md)
 - [Interface: VMSnapshotInfo](api/@southlayer/proxmox/interfaces/VMSnapshotInfo.md)

@@ -4,6 +4,7 @@ Public @southlayer/proxmox package entry point.
 
 ## Classes
 
+- [AccessEntries](classes/AccessEntries.md)
 - [BackupJob](classes/BackupJob.md)
 - [BackupJobs](classes/BackupJobs.md)
 - [Backups](classes/Backups.md)
@@ -24,6 +25,7 @@ Public @southlayer/proxmox package entry point.
 - [ClusterLXC](classes/ClusterLXC.md)
 - [ClusterQemu](classes/ClusterQemu.md)
 - [Container](classes/Container.md)
+- [CreatedToken](classes/CreatedToken.md)
 - [Firewall](classes/Firewall.md)
 - [FirewallAlias](classes/FirewallAlias.md)
 - [FirewallAliases](classes/FirewallAliases.md)
@@ -91,6 +93,8 @@ Public @southlayer/proxmox package entry point.
 - [StorageDefinitions](classes/StorageDefinitions.md)
 - [StorageVolume](classes/StorageVolume.md)
 - [Tasks](classes/Tasks.md)
+- [Users](classes/Users.md)
+- [UserTokens](classes/UserTokens.md)
 - [VirtualMachine](classes/VirtualMachine.md)
 - [VMBackup](classes/VMBackup.md)
 - [VMConfigBuilder](classes/VMConfigBuilder.md)
@@ -104,6 +108,7 @@ Public @southlayer/proxmox package entry point.
 
 ## Interfaces
 
+- [ACLConfig](interfaces/ACLConfig.md)
 - [BackupJobConfiguration](interfaces/BackupJobConfiguration.md)
 - [BackupJobInfo](interfaces/BackupJobInfo.md)
 - [BackupJobWriteOptions](interfaces/BackupJobWriteOptions.md)
@@ -172,6 +177,7 @@ Public @southlayer/proxmox package entry point.
 - [FirewallRuleInfo](interfaces/FirewallRuleInfo.md)
 - [FirewallRuleMatch](interfaces/FirewallRuleMatch.md)
 - [FirewallWriteOptions](interfaces/FirewallWriteOptions.md)
+- [GroupConfig](interfaces/GroupConfig.md)
 - [GuestAgentConfig](interfaces/GuestAgentConfig.md)
 - [GuestCapabilities](interfaces/GuestCapabilities.md)
 - [GuestCommand](interfaces/GuestCommand.md)
@@ -229,6 +235,7 @@ Public @southlayer/proxmox package entry point.
 - [ResizeDiskOptions](interfaces/ResizeDiskOptions.md)
 - [ResourceOptions](interfaces/ResourceOptions.md)
 - [RestoreVMConfiguration](interfaces/RestoreVMConfiguration.md)
+- [RoleConfig](interfaces/RoleConfig.md)
 - [ScriptOptions](interfaces/ScriptOptions.md)
 - [SDNApplyEvidence](interfaces/SDNApplyEvidence.md)
 - [SDNApplyOptions](interfaces/SDNApplyOptions.md)
@@ -279,10 +286,12 @@ Public @southlayer/proxmox package entry point.
 - [TaskWatchOptions](interfaces/TaskWatchOptions.md)
 - [TicketCredentials](interfaces/TicketCredentials.md)
 - [TlsOptions](interfaces/TlsOptions.md)
+- [TokenConfig](interfaces/TokenConfig.md)
 - [TokenCredentials](interfaces/TokenCredentials.md)
 - [Transport](interfaces/Transport.md)
 - [TransportOptions](interfaces/TransportOptions.md)
 - [UpidInfo](interfaces/UpidInfo.md)
+- [UserConfig](interfaces/UserConfig.md)
 - [VMConfig](interfaces/VMConfig.md)
 - [VMConfiguration](interfaces/VMConfiguration.md)
 - [VMSnapshotInfo](interfaces/VMSnapshotInfo.md)
@@ -373,6 +382,18 @@ Public @southlayer/proxmox package entry point.
 - [storageUploadProgress](functions/storageUploadProgress.md)
 
 ## References
+
+### Access
+
+Re-exports [Access](access/classes/Access.md)
+
+***
+
+### ACLs
+
+Re-exports [ACLs](access/classes/ACLs.md)
+
+***
 
 ### ConsoleCredentials
 
@@ -485,3 +506,9 @@ Re-exports [RRDOptions](metrics/interfaces/RRDOptions.md)
 ### RRDPoint
 
 Re-exports [RRDPoint](metrics/type-aliases/RRDPoint.md)
+
+***
+
+### validateACLPath
+
+Re-exports [validateACLPath](access/functions/validateACLPath.md)

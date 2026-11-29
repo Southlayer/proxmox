@@ -144,3 +144,20 @@ export type {
 
 export { Metrics } from "./resources/metrics/index.js";
 export type { RRDOptions, RRDPoint } from "./resources/metrics/index.js";
+
+export {
+  Access,
+  ACLs,
+  Users,
+  UserTokens,
+  CreatedToken,
+  AccessEntries,
+  validateACLPath,
+} from "./resources/access/index.js";
+export type {
+  UserConfig,
+  GroupConfig,
+  RoleConfig,
+  TokenConfig,
+  ACLConfig,
+} from "./resources/access/index.js";
