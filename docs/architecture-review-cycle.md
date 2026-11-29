@@ -28,3 +28,9 @@ Remaining evidence gates: authorized live migration/failover, host/kernel/backen
 compatibility, authentic console protocol interoperability, certificate replacement
 and failure/recovery drills. Documentation-tool advisories remain an external
 compatibility blocker, documented without suppressing the audit gate.
+
+The final topology contract regression exposed an Array.map callback arity leak:
+node storage list parsing received the item index as its optional ID override.
+The shared response-array boundary now invokes each parser with exactly one
+argument, preserving native storage names for discovery, capacity and topology.
+A multi-storage regression verifies the identities independently of topology.

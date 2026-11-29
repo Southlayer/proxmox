@@ -81,7 +81,8 @@ export function responseArray<T>(
   if (!Array.isArray(value)) {
     throw new ProxmoxResponseError();
   }
-  return value.map(parse);
+  // Parsers receive only the documented item, never Array.map indices or its array.
+  return value.map((item) => parse(item));
 }
 /** Validates documented PVE VMID bounds; allocation remains non-atomic. */
 export function validateVmid(vmid: number): void {
