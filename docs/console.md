@@ -46,3 +46,7 @@ and object inspection; explicit credential snapshots and SPICE data are sensitiv
 Returned certificates are evidence only and are never automatically trusted.
 Closing the client or descriptor does not revoke a remote worker or close a
 caller-owned socket. No live console/protocol interoperability is claimed.
+
+Malformed proxy creation descriptors report `outcomeUnknown: true`: the native
+worker may already have started. Reconcile explicitly before creating another
+session; no automatic resubmission is performed.

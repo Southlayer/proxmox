@@ -112,6 +112,15 @@ export class Consoles {
   }
   /** Validates required proxy fields without copying malformed remote data into errors. */
   private parse(value: unknown): ConsoleSession {
+    try {
+      return this.parseCredentials(value);
+    } catch {
+      // The proxy worker may already exist even when its descriptor is malformed.
+      throw new ProxmoxResponseError(true);
+    }
+  }
+  /** Validates required fields from an acknowledged console creation response. */
+  private parseCredentials(value: unknown): ConsoleSession {
     const data = responseObject(value);
     const port = numberField(data, "port");
     if (!Number.isInteger(port) || port < 5900 || port > 5999) {

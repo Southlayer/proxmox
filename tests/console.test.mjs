@@ -65,3 +65,30 @@ test("console tickets stay private until explicitly revealed and close drops ref
     await client.close();
   }
 });
+
+// A malformed creation response cannot establish whether the native worker started.
+test("malformed console descriptors retain unknown remote write outcome", async () => {
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Models a truncated successful worker response without exposing its sensitive payload. */
+      async request() {
+        return { ticket: "sensitive-invalid-response", port: 5901 };
+      },
+    },
+  });
+  try {
+    await assert.rejects(
+      client.nodes.get("pve01").qemu.get(100).console.vnc(),
+      (error) => {
+        assert.equal(error.code, "response");
+        assert.equal(error.outcomeUnknown, true);
+        assert.ok(!JSON.stringify(error).includes("sensitive"));
+        return true;
+      },
+    );
+  } finally {
+    await client.close();
+  }
+});
