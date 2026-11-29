@@ -72,6 +72,7 @@ export class SDNRouting {
   ) {}
   /** Lists desired/running/pending policy observations with raw native fields retained. */
   async list(options: SDNReadOptions = {}): Promise<Record<string, unknown>[]> {
+    requireRecord(options as unknown, "parameters");
     if (this.kind === "route-maps" && options.pending !== undefined) {
       throwValidationError("parameters", "format");
     }
@@ -89,6 +90,7 @@ export class SDNRouting {
     entries: readonly PrefixPolicyEntry[] = [],
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, false);
     if (this.kind !== "prefix-lists" || !Array.isArray(entries)) {
       throwValidationError("parameters", "format");
@@ -115,6 +117,7 @@ export class SDNRouting {
     id: string,
     options: SDNReadOptions = {},
   ): Promise<Record<string, unknown> | Record<string, unknown>[]> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, this.kind === "route-maps");
     if (this.kind === "route-maps") {
       return responseArray(
@@ -136,6 +139,7 @@ export class SDNRouting {
     order: number,
     options: ReadOptions = {},
   ): Promise<Record<string, unknown>> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, true);
     sequence(order);
     if (this.kind !== "route-maps") {
@@ -155,8 +159,9 @@ export class SDNRouting {
     entries: readonly PrefixPolicyEntry[],
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, false);
-    if (this.kind !== "prefix-lists") {
+    if (this.kind !== "prefix-lists" || !Array.isArray(entries)) {
       throwValidationError("parameters", "format");
     }
     return this.write("put", ["cluster", "sdn", "prefix-lists", id], {
@@ -172,6 +177,7 @@ export class SDNRouting {
     id: string,
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, false);
     if (this.kind !== "prefix-lists" || options.digest !== undefined) {
       throwValidationError("parameters", "format");
@@ -188,6 +194,7 @@ export class SDNRouting {
     config: RoutePolicyEntry,
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, true);
     sequence(order);
     requireRecord(config as unknown, "parameters");
@@ -215,6 +222,7 @@ export class SDNRouting {
     config: RoutePolicyEntry,
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, true);
     sequence(order);
     if (this.kind !== "route-maps") {
@@ -235,6 +243,7 @@ export class SDNRouting {
     order: number,
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     routingId(id, true);
     sequence(order);
     if (this.kind !== "route-maps" || options.digest !== undefined) {

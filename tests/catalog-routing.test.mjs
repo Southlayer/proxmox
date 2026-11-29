@@ -221,3 +221,38 @@ test("prefix entry edits preserve sequence paths and explicit partial deletions"
     await client.close();
   }
 });
+
+test("routing rejects malformed JavaScript options and collections with typed validation errors", async () => {
+  let requests = 0;
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Invalid local input must never reach the native transport. */
+      async request() {
+        requests += 1;
+        return null;
+      },
+    },
+  });
+  try {
+    await assert.rejects(client.sdn.routeMaps.list(null), {
+      code: "validation",
+    });
+    assert.throws(
+      () => client.sdn.prefixLists.createPrefixList("public", [], null),
+      { code: "validation" },
+    );
+    assert.throws(
+      () => client.sdn.prefixLists.configurePrefixList("public", {}),
+      { code: "validation" },
+    );
+    assert.throws(
+      () => client.sdn.prefixLists.prefixEntries("public").delete(1, null),
+      { code: "validation" },
+    );
+    assert.equal(requests, 0);
+  } finally {
+    await client.close();
+  }
+});

@@ -38,6 +38,7 @@ export class PrefixListEntries {
     config: PrefixPolicyEntry,
     options: RoutingWriteOptions = {},
   ): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     if (options.digest !== undefined) {
       throwValidationError("parameters", "format");
     }
@@ -91,6 +92,7 @@ export class PrefixListEntries {
   }
   /** Deletes one sequence with native reference checks; this endpoint has no digest parameter. */
   delete(seq: number, options: RoutingWriteOptions = {}): Promise<void> {
+    requireRecord(options as unknown, "parameters");
     if (options.digest !== undefined) {
       throwValidationError("parameters", "format");
     }

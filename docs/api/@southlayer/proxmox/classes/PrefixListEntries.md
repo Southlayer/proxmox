@@ -10,7 +10,7 @@ Native sequence-specific prefix edits, separate from whole-list replacement.
 
 > **configure**(`seq`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/prefix-entries.ts:48](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L48)
+Defined in: [src/resources/sdn/prefix-entries.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L49)
 
 Updates a sequence with optional native digest; prefix-relative constraints are checked upstream when the prefix is omitted.
 
@@ -62,7 +62,7 @@ Creates an entry; this native POST has no digest parameter.
 
 > **delete**(`seq`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/prefix-entries.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L93)
+Defined in: [src/resources/sdn/prefix-entries.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L94)
 
 Deletes one sequence with native reference checks; this endpoint has no digest parameter.
 
