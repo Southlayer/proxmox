@@ -304,6 +304,59 @@ const installedRoot = join(directory, "node_modules/@southlayer/proxmox");
 const metadata = JSON.parse(
   readFileSync(join(installedRoot, "package.json"), "utf8"),
 );
+// Exercise every declared subpath in the installed artifact, including newly added resources.
+const subpaths = Object.keys(metadata.exports).map((path) =>
+  path === "." ? metadata.name : metadata.name + path.slice(1),
+);
+writeFileSync(
+  join(directory, "all-exports.mjs"),
+  `import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+for (const specifier of ${JSON.stringify(subpaths)}) {
+  const esm = await import(specifier);
+  const commonjs = require(specifier);
+  for (const name of Object.keys(esm)) {
+    assert.equal(commonjs[name], esm[name], specifier + ':' + name);
+  }
+}
+`,
+);
+execFileSync(process.execPath, [join(directory, "all-exports.mjs")]);
+const declarationImports = subpaths
+  .map(
+    (specifier, index) =>
+      `import * as entry${index} from ${JSON.stringify(specifier)};\nvoid entry${index};`,
+  )
+  .join("\n");
+for (const extension of ["mts", "cts"]) {
+  writeFileSync(
+    join(directory, `all-exports.${extension}`),
+    declarationImports,
+  );
+}
+execFileSync(
+  process.execPath,
+  [
+    resolve("node_modules/@typescript/native/bin/tsc"),
+    "--strict",
+    "--ignoreConfig",
+    "--noEmit",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2024",
+    join(directory, "all-exports.mts"),
+    join(directory, "all-exports.cts"),
+  ],
+  { cwd: directory, stdio: "inherit" },
+);
+for (const target of Object.values(metadata.exports)) {
+  assert.ok(readFileSync(join(installedRoot, target.types), "utf8").length > 0);
+  assert.ok(
+    readFileSync(join(installedRoot, target.default), "utf8").length > 0,
+  );
+}
 assert.equal(metadata.version, "0.1.2");
 assert.notStrictEqual(metadata.private, true);
 assert.strictEqual(metadata.publishConfig?.access, "public");
