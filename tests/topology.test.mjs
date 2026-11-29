@@ -151,9 +151,24 @@ test("routing and storage topology uses native IDs and projects only dependency 
     ["cluster/resources", [{ id: "node/pve01", type: "node", node: "pve01" }]],
     [
       "nodes/pve01/storage",
-      [{ storage: "rbd", type: "rbd", content: "images", shared: 1 }],
+      [
+        { storage: "rbd", type: "rbd", content: "images", shared: 1 },
+        { storage: "indexed", type: "rbd", content: "images", shared: 1 },
+      ],
     ],
-    ["storage", [{ storage: "rbd", type: "rbd" }]],
+    [
+      "storage",
+      [
+        { storage: "rbd", type: "rbd" },
+        {
+          storage: "indexed",
+          type: "rbd",
+          pool: "indexed-pool",
+          keyring: "private-storage-key",
+        },
+        { storage: "local", type: "dir" },
+      ],
+    ],
     [
       "storage/rbd",
       {
@@ -197,18 +212,22 @@ test("routing and storage topology uses native IDs and projects only dependency 
       },
     ],
     ["cluster/sdn/prefix-lists", [{ id: "public" }]],
-    ["cluster/sdn/route-maps", [{ id: "outbound" }]],
+    ["cluster/sdn/route-maps", [{ id: "outbound" }, { id: "secondary" }]],
     [
-      "cluster/sdn/route-maps/entries/outbound",
+      "cluster/sdn/route-maps/entries",
       [
         {
+          "route-map-id": "outbound",
+          action: "permit",
           order: 10,
           call: "downstream",
           match: ["key=ip-address-prefix-list,value=public"],
         },
+        { "route-map-id": "secondary", order: 0, action: "deny" },
       ],
     ],
   ]);
+  const requests = [];
   const client = new ProxmoxClient({
     endpoint: "https://pve.invalid",
     auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
@@ -216,6 +235,7 @@ test("routing and storage topology uses native IDs and projects only dependency 
       /** Enforces exact verified native read paths. */
       async request(request) {
         const key = request.path.join("/");
+        requests.push(key);
         assert.ok(data.has(key), key);
         return data.get(key);
       },
@@ -227,6 +247,10 @@ test("routing and storage topology uses native IDs and projects only dependency 
       strict: true,
     });
     const json = graph.toJSON();
+    assert.equal(
+      requests.filter((key) => key === "cluster/sdn/route-maps/entries").length,
+      1,
+    );
     assert.ok(
       !json.warnings.some((warning) => warning.startsWith("unavailable:")),
     );
@@ -249,6 +273,9 @@ test("routing and storage topology uses native IDs and projects only dependency 
       graph
         .impact({ cluster: "fra", type: "prefix-list", id: "public" })
         .some((node) => node.resource === "outbound"),
+    );
+    assert.ok(
+      json.nodes.some((node) => node.resource === "indexed/indexed-pool"),
     );
     assert.ok(!JSON.stringify(json).includes("private-storage-key"));
     assert.ok(

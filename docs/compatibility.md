@@ -835,7 +835,7 @@ explicitly authorized environment. No support claim for older routing APIs.
 | ---------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | templates.list/find                      | GET /cluster/resources?type=vm                                   | Existing aggregate response; template=1/true only; native ACL-filtered guests                                               |
 | images.list                              | GET /nodes/{node}/storage and /{storage}/content                 | Optional content filter; existing byte-size/format metadata; Datastore.Audit/AllocateSpace as native permits                |
-| prefixLists.list                         | GET /cluster/sdn/prefix-lists                                    | running/pending mutually exclusive; array; SDN.Audit/Allocate filtered                                                      |
+| prefixLists.list                         | GET /cluster/sdn/prefix-lists                                    | running/pending mutually exclusive, verbose metadata/digest; array; SDN.Audit/Allocate filtered                             |
 | prefix list create/info/configure/delete | POST collection; GET/PUT/DELETE /{id}                            | entries[] compounds; null writes; digest on POST/PUT, not DELETE; lock-token; SDN.Allocate collection/item                  |
 | prefix list entries                      | GET/POST /{id}/entries; GET/PUT/DELETE /{url_seq}                | seq 1..4294967295, prefix CIDR, le/ge prefix lengths; null writes; digest on PUT only; SDN.Audit reads, SDN.Allocate writes |
 | routeMaps.list/info                      | GET /cluster/sdn/route-maps; /entries/{id}                       | list supports running only; id map identity; entry array; SDN.Audit/Allocate filtered                                       |
@@ -863,3 +863,8 @@ Interface format comes from pinned pve-common JSONSchema.pm. Existing SDN
 controller allocation/audit privileges and synchronous null writes apply. Native
 node/controller conflict and loopback constraints remain authoritative; no FRR
 commands are executed by the SDK. Source-only support is not live peering evidence.
+
+GET `/cluster/sdn/route-maps/entries` is verified in RouteMapEntries.pm at the
+pinned network revision: running/pending (not verbose), array of full native
+entries plus digest, ACL-filtered SDN.Audit/Allocate. Topology reuses this native
+aggregate for policy relationships instead of issuing per-map configuration reads.

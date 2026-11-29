@@ -102,6 +102,22 @@ export class SDNRouting {
       responseObject,
     );
   }
+  /** Reads all native route-map entries in one ACL-filtered desired/running/pending request. */
+  async entries(
+    options: SDNReadOptions = {},
+  ): Promise<Record<string, unknown>[]> {
+    if (this.kind !== "route-maps") {
+      throwValidationError("parameters", "format");
+    }
+    const parameters = sdnReadParameters(options);
+    return responseArray(
+      await this.raw.get(["cluster", "sdn", "route-maps", "entries"], {
+        ...(options.signal ? { signal: options.signal } : {}),
+        parameters,
+      }),
+      responseObject,
+    );
+  }
   /** Creates a native prefix-list definition; route maps are created through their entries instead. */
   createPrefixList(
     id: string,

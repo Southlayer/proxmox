@@ -80,3 +80,9 @@ arrays are rejected instead of silently becoming an unmanaged no-op.
 `prefixLists.list({verbose:true})` retrieves native entry metadata and the config
 digest needed for optimistic concurrency. Route-map top-level inventory rejects
 verbose; its per-map `info` entries already contain native digest observations.
+
+`routeMaps.entries({running:true})` reads the verified all-entry endpoint in one
+ACL-filtered request; pending/desired views are also supported, without a verbose
+parameter. Topology uses this aggregate rather than one request per route map.
+Storage relationships skip non-Ceph and invisible definitions and reuse indexed
+backend references when available, reading protected config only as a fallback.

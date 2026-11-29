@@ -221,10 +221,20 @@ export async function discoverTopology(
         definitions,
         async (definition) =>
           section(`storage-config:${definition.id}`, async () => {
-            const config = await client.storage.get(definition.id).config(read);
+            if (definition.type !== "rbd" && definition.type !== "cephfs") {
+              return;
+            }
             const views = [...stores]
               .filter(([key]) => key.endsWith(`/${definition.id}`))
               .map(([, id]) => id);
+            if (!views.length) {
+              return;
+            }
+            const reference = definition.type === "rbd" ? "pool" : "fs-name";
+            const config =
+              typeof definition.raw[reference] === "string"
+                ? definition
+                : await client.storage.get(definition.id).config(read);
             if (config.type === "rbd" && typeof config.raw.pool === "string") {
               for (const id of views) {
                 graph.link(
@@ -361,20 +371,19 @@ export async function discoverTopology(
           graph.vertex("prefix-list", policy.id);
         }
       }
-      for (const policy of await client.sdn.routeMaps.list(read)) {
-        const name = policy.id;
-        if (typeof name !== "string") {
-          continue;
+      const maps = await client.sdn.routeMaps.list(read);
+      for (const policy of maps) {
+        if (typeof policy.id === "string") {
+          graph.vertex("route-map", policy.id);
         }
-        const id = graph.vertex("route-map", name);
-        const entries = await client.sdn.routeMaps.info(name, read);
-        if (!Array.isArray(entries)) {
-          continue;
-        }
-        for (const entry of entries) {
-          if (!entry || typeof entry !== "object") {
+      }
+      if (maps.length) {
+        for (const entry of await client.sdn.routeMaps.entries(read)) {
+          const name = entry["route-map-id"];
+          if (typeof name !== "string") {
             continue;
           }
+          const id = graph.vertex("route-map", name);
           if ("call" in entry && typeof entry.call === "string") {
             graph.link(
               id,
