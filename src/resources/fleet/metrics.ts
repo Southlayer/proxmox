@@ -17,6 +17,9 @@ export interface FleetHistoryPoint {
   /** Series with that exact timestamp. */ observed: number;
   /** Sum of node interface receive rates, not unique external traffic. */ bytesInPerSecond?: number;
   /** Sum of node interface transmit rates. */ bytesOutPerSecond?: number;
+  /** Native-maxcpu-weighted AVERAGE bucket ratio estimate; not an exact time-weighted ratio under changing capacity. */ cpuUsage?: number;
+  /** Sum of complete aligned host used-memory gauges in bytes. */ memoryUsedBytes?: number;
+  /** Sum of complete aligned host total-memory gauges in bytes. */ memoryTotalBytes?: number;
 }
 /** Sums AVERAGE rates only when every series has an exact aligned valid bucket. */
 export function aggregateFleetHistory(
@@ -67,12 +70,40 @@ export function aggregateFleetHistory(
       };
       const input = sum("netin");
       const output = sum("netout");
+      const memoryUsed = sum("memused");
+      const memoryTotal = sum("memtotal");
+      const cpus = sum("maxcpu");
+      let cpuUsage: number | undefined;
+      if (
+        cpus !== undefined &&
+        cpus > 0 &&
+        rows.every(
+          (row) =>
+            typeof row?.cpu === "number" &&
+            Number.isFinite(row.cpu) &&
+            row.cpu >= 0,
+        )
+      ) {
+        const weighted = rows.reduce(
+          (total, row) =>
+            total +
+            (typeof row?.cpu === "number" && typeof row.maxcpu === "number"
+              ? row.cpu * row.maxcpu
+              : 0),
+          0,
+        );
+        cpuUsage = weighted / cpus;
+      }
+
       return {
         timestamp,
         expected: series.length,
         observed: rows.filter(Boolean).length,
         ...(input === undefined ? {} : { bytesInPerSecond: input }),
         ...(output === undefined ? {} : { bytesOutPerSecond: output }),
+        ...(cpuUsage === undefined ? {} : { cpuUsage }),
+        ...(memoryUsed === undefined ? {} : { memoryUsedBytes: memoryUsed }),
+        ...(memoryTotal === undefined ? {} : { memoryTotalBytes: memoryTotal }),
       };
     });
 }
@@ -205,7 +236,7 @@ export class FleetMetrics {
       warnings: [
         "native-bucket-timestamps-seconds",
         "network-is-summed-interface-traffic-not-unique-external-traffic",
-        "historical-cpu-capacity-unavailable-no-weighted-CPU-inference",
+        "historical-cpu-is-native-maxcpu-weighted-consolidated-bucket-estimate",
       ],
     };
   }

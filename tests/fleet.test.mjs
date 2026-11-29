@@ -344,3 +344,23 @@ test("automatic client and Fleet inspection never traverses retained authenticat
   await fleet.close();
   await cluster.close();
 });
+
+test("aligned history weights native CPU capacity and preserves incomplete gauges", async () => {
+  const { aggregateFleetHistory } =
+    await import("../dist/resources/fleet/index.js");
+  const result = aggregateFleetHistory([
+    {
+      cluster: "a",
+      node: "n1",
+      points: [{ time: 1, cpu: 1, maxcpu: 2, memused: 5, memtotal: 10 }],
+    },
+    {
+      cluster: "b",
+      node: "n2",
+      points: [{ time: 1, cpu: 0, maxcpu: 6, memused: 6, memtotal: 20 }],
+    },
+  ]);
+  assert.equal(result[0].cpuUsage, 0.25);
+  assert.equal(result[0].memoryUsedBytes, 11);
+  assert.equal(result[0].memoryTotalBytes, 30);
+});

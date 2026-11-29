@@ -63,3 +63,10 @@ simultaneous rates. Historical CPU capacity is unavailable without verified nati
 denominators, so weighted historical CPU is not fabricated. Summed interface traffic
 can count intra-infrastructure traffic more than once; it is not unique external
 bandwidth. All inventories remain constrained by native ACL visibility.
+
+Pinned native RRD storage and writer schemas also provide historical `maxcpu`
+gauges. Complete aligned AVERAGE buckets expose a capacity-weighted CPU **bucket
+estimate** and summed host-memory gauges. This is not an exact time-weighted CPU
+ratio when capacity changes within a bucket. Missing denominators stay unavailable;
+MAX peaks remain unaggregated. Original per-node data is preserved for application
+aggregation policies.

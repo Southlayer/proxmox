@@ -805,3 +805,19 @@ All writes are synchronous pending-config acknowledgements, never apply tasks.
 Native existing sdn.apply remains explicit. VRF references require SDN.Use/Allocate
 on the zone. Delete schemas omit digest/lock-token despite implementation references;
 SDK does not fabricate those controls. Source/local verified; live routing pending.
+
+Fleet history additionally verifies native `maxcpu` and `cpu` GAUGE, `memtotal`/
+`memused` GAUGE and `netin`/`netout` DERIVE fields in pve-cluster
+2a8bc69a99a399771d746d7a76e42ab3ff75cc0e `src/pmxcfs/status.c`, with corresponding
+pvestatd writer fields in the pinned pve-manager source. Complete aligned AVERAGE
+buckets can expose maxcpu-weighted CPU estimates and summed host memory; a product
+of consolidated gauges is explicitly an estimate under changing within-bucket CPU
+capacity. MAX peaks are never represented as simultaneous aggregate observations.
+
+Declarative normalization verifies default keys in pinned qemu-server
+`CPUConfig.pm` (cputype), `Agent.pm` (enabled), `Drive.pm` (file, volume alias),
+pve-container `LXC/Config.pm` (volume), and unordered named property semantics in
+pve-common `JSONSchema.pm::parse_property_string`. Disk `size` is explicitly
+informational in the pinned QEMU schema. Pending delete codes 1 (graceful) and
+2 (force) come from pve-guest-common 17c2695a747051d10641392c3608046046197d13,
+`GuestHelpers.pm::config_with_pending_array`; no restart inference is fabricated.
