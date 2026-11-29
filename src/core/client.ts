@@ -1,3 +1,4 @@
+import { HA } from "../resources/ha/index.js";
 import { Replication } from "../resources/replication/index.js";
 import { ClusterLXC } from "../resources/lxc/collection.js";
 import { Backups } from "../resources/backups/backups.js";
@@ -120,6 +121,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private haResource?: HA;
+  /** Native HA policies and observations; never an SDK scheduler. */
+  get ha(): HA {
+    return (this.haResource ??= new HA(this.raw));
+  }
   private replicationResource?: Replication;
   /** Native replication configuration; never starts a local scheduler. */
   get replication(): Replication {

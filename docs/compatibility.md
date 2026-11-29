@@ -570,3 +570,24 @@ Target source is PVE 9; live backend compatibility remains unverified.
 
 Local tests cover serialization, immutable target, native acknowledgement semantics,
 identifier validation and explicit target-volume destruction policy.
+
+## M9 HA initial slice
+
+Authority: [pve-ha-manager](https://github.com/proxmox/pve-ha-manager) revision
+`c86bca477f4e10763c470526ca33f8e2d656593b`, src/PVE/API2/HA/
+{Resources,Rules,Status,Groups}.pm and HA/{Resources,Rules}.pm plus rule plugins.
+Maintenance uses the pinned pve-manager PVE/API2/Nodes.pm. PVE 9 source contract,
+not certification of every PVE 9 point release. No automatic version fallback.
+
+| Method                            | Endpoint                                                       | Result                                               | Privilege                    |
+| --------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------- |
+| resources.list/info               | GET /cluster/ha/resources[/{sid}]                              | array/object                                         | Sys.Audit on /               |
+| resources.create/configure/delete | POST collection; PUT/DELETE {sid}                              | null                                                 | Sys.Console on /             |
+| resource.migrate/relocate         | POST /cluster/ha/resources/{sid}/{verb}, node                  | native acknowledgement object                        | Sys.Console on /             |
+| status                            | GET /cluster/ha/status/current                                 | heterogeneous quorum/master/LRM/service observations | Sys.Audit on /               |
+| maintenance                       | PUT /nodes/{node}/maintenance, maintenance-mode=enable/disable | null                                                 | Sys.Modify on /              |
+| rules.list/create                 | GET/POST /cluster/ha/rules                                     | array/null                                           | Sys.Audit / Sys.Console on / |
+
+Local tests cover native paths, scalar preservation, acknowledgements and no
+implicit task/convergence claims. Rule/group lifecycle completion and live
+failover/evacuation verification remain pending.

@@ -1,6 +1,6 @@
 # Interface: ReplicationWriteOptions
 
-Defined in: src/resources/replication/index.ts:22
+Defined in: [src/resources/replication/index.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L22)
 
 Digest-protected configuration settings.
 
@@ -14,7 +14,7 @@ Digest-protected configuration settings.
 
 > `optional` **digest?**: `string`
 
-Defined in: src/resources/replication/index.ts:23
+Defined in: [src/resources/replication/index.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L23)
 
 Native configuration digest.
 

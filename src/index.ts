@@ -132,3 +132,12 @@ export type {
   ReplicationConfig,
   ReplicationWriteOptions,
 } from "./resources/replication/index.js";
+
+export { HA, HAResources, HAResource, HARules } from "./resources/ha/index.js";
+export type {
+  HAState,
+  HAConfig,
+  HAWriteOptions,
+  HARule,
+  HARuleBase,
+} from "./resources/ha/index.js";

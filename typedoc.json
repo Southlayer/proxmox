@@ -6,6 +6,7 @@
     "src/resources/lxc/index.ts",
     "src/resources/console/index.ts",
     "src/resources/replication/index.ts",
+    "src/resources/ha/index.ts",
     "src/resources/cloud-init/index.ts",
     "src/resources/guest-agent/index.ts",
     "src/resources/sdn/index.ts",

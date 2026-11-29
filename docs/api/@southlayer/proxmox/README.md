@@ -392,6 +392,60 @@ Re-exports [ConsoleSession](console/classes/ConsoleSession.md)
 
 ***
 
+### HA
+
+Re-exports [HA](ha/classes/HA.md)
+
+***
+
+### HAConfig
+
+Re-exports [HAConfig](ha/interfaces/HAConfig.md)
+
+***
+
+### HAResource
+
+Re-exports [HAResource](ha/classes/HAResource.md)
+
+***
+
+### HAResources
+
+Re-exports [HAResources](ha/classes/HAResources.md)
+
+***
+
+### HARule
+
+Re-exports [HARule](ha/type-aliases/HARule.md)
+
+***
+
+### HARuleBase
+
+Re-exports [HARuleBase](ha/interfaces/HARuleBase.md)
+
+***
+
+### HARules
+
+Re-exports [HARules](ha/classes/HARules.md)
+
+***
+
+### HAState
+
+Re-exports [HAState](ha/type-aliases/HAState.md)
+
+***
+
+### HAWriteOptions
+
+Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
+
+***
+
 ### Replication
 
 Re-exports [Replication](replication/classes/Replication.md)

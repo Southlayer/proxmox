@@ -1,6 +1,6 @@
 # Class: ReplicationJob
 
-Defined in: src/resources/replication/index.ts:85
+Defined in: [src/resources/replication/index.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L85)
 
 Explicit configuration and node-scoped observations for one native job.
 
@@ -10,7 +10,7 @@ Explicit configuration and node-scoped observations for one native job.
 
 > `readonly` **id**: `string`
 
-Defined in: src/resources/replication/index.ts:89
+Defined in: [src/resources/replication/index.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L89)
 
 Stable native job identifier.
 
@@ -20,7 +20,7 @@ Stable native job identifier.
 
 > **configure**(`config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/replication/index.ts:100
+Defined in: [src/resources/replication/index.ts:100](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L100)
 
 Updates native config synchronously; target is immutable and cannot silently be changed.
 
@@ -44,7 +44,7 @@ Updates native config synchronously; target is immutable and cannot silently be 
 
 > **delete**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/replication/index.ts:142
+Defined in: [src/resources/replication/index.ts:142](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L142)
 
 Requests asynchronous native removal. Remote target volumes are preserved unless explicitly selected.
 
@@ -64,7 +64,7 @@ Requests asynchronous native removal. Remote target volumes are preserved unless
 
 > **disable**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/replication/index.ts:117
+Defined in: [src/resources/replication/index.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L117)
 
 Disables scheduled execution without deleting volumes.
 
@@ -84,7 +84,7 @@ Disables scheduled execution without deleting volumes.
 
 > **enable**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/replication/index.ts:113
+Defined in: [src/resources/replication/index.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L113)
 
 Enables native scheduled execution; no immediate synchronization implied.
 
@@ -104,7 +104,7 @@ Enables native scheduled execution; no immediate synchronization implied.
 
 > **info**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/replication/index.ts:94
+Defined in: [src/resources/replication/index.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L94)
 
 Reads configuration and digest; requires VM.Audit.
 
@@ -124,7 +124,7 @@ Reads configuration and digest; requires VM.Audit.
 
 > **scheduleNow**(`node`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/replication/index.ts:134
+Defined in: [src/resources/replication/index.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L134)
 
 Schedules native execution as soon as possible, not a completed sync or an invented UPID.
 
@@ -148,7 +148,7 @@ Schedules native execution as soon as possible, not a completed sync or an inven
 
 > **status**(`node`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/replication/index.ts:121
+Defined in: [src/resources/replication/index.ts:121](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L121)
 
 Reads source-node status including native last_sync/error fields; missing remains missing.
 
