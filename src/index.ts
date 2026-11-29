@@ -300,3 +300,17 @@ export type {
   VMProvisioningPlan,
   LXCProvisioningPlan,
 } from "./resources/provisioning/index.js";
+
+export {
+  InfrastructureTopology,
+  resourceTopology,
+  topologyIdentity,
+} from "./resources/topology/index.js";
+export type { TopologyNode, TopologyEdge } from "./resources/topology/index.js";
+
+export { InfrastructureEvents } from "./resources/events/index.js";
+export type {
+  InfrastructureEvent,
+  EventWatchOptions,
+  EventSource,
+} from "./resources/events/index.js";

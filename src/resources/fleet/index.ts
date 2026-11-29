@@ -1,4 +1,7 @@
 /** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
+import { InfrastructureEvents } from "../events/index.js";
+import { resourceTopology, InfrastructureTopology } from "../topology/index.js";
+
 import { waitForOperation } from "../../core/cancellation.js";
 import { ProxmoxTimeoutError } from "../../errors.js";
 import { summarizeCapacity } from "../capacity/index.js";
@@ -26,6 +29,50 @@ export type {
 } from "./types.js";
 /** Inert application registry; supplied clients remain caller-owned unless explicitly transferred. */
 export class ProxmoxFleet {
+  /** Constructs an explicit polling source; creating it never starts observation. */
+  get events(): InfrastructureEvents {
+    this.assertOpen();
+    return new InfrastructureEvents(
+      (signal, settings) =>
+        this.observe((client, options) => client.cluster.resources(options), {
+          ...settings,
+          signal,
+        }),
+      this.shutdown.signal,
+    );
+  }
+  /** Explicit aggregate topology collection; unavailable clusters remain partial-graph warnings. */
+  get topology() {
+    return {
+      /** Collects only native observed aggregate placement relationships. */
+      get: async (options: FleetOptions = {}) => {
+        const results = await this.observe(
+          (client, readOptions) => client.cluster.resources(readOptions),
+          options,
+        );
+        const graphs = results.flatMap((result) =>
+          result.available
+            ? [
+                resourceTopology(
+                  result.cluster,
+                  result.value,
+                  result.timestamp,
+                ).toJSON(),
+              ]
+            : [],
+        );
+        return new InfrastructureTopology(
+          graphs.flatMap((graph) => graph.nodes),
+          graphs.flatMap((graph) => graph.edges),
+          results.flatMap((result) =>
+            result.available
+              ? []
+              : [`cluster-unavailable:${result.cluster}:${result.code}`],
+          ),
+        );
+      },
+    };
+  }
   /** Registry namespace; get(id) returns the existing caller client. */
   get clusters(): ProxmoxFleet {
     this.assertOpen();

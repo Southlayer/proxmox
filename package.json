@@ -112,6 +112,14 @@
     "./provisioning": {
       "types": "./dist/resources/provisioning/index.d.ts",
       "default": "./dist/resources/provisioning/index.js"
+    },
+    "./topology": {
+      "types": "./dist/resources/topology/index.d.ts",
+      "default": "./dist/resources/topology/index.js"
+    },
+    "./events": {
+      "types": "./dist/resources/events/index.d.ts",
+      "default": "./dist/resources/events/index.js"
     }
   },
   "files": [

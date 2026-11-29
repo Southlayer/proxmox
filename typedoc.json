@@ -25,7 +25,9 @@
     "src/resources/capacity/index.ts",
     "src/resources/pools/index.ts",
     "src/resources/declarative/index.ts",
-    "src/resources/provisioning/index.ts"
+    "src/resources/provisioning/index.ts",
+    "src/resources/topology/index.ts",
+    "src/resources/events/index.ts"
   ],
   "plugin": [
     "typedoc-plugin-markdown"
