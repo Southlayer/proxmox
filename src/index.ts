@@ -280,3 +280,12 @@ export type { CapacityTotals } from "./resources/capacity/index.js";
 
 export { Pools, Pool } from "./resources/pools/index.js";
 export type { PoolUpdate } from "./resources/pools/index.js";
+
+export {
+  ConfigurationPlan,
+  diffConfiguration,
+} from "./resources/declarative/index.js";
+export type {
+  ConfigurationChange,
+  NativeConfiguration,
+} from "./resources/declarative/index.js";

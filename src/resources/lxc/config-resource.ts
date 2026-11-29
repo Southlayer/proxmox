@@ -1,3 +1,11 @@
+import {
+  configurationPlan,
+  diffConfiguration,
+  applyConfigurationPlan,
+} from "../declarative/index.js";
+import type { ConfigurationPlan } from "../declarative/index.js";
+import { serializeLXC } from "./configuration.js";
+import type { LXCConfig } from "./configuration.js";
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import {
@@ -31,6 +39,40 @@ export class LXCConfigurationResource {
     private readonly raw: RawApi,
     private readonly path: readonly string[],
   ) {}
+  /** Compares only managed desired native fields, preserving omitted configuration. */
+  async diff(config: LXCConfig, options: ReadOptions = {}) {
+    const desired = serializeLXC(config);
+    return diffConfiguration(await this.get(options), desired);
+  }
+  /** Creates a read-only native digest plan without treating containers as QEMU guests. */
+  async plan(config: LXCConfig, options: ReadOptions = {}) {
+    const desired = serializeLXC(config);
+    return configurationPlan(
+      this.raw,
+      JSON.stringify(this.path),
+      await this.get(options),
+      desired,
+    );
+  }
+  /** Applies once using native synchronous PUT and digest protection; never restarts or rolls back infrastructure. */
+  apply(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    return applyConfigurationPlan(
+      this.raw,
+      JSON.stringify(this.path),
+      plan,
+      (readOptions) => this.get(readOptions),
+      (config, digest, remove, writeOptions) =>
+        this.raw.put([...this.path, "config"], {
+          ...writeOptions,
+          parameters: {
+            ...config,
+            digest,
+            ...(remove.length ? { delete: remove.join(",") } : {}),
+          },
+        }),
+      options,
+    );
+  }
   /** Reads desired configuration by default, or current with current=true. */
   async get(
     options: ReadOptions & {

@@ -1,3 +1,9 @@
+import {
+  configurationPlan,
+  diffConfiguration,
+  applyConfigurationPlan,
+} from "../declarative/index.js";
+import type { ConfigurationPlan } from "../declarative/index.js";
 import { isRecord } from "../../core/validation.js";
 import type { Parameters } from "../../core/transport.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
@@ -193,6 +199,42 @@ export class VMConfigurationResource {
    * @internal Resource factories supply client-owned dependencies.
    */
   constructor(private readonly scope: VmScope) {}
+  /** Compares managed desired fields against effective desired native configuration; omitted properties stay unmanaged. */
+  async diff(config: VMConfig, options: ReadOptions = {}) {
+    const desired = serializeConfig(config);
+    const observed = await this.desired(options);
+    return diffConfiguration(observed.raw, desired);
+  }
+  /** Creates an explicit digest-protected read-only configuration plan, without disk deletion or implicit restart. */
+  async plan(config: VMConfig, options: ReadOptions = {}) {
+    const desired = serializeConfig(config);
+    const observed = await this.desired(options);
+    return configurationPlan(
+      this.scope.raw,
+      JSON.stringify(vmPath(this.scope)),
+      observed.raw,
+      desired,
+    );
+  }
+  /** Verifies client/resource identity and current digest before one native write. Returned task/null keeps existing native semantics. */
+  apply(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    return applyConfigurationPlan(
+      this.scope.raw,
+      JSON.stringify(vmPath(this.scope)),
+      plan,
+      async (readOptions) => (await this.desired(readOptions)).raw,
+      (config, digest, remove, writeOptions) =>
+        writeConfig(
+          this.scope,
+          {
+            ...config,
+            ...(remove.length ? { delete: fieldList(remove) } : {}),
+          },
+          { ...writeOptions, digest },
+        ),
+      options,
+    );
+  }
   /** Reads active values explicitly using current=1; pending values are excluded. */
   async get(options: ReadOptions = {}): Promise<VMConfiguration> {
     operationParameters(options, {});

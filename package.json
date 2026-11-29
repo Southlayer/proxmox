@@ -104,6 +104,10 @@
     "./pools": {
       "types": "./dist/resources/pools/index.d.ts",
       "default": "./dist/resources/pools/index.js"
+    },
+    "./declarative": {
+      "types": "./dist/resources/declarative/index.d.ts",
+      "default": "./dist/resources/declarative/index.js"
     }
   },
   "files": [
