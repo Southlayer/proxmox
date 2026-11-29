@@ -61,10 +61,71 @@ export function validatePlacementRequest(request: PlacementRequest): void {
       throwValidationError("parameters", "range");
     }
   }
+  if (
+    request.eligibility !== undefined &&
+    typeof request.eligibility !== "function"
+  ) {
+    throwValidationError("parameters", "type");
+  }
+  for (const resources of [request.affinity, request.antiAffinity]) {
+    if (resources !== undefined) {
+      if (
+        !Array.isArray(resources) ||
+        resources.some(
+          (resource) =>
+            !resource ||
+            typeof resource.cluster !== "string" ||
+            !resource.cluster ||
+            !Number.isSafeInteger(resource.vmid) ||
+            resource.vmid < 100,
+        )
+      ) {
+        throwValidationError("parameters", "format");
+      }
+    }
+  }
+  if (request.preferences !== undefined) {
+    const preferences = request.preferences;
+    requireRecord(preferences, "parameters");
+    if (
+      Object.keys(preferences).some(
+        (key) => !["regions", "clusters", "storage", "weight"].includes(key),
+      )
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    for (const values of [
+      preferences.regions,
+      preferences.clusters,
+      preferences.storage,
+    ]) {
+      if (
+        values !== undefined &&
+        (!Array.isArray(values) ||
+          values.some((value) => typeof value !== "string" || !value))
+      ) {
+        throwValidationError("parameters", "format");
+      }
+    }
+    if (
+      preferences.weight !== undefined &&
+      (typeof preferences.weight !== "number" ||
+        !Number.isFinite(preferences.weight) ||
+        preferences.weight < 0)
+    ) {
+      throwValidationError("parameters", "range");
+    }
+  }
   if (request.score !== undefined && typeof request.score !== "function") {
     throwValidationError("parameters", "type");
   }
   for (const reservation of request.reservations ?? []) {
+    if (
+      reservation.guestId !== undefined &&
+      (!Number.isSafeInteger(reservation.guestId) || reservation.guestId < 100)
+    ) {
+      throwValidationError("parameters", "range");
+    }
     if (!reservation.cluster || !reservation.node) {
       throwValidationError("parameters", "required");
     }
@@ -89,6 +150,22 @@ export function evaluatePlacement(
   validatePlacementRequest(request);
   const policy = placementPolicy(suppliedPolicy);
   const nodes = structuredClone(snapshot.nodes);
+  request = {
+    ...request,
+    ...(request.reservations
+      ? {
+          reservations: request.reservations.filter(
+            (reservation) =>
+              reservation.guestId === undefined ||
+              !nodes.some(
+                (node) =>
+                  node.cluster === reservation.cluster &&
+                  node.guestIds?.includes(reservation.guestId ?? -1),
+              ),
+          ),
+        }
+      : {}),
+  };
   const identities = new Set<string>();
   const results: PlacementCandidate[] = [];
   for (const node of nodes) {
@@ -98,6 +175,22 @@ export function evaluatePlacement(
     }
     identities.add(identity);
     const candidate = evaluateNode(node, request, policy, now);
+    candidate.policy = structuredClone(policy);
+    if (Number.isFinite(node.timestamp)) {
+      candidate.observationAgeMs = now - node.timestamp;
+    }
+    candidate.appliedReservations = structuredClone(
+      (request.reservations ?? []).filter(
+        (reservation) =>
+          reservation.cluster === node.cluster &&
+          (reservation.node === node.node ||
+            node.storage.some(
+              (storage) =>
+                storage.shared && storage.id === reservation.storageId,
+            )),
+      ),
+    );
+    advancedConstraints(candidate, nodes, request);
     candidate.warnings.push(...(snapshot.warnings ?? []));
     rank(candidate, request);
     if (candidate.eligible || request.includeRejected) {
@@ -105,6 +198,51 @@ export function evaluatePlacement(
     }
   }
   return results.sort(compareCandidates);
+}
+/** Evaluates qualified affinity from explicit inventory; unknown placement fails closed. */
+function advancedConstraints(
+  candidate: PlacementCandidate,
+  nodes: readonly NodeCapacity[],
+  request: PlacementRequest,
+): void {
+  for (const [resources, opposite] of [
+    [request.affinity, false],
+    [request.antiAffinity, true],
+  ] as const) {
+    for (const resource of resources ?? []) {
+      const members = nodes.filter((node) => node.cluster === resource.cluster);
+      const hosts = members.filter((node) =>
+        node.guestIds?.includes(resource.vmid),
+      );
+      if (!hosts.length) {
+        reject(
+          candidate,
+          "missing-evidence",
+          `resource-placement:${resource.cluster}:${resource.vmid}`,
+        );
+        continue;
+      }
+      const match = hosts.some(
+        (node) =>
+          node.cluster === candidate.cluster && node.node === candidate.node,
+      );
+      if (opposite ? match : !match) {
+        reject(
+          candidate,
+          opposite ? "resource-anti-affinity" : "resource-affinity",
+        );
+      }
+    }
+  }
+  if (request.eligibility) {
+    const result = request.eligibility(structuredClone(candidate.observed));
+    if (typeof result !== "boolean") {
+      throwValidationError("parameters", "type");
+    }
+    if (!result) {
+      reject(candidate, "application-constraint");
+    }
+  }
 }
 /** Adds one stable reason while optionally identifying missing evidence. */
 function reject(
@@ -174,6 +312,7 @@ function evaluateNode(
     reject(candidate, "maintenance");
   }
   if (
+    node.placementExcluded === true ||
     policy.excludedNodes?.includes(node.node) ||
     request.excludedNodes?.includes(node.node) ||
     (policy.allowedNodes && !policy.allowedNodes.includes(node.node)) ||
@@ -307,10 +446,34 @@ function selectStorage(
       reservations.reduce((sum, entry) => sum + (entry.storageBytes ?? 0), 0);
     options.push({ storage, free });
   }
-  options.sort(
-    (left, right) =>
-      right.free - left.free || compareText(left.storage.id, right.storage.id),
-  );
+  options.sort((left, right) => {
+    const minimum = candidate.requested.storageBytes + policy.minimumStorage;
+    const eligible =
+      Number(right.free >= minimum) - Number(left.free >= minimum);
+    if (eligible) {
+      return eligible;
+    }
+    if ((request.preferences?.weight ?? 1) > 0) {
+      const preferences = request.preferences?.storage ?? [];
+      const leftIndex = preferences.indexOf(left.storage.id);
+      const rightIndex = preferences.indexOf(right.storage.id);
+      const preference =
+        (leftIndex < 0 ? Infinity : leftIndex) -
+        (rightIndex < 0 ? Infinity : rightIndex);
+      if (Number.isFinite(preference) && preference !== 0) {
+        return preference;
+      }
+      if (leftIndex >= 0 && rightIndex < 0) {
+        return -1;
+      }
+      if (rightIndex >= 0 && leftIndex < 0) {
+        return 1;
+      }
+    }
+    return (
+      right.free - left.free || compareText(left.storage.id, right.storage.id)
+    );
+  });
   const selected = options[0];
   if (!selected) {
     reject(candidate, "storage-unavailable");
@@ -358,6 +521,27 @@ function rank(candidate: PlacementCandidate, request: PlacementRequest): void {
   if (request.strategy === "spread") {
     candidate.score = -(node.guests ?? Infinity);
   }
+  /** Gives ordered application preferences a bounded additive contribution. */
+  const preference = (
+    values: readonly string[] | undefined,
+    value: string | undefined,
+  ): number => {
+    if (!values || value === undefined) {
+      return 0;
+    }
+    const index = values.indexOf(value);
+    return index < 0 ? 0 : (values.length - index) / Math.max(1, values.length);
+  };
+  const preferred =
+    (preference(request.preferences?.regions, node.region) +
+      preference(request.preferences?.clusters, node.cluster) +
+      preference(request.preferences?.storage, candidate.storage?.id)) *
+    (request.preferences?.weight ?? 1);
+  candidate.contributions = {
+    ...candidate.contributions,
+    preference: preferred,
+  };
+  candidate.score += preferred;
   if (request.score) {
     candidate.score = request.score(structuredClone(candidate));
   }
@@ -413,6 +597,10 @@ function validateRequestShape(value: unknown): void {
     "reservations",
     "weights",
     "score",
+    "eligibility",
+    "affinity",
+    "antiAffinity",
+    "preferences",
     "signal",
   ]);
   for (const key of Object.keys(value)) {

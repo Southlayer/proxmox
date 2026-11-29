@@ -590,3 +590,59 @@ test("greedy simulation accounts for earlier proposals and never mutates observa
     { code: "validation" },
   );
 });
+
+test("placement uses qualified resource affinity, hard application constraints and observed reservation deduplication", async () => {
+  const { evaluatePlacement } =
+    await import("../dist/resources/placement/index.js");
+  const base = {
+    cluster: "a",
+    node: "n",
+    timestamp: Date.now(),
+    online: true,
+    maintenance: false,
+    logicalCpus: 8,
+    allocatedCpus: 4,
+    cpuUsage: 0.1,
+    memoryBytes: 8 * 1024 ** 3,
+    allocatedMemoryBytes: 1024 ** 3,
+    hostMemoryUsedBytes: 1024 ** 3,
+    guestIds: [100],
+    storage: [
+      {
+        id: "s",
+        backend: "lvm",
+        contents: ["images"],
+        thin: false,
+        available: true,
+        totalBytes: 100 * 1024 ** 3,
+        availableBytes: 90 * 1024 ** 3,
+      },
+    ],
+  };
+  const snapshot = { nodes: [base, { ...base, cluster: "b", guestIds: [] }] };
+  const request = {
+    cores: 4,
+    memory: 1024,
+    storage: "1GiB",
+    includeRejected: true,
+    affinity: [{ cluster: "a", vmid: 100 }],
+    reservations: [{ cluster: "a", node: "n", guestId: 100, cores: 4 }],
+    preferences: { clusters: ["b"], weight: 1000 },
+  };
+  const result = evaluatePlacement(snapshot, request);
+  assert.equal(result[0].cluster, "a");
+  assert.equal(result[0].eligible, true);
+  assert.equal(result[0].appliedReservations.length, 0);
+  assert.ok(result[1].rejections.includes("resource-affinity"));
+  assert.ok(
+    evaluatePlacement(snapshot, {
+      ...request,
+      affinity: [{ cluster: "missing", vmid: 100 }],
+    }).every((candidate) => candidate.rejections.includes("missing-evidence")),
+  );
+  assert.ok(
+    evaluatePlacement(snapshot, { ...request, eligibility: () => false }).every(
+      (candidate) => candidate.rejections.includes("application-constraint"),
+    ),
+  );
+});

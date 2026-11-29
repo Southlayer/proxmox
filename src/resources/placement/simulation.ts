@@ -24,6 +24,7 @@ export function simulatePlacement(
   snapshot: CapacitySnapshot,
   requests: readonly SimulationRequest[],
   policy: PlacementPolicy = defaultPlacementPolicy,
+  select?: (request: SimulationRequest) => CapacitySnapshot,
 ): SimulationResult[] {
   if (!Array.isArray(requests) || requests.length > 10000) {
     throwValidationError("parameters", "range");
@@ -42,7 +43,7 @@ export function simulatePlacement(
   for (const request of requests) {
     const { id, ...requirements } = request;
     const candidates = evaluatePlacement(
-      snapshot,
+      select ? select(request) : snapshot,
       {
         ...requirements,
         includeRejected: true,

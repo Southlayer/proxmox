@@ -42,3 +42,24 @@ identity, including partial failures. Qualified `qemu.find({cluster,vmid})` and
 migration is inferred. `fleet.metrics.current()` exposes capacity-derived weighted
 host and allocation observations with component timestamps; guest memory and
 network rate aggregation are not fabricated from unavailable capacity fields.
+
+## Complete inventory and metrics observations
+
+`fleet.inventory` lists pools, native tasks, SDN families, per-node networks and
+capabilities through existing verified resources. Node fan-out is bounded to four;
+failures remain explicit node envelopes within cluster envelopes. Registry filtering
+is validated before timers and requests. Owned-client shutdown is bounded, attempts
+every client even after a failure, and repeated close calls share one result.
+
+`metrics.current()` reuses capacity's existing guest discovery response, exposing
+cluster-qualified guest counts, template counts, native memory, separate QEMU host
+memory and per-guest counters. Guest memory accuracy is not invented. Counters have
+individual guest-start epochs and are not blindly summed. Capacity includes region
+breakdowns with component timestamps; absent region metadata is never guessed.
+`metrics.history({timeframe:"hour",aggregation:"average",region})` returns per-node
+native buckets and exact-timestamp network-rate aggregation only when collection
+and buckets are complete. MAX peaks are retained per series rather than summed as
+simultaneous rates. Historical CPU capacity is unavailable without verified native
+denominators, so weighted historical CPU is not fabricated. Summed interface traffic
+can count intra-infrastructure traffic more than once; it is not unique external
+bandwidth. All inventories remain constrained by native ACL visibility.

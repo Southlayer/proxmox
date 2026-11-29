@@ -1,4 +1,8 @@
 /** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
+import { FleetMetrics } from "./metrics.js";
+import { FleetInventory } from "./inventory.js";
+import { fleetOptions } from "./validation.js";
+import { mapBounded } from "../../shared/concurrency.js";
 import { InfrastructureEvents } from "../events/index.js";
 import { resourceTopology, InfrastructureTopology } from "../topology/index.js";
 
@@ -29,6 +33,11 @@ export type {
 } from "./types.js";
 /** Inert application registry; supplied clients remain caller-owned unless explicitly transferred. */
 export class ProxmoxFleet {
+  /** Additional native inventories; construction starts no I/O. */
+  get inventory(): FleetInventory {
+    this.assertOpen();
+    return new FleetInventory(this);
+  }
   /** Constructs an explicit polling source; creating it never starts observation. */
   get events(): InfrastructureEvents {
     this.assertOpen();
@@ -123,17 +132,26 @@ export class ProxmoxFleet {
     return new FleetDiscovery(this, "storage");
   }
   /** Explicit capacity-derived metrics; source timestamps and missing observations remain visible. */
-  get metrics() {
-    return {
-      /** Collects weighted host/allocated capacity observations, not guest-memory estimates. */
-      current: (options: FleetOptions = {}) => this.capacity(options),
-    };
+  get metrics(): FleetMetrics {
+    this.assertOpen();
+    return new FleetMetrics(this);
   }
   /** Collects all selected administrative nodes, including nodes excluded from placement. */
   async capacity(options: FleetOptions = {}) {
+    const registry = this.list();
+    const providers = new Map(
+      registry.map((entry) => [entry.id, this.capacityProvider(entry.id)]),
+    );
     const clusters = await this.observe(
-      (client, readOptions) =>
-        new PveCapacityProvider(client).snapshot(readOptions),
+      async (client, readOptions, cluster) => {
+        const provider = providers.get(cluster);
+        if (!provider) {
+          throwValidationError("parameters", "format");
+        }
+        const snapshot = await provider.snapshot(readOptions);
+        // Generic providers need not contain native guest records; retrieve those only when required by metrics.
+        return snapshot;
+      },
       options,
     );
     const nodes = clusters.flatMap((observation) =>
@@ -150,7 +168,30 @@ export class ProxmoxFleet {
         : [`cluster-unavailable:${observation.cluster}:${observation.code}`],
     );
     const snapshot = { nodes, warnings };
-    return { clusters, snapshot, totals: summarizeCapacity(snapshot) };
+    const regions = [
+      ...new Set(
+        registry.flatMap((entry) =>
+          entry.metadata.region === undefined ? [] : [entry.metadata.region],
+        ),
+      ),
+    ]
+      .sort()
+      .map((region) => {
+        const identities = new Set(
+          registry
+            .filter((entry) => entry.metadata.region === region)
+            .map((entry) => entry.id),
+        );
+        const components = nodes.filter((node) => identities.has(node.cluster));
+        return {
+          region,
+          totals: summarizeCapacity({ nodes: components, warnings }),
+          clusters: clusters.filter((cluster) =>
+            identities.has(cluster.cluster),
+          ),
+        };
+      });
+    return { clusters, snapshot, totals: summarizeCapacity(snapshot), regions };
   }
   /** Cross-cluster planner, created lazily without observations. */
   get placement(): FleetPlacement {
@@ -162,10 +203,12 @@ export class ProxmoxFleet {
     {
       /** Registered client, never serialized. */ client: ProxmoxClient;
       /** Defensive registration metadata. */ metadata: FleetRegistration;
+      /** Caller-owned explicit capacity evidence provider. */ provider?: import("../placement/types.js").CapacityProvider;
     }
   >();
   private readonly shutdown = new AbortController();
   private closed = false;
+  private closing: Promise<void> | undefined;
   /** Validates bounded cluster concurrency; performs no network operations. */
   constructor(private readonly concurrency = 4) {
     if (
@@ -184,6 +227,9 @@ export class ProxmoxFleet {
   ): void {
     this.assertOpen();
     if (
+      typeof id !== "string" ||
+      !client ||
+      typeof client.close !== "function" ||
       !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(id) ||
       this.entries.has(id) ||
       [...this.entries.values()].some((entry) => entry.client === client)
@@ -192,10 +238,27 @@ export class ProxmoxFleet {
     }
     this.entries.set(id, { client, metadata: copyMetadata(metadata) });
   }
+  /** Installs a caller-owned capacity evidence provider; no snapshot or remote mutation is performed. */
+  setCapacityProvider(
+    id: string,
+    provider: import("../placement/types.js").CapacityProvider,
+  ): void {
+    if (!provider || typeof provider.snapshot !== "function") {
+      throwValidationError("parameters", "type");
+    }
+    this.entry(id).provider = provider;
+  }
+  /** Resolves the registered evidence provider or an inert native default. No collection is performed. */
+  capacityProvider(
+    id: string,
+  ): import("../placement/types.js").CapacityProvider {
+    const entry = this.entry(id);
+    return entry.provider ?? new PveCapacityProvider(entry.client, id);
+  }
   /** Updates metadata defensively; ownership transfer is not an implicit metadata operation. */
   configure(id: string, metadata: Omit<FleetRegistration, "owned">): void {
     const entry = this.entry(id);
-    if ("owned" in metadata) {
+    if (!metadata || typeof metadata !== "object" || "owned" in metadata) {
       throwValidationError("parameters", "format");
     }
     entry.metadata = {
@@ -233,18 +296,12 @@ export class ProxmoxFleet {
       options: {
         /** Composed cancellation and deadline. */ signal: AbortSignal;
       },
+      cluster: string,
     ) => Promise<T>,
     options: FleetOptions = {},
   ): Promise<FleetObservation<T>[]> {
     this.assertOpen();
-    if (
-      options.timeoutMs !== undefined &&
-      (!Number.isSafeInteger(options.timeoutMs) ||
-        options.timeoutMs < 1 ||
-        options.timeoutMs > 2147483647)
-    ) {
-      throwValidationError("timeoutMs", "range");
-    }
+    options = fleetOptions(options);
     const deadline = new AbortController();
     const timer =
       options.timeoutMs === undefined
@@ -285,7 +342,7 @@ export class ProxmoxFleet {
             timestamp: Date.now(),
             available: true,
             value: await waitForOperation(
-              read(client, { signal }),
+              read(client, { signal }, cluster),
               signal,
               this.shutdown.signal,
             ),
@@ -338,7 +395,12 @@ export class ProxmoxFleet {
     );
   }
   /** Aborts local fleet reads and closes only explicitly owned clients. */
-  async close(): Promise<void> {
+  close(): Promise<void> {
+    this.closing ??= this.closeOwned();
+    return this.closing;
+  }
+  /** Closes every owned client with bounded concurrency, even when one close fails. */
+  private async closeOwned(): Promise<void> {
     if (this.closed) {
       return;
     }
@@ -348,7 +410,24 @@ export class ProxmoxFleet {
       (entry) => entry.metadata.owned,
     );
     this.entries.clear();
-    await Promise.all(owned.map((entry) => entry.client.close()));
+    const failures = await mapBounded(
+      owned,
+      async (entry) => {
+        try {
+          await entry.client.close();
+          return false;
+        } catch {
+          return true;
+        }
+      },
+      this.concurrency,
+    );
+    if (failures.some(Boolean)) {
+      throw new ProxmoxError(
+        "connection",
+        "An owned Fleet client failed to close.",
+      );
+    }
   }
   /** Rejects use after fleet shutdown. */
   private assertOpen(): void {
@@ -428,3 +507,9 @@ export type { FleetPlacementRequest } from "./placement.js";
 
 export { FleetDiscovery } from "./discovery.js";
 export type { FleetResourceType } from "./discovery.js";
+
+export { FleetInventory } from "./inventory.js";
+export type { NodeInventory } from "./inventory.js";
+
+export { FleetMetrics, aggregateFleetHistory } from "./metrics.js";
+export type { FleetHistorySeries, FleetHistoryPoint } from "./metrics.js";

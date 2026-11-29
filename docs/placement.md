@@ -113,3 +113,25 @@ for subsequent requests; shared storage uses existing cluster-qualified accounti
 Results expose selected candidates, all rejection evidence and cumulative simulated
 reservations. This is not global optimization or an atomic capacity reservation.
 Caller reservations must exclude allocations already present in observed resources.
+
+## Advanced qualified admission and Fleet simulation
+
+Fleet accepts cumulative qualified `exclude` filters and intersecting `allow`
+filters. Registered exclusions become hard `node-excluded` diagnostics when rejected
+candidates are requested; no preference can override them. `preferredRegion` and
+ordered `preferences.regions/clusters/storage` add soft contributions only.
+`affinity` and `antiAffinity` refer to `{cluster,vmid}` observations; unknown resource
+placement fails closed. `eligibility(node)` is an explicit hard application callback
+over a defensive snapshot and must return a boolean. This is planning, not HA.
+
+Reservations may include `guestId`; a qualified reservation already represented
+by the observed guest inventory is excluded from capacity subtraction. Otherwise
+applications must exclude provisioned resources themselves. Candidate diagnostics
+include applied reservations, effective policy and observation age.
+
+`fleet.setCapacityProvider(id,provider)` installs caller-owned, explicitly verified
+capacity/label/hardware evidence without network activity. Registry restrictions
+still apply. `fleet.placement.simulate(requests)` collects a single broad snapshot,
+applies each request's region/label/qualified restrictions, and reuses the existing
+greedy simulation and ranking functions. Earlier proposals reduce subsequent
+capacity, including shared storage. No resources are allocated or reserved.

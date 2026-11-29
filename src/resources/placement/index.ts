@@ -44,7 +44,14 @@ export class Placement {
   ) {
     // Validate all request identities/shapes before performing any network request.
     simulatePlacement({ nodes: [] }, requests, policy);
-    const snapshot = await this.provider.snapshot();
+    const snapshot = await this.provider.snapshot(
+      {},
+      {
+        templates: requests.flatMap((request) =>
+          request.template ? [request.template] : [],
+        ),
+      },
+    );
     return simulatePlacement(snapshot, requests, policy);
   }
   /** Collects a snapshot once and ranks eligible nodes; does not reserve or provision anything. */
@@ -53,10 +60,11 @@ export class Placement {
     policy: PlacementPolicy = this.policy,
   ): Promise<PlacementCandidate[]> {
     validatePlacementRequest(request);
-    const { score, signal, ...settings } = request;
+    const { score, eligibility, signal, ...settings } = request;
     const snapshotRequest: PlacementRequest = {
       ...structuredClone(settings),
       ...(score ? { score } : {}),
+      ...(eligibility ? { eligibility } : {}),
       ...(signal ? { signal } : {}),
     };
     const snapshotPolicy = placementPolicy(policy);
@@ -74,3 +82,5 @@ export class Placement {
 
 export { simulatePlacement } from "./simulation.js";
 export type { SimulationRequest, SimulationResult } from "./simulation.js";
+
+export type { PveCapacitySnapshot } from "./provider.js";

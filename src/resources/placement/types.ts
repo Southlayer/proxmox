@@ -21,6 +21,9 @@ export interface NodeCapacity {
   /** Application-qualified cluster identity. */ cluster: string;
   /** Native node name. */ node: string;
   /** Observation wall-clock Unix milliseconds. */ timestamp: number;
+  /** Optional application region supplied by Fleet metadata. */ region?: string;
+  /** Explicit registered placement exclusion, independent of administration. */ placementExcluded?: boolean;
+  /** Visible non-template guest identifiers for native resource affinity checks. */ guestIds?: readonly number[];
   /** Native availability. */ online?: boolean | undefined;
   /** Explicit native maintenance observation. */ maintenance?:
     boolean | undefined;
@@ -54,6 +57,7 @@ export interface NodeCapacity {
 }
 /** Provider snapshot boundary; supports partial/unreachable nodes without combining their capacities. */
 export interface CapacitySnapshot {
+  /** Optional existing native guest discovery evidence, reusable by Fleet metrics without another request. */ guestResources?: readonly import("../cluster/types.js").ClusterResource[];
   /** Independent node observations. */ nodes: readonly NodeCapacity[];
   /** Safe collection warnings. */ warnings?: readonly string[];
 }
@@ -68,11 +72,13 @@ export interface CapacityProvider {
 export interface CapacityEvidenceRequest {
   /** Candidate storage ID restriction. */ storageId?: string;
   /** Required local template volume or qemu:VMID/lxc:VMID. */ template?: string;
+  /** Batch collection evidence; inventories each relevant backend once. */ templates?: readonly string[];
 }
 /** Application-owned outstanding allocation, never remotely reserved by this SDK. */
 export interface PlacementReservation {
   /** Qualified cluster identity. */ cluster: string;
   /** Candidate node. */ node: string;
+  /** Existing provisioned guest identity: skip reservation once observed in this cluster. */ guestId?: number;
   /** Reserved vCPUs. */ cores?: number;
   /** Reserved memory in MiB. */ memory?: number;
   /** Storage ID; shared reservations apply to every candidate seeing this shared backend. */ storageId?: string;
@@ -119,12 +125,32 @@ export interface PlacementRequest extends ReadOptions {
     /** Memory contribution. */ memory?: number;
     /** Storage contribution. */ storage?: number;
   };
+  /** Qualified resources required on the same node; all must match. */ affinity?: readonly {
+    /** Cluster identity. */ cluster: string;
+    /** Existing guest VMID. */ vmid: number;
+  }[];
+  /** Qualified resources prohibited on this node. */ antiAffinity?: readonly {
+    /** Cluster identity. */ cluster: string;
+    /** Existing guest VMID. */ vmid: number;
+  }[];
+  /** Explicit application hard constraint, evaluated on a defensive observation. */ eligibility?: (
+    node: NodeCapacity,
+  ) => boolean;
+  /** Soft preferences never relax hard constraints. */ preferences?: {
+    /** Preferred application regions, ranked in caller order. */ regions?: readonly string[];
+    /** Preferred cluster identities. */ clusters?: readonly string[];
+    /** Preferred native storage IDs. */ storage?: readonly string[];
+    /** Nonnegative preference weight; default 1. */ weight?: number;
+  };
   /** Application scorer over a defensive candidate snapshot; cannot override eligibility. */ score?: (
     candidate: PlacementCandidate,
   ) => number;
 }
 /** Stable rejection categories, independent of native remote error text. */
 export type PlacementRejection =
+  | "resource-affinity"
+  | "resource-anti-affinity"
+  | "application-constraint"
   | "node-unavailable"
   | "node-excluded"
   | "maintenance"
@@ -159,6 +185,9 @@ export interface PlacementCandidate {
     /** Bytes. */ memoryBytes: number;
     /** Bytes. */ storageBytes: number;
   };
+  /** Effective caller reservations after observed-guest deduplication. */ appliedReservations?: readonly PlacementReservation[];
+  /** Defensive effective admission policy. */ policy?: PlacementPolicy;
+  /** Observation age milliseconds; undefined for invalid timestamps. */ observationAgeMs?: number;
   /** Soft ranking score; greater ranks first. */ score: number;
   /** Individual score contributions. */ contributions: Readonly<
     Record<string, number>

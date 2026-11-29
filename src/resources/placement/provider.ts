@@ -1,3 +1,4 @@
+import type { ClusterResource } from "../cluster/types.js";
 import type { ProxmoxClient } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { optionalNumber } from "../../shared/data.js";
@@ -9,6 +10,10 @@ import type {
   CapacityEvidenceRequest,
 } from "./types.js";
 
+/** Native provider evidence reuses its single guest discovery request for Fleet observations. */
+export interface PveCapacitySnapshot extends CapacitySnapshot {
+  /** ACL-visible guest records; counters retain individual guest-start epochs. */ guestResources: readonly ClusterResource[];
+}
 /** Single-cluster provider with bounded node workers; no placement/execution side effects. */
 export class PveCapacityProvider implements CapacityProvider {
   /** Saves independent client and application cluster identity without network access. */
@@ -20,7 +25,7 @@ export class PveCapacityProvider implements CapacityProvider {
   async snapshot(
     options: ReadOptions = {},
     evidence: CapacityEvidenceRequest = {},
-  ): Promise<CapacitySnapshot> {
+  ): Promise<PveCapacitySnapshot> {
     const observedAt = Date.now();
     const nodes = await this.client.nodes.list(options);
     const guests = await this.client.cluster.guests(options);
@@ -66,6 +71,9 @@ export class PveCapacityProvider implements CapacityProvider {
           online: info.status === "online",
           storage: [],
           guests: local.length,
+          guestIds: local.flatMap((guest) =>
+            guest.vmid === undefined ? [] : [guest.vmid],
+          ),
           warnings: [],
         };
         entry.templates = guests
@@ -147,7 +155,10 @@ export class PveCapacityProvider implements CapacityProvider {
                 );
               }
               if (
-                evidence.template?.startsWith(`${backend.id}:`) &&
+                [
+                  ...(evidence.templates ?? []),
+                  ...(evidence.template ? [evidence.template] : []),
+                ].some((template) => template.startsWith(`${backend.id}:`)) &&
                 backend.contents?.includes("vztmpl")
               ) {
                 const templates = await node.storage
@@ -182,7 +193,7 @@ export class PveCapacityProvider implements CapacityProvider {
     await Promise.all(
       Array.from({ length: Math.min(4, nodes.length) }, worker),
     );
-    return { nodes: observations, warnings };
+    return { nodes: observations, warnings, guestResources: guests };
   }
 }
 
