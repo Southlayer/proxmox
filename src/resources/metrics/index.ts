@@ -19,3 +19,11 @@ export type {
   ContainerMetricsObservation,
   ClusterMetricsObservation,
 } from "./resource.js";
+
+export { MetricServers, MetricServer } from "./servers.js";
+export type {
+  MetricServerSettings,
+  MetricServerCreate,
+  InfluxDBSettings,
+  GraphiteSettings,
+} from "./servers.js";

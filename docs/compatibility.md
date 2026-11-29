@@ -746,3 +746,21 @@ Pinned pve-manager e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3,
 Modern collection endpoints support nested pool IDs without deprecated child
 path ambiguity. Network memberships are version-dependent; no older-version
 support is inferred from the pinned current source.
+
+## External metric destinations
+
+pve-manager e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3,
+`PVE/API2/Cluster/MetricServer.pm` and `PVE/Status/{Plugin,InfluxDB,Graphite}.pm`:
+
+| SDK                           | Native endpoint                     | Native contract                                                     | Privilege / evidence                       |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------- | ------------------------------------------ |
+| metricServers.list            | GET /cluster/metrics/server         | summary array: id/type/server/port/disable                          | Sys.Audit on /; source/local; live pending |
+| server.info                   | GET /cluster/metrics/server/{id}    | plugin config object; SDK strips token                              | Sys.Audit; source/local; live pending      |
+| metricServers.create          | POST /cluster/metrics/server/{id}   | native plugin fields/type; null; native destination connection test | Sys.Modify; source/local; live pending     |
+| server.configure / setEnabled | PUT /cluster/metrics/server/{id}    | native plugin fields or disable; null; destination test             | Sys.Modify; source/local; live pending     |
+| server.delete                 | DELETE /cluster/metrics/server/{id} | null acknowledgement; exporter config removal                       | Sys.Modify; source/local; live pending     |
+
+Ports follow the pinned schema range 1–65536 (actual transport may reject an
+unusable port); MTU 512–65536 bytes, Graphite timeout nonnegative integer seconds,
+InfluxDB max-body-size positive bytes. No earlier-release support is inferred.
+OpenTelemetry exists in the pinned source but is not part of this typed subset.

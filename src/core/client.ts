@@ -1,3 +1,4 @@
+import { MetricServers } from "../resources/metrics/servers.js";
 import { Pools } from "../resources/pools/index.js";
 import { Bulk } from "../resources/bulk/index.js";
 import { Hardware } from "../resources/hardware/index.js";
@@ -130,6 +131,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Native external metric exporter configuration; no SDK-owned export loop. */
+  get metricServers(): MetricServers {
+    return new MetricServers(this.raw);
+  }
+
   /** Inert native resource pool collection. */
   get pools(): Pools {
     return new Pools(this.raw);

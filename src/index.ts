@@ -314,3 +314,11 @@ export type {
   EventWatchOptions,
   EventSource,
 } from "./resources/events/index.js";
+
+export { MetricServers, MetricServer } from "./resources/metrics/servers.js";
+export type {
+  MetricServerSettings,
+  MetricServerCreate,
+  InfluxDBSettings,
+  GraphiteSettings,
+} from "./resources/metrics/servers.js";
