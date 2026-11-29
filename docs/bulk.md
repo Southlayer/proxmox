@@ -13,3 +13,17 @@ notifies active callbacks. Generic errors conservatively preserve unknown outcom
 without serializing messages. Caller-returned values may contain sensitive data.
 Results are bounded to 100000 inputs; applications should chunk larger batches.
 This is not an atomic infrastructure transaction.
+
+Client-owned bulk instances inherit client shutdown and its configured transport
+concurrency (with the SDK bulk maximum of 64). An explicit larger concurrency is
+rejected before dispatch; default concurrency is min(4, client limit). Whole-batch
+timeoutMs includes queued work. Active callback waiting settles on cancellation even
+if callback code ignores its signal; submitted writes may continue remotely.
+Skipped outcomes distinguish cancellation, shutdown, deadline and fail-fast.
+`mode:"read"` explicitly identifies read-only callback semantics; default write
+outcomes remain conservative on local cancellation.
+
+`executeTasks(items, submit, {concurrency, task:{onProgress}})` explicitly waits for
+native completion through existing shared task observation. Failed monitoring keeps
+a safe task reference for reconciliation and obeys fail-fast. No task submission is
+repeated, and no native exit messages or logs are serialized into bulk errors.

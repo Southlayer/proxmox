@@ -1,3 +1,5 @@
+import { validatePositiveInteger } from "./request.js";
+import { DEFAULT_CONCURRENCY } from "./limits.js";
 import { collectEventSnapshot } from "../resources/events/sources.js";
 import { discoverTopology } from "../resources/topology/index.js";
 import { InfrastructureEvents } from "../resources/events/index.js";
@@ -195,7 +197,7 @@ export class ProxmoxClient {
 
   /** Explicit bounded operations; each callback uses the existing client transport limits. */
   get bulk(): Bulk {
-    return new Bulk();
+    return new Bulk(this.stop.signal, this.bulkConcurrency);
   }
 
   private hardwareResource?: Hardware;
@@ -317,8 +319,17 @@ export class ProxmoxClient {
    * @param options - Trusted deployment settings; injected transports remain caller-owned.
    * @throws {ProxmoxValidationError} For malformed JavaScript options or credentials.
    */
+  private readonly bulkConcurrency: number;
+  /** Validates configuration before composing client-owned transport and lifecycle state. */
   constructor(options: ClientOptions) {
     requireRecord(options, "request");
+    this.bulkConcurrency = Math.min(
+      64,
+      validatePositiveInteger(
+        options.concurrency ?? DEFAULT_CONCURRENCY,
+        "concurrency",
+      ),
+    );
     parseEndpoint(options.endpoint);
     resolveTlsOptions(options);
     if (

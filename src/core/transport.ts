@@ -1,3 +1,4 @@
+import { DEFAULT_CONCURRENCY } from "./limits.js";
 import { gunzipSync } from "node:zlib";
 import type { RequestBody } from "./body-types.js";
 import { sendRequestBody } from "./request-body.js";
@@ -92,7 +93,6 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 /** Default response cap in bytes. */
 const DEFAULT_RESPONSE_BYTES = 1024 * 1024;
 /** Default active request cap. */
-const DEFAULT_CONCURRENCY = 16;
 
 /** Safe parameter names from the pinned ticket schema; unknown server keys are omitted. */
 const SAFE_VALIDATION_FIELDS: readonly ApiValidationField[] = [

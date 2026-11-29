@@ -60,3 +60,47 @@ test("bulk fail-fast and cancellation never submit queued resources", async () =
     { code: "validation" },
   );
 });
+
+test("bulk deadlines settle ignored callbacks and client limits reject excess concurrency", async () => {
+  const batch = new Bulk(undefined, 1);
+  let calls = 0;
+  const results = await batch.execute(
+    [1, 2],
+    async () => {
+      calls += 1;
+      return new Promise(() => {});
+    },
+    { timeoutMs: 5 },
+  );
+  assert.equal(calls, 1);
+  assert.equal(results[0].status, "rejected");
+  assert.equal(results[0].outcomeUnknown, true);
+  assert.equal(results[1].reason, "timeout");
+  await assert.rejects(
+    batch.execute([], async () => {}, { concurrency: 2 }),
+    { code: "validation" },
+  );
+});
+test("bulk native task failures retain references and prevent queued submissions in fail-fast mode", async () => {
+  const reference = { version: 1, node: "pve01", upid: "fixture" };
+  let submits = 0;
+  const result = await new Bulk().executeTasks(
+    [1, 2],
+    async () => {
+      submits += 1;
+      return {
+        /** Returns safe native identity. */ toJSON() {
+          return reference;
+        },
+        /** Simulates a native monitoring failure. */ async wait() {
+          throw new Error("private-native-error");
+        },
+      };
+    },
+    { concurrency: 1, failFast: true },
+  );
+  assert.equal(submits, 1);
+  assert.deepEqual(result[0].task, reference);
+  assert.equal(result[1].reason, "fail-fast");
+  assert.ok(!JSON.stringify(result).includes("private-native-error"));
+});
