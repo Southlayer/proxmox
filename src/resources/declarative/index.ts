@@ -1,4 +1,5 @@
 /** Explicit configuration comparison and concurrency-protected planning. @module @southlayer/proxmox/declarative */
+import { normalizeConfigurationValue } from "./normalization.js";
 import { requireRecord } from "../../core/validation.js";
 
 import {
@@ -19,6 +20,10 @@ export interface ConfigurationChange {
   /** Original native value, potentially sensitive. */ observed?: unknown;
   /** Explicit desired value, potentially sensitive. */ desired?: unknown;
   /** Restart/hotplug depends on resource status/capabilities; never guessed. */ restart: "unknown";
+  /** Option family for explicit operational review. */ category?:
+    "storage" | "network" | "hardware" | "metadata";
+  /** Native planning limitations, never fabricated hotplug guarantees. */ limitations?: readonly string[];
+  /** Removing a configured field may disrupt the resource; no automatic destructive action is inferred. */ potentiallyDestructive?: boolean;
 }
 /** Immutable application-held plan. Read sensitive values only through explicit changes(). */
 export class ConfigurationPlan {
@@ -49,6 +54,10 @@ export class ConfigurationPlan {
   belongsTo(binding: object): boolean {
     return this.#binding === binding;
   }
+  /** Reports whether this exact plan has been claimed for one native submission. */
+  wasSubmitted(): boolean {
+    return this.#submitted;
+  }
   /** Prevents repeat submission, including after ambiguous write outcomes. @internal */
   claim(): void {
     if (this.#submitted) {
@@ -75,6 +84,7 @@ export class ConfigurationPlan {
 }
 /** Native equivalence for documented boolean/numeric fields only; compound order is left unchanged when semantics are unknown. */
 function equivalent(
+  key: string,
   observed: unknown,
   desired: string | number | boolean,
 ): boolean {
@@ -93,7 +103,10 @@ function equivalent(
         Number(observed) === desired)
     );
   }
-  return observed === desired;
+  return (
+    normalizeConfigurationValue(key, observed) ===
+    normalizeConfigurationValue(key, desired)
+  );
 }
 /** Compares only managed properties and explicit safe removals; never interprets omission as deletion. */
 export function diffConfiguration(
@@ -120,7 +133,7 @@ export function diffConfiguration(
   for (const [key, value] of Object.entries(desired)) {
     let kind: ConfigurationChange["kind"] = "added";
     if (observed[key] !== undefined) {
-      kind = equivalent(observed[key], value) ? "unchanged" : "modified";
+      kind = equivalent(key, observed[key], value) ? "unchanged" : "modified";
     }
     changes.push({
       key,
@@ -152,7 +165,45 @@ export function diffConfiguration(
       restart: "unknown",
     });
   }
-  return changes.sort((left, right) => left.key.localeCompare(right.key));
+  for (const change of changes) {
+    if (
+      /^(?:scsi|sata|ide|virtio|unused|efidisk|tpmstate|mp)\d+$/.test(
+        change.key,
+      ) ||
+      change.key === "rootfs"
+    ) {
+      change.category = "storage";
+      change.limitations = [
+        "storage-backend-and-hotplug-conditional",
+        "disk-size-compound-is-informational-use-explicit-resize-api",
+      ];
+    } else if (/^net\d+$/.test(change.key)) {
+      change.category = "network";
+      change.limitations = [
+        "network-connectivity-impact",
+        "hotplug-conditional",
+      ];
+    } else if (
+      ["name", "hostname", "description", "tags"].includes(change.key)
+    ) {
+      change.category = "metadata";
+    } else {
+      change.category = "hardware";
+      change.limitations = ["hotplug-and-restart-requirements-unknown"];
+    }
+    change.potentiallyDestructive =
+      change.kind === "removed" ||
+      (change.kind === "modified" && change.category === "storage");
+  }
+  return changes.sort((left, right) => {
+    if (left.key < right.key) {
+      return -1;
+    }
+    if (left.key > right.key) {
+      return 1;
+    }
+    return 0;
+  });
 }
 /** Builds a read-only plan requiring a real digest; no fallback to unprotected writes. */
 export function configurationPlan(
@@ -207,3 +258,13 @@ export async function applyConfigurationPlan<T>(
   plan.claim();
   return write(plan.configuration(), plan.digest, plan.remove, options);
 }
+
+export { normalizeConfigurationValue } from "./normalization.js";
+export { projectPendingConfiguration } from "./views.js";
+export type {
+  ConfigurationPlanningOptions,
+  PendingConfigurationValue,
+} from "./views.js";
+
+export { applyConfigurationDetailed } from "./application.js";
+export type { ConfigurationApplication } from "./application.js";

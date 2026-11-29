@@ -1,9 +1,15 @@
+import { applyConfigurationDetailed } from "../declarative/application.js";
+import {
+  readConfigurationView,
+  planningOptions,
+} from "../declarative/views.js";
+import type { ConfigurationPlanningOptions } from "../declarative/views.js";
 import {
   configurationPlan,
   diffConfiguration,
   applyConfigurationPlan,
 } from "../declarative/index.js";
-import type { ConfigurationPlan } from "../declarative/index.js";
+import { ConfigurationPlan } from "../declarative/index.js";
 import { serializeLXC } from "./configuration.js";
 import type { LXCConfig } from "./configuration.js";
 import type { RawApi } from "../../core/client.js";
@@ -40,18 +46,56 @@ export class LXCConfigurationResource {
     private readonly path: readonly string[],
   ) {}
   /** Compares only managed desired native fields, preserving omitted configuration. */
-  async diff(config: LXCConfig, options: ReadOptions = {}) {
+  async diff(config: LXCConfig, options: ConfigurationPlanningOptions = {}) {
+    planningOptions(options);
     const desired = serializeLXC(config);
-    return diffConfiguration(await this.get(options), desired);
+    const remove = [...(options.remove ?? [])];
+    diffConfiguration({}, desired, remove);
+    const observed = await readConfigurationView(
+      (read) => this.current(read),
+      (read) => this.get(read),
+      (read) => this.pending(read),
+      options,
+    );
+    return diffConfiguration(observed, desired, remove);
   }
-  /** Creates a read-only native digest plan without treating containers as QEMU guests. */
-  async plan(config: LXCConfig, options: ReadOptions = {}) {
+  /** Creates a digest-protected plan for an explicit active/desired/pending comparison view. */
+  async plan(config: LXCConfig, options: ConfigurationPlanningOptions = {}) {
+    planningOptions(options);
     const desired = serializeLXC(config);
+    const remove = [...(options.remove ?? [])];
+    diffConfiguration({}, desired, remove);
+    const observed = await readConfigurationView(
+      (read) => this.current(read),
+      (read) => this.get(read),
+      (read) => this.pending(read),
+      options,
+    );
     return configurationPlan(
       this.raw,
       JSON.stringify(this.path),
-      await this.get(options),
+      observed,
       desired,
+      remove,
+    );
+  }
+  /** Returns safe native submission/partial-outcome evidence without treating acknowledgements as convergence. */
+  applyDetailed(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    return applyConfigurationDetailed(plan, () => this.apply(plan, options));
+  }
+  /** Re-observes managed drift after submission/failure; never retries, restarts or rolls back infrastructure. */
+  async reconcile(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    if (
+      !(plan instanceof ConfigurationPlan) ||
+      !plan.belongsTo(this.raw) ||
+      plan.identity !== JSON.stringify(this.path)
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    return diffConfiguration(
+      await this.get(options),
+      plan.configuration(),
+      plan.remove,
     );
   }
   /** Applies once using native synchronous PUT and digest protection; never restarts or rolls back infrastructure. */

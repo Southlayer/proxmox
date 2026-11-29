@@ -1,9 +1,15 @@
+import { applyConfigurationDetailed } from "../declarative/application.js";
+import {
+  readConfigurationView,
+  planningOptions,
+} from "../declarative/views.js";
+import type { ConfigurationPlanningOptions } from "../declarative/views.js";
 import {
   configurationPlan,
   diffConfiguration,
   applyConfigurationPlan,
 } from "../declarative/index.js";
-import type { ConfigurationPlan } from "../declarative/index.js";
+import { ConfigurationPlan } from "../declarative/index.js";
 import { isRecord } from "../../core/validation.js";
 import type { Parameters } from "../../core/transport.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
@@ -200,20 +206,56 @@ export class VMConfigurationResource {
    */
   constructor(private readonly scope: VmScope) {}
   /** Compares managed desired fields against effective desired native configuration; omitted properties stay unmanaged. */
-  async diff(config: VMConfig, options: ReadOptions = {}) {
+  async diff(config: VMConfig, options: ConfigurationPlanningOptions = {}) {
+    planningOptions(options);
     const desired = serializeConfig(config);
-    const observed = await this.desired(options);
-    return diffConfiguration(observed.raw, desired);
+    const remove = [...(options.remove ?? [])];
+    diffConfiguration({}, desired, remove);
+    const observed = await readConfigurationView(
+      async (read) => (await this.get(read)).raw,
+      async (read) => (await this.desired(read)).raw,
+      (read) => this.pending(read),
+      options,
+    );
+    return diffConfiguration(observed, desired, remove);
   }
-  /** Creates an explicit digest-protected read-only configuration plan, without disk deletion or implicit restart. */
-  async plan(config: VMConfig, options: ReadOptions = {}) {
+  /** Creates a digest-protected plan for an explicit active/desired/pending comparison view. */
+  async plan(config: VMConfig, options: ConfigurationPlanningOptions = {}) {
+    planningOptions(options);
     const desired = serializeConfig(config);
-    const observed = await this.desired(options);
+    const remove = [...(options.remove ?? [])];
+    diffConfiguration({}, desired, remove);
+    const observed = await readConfigurationView(
+      async (read) => (await this.get(read)).raw,
+      async (read) => (await this.desired(read)).raw,
+      (read) => this.pending(read),
+      options,
+    );
     return configurationPlan(
       this.scope.raw,
       JSON.stringify(vmPath(this.scope)),
-      observed.raw,
+      observed,
       desired,
+      remove,
+    );
+  }
+  /** Returns safe native submission/partial-outcome evidence without treating acknowledgements as convergence. */
+  applyDetailed(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    return applyConfigurationDetailed(plan, () => this.apply(plan, options));
+  }
+  /** Re-observes managed drift after submission/failure; never retries, restarts or rolls back infrastructure. */
+  async reconcile(plan: ConfigurationPlan, options: ReadOptions = {}) {
+    if (
+      !(plan instanceof ConfigurationPlan) ||
+      !plan.belongsTo(this.scope.raw) ||
+      plan.identity !== JSON.stringify(vmPath(this.scope))
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    return diffConfiguration(
+      (await this.desired(options)).raw,
+      plan.configuration(),
+      plan.remove,
     );
   }
   /** Verifies client/resource identity and current digest before one native write. Returned task/null keeps existing native semantics. */

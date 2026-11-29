@@ -81,3 +81,82 @@ test("declarative snapshots do not freeze caller inputs or accept native control
     code: "validation",
   });
 });
+
+test("native compound normalization preserves meaningful order and exposes explicit planning limitations", async () => {
+  const { diffConfiguration, projectPendingConfiguration } =
+    await import("../dist/resources/declarative/index.js");
+  assert.equal(
+    diffConfiguration(
+      { scsi0: "local:vm-100-disk-0,size=8G,cache=none" },
+      { scsi0: "cache=none,file=local:vm-100-disk-0,size=8192M" },
+    )[0].kind,
+    "unchanged",
+  );
+  assert.equal(
+    diffConfiguration(
+      { cpu: "host,flags=+aes" },
+      { cpu: "flags=+aes,cputype=host" },
+    )[0].kind,
+    "unchanged",
+  );
+  assert.equal(
+    diffConfiguration(
+      { boot: "order=scsi0;net0" },
+      { boot: "order=net0;scsi0" },
+    )[0].kind,
+    "modified",
+  );
+  assert.equal(
+    projectPendingConfiguration({ memory: 1024, tags: "old" }, [
+      { key: "memory", value: 1024, pending: 2048 },
+      { key: "tags", value: "old", delete: 1 },
+    ]).memory,
+    2048,
+  );
+  assert.equal(
+    projectPendingConfiguration({ tags: "old" }, [{ key: "tags", delete: 2 }])
+      .tags,
+    undefined,
+  );
+  const change = diffConfiguration(
+    { scsi0: "local:vm-100-disk-0,size=8G" },
+    { scsi0: "local:vm-100-disk-0,size=16G" },
+  )[0];
+  assert.equal(change.category, "storage");
+  assert.ok(
+    change.limitations.some((value) => value.includes("explicit-resize")),
+  );
+});
+test("detailed application distinguishes stale preflight from unknown submitted outcome and supports drift reconciliation", async () => {
+  const { ProxmoxConnectionError } = await import("../dist/index.js");
+  let writes = 0;
+  let digest = "a".repeat(40);
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Exposes native configuration and an ambiguous submitted write. */ async request(
+        request,
+      ) {
+        if (request.method === "GET") {
+          return { digest, cores: 2 };
+        }
+        writes += 1;
+        throw new ProxmoxConnectionError(true);
+      },
+    },
+  });
+  const config = client.nodes.get("pve01").qemu.get(100).config;
+  const plan = await config.plan({ cores: 4 });
+  digest = "b".repeat(40);
+  const stale = await config.applyDetailed(plan);
+  assert.equal(stale.status, "not-submitted");
+  assert.equal(writes, 0);
+  const fresh = await config.plan({ cores: 4 });
+  const result = await config.applyDetailed(fresh);
+  assert.equal(result.status, "unknown");
+  assert.equal(result.reconciliationRequired, true);
+  assert.equal(writes, 1);
+  assert.equal((await config.reconcile(fresh))[0].kind, "modified");
+  await client.close();
+});
