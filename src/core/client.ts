@@ -134,6 +134,15 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Safe automatic serialization without credentials, transport state or registered client objects. */
+  toJSON() {
+    return { type: "ProxmoxClient", closed: this.stop.signal.aborted };
+  }
+  /** Safe automatic Node.js inspection; never traverses retained authentication state. */
+  [Symbol.for("nodejs.util.inspect.custom")]() {
+    return this.toJSON();
+  }
+
   /** Explicit single-cluster topology; detailed native reads require include selectors. */
   get topology() {
     return {

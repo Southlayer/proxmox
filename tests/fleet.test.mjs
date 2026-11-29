@@ -322,3 +322,25 @@ test("Fleet simulation shares one capacity read and accounts for earlier allocat
   assert.ok(plan[1].candidates[0].rejections.includes("insufficient-cpu"));
   await fleet.close();
 });
+
+test("automatic client and Fleet inspection never traverses retained authentication credentials", async () => {
+  const { inspect } = await import("node:util");
+  const { ProxmoxClient, auth } = await import("../dist/index.js");
+  const cluster = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({
+      id: "sdk@pve!test",
+      secret: "private-inspection-secret",
+    }),
+  });
+  const fleet = new ProxmoxFleet();
+  fleet.register("private", cluster);
+  for (const object of [cluster, fleet]) {
+    assert.ok(
+      !inspect(object, { depth: null }).includes("private-inspection-secret"),
+    );
+    assert.ok(!JSON.stringify(object).includes("private-inspection-secret"));
+  }
+  await fleet.close();
+  await cluster.close();
+});

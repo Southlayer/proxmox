@@ -39,6 +39,20 @@ export type {
 } from "./types.js";
 /** Inert application registry; supplied clients remain caller-owned unless explicitly transferred. */
 export class ProxmoxFleet {
+  /** Safe automatic serialization without credentials, transport state or registered client objects. */
+  toJSON() {
+    return {
+      type: "ProxmoxFleet",
+      id: this.id,
+      closed: this.closed,
+      clusters: this.entries.size,
+    };
+  }
+  /** Safe automatic Node.js inspection; never traverses retained authentication state. */
+  [Symbol.for("nodejs.util.inspect.custom")]() {
+    return this.toJSON();
+  }
+
   /** Additional native inventories; construction starts no I/O. */
   get inventory(): FleetInventory {
     this.assertOpen();

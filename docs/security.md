@@ -135,3 +135,8 @@ The first patched minimatch 11.0.1 declarations were also inspected during this
 cycle: they omit the matchOne API required by the current TypeDoc adapter. Thus
 choosing the earliest patched 11.x release does not restore compatibility. No
 unsafe override is retained. Audit findings remain visible and development-only.
+
+Automatic JSON and Node.js inspection of clients and Fleet registries now expose
+only lifecycle/identity summaries. They do not traverse retained authentication,
+transport internals or registered client objects. Explicit API configuration/output
+snapshots remain sensitive application-owned data; the SDK does not log them.
