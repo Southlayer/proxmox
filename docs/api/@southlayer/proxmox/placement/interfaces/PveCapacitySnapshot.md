@@ -28,7 +28,7 @@ ACL-visible guest records; counters retain individual guest-start epochs.
 
 > **nodes**: readonly [`NodeCapacity`](../../interfaces/NodeCapacity.md)[]
 
-Defined in: [src/resources/placement/types.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L61)
+Defined in: [src/resources/placement/types.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L62)
 
 Independent node observations.
 
@@ -42,7 +42,7 @@ Independent node observations.
 
 > `optional` **warnings?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L62)
+Defined in: [src/resources/placement/types.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L63)
 
 Safe collection warnings.
 

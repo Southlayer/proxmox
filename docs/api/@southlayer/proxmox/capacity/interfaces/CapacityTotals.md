@@ -1,6 +1,6 @@
 # Interface: CapacityTotals
 
-Defined in: [src/resources/capacity/index.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L4)
+Defined in: [src/resources/capacity/index.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L5)
 
 Explicitly partial capacity totals; undefined means at least one required observation is missing.
 
@@ -10,7 +10,7 @@ Explicitly partial capacity totals; undefined means at least one required observ
 
 > **allocatedCpus**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L9)
+Defined in: [src/resources/capacity/index.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L10)
 
 Visible allocated virtual CPUs.
 
@@ -20,7 +20,7 @@ Visible allocated virtual CPUs.
 
 > **allocatedMemoryBytes**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L11)
+Defined in: [src/resources/capacity/index.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L12)
 
 Configured visible guest memory bytes.
 
@@ -30,7 +30,7 @@ Configured visible guest memory bytes.
 
 > **availableStorageBytes**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L19)
+Defined in: [src/resources/capacity/index.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L20)
 
 Conservative minimum across shared storage views, never summed repeatedly.
 
@@ -40,7 +40,7 @@ Conservative minimum across shared storage views, never summed repeatedly.
 
 > **cpuUsage**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L15)
+Defined in: [src/resources/capacity/index.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L16)
 
 Logical-CPU-weighted observed ratio; no blind percentage averaging.
 
@@ -50,7 +50,7 @@ Logical-CPU-weighted observed ratio; no blind percentage averaging.
 
 > **hostMemoryUsedBytes**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L13)
+Defined in: [src/resources/capacity/index.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L14)
 
 Observed host memory bytes, distinct from guest usage.
 
@@ -60,7 +60,7 @@ Observed host memory bytes, distinct from guest usage.
 
 > **logicalCpus**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L6)
+Defined in: [src/resources/capacity/index.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L7)
 
 Logical CPU count.
 
@@ -70,7 +70,7 @@ Logical CPU count.
 
 > **memoryBytes**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L10)
+Defined in: [src/resources/capacity/index.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L11)
 
 Physical host memory bytes.
 
@@ -80,7 +80,7 @@ Physical host memory bytes.
 
 > **newestTimestamp**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L23)
+Defined in: [src/resources/capacity/index.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L24)
 
 Newest component observation in Unix milliseconds.
 
@@ -90,7 +90,7 @@ Newest component observation in Unix milliseconds.
 
 > **nodes**: `number`
 
-Defined in: [src/resources/capacity/index.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L5)
+Defined in: [src/resources/capacity/index.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L6)
 
 Number of observed nodes, not guaranteed total infrastructure size.
 
@@ -100,7 +100,7 @@ Number of observed nodes, not guaranteed total infrastructure size.
 
 > **oldestTimestamp**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L21)
+Defined in: [src/resources/capacity/index.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L22)
 
 Oldest component observation in Unix milliseconds.
 
@@ -110,7 +110,7 @@ Oldest component observation in Unix milliseconds.
 
 > **physicalCores**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L7)
+Defined in: [src/resources/capacity/index.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L8)
 
 Physical cores where known on every observed node.
 
@@ -120,9 +120,9 @@ Physical cores where known on every observed node.
 
 > **storageBytes**: `number` \| `undefined`
 
-Defined in: [src/resources/capacity/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L17)
+Defined in: [src/resources/capacity/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L18)
 
-Shared storage deduplicated by cluster/storage ID, local by cluster/node/storage ID.
+Visible bytes deduplicated by caller-verified global storage identity when supplied, otherwise native cluster/node/storage identity.
 
 ***
 
@@ -130,6 +130,6 @@ Shared storage deduplicated by cluster/storage ID, local by cluster/node/storage
 
 > **warnings**: readonly `string`[]
 
-Defined in: [src/resources/capacity/index.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L25)
+Defined in: [src/resources/capacity/index.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/capacity/index.ts#L26)
 
 Native/provider warnings retained; totals are not guaranteed allocatable capacity.

@@ -646,3 +646,90 @@ test("placement uses qualified resource affinity, hard application constraints a
     ),
   );
 });
+
+test("verified shared storage reservations cross cluster aliases without moving CPU or memory reservations", () => {
+  const first = node("pve01", { cluster: "a" });
+  const second = node("pve02", { cluster: "b" });
+  for (const host of [first, second]) {
+    host.storage[0] = {
+      ...host.storage[0],
+      id: `store-${host.cluster}`,
+      shared: true,
+      sharedIdentity: "verified-fsid/pool",
+      availableBytes: 100 * GiB,
+    };
+  }
+  const candidates = evaluatePlacement(
+    { nodes: [first, second] },
+    {
+      cores: 1,
+      memory: 1024,
+      storage: "70GiB",
+      includeRejected: true,
+      reservations: [
+        {
+          cluster: "a",
+          node: "pve01",
+          cores: 1,
+          memory: 1024,
+          storageId: "store-a",
+          sharedStorageIdentity: "verified-fsid/pool",
+          storageBytes: 40 * GiB,
+        },
+      ],
+    },
+    defaultPlacementPolicy,
+    now,
+  );
+  const remote = candidates.find((candidate) => candidate.cluster === "b");
+  assert.ok(remote.rejections.includes("insufficient-storage"));
+  assert.equal(remote.effective.cpu, 12);
+  assert.equal(remote.appliedReservations.length, 1);
+});
+
+test("batch simulation carries caller-verified storage identity across clusters", async () => {
+  const { simulatePlacement } =
+    await import("../dist/resources/placement/index.js");
+  const nodes = [
+    node("pve01", { cluster: "a", timestamp: Date.now() }),
+    node("pve02", { cluster: "b", timestamp: Date.now() }),
+  ];
+  for (const host of nodes) {
+    host.storage[0] = {
+      ...host.storage[0],
+      id: `store-${host.cluster}`,
+      shared: true,
+      sharedIdentity: "verified-fsid/pool",
+      availableBytes: 100 * GiB,
+    };
+  }
+  const result = simulatePlacement({ nodes }, [
+    {
+      id: "first",
+      cores: 1,
+      memory: 1024,
+      storage: "70GiB",
+      allowedNodes: ["pve01"],
+    },
+    {
+      id: "second",
+      cores: 1,
+      memory: 1024,
+      storage: "70GiB",
+      allowedNodes: ["pve02"],
+    },
+  ]);
+  assert.equal(result[0].candidate.cluster, "a");
+  assert.equal(
+    result[0].reservations[0].sharedStorageIdentity,
+    "verified-fsid/pool",
+  );
+  assert.equal(result[1].candidate, undefined);
+  assert.ok(
+    result[1].candidates.some(
+      (candidate) =>
+        candidate.cluster === "b" &&
+        candidate.rejections.includes("insufficient-storage"),
+    ),
+  );
+});

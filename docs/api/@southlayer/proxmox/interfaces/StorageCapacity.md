@@ -10,7 +10,7 @@ One node-visible storage observation; shared capacity must never be summed acros
 
 > `optional` **allocatedBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L16)
+Defined in: [src/resources/placement/types.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L17)
 
 Configured virtual disk bytes, when separately inventoried.
 
@@ -20,7 +20,7 @@ Configured virtual disk bytes, when separately inventoried.
 
 > `optional` **available?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L12)
+Defined in: [src/resources/placement/types.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L13)
 
 Enabled and active evidence.
 
@@ -30,7 +30,7 @@ Enabled and active evidence.
 
 > `optional` **availableBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L14)
+Defined in: [src/resources/placement/types.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L15)
 
 Native physical/backend available bytes.
 
@@ -76,11 +76,21 @@ Native shared-storage flag.
 
 ***
 
+### sharedIdentity?
+
+> `optional` **sharedIdentity?**: `string`
+
+Defined in: [src/resources/placement/types.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L10)
+
+Caller-verified global allocation namespace for genuinely shared storage across clusters; never inferred from native IDs.
+
+***
+
 ### thin?
 
 > `optional` **thin?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L10)
+Defined in: [src/resources/placement/types.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L11)
 
 Explicit thin-provisioning evidence; unknown is not evidence of thick storage.
 
@@ -90,6 +100,6 @@ Explicit thin-provisioning evidence; unknown is not evidence of thick storage.
 
 > `optional` **totalBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L13)
+Defined in: [src/resources/placement/types.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L14)
 
 Native total bytes.

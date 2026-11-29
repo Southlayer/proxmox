@@ -1,4 +1,5 @@
 /** Snapshot capacity aggregation without reservations or hidden collection. @module @southlayer/proxmox/capacity */
+import { storageCapacityIdentity } from "../placement/storage-identity.js";
 import type { CapacitySnapshot } from "../placement/types.js";
 /** Explicitly partial capacity totals; undefined means at least one required observation is missing. */
 export interface CapacityTotals {
@@ -14,7 +15,7 @@ export interface CapacityTotals {
     number | undefined;
   /** Logical-CPU-weighted observed ratio; no blind percentage averaging. */ cpuUsage:
     number | undefined;
-  /** Shared storage deduplicated by cluster/storage ID, local by cluster/node/storage ID. */ storageBytes:
+  /** Visible bytes deduplicated by caller-verified global storage identity when supplied, otherwise native cluster/node/storage identity. */ storageBytes:
     number | undefined;
   /** Conservative minimum across shared storage views, never summed repeatedly. */ availableStorageBytes:
     number | undefined;
@@ -58,11 +59,7 @@ export function summarizeCapacity(snapshot: CapacitySnapshot): CapacityTotals {
   >();
   for (const node of nodes) {
     for (const storage of node.storage) {
-      const id = JSON.stringify([
-        node.cluster,
-        storage.shared ? null : node.node,
-        storage.id,
-      ]);
+      const id = storageCapacityIdentity(node, storage);
       const previous = stores.get(id);
       stores.set(id, {
         total: previous
@@ -106,6 +103,14 @@ export function summarizeCapacity(snapshot: CapacitySnapshot): CapacityTotals {
       ...(snapshot.warnings ?? []),
       "capacity-is-observed-not-reserved",
       "timestamps-may-differ",
+      ...(new Set(nodes.map((node) => node.cluster)).size > 1 &&
+      nodes.some((node) =>
+        node.storage.some(
+          (storage) => storage.shared && storage.sharedIdentity === undefined,
+        ),
+      )
+        ? ["cross-cluster-shared-storage-identity-unverified"]
+        : []),
     ],
   };
 }

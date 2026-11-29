@@ -7,6 +7,7 @@ export interface StorageCapacity {
   /** Native supported content categories; images for QEMU, rootdir for LXC. */ contents?:
     readonly string[] | undefined;
   /** Native shared-storage flag. */ shared?: boolean | undefined;
+  /** Caller-verified global allocation namespace for genuinely shared storage across clusters; never inferred from native IDs. */ sharedIdentity?: string;
   /** Explicit thin-provisioning evidence; unknown is not evidence of thick storage. */ thin?:
     boolean | undefined;
   /** Enabled and active evidence. */ available?: boolean | undefined;
@@ -82,6 +83,7 @@ export interface PlacementReservation {
   /** Reserved vCPUs. */ cores?: number;
   /** Reserved memory in MiB. */ memory?: number;
   /** Storage ID; shared reservations apply to every candidate seeing this shared backend. */ storageId?: string;
+  /** Caller-verified shared allocation namespace; applies storage bytes across clusters, never CPU/RAM. */ sharedStorageIdentity?: string;
   /** Reserved disk bytes. */ storageBytes?: number;
 }
 /** Explicit admission policy; memory/storage overcommit never enabled by default. */

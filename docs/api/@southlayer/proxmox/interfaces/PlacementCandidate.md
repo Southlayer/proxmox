@@ -1,6 +1,6 @@
 # Interface: PlacementCandidate
 
-Defined in: [src/resources/placement/types.ts:167](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L167)
+Defined in: [src/resources/placement/types.ts:169](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L169)
 
 Explainable candidate; all capacity is a staleable observation, not a reservation.
 
@@ -10,7 +10,7 @@ Explainable candidate; all capacity is a staleable observation, not a reservatio
 
 > `optional` **appliedReservations?**: readonly [`PlacementReservation`](PlacementReservation.md)[]
 
-Defined in: [src/resources/placement/types.ts:188](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L188)
+Defined in: [src/resources/placement/types.ts:190](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L190)
 
 Effective caller reservations after observed-guest deduplication.
 
@@ -20,7 +20,7 @@ Effective caller reservations after observed-guest deduplication.
 
 > **cluster**: `string`
 
-Defined in: [src/resources/placement/types.ts:168](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L168)
+Defined in: [src/resources/placement/types.ts:170](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L170)
 
 Qualified cluster identity.
 
@@ -30,7 +30,7 @@ Qualified cluster identity.
 
 > **contributions**: `Readonly`\<`Record`\<`string`, `number`\>\>
 
-Defined in: [src/resources/placement/types.ts:192](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L192)
+Defined in: [src/resources/placement/types.ts:194](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L194)
 
 Individual score contributions.
 
@@ -40,7 +40,7 @@ Individual score contributions.
 
 > **effective**: `object`
 
-Defined in: [src/resources/placement/types.ts:178](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L178)
+Defined in: [src/resources/placement/types.ts:180](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L180)
 
 Remaining capacity before the requested allocation.
 
@@ -68,7 +68,7 @@ Bytes.
 
 > **eligible**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L171)
+Defined in: [src/resources/placement/types.ts:173](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L173)
 
 Hard eligibility result.
 
@@ -78,7 +78,7 @@ Hard eligibility result.
 
 > **missing**: `string`[]
 
-Defined in: [src/resources/placement/types.ts:173](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L173)
+Defined in: [src/resources/placement/types.ts:175](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L175)
 
 Missing evidence identifiers.
 
@@ -88,7 +88,7 @@ Missing evidence identifiers.
 
 > **node**: `string`
 
-Defined in: [src/resources/placement/types.ts:169](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L169)
+Defined in: [src/resources/placement/types.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L171)
 
 Native node.
 
@@ -98,7 +98,7 @@ Native node.
 
 > `optional` **observationAgeMs?**: `number`
 
-Defined in: [src/resources/placement/types.ts:190](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L190)
+Defined in: [src/resources/placement/types.ts:192](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L192)
 
 Observation age milliseconds; undefined for invalid timestamps.
 
@@ -108,7 +108,7 @@ Observation age milliseconds; undefined for invalid timestamps.
 
 > **observed**: [`NodeCapacity`](NodeCapacity.md)
 
-Defined in: [src/resources/placement/types.ts:177](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L177)
+Defined in: [src/resources/placement/types.ts:179](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L179)
 
 Defensive original observation.
 
@@ -118,7 +118,7 @@ Defensive original observation.
 
 > `optional` **policy?**: [`PlacementPolicy`](PlacementPolicy.md)
 
-Defined in: [src/resources/placement/types.ts:189](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L189)
+Defined in: [src/resources/placement/types.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L191)
 
 Defensive effective admission policy.
 
@@ -128,7 +128,7 @@ Defensive effective admission policy.
 
 > **rejections**: [`PlacementRejection`](../type-aliases/PlacementRejection.md)[]
 
-Defined in: [src/resources/placement/types.ts:172](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L172)
+Defined in: [src/resources/placement/types.ts:174](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L174)
 
 Structured hard-constraint failures.
 
@@ -138,7 +138,7 @@ Structured hard-constraint failures.
 
 > **requested**: `object`
 
-Defined in: [src/resources/placement/types.ts:183](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L183)
+Defined in: [src/resources/placement/types.ts:185](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L185)
 
 Requested capacity, normalized to bytes.
 
@@ -166,7 +166,7 @@ Bytes.
 
 > **score**: `number`
 
-Defined in: [src/resources/placement/types.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L191)
+Defined in: [src/resources/placement/types.ts:193](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L193)
 
 Soft ranking score; greater ranks first.
 
@@ -176,7 +176,7 @@ Soft ranking score; greater ranks first.
 
 > `optional` **storage?**: [`StorageCapacity`](StorageCapacity.md)
 
-Defined in: [src/resources/placement/types.ts:175](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L175)
+Defined in: [src/resources/placement/types.ts:177](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L177)
 
 Compatible selected storage, when available.
 
@@ -186,7 +186,7 @@ Compatible selected storage, when available.
 
 > **timestamp**: `number`
 
-Defined in: [src/resources/placement/types.ts:170](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L170)
+Defined in: [src/resources/placement/types.ts:172](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L172)
 
 Observation Unix milliseconds.
 
@@ -196,6 +196,6 @@ Observation Unix milliseconds.
 
 > **warnings**: `string`[]
 
-Defined in: [src/resources/placement/types.ts:174](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L174)
+Defined in: [src/resources/placement/types.ts:176](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L176)
 
 Safe collection/ranking warnings.

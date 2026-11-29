@@ -1,6 +1,6 @@
 # Interface: NodeCapacity
 
-Defined in: [src/resources/placement/types.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L20)
+Defined in: [src/resources/placement/types.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L21)
 
 Resource observation independent of PVE transport, ready for future cluster-qualified providers.
 
@@ -10,7 +10,7 @@ Resource observation independent of PVE transport, ready for future cluster-qual
 
 > `optional` **allocatedCpus?**: `number`
 
-Defined in: [src/resources/placement/types.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L34)
+Defined in: [src/resources/placement/types.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L35)
 
 Sum of visible configured guest vCPUs.
 
@@ -20,7 +20,7 @@ Sum of visible configured guest vCPUs.
 
 > `optional` **allocatedMemoryBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L39)
+Defined in: [src/resources/placement/types.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L40)
 
 Sum of visible configured guest memory bytes.
 
@@ -30,7 +30,7 @@ Sum of visible configured guest memory bytes.
 
 > **cluster**: `string`
 
-Defined in: [src/resources/placement/types.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L21)
+Defined in: [src/resources/placement/types.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L22)
 
 Application-qualified cluster identity.
 
@@ -40,7 +40,7 @@ Application-qualified cluster identity.
 
 > `optional` **cpuModels?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L44)
+Defined in: [src/resources/placement/types.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L45)
 
 Native or externally verified CPU compatibility labels.
 
@@ -50,7 +50,7 @@ Native or externally verified CPU compatibility labels.
 
 > `optional` **cpuUsage?**: `number`
 
-Defined in: [src/resources/placement/types.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L36)
+Defined in: [src/resources/placement/types.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L37)
 
 Observed host CPU ratio, not allocatable capacity.
 
@@ -60,7 +60,7 @@ Observed host CPU ratio, not allocatable capacity.
 
 > `optional` **guestIds?**: readonly `number`[]
 
-Defined in: [src/resources/placement/types.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L26)
+Defined in: [src/resources/placement/types.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L27)
 
 Visible non-template guest identifiers for native resource affinity checks.
 
@@ -70,7 +70,7 @@ Visible non-template guest identifiers for native resource affinity checks.
 
 > `optional` **guests?**: `number`
 
-Defined in: [src/resources/placement/types.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L43)
+Defined in: [src/resources/placement/types.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L44)
 
 Guest count for spread ranking.
 
@@ -80,7 +80,7 @@ Guest count for spread ranking.
 
 > `optional` **hardware?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:52](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L52)
+Defined in: [src/resources/placement/types.ts:53](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L53)
 
 Verified passthrough/resource mapping identifiers.
 
@@ -90,7 +90,7 @@ Verified passthrough/resource mapping identifiers.
 
 > `optional` **hostMemoryUsedBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L41)
+Defined in: [src/resources/placement/types.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L42)
 
 Observed host memory consumption, not guest application usage.
 
@@ -100,7 +100,7 @@ Observed host memory consumption, not guest application usage.
 
 > `optional` **labels?**: `Readonly`\<`Record`\<`string`, `string`\>\>
 
-Defined in: [src/resources/placement/types.ts:46](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L46)
+Defined in: [src/resources/placement/types.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L47)
 
 Application-defined labels, never an authorization mechanism.
 
@@ -110,7 +110,7 @@ Application-defined labels, never an authorization mechanism.
 
 > `optional` **logicalCpus?**: `number`
 
-Defined in: [src/resources/placement/types.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L32)
+Defined in: [src/resources/placement/types.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L33)
 
 Logical CPU count used for vCPU admission.
 
@@ -120,7 +120,7 @@ Logical CPU count used for vCPU admission.
 
 > `optional` **maintenance?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L28)
+Defined in: [src/resources/placement/types.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L29)
 
 Explicit native maintenance observation.
 
@@ -130,7 +130,7 @@ Explicit native maintenance observation.
 
 > `optional` **memoryBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L38)
+Defined in: [src/resources/placement/types.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L39)
 
 Physical host bytes.
 
@@ -140,7 +140,7 @@ Physical host bytes.
 
 > `optional` **networks?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:48](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L48)
+Defined in: [src/resources/placement/types.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L49)
 
 Verified network/bridge/VNet IDs on this node.
 
@@ -150,7 +150,7 @@ Verified network/bridge/VNet IDs on this node.
 
 > **node**: `string`
 
-Defined in: [src/resources/placement/types.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L22)
+Defined in: [src/resources/placement/types.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L23)
 
 Native node name.
 
@@ -160,7 +160,7 @@ Native node name.
 
 > `optional` **online?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L27)
+Defined in: [src/resources/placement/types.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L28)
 
 Native availability.
 
@@ -170,7 +170,7 @@ Native availability.
 
 > `optional` **physicalCores?**: `number`
 
-Defined in: [src/resources/placement/types.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L30)
+Defined in: [src/resources/placement/types.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L31)
 
 Physical cores, distinct from logical processors.
 
@@ -180,7 +180,7 @@ Physical cores, distinct from logical processors.
 
 > `optional` **placementExcluded?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L25)
+Defined in: [src/resources/placement/types.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L26)
 
 Explicit registered placement exclusion, independent of administration.
 
@@ -190,7 +190,7 @@ Explicit registered placement exclusion, independent of administration.
 
 > `optional` **region?**: `string`
 
-Defined in: [src/resources/placement/types.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L24)
+Defined in: [src/resources/placement/types.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L25)
 
 Optional application region supplied by Fleet metadata.
 
@@ -200,7 +200,7 @@ Optional application region supplied by Fleet metadata.
 
 > **storage**: readonly [`StorageCapacity`](StorageCapacity.md)[]
 
-Defined in: [src/resources/placement/types.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L54)
+Defined in: [src/resources/placement/types.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L55)
 
 Node-local storage visibility.
 
@@ -210,7 +210,7 @@ Node-local storage visibility.
 
 > `optional` **templates?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:50](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L50)
+Defined in: [src/resources/placement/types.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L51)
 
 Verified template volume identifiers available on this node.
 
@@ -220,7 +220,7 @@ Verified template volume identifiers available on this node.
 
 > **timestamp**: `number`
 
-Defined in: [src/resources/placement/types.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L23)
+Defined in: [src/resources/placement/types.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L24)
 
 Observation wall-clock Unix milliseconds.
 
@@ -230,6 +230,6 @@ Observation wall-clock Unix milliseconds.
 
 > `optional` **warnings?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L55)
+Defined in: [src/resources/placement/types.ts:56](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L56)
 
 Safe collection warnings, no raw errors/credentials.

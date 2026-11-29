@@ -135,3 +135,12 @@ still apply. `fleet.placement.simulate(requests)` collects a single broad snapsh
 applies each request's region/label/qualified restrictions, and reuses the existing
 greedy simulation and ranking functions. Earlier proposals reduce subsequent
 capacity, including shared storage. No resources are allocated or reserved.
+
+Providers can mark genuinely cross-cluster shared allocation namespaces with
+`storage.sharedIdentity`. A caller reservation's `sharedStorageIdentity` applies
+its storage bytes to that identity across cluster/storage aliases while CPU/RAM
+remain bound to its declared cluster/node. Greedy simulations automatically carry
+the selected storage's explicit identity into later simulated reservations. Native
+storage names never imply this relationship. Applications remain responsible for
+verified mappings, atomic reservations and excluding allocations already observed;
+unknown cross-cluster sharing cannot be inferred safely from the native API.

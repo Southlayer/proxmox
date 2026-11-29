@@ -1,3 +1,7 @@
+import {
+  reservationUsesStorage,
+  validateSharedStorageIdentity,
+} from "./storage-identity.js";
 import { requireRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import { storageBytes } from "../qemu/units.js";
@@ -120,6 +124,9 @@ export function validatePlacementRequest(request: PlacementRequest): void {
     throwValidationError("parameters", "type");
   }
   for (const reservation of request.reservations ?? []) {
+    if (reservation.sharedStorageIdentity !== undefined) {
+      validateSharedStorageIdentity(reservation.sharedStorageIdentity);
+    }
     if (
       reservation.guestId !== undefined &&
       (!Number.isSafeInteger(reservation.guestId) || reservation.guestId < 100)
@@ -182,12 +189,11 @@ export function evaluatePlacement(
     candidate.appliedReservations = structuredClone(
       (request.reservations ?? []).filter(
         (reservation) =>
-          reservation.cluster === node.cluster &&
-          (reservation.node === node.node ||
-            node.storage.some(
-              (storage) =>
-                storage.shared && storage.id === reservation.storageId,
-            )),
+          (reservation.cluster === node.cluster &&
+            reservation.node === node.node) ||
+          node.storage.some((storage) =>
+            reservationUsesStorage(node, storage, reservation),
+          ),
       ),
     );
     advancedConstraints(candidate, nodes, request);
@@ -434,11 +440,8 @@ function selectStorage(
     ) {
       continue;
     }
-    const reservations = (request.reservations ?? []).filter(
-      (entry) =>
-        entry.cluster === candidate.cluster &&
-        entry.storageId === storage.id &&
-        (storage.shared === true || entry.node === candidate.node),
+    const reservations = (request.reservations ?? []).filter((entry) =>
+      reservationUsesStorage(candidate, storage, entry),
     );
     const free =
       storage.availableBytes -

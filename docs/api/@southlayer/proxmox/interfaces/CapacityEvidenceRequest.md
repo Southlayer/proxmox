@@ -1,6 +1,6 @@
 # Interface: CapacityEvidenceRequest
 
-Defined in: [src/resources/placement/types.ts:72](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L72)
+Defined in: [src/resources/placement/types.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L73)
 
 Optional collection requirements, separate from planning/scoring callbacks.
 
@@ -10,7 +10,7 @@ Optional collection requirements, separate from planning/scoring callbacks.
 
 > `optional` **storageId?**: `string`
 
-Defined in: [src/resources/placement/types.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L73)
+Defined in: [src/resources/placement/types.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L74)
 
 Candidate storage ID restriction.
 
@@ -20,7 +20,7 @@ Candidate storage ID restriction.
 
 > `optional` **template?**: `string`
 
-Defined in: [src/resources/placement/types.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L74)
+Defined in: [src/resources/placement/types.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L75)
 
 Required local template volume or qemu:VMID/lxc:VMID.
 
@@ -30,6 +30,6 @@ Required local template volume or qemu:VMID/lxc:VMID.
 
 > `optional` **templates?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L75)
+Defined in: [src/resources/placement/types.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L76)
 
 Batch collection evidence; inventories each relevant backend once.

@@ -365,6 +365,10 @@ export async function typedWorkflow(client: ProxmoxClient): Promise<void> {
   await prefix.configure(10,{delete:['le']});
   await client.sdn.routeMaps.configureEntry('outbound',10,{delete:['call']});
   await client.sdn.routeMaps.info('outbound',{pending:true});
+  await client.sdn.controllers.create({id:'isis01',type:'isis',node:'pve01','isis-domain':'underlay','isis-net':'49.0001.0000.0001.00','isis-ifaces':['eno1']});
+  const shared: import('@southlayer/proxmox/placement').StorageCapacity = {id:'rbd',backend:'rbd',shared:true,sharedIdentity:'verified-fsid/pool'};
+  const reservation: import('@southlayer/proxmox/placement').PlacementReservation = {cluster:'primary',node:'pve01',sharedStorageIdentity:'verified-fsid/pool',storageBytes:1024};
+  void shared; void reservation;
   await fleet.close();
   void current; void history; void candidates; void config; void hardware; void cloud;
 }

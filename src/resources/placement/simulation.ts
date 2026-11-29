@@ -61,6 +61,9 @@ export function simulatePlacement(
         ...(candidate.storage
           ? {
               storageId: candidate.storage.id,
+              ...(candidate.storage.sharedIdentity === undefined
+                ? {}
+                : { sharedStorageIdentity: candidate.storage.sharedIdentity }),
               storageBytes: candidate.requested.storageBytes,
             }
           : {}),
