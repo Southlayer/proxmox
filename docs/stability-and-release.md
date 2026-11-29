@@ -40,3 +40,9 @@ digest, and cannot be replayed after submission. Provisioning begins only on wai
 never rolls back by deleting resources, and leaves reconciliation to applications.
 Events are inferred observations, not reliable native event delivery. Topology
 contains observed relationships and cannot certify outage impact.
+
+The manually dispatched publication workflow now requires an independent Node
+24/26 verification matrix before its protected publishing job. Default-disabled
+integration validation and full audit remain gates; the known development audit
+findings therefore continue to block publication rather than being suppressed.
+No hosted workflow was dispatched.
