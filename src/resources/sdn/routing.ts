@@ -167,7 +167,9 @@ export class SDNRouting {
     return this.write("put", ["cluster", "sdn", "prefix-lists", id], {
       ...(options.signal ? { signal: options.signal } : {}),
       parameters: {
-        entries: entries.map(prefixPolicyEntry),
+        ...(entries.length
+          ? { entries: entries.map(prefixPolicyEntry) }
+          : { delete: ["entries"] }),
         ...controls(options),
       },
     });
@@ -321,6 +323,7 @@ function routeParameters(config: RoutePolicyEntry) {
     if (
       values !== undefined &&
       (!Array.isArray(values) ||
+        values.length === 0 ||
         values.some((value) => typeof value !== "string"))
     ) {
       throwValidationError("parameters", "type");

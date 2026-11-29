@@ -335,3 +335,30 @@ test("native BGP and EVPN controllers bind route policies and Fabric underlays e
     await client.close();
   }
 });
+
+test("empty prefix replacement encodes native deletion rather than an omitted repeated form key", async () => {
+  const calls = [];
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Captures explicit native property removal rather than an empty form array. */
+      async request(request) {
+        calls.push(request);
+        return null;
+      },
+    },
+  });
+  try {
+    await client.sdn.prefixLists.configurePrefixList("public", []);
+    assert.deepEqual(calls[0].parameters.delete, ["entries"]);
+    assert.equal(calls[0].parameters.entries, undefined);
+    assert.throws(
+      () => client.sdn.routeMaps.configureEntry("outbound", 1, { match: [] }),
+      { code: "validation" },
+    );
+    assert.equal(calls.length, 1);
+  } finally {
+    await client.close();
+  }
+});

@@ -71,3 +71,8 @@ The SDK validates the pinned NET/domain/interface formats and sends the native
 comma-separated interface list. IS-IS has no BGP ASN requirement. Its dedicated
 public settings/configuration types preserve the existing BGP/EVPN type aliases.
 It is distinct from OpenFabric, and applies only after explicit native SDN apply.
+
+An empty whole-prefix replacement explicitly sends native `delete=entries`; it
+does not send an empty repeated form array, which would disappear on the wire.
+Use the explicit `delete` array to clear route-map set/match fields; empty set/match
+arrays are rejected instead of silently becoming an unmanaged no-op.

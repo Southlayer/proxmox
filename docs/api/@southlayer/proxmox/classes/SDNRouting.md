@@ -10,7 +10,7 @@ Native ordered routing configuration with explicit synchronous writes.
 
 > **configureEntry**(`id`, `order`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/routing.ts:219](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L219)
+Defined in: [src/resources/sdn/routing.ts:221](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L221)
 
 Updates only supplied native route-map entry fields.
 
@@ -70,7 +70,7 @@ readonly [`PrefixPolicyEntry`](../interfaces/PrefixPolicyEntry.md)[]
 
 > **createEntry**(`id`, `order`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/routing.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L191)
+Defined in: [src/resources/sdn/routing.ts:193](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L193)
 
 Creates an ordered native route-map entry, implicitly creating its native map when absent.
 
@@ -130,7 +130,7 @@ readonly [`PrefixPolicyEntry`](../interfaces/PrefixPolicyEntry.md)[] = `[]`
 
 > **deleteEntry**(`id`, `order`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/routing.ts:241](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L241)
+Defined in: [src/resources/sdn/routing.ts:243](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L243)
 
 Deletes one ordered native route-map entry; pinned endpoint has no digest parameter.
 
@@ -158,7 +158,7 @@ Deletes one ordered native route-map entry; pinned endpoint has no digest parame
 
 > **deletePrefixList**(`id`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/resources/sdn/routing.ts:176](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L176)
+Defined in: [src/resources/sdn/routing.ts:178](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L178)
 
 Explicitly removes prefix-list configuration; native references/in-use checks remain authoritative.
 
