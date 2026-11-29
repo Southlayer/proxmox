@@ -1,3 +1,4 @@
+import { Certificates } from "../certificates/index.js";
 import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { LXC } from "../lxc/collection.js";
@@ -90,6 +91,10 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  /** Explicit certificate management; access performs no I/O or renewal. */
+  get certificates(): Certificates {
+    return new Certificates(this.raw, this.name, this.getTasks);
+  }
   /** Explicit native historical data access; no collection starts on access. */
   get metrics(): Metrics {
     return new Metrics(this.raw, ["nodes", this.name], true);

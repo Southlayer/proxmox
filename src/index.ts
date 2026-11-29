@@ -192,3 +192,13 @@ export type {
   PlacementCandidate,
   PlacementRejection,
 } from "./resources/placement/index.js";
+
+export { Certificates, ACMEAccounts } from "./resources/certificates/index.js";
+export type {
+  CertificateInfo,
+  CertificateInstall,
+  ACMEAccountConfig,
+} from "./resources/certificates/index.js";
+
+export { inspectCertificateChain } from "./resources/certificates/index.js";
+export type { CertificateChainEntry } from "./resources/certificates/index.js";

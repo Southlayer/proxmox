@@ -643,3 +643,20 @@ Native permissions/ACL filtering remain authoritative. Unknown thickness,
 maintenance, template, hardware or label evidence is never invented. Pure provider
 fixtures test planning independently from live infrastructure. No live capacity,
 compatibility or provisioning guarantee is claimed.
+
+## Certificate and ACME contracts
+
+Pinned pve-manager PVE/API2/{Certificates,ACME,ACMEAccount,NodeConfig}.pm and
+PVE/NodeConfig.pm. Certificate metadata authority: pve-common revision
+`54925b0ac565c164355f154b7f97d9cc031005cc`, src/PVE/Certificate.pm.
+GET /nodes/{node}/certificates/info returns metadata array (authenticated).
+POST /nodes/{node}/certificates/custom accepts certificates/key/force/restart and
+returns certificate info; DELETE accepts restart and returns null. Both require
+Sys.Modify on /nodes/{node}/certificates. ACME POST/PUT scope/acme/certificate
+orders/renews and returns UPID; remote workers restart pveproxy. Node ACME config
+uses PUT /nodes/{node}/config (Sys.Modify on /), acme/acmedomain0–4 plus digest.
+GET/POST /cluster/acme/account and GET/PUT/DELETE /cluster/acme/account/{name}
+list/register/read/update/deactivate; mutations return native worker UPIDs and
+have root-default schema permissions. EAB paired fields are sensitive. Local
+serialization, operation-type and chain-inspection fixtures only; live CA and
+management-connectivity verification remains outstanding.

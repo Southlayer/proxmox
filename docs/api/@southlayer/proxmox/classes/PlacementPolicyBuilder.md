@@ -1,6 +1,6 @@
 # Class: PlacementPolicyBuilder
 
-Defined in: src/resources/placement/policy.ts:55
+Defined in: [src/resources/placement/policy.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L55)
 
 Pure policy builder; build snapshots do not reserve or modify infrastructure.
 
@@ -10,7 +10,7 @@ Pure policy builder; build snapshots do not reserve or modify infrastructure.
 
 > **new PlacementPolicyBuilder**(`preset?`): `PlacementPolicyBuilder`
 
-Defined in: src/resources/placement/policy.ts:58
+Defined in: [src/resources/placement/policy.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L58)
 
 Copies a preset; defaults to conservative admission.
 
@@ -30,7 +30,7 @@ Copies a preset; defaults to conservative admission.
 
 > **allowNodes**(`nodes`): `this`
 
-Defined in: src/resources/placement/policy.ts:82
+Defined in: [src/resources/placement/policy.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L82)
 
 Restricts eligible node names, intersecting request restrictions.
 
@@ -50,7 +50,7 @@ readonly `string`[]
 
 > **allowThin**(`enabled?`): `this`
 
-Defined in: src/resources/placement/policy.ts:90
+Defined in: [src/resources/placement/policy.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L90)
 
 Permits observed thin backends without inventing physical capacity.
 
@@ -70,7 +70,7 @@ Permits observed thin backends without inventing physical capacity.
 
 > **build**(): [`PlacementPolicy`](../interfaces/PlacementPolicy.md)
 
-Defined in: src/resources/placement/policy.ts:106
+Defined in: [src/resources/placement/policy.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L106)
 
 Returns a defensive policy snapshot.
 
@@ -84,7 +84,7 @@ Returns a defensive policy snapshot.
 
 > **cpuOvercommit**(`ratio`): `this`
 
-Defined in: src/resources/placement/policy.ts:66
+Defined in: [src/resources/placement/policy.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L66)
 
 Selects explicit vCPU overcommit per logical CPU.
 
@@ -104,7 +104,7 @@ Selects explicit vCPU overcommit per logical CPU.
 
 > **excludeNodes**(`nodes`): `this`
 
-Defined in: src/resources/placement/policy.ts:86
+Defined in: [src/resources/placement/policy.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L86)
 
 Adds policy exclusions that requests cannot override.
 
@@ -124,7 +124,7 @@ readonly `string`[]
 
 > **maxAge**(`milliseconds`): `this`
 
-Defined in: src/resources/placement/policy.ts:102
+Defined in: [src/resources/placement/policy.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L102)
 
 Sets observation freshness limit in milliseconds.
 
@@ -144,7 +144,7 @@ Sets observation freshness limit in milliseconds.
 
 > **memoryOvercommit**(`ratio`): `this`
 
-Defined in: src/resources/placement/policy.ts:70
+Defined in: [src/resources/placement/policy.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L70)
 
 Selects explicit configured memory overcommit.
 
@@ -164,7 +164,7 @@ Selects explicit configured memory overcommit.
 
 > **minimumRemaining**(`cpu`, `memoryMiB`, `storage`): `this`
 
-Defined in: src/resources/placement/policy.ts:94
+Defined in: [src/resources/placement/policy.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L94)
 
 Sets remaining vCPU/MiB/byte floors after requested allocation.
 
@@ -192,7 +192,7 @@ Sets remaining vCPU/MiB/byte floors after requested allocation.
 
 > **reserveMemory**(`mib`): `this`
 
-Defined in: src/resources/placement/policy.ts:74
+Defined in: [src/resources/placement/policy.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L74)
 
 Reserves host RAM in MiB.
 
@@ -212,7 +212,7 @@ Reserves host RAM in MiB.
 
 > **reserveStorage**(`size`): `this`
 
-Defined in: src/resources/placement/policy.ts:78
+Defined in: [src/resources/placement/policy.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L78)
 
 Reserves backend capacity using explicit units.
 
@@ -232,7 +232,7 @@ Reserves backend capacity using explicit units.
 
 > `static` **from**(`policy`): `PlacementPolicyBuilder`
 
-Defined in: src/resources/placement/policy.ts:62
+Defined in: [src/resources/placement/policy.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/policy.ts#L62)
 
 Creates an independent builder from a policy snapshot.
 

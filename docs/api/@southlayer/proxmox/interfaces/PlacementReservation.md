@@ -1,6 +1,6 @@
 # Interface: PlacementReservation
 
-Defined in: src/resources/placement/types.ts:65
+Defined in: [src/resources/placement/types.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L65)
 
 Application-owned outstanding allocation, never remotely reserved by this SDK.
 
@@ -10,7 +10,7 @@ Application-owned outstanding allocation, never remotely reserved by this SDK.
 
 > **cluster**: `string`
 
-Defined in: src/resources/placement/types.ts:66
+Defined in: [src/resources/placement/types.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L66)
 
 Qualified cluster identity.
 
@@ -20,7 +20,7 @@ Qualified cluster identity.
 
 > `optional` **cores?**: `number`
 
-Defined in: src/resources/placement/types.ts:68
+Defined in: [src/resources/placement/types.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L68)
 
 Reserved vCPUs.
 
@@ -30,7 +30,7 @@ Reserved vCPUs.
 
 > `optional` **memory?**: `number`
 
-Defined in: src/resources/placement/types.ts:69
+Defined in: [src/resources/placement/types.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L69)
 
 Reserved memory in MiB.
 
@@ -40,7 +40,7 @@ Reserved memory in MiB.
 
 > **node**: `string`
 
-Defined in: src/resources/placement/types.ts:67
+Defined in: [src/resources/placement/types.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L67)
 
 Candidate node.
 
@@ -50,7 +50,7 @@ Candidate node.
 
 > `optional` **storageBytes?**: `number`
 
-Defined in: src/resources/placement/types.ts:71
+Defined in: [src/resources/placement/types.ts:71](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L71)
 
 Reserved disk bytes.
 
@@ -60,6 +60,6 @@ Reserved disk bytes.
 
 > `optional` **storageId?**: `string`
 
-Defined in: src/resources/placement/types.ts:70
+Defined in: [src/resources/placement/types.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L70)
 
 Storage ID; shared reservations apply to every candidate seeing this shared backend.

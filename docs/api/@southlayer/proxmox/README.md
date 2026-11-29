@@ -156,6 +156,7 @@ Public @southlayer/proxmox package entry point.
 - [CephSafety](interfaces/CephSafety.md)
 - [CephStatus](interfaces/CephStatus.md)
 - [CephTopologyNode](interfaces/CephTopologyNode.md)
+- [CertificateChainEntry](interfaces/CertificateChainEntry.md)
 - [ClientOptions](interfaces/ClientOptions.md)
 - [CloneOptions](interfaces/CloneOptions.md)
 - [CloudInitConfiguration](interfaces/CloudInitConfiguration.md)
@@ -396,6 +397,7 @@ Public @southlayer/proxmox package entry point.
 - [backupProgress](functions/backupProgress.md)
 - [counterRate](functions/counterRate.md)
 - [evaluatePlacement](functions/evaluatePlacement.md)
+- [inspectCertificateChain](functions/inspectCertificateChain.md)
 - [parseTaskProgress](functions/parseTaskProgress.md)
 - [parseUPID](functions/parseUPID.md)
 - [qemuCloneProgress](functions/qemuCloneProgress.md)
@@ -418,6 +420,36 @@ Re-exports [Access](access/classes/Access.md)
 ### ACLs
 
 Re-exports [ACLs](access/classes/ACLs.md)
+
+***
+
+### ACMEAccountConfig
+
+Re-exports [ACMEAccountConfig](certificates/interfaces/ACMEAccountConfig.md)
+
+***
+
+### ACMEAccounts
+
+Re-exports [ACMEAccounts](certificates/classes/ACMEAccounts.md)
+
+***
+
+### CertificateInfo
+
+Re-exports [CertificateInfo](certificates/interfaces/CertificateInfo.md)
+
+***
+
+### CertificateInstall
+
+Re-exports [CertificateInstall](certificates/interfaces/CertificateInstall.md)
+
+***
+
+### Certificates
+
+Re-exports [Certificates](certificates/classes/Certificates.md)
 
 ***
 

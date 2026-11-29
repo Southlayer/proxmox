@@ -821,3 +821,18 @@ test("TLS rejects conflicting trust, malformed policies and ignored injected set
     { code: "validation", field: "transport" },
   );
 });
+
+// Pure PEM inspection must never install trust or require another connection.
+test("certificate chain inspection reports validity without modifying trust", async () => {
+  const { inspectCertificateChain } = await import("../dist/index.js");
+  const certificate = createTestCertificate();
+  const pem = certificate.cert.toString("utf8");
+  const entries = inspectCertificateChain(pem + pem);
+  assert.equal(entries.length, 2);
+  assert.ok(entries[0].subject.includes("localhost"));
+  assert.ok(entries[0].notAfter > entries[0].notBefore);
+  assert.match(entries[0].fingerprint, /^[0-9A-F:]+$/);
+  assert.throws(() => inspectCertificateChain(pem + "garbage"), {
+    code: "validation",
+  });
+});

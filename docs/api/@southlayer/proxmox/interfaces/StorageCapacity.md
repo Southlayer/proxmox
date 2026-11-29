@@ -1,6 +1,6 @@
 # Interface: StorageCapacity
 
-Defined in: src/resources/placement/types.ts:4
+Defined in: [src/resources/placement/types.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L4)
 
 One node-visible storage observation; shared capacity must never be summed across nodes.
 
@@ -10,7 +10,7 @@ One node-visible storage observation; shared capacity must never be summed acros
 
 > `optional` **allocatedBytes?**: `number`
 
-Defined in: src/resources/placement/types.ts:14
+Defined in: [src/resources/placement/types.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L14)
 
 Configured virtual disk bytes, when separately inventoried.
 
@@ -20,7 +20,7 @@ Configured virtual disk bytes, when separately inventoried.
 
 > `optional` **available?**: `boolean`
 
-Defined in: src/resources/placement/types.ts:10
+Defined in: [src/resources/placement/types.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L10)
 
 Enabled and active evidence.
 
@@ -30,7 +30,7 @@ Enabled and active evidence.
 
 > `optional` **availableBytes?**: `number`
 
-Defined in: src/resources/placement/types.ts:12
+Defined in: [src/resources/placement/types.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L12)
 
 Native physical/backend available bytes.
 
@@ -40,7 +40,7 @@ Native physical/backend available bytes.
 
 > **backend**: `string`
 
-Defined in: src/resources/placement/types.ts:6
+Defined in: [src/resources/placement/types.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L6)
 
 Native backend type.
 
@@ -50,7 +50,7 @@ Native backend type.
 
 > **id**: `string`
 
-Defined in: src/resources/placement/types.ts:5
+Defined in: [src/resources/placement/types.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L5)
 
 Cluster storage ID.
 
@@ -60,7 +60,7 @@ Cluster storage ID.
 
 > `optional` **shared?**: `boolean`
 
-Defined in: src/resources/placement/types.ts:7
+Defined in: [src/resources/placement/types.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L7)
 
 Native shared-storage flag.
 
@@ -70,7 +70,7 @@ Native shared-storage flag.
 
 > `optional` **thin?**: `boolean`
 
-Defined in: src/resources/placement/types.ts:8
+Defined in: [src/resources/placement/types.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L8)
 
 Explicit thin-provisioning evidence; unknown is not evidence of thick storage.
 
@@ -80,6 +80,6 @@ Explicit thin-provisioning evidence; unknown is not evidence of thick storage.
 
 > `optional` **totalBytes?**: `number`
 
-Defined in: src/resources/placement/types.ts:11
+Defined in: [src/resources/placement/types.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L11)
 
 Native total bytes.

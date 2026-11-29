@@ -6,6 +6,7 @@
 - [@southlayer/proxmox/access](@southlayer/proxmox/access/README.md)
 - [@southlayer/proxmox/backups](@southlayer/proxmox/backups/README.md)
 - [@southlayer/proxmox/ceph](@southlayer/proxmox/ceph/README.md)
+- [@southlayer/proxmox/certificates](@southlayer/proxmox/certificates/README.md)
 - [@southlayer/proxmox/cloud-init](@southlayer/proxmox/cloud-init/README.md)
 - [@southlayer/proxmox/console](@southlayer/proxmox/console/README.md)
 - [@southlayer/proxmox/firewall](@southlayer/proxmox/firewall/README.md)

@@ -1,6 +1,6 @@
 # Class: PveCapacityProvider
 
-Defined in: src/resources/placement/provider.ts:12
+Defined in: [src/resources/placement/provider.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L12)
 
 Single-cluster provider with bounded node workers; no placement/execution side effects.
 
@@ -14,7 +14,7 @@ Single-cluster provider with bounded node workers; no placement/execution side e
 
 > **new PveCapacityProvider**(`client`, `cluster?`): `PveCapacityProvider`
 
-Defined in: src/resources/placement/provider.ts:14
+Defined in: [src/resources/placement/provider.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L14)
 
 Saves independent client and application cluster identity without network access.
 
@@ -38,7 +38,7 @@ Saves independent client and application cluster identity without network access
 
 > **snapshot**(`options?`): `Promise`\<[`CapacitySnapshot`](../interfaces/CapacitySnapshot.md)\>
 
-Defined in: src/resources/placement/provider.ts:19
+Defined in: [src/resources/placement/provider.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L19)
 
 Collects visible allocations, host status, maintenance and node storage with at most four active node workers.
 

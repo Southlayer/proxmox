@@ -1,3 +1,4 @@
+import { ACMEAccounts } from "../resources/certificates/index.js";
 import {
   Placement,
   PveCapacityProvider,
@@ -126,6 +127,14 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private acmeAccountsResource?: ACMEAccounts;
+  /** Explicit cluster ACME account administration. */
+  get acmeAccounts(): ACMEAccounts {
+    return (this.acmeAccountsResource ??= new ACMEAccounts(
+      this.raw,
+      () => this.tasks,
+    ));
+  }
   private placementResource?: Placement;
   /** Read-only capacity discovery and ranking; does not reserve resources. */
   get placement(): Placement {

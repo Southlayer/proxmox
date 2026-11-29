@@ -2,7 +2,7 @@
 
 > **evaluatePlacement**(`snapshot`, `request`, `suppliedPolicy?`, `now?`): [`PlacementCandidate`](../interfaces/PlacementCandidate.md)[]
 
-Defined in: src/resources/placement/engine.ts:76
+Defined in: [src/resources/placement/engine.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/engine.ts#L76)
 
 Evaluates a snapshot without network activity, persistence, reservation or provisioning side effects.
 
