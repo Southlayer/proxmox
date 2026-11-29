@@ -19,3 +19,25 @@ overlaps within a subscription. Backpressure pauses polling after each yielded e
 Early return/break aborts pending local waits/reads and releases snapshots; cancellation
 never cancels remote tasks. Partial cluster failures remain explicit, and native
 errors are not automatically retried. There is no persistence or delivery guarantee.
+
+## Verified specialized observation sources
+
+Single-cluster `client.events` and Fleet watchers support explicitly requested
+`details:["configuration","storage","ceph","ha","tasks","guest-readiness","placement"]`.
+Default aggregate lifecycle costs remain compatible. Native configuration digests
+produce configuration-changed observations without retaining values. Storage/Ceph
+health and native HA service states have distinct event types; task history status
+is normalized without exposing native error text. Readiness means a successful
+native Guest Agent ping, never proof of application or Cloud-Init completion.
+Failed pings are unavailable evidence, not fabricated not-ready measurements.
+Placement queries use existing capacity providers/algorithms and registered Fleet
+restrictions; no scheduler, reservation or automatic provisioning is introduced.
+
+Native detail reads are bounded to four workers and maxGuestReads (default 1000,
+maximum 10000). Unavailable detail scopes emit source-unavailable and retain their
+previous comparison baselines, preventing false config/storage/resource deletion
+observations. A history entry disappearing is not treated as task completion.
+All events remain inferred observations, not guaranteed native push delivery.
+Caller cancellation, early break and client/Fleet shutdown stop local observation;
+no remote guest process or task is terminated. Native sources are queried only
+while next() is pending. Configuration/output secrets never enter event payloads.

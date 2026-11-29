@@ -9,14 +9,25 @@ import {
 } from "../../errors.js";
 import type { FleetOptions } from "../fleet/types.js";
 import type { FleetObservation } from "../fleet/types.js";
-import type { ClusterResource } from "../cluster/types.js";
+import type { EventResource, EventDetailOptions } from "./sources.js";
+import { validatePlacementRequest } from "../placement/engine.js";
+import { fleetOptions } from "../fleet/validation.js";
+import { eventSelection } from "./sources.js";
 /** Polling is inferred state comparison, never guaranteed native event delivery. */
 export interface InfrastructureEvent {
   /** Observed transition; missing is not confirmed deletion. */ type:
     | "resource-discovered"
     | "resource-missing"
     | "status-changed"
-    | "cluster-unavailable";
+    | "cluster-unavailable"
+    | "source-unavailable"
+    | "configuration-changed"
+    | "storage-health-changed"
+    | "ceph-health-changed"
+    | "ha-state-changed"
+    | "task-completed"
+    | "guest-readiness-observed"
+    | "placement-eligibility-changed";
   /** Application cluster ID. */ cluster: string;
   /** Native resource ID when applicable. */ resource?: string;
   /** Native resource category. */ resourceType?: string;
@@ -25,7 +36,7 @@ export interface InfrastructureEvent {
   /** This subsystem does not expose a native push subscription. */ provenance: "inferred";
 }
 /** Explicit bounded subscription controls. */
-export interface EventWatchOptions extends FleetOptions {
+export interface EventWatchOptions extends FleetOptions, EventDetailOptions {
   /** Poll interval milliseconds, minimum 10; default 2000. */ interval?: number;
   /** Local cancellation only. */ signal?: AbortSignal;
   /** Native categories to compare, default all observed categories. */ resources?: readonly string[];
@@ -34,7 +45,11 @@ export interface EventWatchOptions extends FleetOptions {
 export type EventSource = (
   signal: AbortSignal,
   options: EventWatchOptions,
-) => Promise<readonly FleetObservation<ClusterResource[]>[]>;
+) => Promise<
+  readonly (FleetObservation<EventResource[]> & {
+    /** Independently unavailable source scopes. */ unavailableScopes?: readonly string[];
+  })[]
+>;
 /** Demand-driven subscription retaining only previous inventory and a bounded transition batch. */
 export class InfrastructureEvents {
   /** Saves an inert source with no polling or background timers. */
@@ -46,6 +61,74 @@ export class InfrastructureEvents {
   watch(
     options: EventWatchOptions = {},
   ): AsyncIterableIterator<InfrastructureEvent> {
+    fleetOptions({
+      ...eventSelection(options),
+      ...(options.signal ? { signal: options.signal } : {}),
+    });
+    if (
+      options.details !== undefined &&
+      (!Array.isArray(options.details) ||
+        options.details.some(
+          (detail) =>
+            ![
+              "configuration",
+              "storage",
+              "ceph",
+              "ha",
+              "tasks",
+              "guest-readiness",
+              "placement",
+            ].includes(detail),
+        ))
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    if (
+      options.maxGuestReads !== undefined &&
+      (!Number.isSafeInteger(options.maxGuestReads) ||
+        options.maxGuestReads < 1 ||
+        options.maxGuestReads > 10000)
+    ) {
+      throwValidationError("parameters", "range");
+    }
+    if (options.placements !== undefined) {
+      if (
+        !Array.isArray(options.placements) ||
+        options.placements.length > 100 ||
+        new Set(options.placements.map((query) => query?.id)).size !==
+          options.placements.length
+      ) {
+        throwValidationError("parameters", "type");
+      }
+      for (const query of options.placements) {
+        if (!query || typeof query.id !== "string" || !query.id) {
+          throwValidationError("parameters", "format");
+        }
+        validatePlacementRequest(query.request);
+        if (query.request.signal !== undefined) {
+          throwValidationError("parameters", "format");
+        }
+      }
+    }
+    const { signal: callerSignal, placements, ...settings } = options;
+    const placementSnapshots = placements?.map((query) => {
+      const { score, eligibility, signal, ...request } = query.request;
+      void signal;
+      return {
+        ...query,
+        request: {
+          ...structuredClone(request),
+          ...(score ? { score } : {}),
+          ...(eligibility ? { eligibility } : {}),
+        },
+        ...(query.policy ? { policy: structuredClone(query.policy) } : {}),
+      };
+    });
+    options = {
+      ...structuredClone(settings),
+      ...(callerSignal ? { signal: callerSignal } : {}),
+      ...(placementSnapshots ? { placements: placementSnapshots } : {}),
+    };
     const interval = options.interval ?? 2000;
     if (
       !Number.isSafeInteger(interval) ||
@@ -67,7 +150,7 @@ export class InfrastructureEvents {
       signals.push(this.lifetime);
     }
     const signal = AbortSignal.any(signals);
-    const baseline = new Map<string, Map<string, ClusterResource>>();
+    const baseline = new Map<string, Map<string, EventResource>>();
     let pending = false;
     let stopped = false;
     let initialized = false;
@@ -128,6 +211,15 @@ export class InfrastructureEvents {
                 });
                 continue;
               }
+              for (const scope of observation.unavailableScopes ?? []) {
+                queue.push({
+                  type: "source-unavailable",
+                  cluster: observation.cluster,
+                  resource: scope,
+                  timestamp: observation.timestamp,
+                  provenance: "inferred",
+                });
+              }
               const resources = observation.value.filter(
                 (resource) => !selection || selection.includes(resource.type),
               );
@@ -138,9 +230,13 @@ export class InfrastructureEvents {
               if (previous) {
                 for (const resource of current.values()) {
                   const before = previous.get(resource.id);
-                  if (!before || before.status !== resource.status) {
+                  if (
+                    !before ||
+                    before.status !== resource.status ||
+                    before.revision !== resource.revision
+                  ) {
                     queue.push({
-                      type: before ? "status-changed" : "resource-discovered",
+                      type: transitionType(resource, before),
                       cluster: observation.cluster,
                       resource: resource.id,
                       resourceType: resource.type,
@@ -150,6 +246,17 @@ export class InfrastructureEvents {
                       timestamp: observation.timestamp,
                       provenance: "inferred",
                     });
+                  }
+                }
+                for (const resource of previous.values()) {
+                  if (
+                    resource.scope &&
+                    (observation.unavailableScopes ?? []).includes(
+                      resource.scope,
+                    ) &&
+                    !current.has(resource.id)
+                  ) {
+                    current.set(resource.id, resource);
                   }
                 }
                 for (const resource of previous.values()) {
@@ -169,13 +276,18 @@ export class InfrastructureEvents {
               baseline.set(
                 observation.cluster,
                 new Map(
-                  resources.map((resource) => [
+                  [...current.values()].map((resource) => [
                     resource.id,
                     {
                       id: resource.id,
                       type: resource.type,
                       status: resource.status,
                       raw: {},
+                      ...(resource.scope ? { scope: resource.scope } : {}),
+                      ...(resource.kind ? { kind: resource.kind } : {}),
+                      ...(resource.revision
+                        ? { revision: resource.revision }
+                        : {}),
                     },
                   ]),
                 ),
@@ -217,3 +329,42 @@ export class InfrastructureEvents {
     };
   }
 }
+
+/** Maps truthful observed source transitions without claiming native push or process termination. */
+function transitionType(
+  resource: EventResource,
+  before: EventResource | undefined,
+): InfrastructureEvent["type"] {
+  if (resource.kind === "configuration") {
+    return "configuration-changed";
+  }
+  if (resource.kind === "storage") {
+    return "storage-health-changed";
+  }
+  if (resource.kind === "ceph") {
+    return "ceph-health-changed";
+  }
+  if (resource.kind === "ha") {
+    return "ha-state-changed";
+  }
+  if (resource.kind === "guest-readiness") {
+    return "guest-readiness-observed";
+  }
+  if (resource.kind === "placement") {
+    return "placement-eligibility-changed";
+  }
+  if (
+    resource.kind === "tasks" &&
+    resource.status !== "running" &&
+    resource.status !== "unknown"
+  ) {
+    return "task-completed";
+  }
+  return before ? "status-changed" : "resource-discovered";
+}
+export type {
+  EventDetail,
+  EventDetailOptions,
+  EventResource,
+  EventSnapshot,
+} from "./sources.js";

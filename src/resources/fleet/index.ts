@@ -5,6 +5,7 @@ import { FleetMetrics } from "./metrics.js";
 import { FleetInventory } from "./inventory.js";
 import { fleetOptions } from "./validation.js";
 import { mapBounded } from "../../shared/concurrency.js";
+import { collectEventSnapshot, eventSelection } from "../events/sources.js";
 import { InfrastructureEvents } from "../events/index.js";
 import {
   discoverTopology,
@@ -61,14 +62,54 @@ export class ProxmoxFleet {
   /** Constructs an explicit polling source; creating it never starts observation. */
   get events(): InfrastructureEvents {
     this.assertOpen();
-    return new InfrastructureEvents(
-      (signal, settings) =>
-        this.observe((client, options) => client.cluster.resources(options), {
-          ...settings,
-          signal,
-        }),
-      this.shutdown.signal,
-    );
+    return new InfrastructureEvents(async (signal, settings) => {
+      const registry = this.list();
+      const observations = await this.observe(
+        async (client, read, cluster) => {
+          const metadata = registry.find(
+            (entry) => entry.id === cluster,
+          )?.metadata;
+          const source = this.capacityProvider(cluster);
+          const provider: import("../placement/types.js").CapacityProvider = {
+            snapshot: async (options, evidence) => {
+              const snapshot = await source.snapshot(options, evidence);
+              return {
+                ...snapshot,
+                nodes: snapshot.nodes.map((node) => ({
+                  ...node,
+                  cluster,
+                  ...(metadata?.region ? { region: metadata.region } : {}),
+                  placementExcluded:
+                    node.placementExcluded === true ||
+                    metadata?.placement?.enabled === false ||
+                    metadata?.placement?.excludeNodes?.includes(node.node) ===
+                      true ||
+                    (metadata?.placement?.allowedNodes !== undefined &&
+                      !metadata.placement.allowedNodes.includes(node.node)),
+                })),
+              };
+            },
+          };
+          return collectEventSnapshot(
+            client,
+            cluster,
+            settings,
+            read,
+            provider,
+          );
+        },
+        { ...eventSelection(settings), signal },
+      );
+      return observations.map((observation) =>
+        observation.available
+          ? {
+              ...observation,
+              value: observation.value.resources,
+              unavailableScopes: observation.value.unavailableScopes,
+            }
+          : observation,
+      );
+    }, this.shutdown.signal);
   }
   /** Explicit aggregate topology collection; unavailable clusters remain partial-graph warnings. */
   get topology() {

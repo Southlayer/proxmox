@@ -46,3 +46,44 @@ test("events early return aborts an ignored read and overlapping next is rejecte
   await iterator.return();
   assert.equal((await pending).done, true);
 });
+
+test("source outages retain prior config baselines and do not generate false missing resources", async () => {
+  let reads = 0;
+  const iterator = new InfrastructureEvents(async () => {
+    reads += 1;
+    if (reads === 2) {
+      return [
+        {
+          cluster: "a",
+          available: true,
+          timestamp: 2,
+          value: [],
+          unavailableScopes: ["configuration:qemu/100"],
+        },
+      ];
+    }
+    return [
+      {
+        cluster: "a",
+        available: true,
+        timestamp: reads,
+        value: [
+          {
+            id: "configuration:qemu/100",
+            type: "qemu",
+            kind: "configuration",
+            scope: "configuration:qemu/100",
+            revision: reads === 1 ? "a" : "b",
+            raw: { private: "secret" },
+          },
+        ],
+      },
+    ];
+  }).watch({ interval: 10 });
+  const outage = await iterator.next();
+  assert.equal(outage.value.type, "source-unavailable");
+  const recovered = await iterator.next();
+  assert.equal(recovered.value.type, "configuration-changed");
+  assert.ok(!JSON.stringify(recovered).includes("secret"));
+  await iterator.return();
+});

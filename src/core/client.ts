@@ -1,3 +1,4 @@
+import { collectEventSnapshot } from "../resources/events/sources.js";
 import { discoverTopology } from "../resources/topology/index.js";
 import { InfrastructureEvents } from "../resources/events/index.js";
 import { Notifications } from "../resources/notifications/index.js";
@@ -162,12 +163,16 @@ export class ProxmoxClient {
       ) {
         throwValidationError("parameters", "format");
       }
+      const snapshot = await collectEventSnapshot(this, "local", options, {
+        signal,
+      });
       return [
         {
           cluster: "local",
           timestamp: Date.now(),
           available: true,
-          value: await this.cluster.resources({ signal }),
+          value: snapshot.resources,
+          unavailableScopes: snapshot.unavailableScopes,
         },
       ];
     }, this.stop.signal);
