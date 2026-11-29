@@ -1,6 +1,6 @@
 # Interface: LXCConfig
 
-Defined in: src/resources/lxc/configuration.ts:6
+Defined in: [src/resources/lxc/configuration.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L6)
 
 Native container configuration, distinct from QEMU device configuration.
 
@@ -10,7 +10,7 @@ Native container configuration, distinct from QEMU device configuration.
 
 > `optional` **cores?**: `number`
 
-Defined in: src/resources/lxc/configuration.ts:10
+Defined in: [src/resources/lxc/configuration.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L10)
 
 Assigned cores, 1–8192.
 
@@ -20,7 +20,7 @@ Assigned cores, 1–8192.
 
 > `optional` **cpulimit?**: `number`
 
-Defined in: src/resources/lxc/configuration.ts:11
+Defined in: [src/resources/lxc/configuration.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L11)
 
 CPU time limit; zero means unlimited.
 
@@ -30,7 +30,7 @@ CPU time limit; zero means unlimited.
 
 > `optional` **cpuunits?**: `number`
 
-Defined in: src/resources/lxc/configuration.ts:12
+Defined in: [src/resources/lxc/configuration.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L12)
 
 Native scheduler weight, clamped by the host cgroup version.
 
@@ -40,7 +40,7 @@ Native scheduler weight, clamped by the host cgroup version.
 
 > `optional` **description?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:16
+Defined in: [src/resources/lxc/configuration.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L16)
 
 Container description.
 
@@ -50,7 +50,7 @@ Container description.
 
 > `optional` **features?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:19
+Defined in: [src/resources/lxc/configuration.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L19)
 
 Native feature compound; privileged features require additional permissions.
 
@@ -60,7 +60,7 @@ Native feature compound; privileged features require additional permissions.
 
 > `optional` **hostname?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:7
+Defined in: [src/resources/lxc/configuration.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L7)
 
 Container DNS hostname.
 
@@ -70,7 +70,7 @@ Container DNS hostname.
 
 > `optional` **interfaces?**: `Readonly`\<`Record`\<`string`, `string`\>\>
 
-Defined in: src/resources/lxc/configuration.ts:24
+Defined in: [src/resources/lxc/configuration.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L24)
 
 Native net0–net9 compounds.
 
@@ -80,7 +80,7 @@ Native net0–net9 compounds.
 
 > `optional` **memory?**: `number`
 
-Defined in: src/resources/lxc/configuration.ts:8
+Defined in: [src/resources/lxc/configuration.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L8)
 
 Memory limit in MiB, minimum 16.
 
@@ -90,7 +90,7 @@ Memory limit in MiB, minimum 16.
 
 > `optional` **mounts?**: `Readonly`\<`Record`\<`string`, `string`\>\>
 
-Defined in: src/resources/lxc/configuration.ts:21
+Defined in: [src/resources/lxc/configuration.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L21)
 
 Native mp0–mp255 compounds, including guest mount path.
 
@@ -100,7 +100,7 @@ Native mp0–mp255 compounds, including guest mount path.
 
 > `optional` **nameserver?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:17
+Defined in: [src/resources/lxc/configuration.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L17)
 
 Native nameserver list.
 
@@ -110,7 +110,7 @@ Native nameserver list.
 
 > `optional` **onboot?**: `boolean`
 
-Defined in: src/resources/lxc/configuration.ts:14
+Defined in: [src/resources/lxc/configuration.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L14)
 
 Start at host boot.
 
@@ -120,7 +120,7 @@ Start at host boot.
 
 > `optional` **rootfs?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:20
+Defined in: [src/resources/lxc/configuration.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L20)
 
 Root volume or explicit native allocation compound.
 
@@ -130,7 +130,7 @@ Root volume or explicit native allocation compound.
 
 > `optional` **searchdomain?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:18
+Defined in: [src/resources/lxc/configuration.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L18)
 
 Native DNS search domains.
 
@@ -140,7 +140,7 @@ Native DNS search domains.
 
 > `optional` **startup?**: `string`
 
-Defined in: src/resources/lxc/configuration.ts:15
+Defined in: [src/resources/lxc/configuration.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L15)
 
 Native startup order/up/down compound.
 
@@ -150,7 +150,7 @@ Native startup order/up/down compound.
 
 > `optional` **swap?**: `number`
 
-Defined in: src/resources/lxc/configuration.ts:9
+Defined in: [src/resources/lxc/configuration.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L9)
 
 Swap allowance in MiB; zero disables swap.
 
@@ -160,6 +160,6 @@ Swap allowance in MiB; zero disables swap.
 
 > `optional` **unprivileged?**: `boolean`
 
-Defined in: src/resources/lxc/configuration.ts:13
+Defined in: [src/resources/lxc/configuration.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L13)
 
 User namespace isolation; creation defaults should be explicit.

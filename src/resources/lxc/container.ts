@@ -1,3 +1,4 @@
+import { Consoles } from "../console/index.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
@@ -41,6 +42,10 @@ export interface LXCMigrateOptions extends ReadOptions {
 }
 /** Inert native LXC handle; does not expose an invented Guest Agent. */
 export class Container {
+  /** Native console creation; caller owns authenticated connection and cleanup. */
+  get console(): Consoles {
+    return new Consoles(this.raw, this.path(), "lxc");
+  }
   /** Creates a handle without checking remote existence. @internal */
   constructor(
     private readonly raw: RawApi,

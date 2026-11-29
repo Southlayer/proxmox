@@ -371,3 +371,21 @@ Public @southlayer/proxmox package entry point.
 - [storageBytes](functions/storageBytes.md)
 - [storageDownloadProgress](functions/storageDownloadProgress.md)
 - [storageUploadProgress](functions/storageUploadProgress.md)
+
+## References
+
+### ConsoleCredentials
+
+Re-exports [ConsoleCredentials](../../resources/console/interfaces/ConsoleCredentials.md)
+
+***
+
+### Consoles
+
+Re-exports [Consoles](../../resources/console/classes/Consoles.md)
+
+***
+
+### ConsoleSession
+
+Re-exports [ConsoleSession](../../resources/console/classes/ConsoleSession.md)

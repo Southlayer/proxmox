@@ -1,6 +1,6 @@
 # Class: ClusterLXC
 
-Defined in: src/resources/lxc/collection.ts:89
+Defined in: [src/resources/lxc/collection.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L89)
 
 Cluster discovery without a migration-sensitive placement cache.
 
@@ -10,7 +10,7 @@ Cluster discovery without a migration-sensitive placement cache.
 
 > **find**(`vmid`, `options?`): `Promise`\<[`Container`](Container.md) \| `undefined`\>
 
-Defined in: src/resources/lxc/collection.ts:102
+Defined in: [src/resources/lxc/collection.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L102)
 
 Resolves current placement once; undefined means absent from ACL-filtered discovery.
 
@@ -34,7 +34,7 @@ Resolves current placement once; undefined means absent from ACL-filtered discov
 
 > **list**(`options?`): `Promise`\<[`ClusterResource`](../interfaces/ClusterResource.md)[]\>
 
-Defined in: src/resources/lxc/collection.ts:96
+Defined in: [src/resources/lxc/collection.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L96)
 
 Lists only ACL-visible LXC entries, excluding QEMU.
 

@@ -1,6 +1,6 @@
 # Interface: LXCCloneOptions
 
-Defined in: src/resources/lxc/container.ts:24
+Defined in: [src/resources/lxc/container.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L25)
 
 Clone placement; cloning never starts the target.
 
@@ -14,7 +14,7 @@ Clone placement; cloning never starts the target.
 
 > `optional` **bwlimit?**: `number`
 
-Defined in: src/resources/lxc/container.ts:32
+Defined in: [src/resources/lxc/container.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L33)
 
 Bandwidth limit in KiB/s.
 
@@ -24,7 +24,7 @@ Bandwidth limit in KiB/s.
 
 > `optional` **description?**: `string`
 
-Defined in: src/resources/lxc/container.ts:30
+Defined in: [src/resources/lxc/container.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L31)
 
 Description for the clone.
 
@@ -34,7 +34,7 @@ Description for the clone.
 
 > `optional` **full?**: `boolean`
 
-Defined in: src/resources/lxc/container.ts:26
+Defined in: [src/resources/lxc/container.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L27)
 
 Full copy rather than linked clone.
 
@@ -44,7 +44,7 @@ Full copy rather than linked clone.
 
 > `optional` **hostname?**: `string`
 
-Defined in: src/resources/lxc/container.ts:25
+Defined in: [src/resources/lxc/container.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L26)
 
 Destination hostname.
 
@@ -54,7 +54,7 @@ Destination hostname.
 
 > `optional` **pool?**: `string`
 
-Defined in: src/resources/lxc/container.ts:29
+Defined in: [src/resources/lxc/container.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L30)
 
 Destination resource pool.
 
@@ -78,7 +78,7 @@ Cancels local I/O without cancelling remote operations.
 
 > `optional` **snapname?**: `string`
 
-Defined in: src/resources/lxc/container.ts:31
+Defined in: [src/resources/lxc/container.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L32)
 
 Source snapshot.
 
@@ -88,7 +88,7 @@ Source snapshot.
 
 > `optional` **storage?**: `string`
 
-Defined in: src/resources/lxc/container.ts:27
+Defined in: [src/resources/lxc/container.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L28)
 
 Destination storage.
 
@@ -98,6 +98,6 @@ Destination storage.
 
 > `optional` **target?**: `string`
 
-Defined in: src/resources/lxc/container.ts:28
+Defined in: [src/resources/lxc/container.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L29)
 
 Destination node; subject to shared-storage constraints.

@@ -13,3 +13,4 @@
 - [@southlayer/proxmox/sdn](@southlayer/proxmox/sdn/README.md)
 - [@southlayer/proxmox/storage](@southlayer/proxmox/storage/README.md)
 - [@southlayer/proxmox/tasks](@southlayer/proxmox/tasks/README.md)
+- [resources/console](resources/console/README.md)

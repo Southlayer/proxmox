@@ -1,6 +1,6 @@
 # Class: Node
 
-Defined in: [src/resources/nodes/nodes.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L90)
+Defined in: [src/resources/nodes/nodes.ts:91](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L91)
 
 Lightweight node scope with explicitly requested host and VM operations.
 
@@ -10,7 +10,7 @@ Lightweight node scope with explicitly requested host and VM operations.
 
 > **new Node**(`raw`, `name`, `getTasks`): `Node`
 
-Defined in: [src/resources/nodes/nodes.ts:160](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L160)
+Defined in: [src/resources/nodes/nodes.ts:165](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L165)
 
 Creates a local handle without network activity.
 
@@ -44,7 +44,7 @@ Lazy client-local task resolver.
 
 > `readonly` **name**: `string`
 
-Defined in: [src/resources/nodes/nodes.ts:163](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L163)
+Defined in: [src/resources/nodes/nodes.ts:168](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L168)
 
 Stable node name; handle creation does not prove remote existence.
 
@@ -56,7 +56,7 @@ Stable node name; handle creation does not prove remote existence.
 
 > **get** **backups**(): [`NodeBackups`](NodeBackups.md)
 
-Defined in: [src/resources/nodes/nodes.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L108)
+Defined in: [src/resources/nodes/nodes.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L113)
 
 Lazy explicit backup submission for this node, separate from cluster schedules.
 
@@ -72,7 +72,7 @@ Lazy explicit backup submission for this node, separate from cluster schedules.
 
 > **get** **ceph**(): [`Ceph`](Ceph.md)
 
-Defined in: [src/resources/nodes/nodes.ts:98](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L98)
+Defined in: [src/resources/nodes/nodes.ts:103](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L103)
 
 Lazy Ceph administration through this requesting node; distributed status is cluster-wide.
 
@@ -82,13 +82,29 @@ Lazy Ceph administration through this requesting node; distributed status is clu
 
 ***
 
+### console
+
+#### Get Signature
+
+> **get** **console**(): [`Consoles`](../../../resources/console/classes/Consoles.md)
+
+Defined in: [src/resources/nodes/nodes.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L93)
+
+Native console creation; caller owns authenticated connection and cleanup.
+
+##### Returns
+
+[`Consoles`](../../../resources/console/classes/Consoles.md)
+
+***
+
 ### firewall
 
 #### Get Signature
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/resources/nodes/nodes.ts:127](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L127)
+Defined in: [src/resources/nodes/nodes.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L132)
 
 Lazy node firewall; no automatic activation or host network reload.
 
@@ -104,7 +120,7 @@ Lazy node firewall; no automatic activation or host network reload.
 
 > **get** **lxc**(): [`LXC`](LXC.md)
 
-Defined in: [src/resources/nodes/nodes.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L93)
+Defined in: [src/resources/nodes/nodes.ts:98](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L98)
 
 Lazy native container collection; construction performs no I/O.
 
@@ -120,7 +136,7 @@ Lazy native container collection; construction performs no I/O.
 
 > **get** **network**(): [`HostNetwork`](HostNetwork.md)
 
-Defined in: [src/resources/nodes/nodes.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L136)
+Defined in: [src/resources/nodes/nodes.ts:141](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L141)
 
 Lazy host network configuration. Applying changes is explicit and can disconnect this node.
 
@@ -136,7 +152,7 @@ Lazy host network configuration. Applying changes is explicit and can disconnect
 
 > **get** **qemu**(): [`Qemu`](Qemu.md)
 
-Defined in: [src/resources/nodes/nodes.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L144)
+Defined in: [src/resources/nodes/nodes.ts:149](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L149)
 
 Returns inert QEMU access sharing the client task registry and transport.
 
@@ -152,7 +168,7 @@ Returns inert QEMU access sharing the client task registry and transport.
 
 > **get** **storage**(): [`NodeStorages`](NodeStorages.md)
 
-Defined in: [src/resources/nodes/nodes.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L117)
+Defined in: [src/resources/nodes/nodes.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L122)
 
 Lazy node-local storage availability/content; cluster definitions live at client.storage.
 
@@ -168,7 +184,7 @@ Lazy node-local storage availability/content; cluster definitions live at client
 
 > **get** **tasks**(): [`NodeTasks`](NodeTasks.md)
 
-Defined in: [src/resources/nodes/nodes.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L150)
+Defined in: [src/resources/nodes/nodes.ts:155](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L155)
 
 Returns node-scoped task history lazily using shared client task access.
 
@@ -182,7 +198,7 @@ Returns node-scoped task history lazily using shared client task access.
 
 > **hardware**(`options?`): `Promise`\<[`CpuInfo`](../interfaces/CpuInfo.md)\>
 
-Defined in: [src/resources/nodes/nodes.ts:193](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L193)
+Defined in: [src/resources/nodes/nodes.ts:198](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L198)
 
 Reads CPU hardware metadata from the verified status endpoint.
 
@@ -206,7 +222,7 @@ CPU model/socket/core/thread information; does not enumerate PCI or disks.
 
 > **info**(`options?`): `Promise`\<[`NodeInfo`](../interfaces/NodeInfo.md) \| `undefined`\>
 
-Defined in: [src/resources/nodes/nodes.ts:173](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L173)
+Defined in: [src/resources/nodes/nodes.ts:178](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L178)
 
 Retrieves this node's discovery entry without probing the host.
 
@@ -230,7 +246,7 @@ Entry if listed; absence is not an authorization-independent existence check.
 
 > **status**(`options?`): `Promise`\<[`NodeStatus`](../interfaces/NodeStatus.md)\>
 
-Defined in: [src/resources/nodes/nodes.ts:183](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L183)
+Defined in: [src/resources/nodes/nodes.ts:188](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L188)
 
 Reads host status, utilization and CPU metadata; requires Sys.Audit on this node.
 

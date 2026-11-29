@@ -1,3 +1,4 @@
+import { Consoles } from "../console/index.js";
 import { LXC } from "../lxc/collection.js";
 import { Ceph } from "../ceph/ceph.js";
 import { NodeBackups } from "../backups/backups.js";
@@ -88,6 +89,10 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  /** Native console creation; caller owns authenticated connection and cleanup. */
+  get console(): Consoles {
+    return new Consoles(this.raw, ["nodes", this.name], "node");
+  }
   private lxcResource?: LXC;
   /** Lazy native container collection; construction performs no I/O. */
   get lxc(): LXC {

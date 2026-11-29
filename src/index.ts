@@ -123,3 +123,6 @@ export type {
   LXCMigrateOptions,
   LXCWriteOptions,
 } from "./resources/lxc/index.js";
+
+export { Consoles, ConsoleSession } from "./resources/console/index.js";
+export type { ConsoleCredentials } from "./resources/console/index.js";

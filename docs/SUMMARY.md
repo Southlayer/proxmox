@@ -12,6 +12,7 @@
 - [Ceph](ceph.md)
 - [Cloud-Init](cloud-init.md)
 - [Phase 6 native network provenance](compatibility.md)
+- [Native consoles](console.md)
 - [Error diagnostics and unknown outcomes](errors.md)
 - [Native firewall resources](firewall.md)
 - [QEMU Guest Agent](guest-agent.md)
@@ -44,6 +45,7 @@
 - [@southlayer/proxmox/sdn](api/@southlayer/proxmox/sdn/README.md)
 - [@southlayer/proxmox/storage](api/@southlayer/proxmox/storage/README.md)
 - [@southlayer/proxmox/tasks](api/@southlayer/proxmox/tasks/README.md)
+- [resources/console](api/resources/console/README.md)
 
 ### Declarations
 
@@ -402,3 +404,6 @@
 - [Variable: memory](api/@southlayer/proxmox/variables/memory.md)
 - [Variable: nic](api/@southlayer/proxmox/variables/nic.md)
 - [Variable: packageName](api/@southlayer/proxmox/variables/packageName.md)
+- [Class: ConsoleSession](api/resources/console/classes/ConsoleSession.md)
+- [Class: Consoles](api/resources/console/classes/Consoles.md)
+- [Interface: ConsoleCredentials](api/resources/console/interfaces/ConsoleCredentials.md)

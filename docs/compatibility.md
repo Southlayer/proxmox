@@ -530,3 +530,24 @@ not live release certification. Local request tests only; target PVE 9 source.
 
 Cluster discovery reuses verified GET /cluster/resources?type=vm and filters lxc.
 Creation accepts explicit template/archive and disables start, force and ha-managed.
+
+## M9 console descriptors
+
+Same pinned qemu-server `2f13e34784c5e0fee0df5d7e9669e732f57ef359`,
+pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3` and pve-container
+`44a1c931b6e66ce55b75e49b0daf0028d8426e88`; API2/Qemu.pm,
+PVE/API2/Nodes.pm and src/PVE/API2/LXC.pm are authoritative.
+
+| Method                     | Native endpoint                                               | Result                                           | Privilege   |
+| -------------------------- | ------------------------------------------------------------- | ------------------------------------------------ | ----------- |
+| vm.console.vnc             | POST /nodes/{node}/qemu/{vmid}/vncproxy (websocket=1)         | ticket/port/user/upid/cert and optional password | VM.Console  |
+| vm.console.terminal        | POST /nodes/{node}/qemu/{vmid}/termproxy (optional serial0–3) | ticket descriptor                                | VM.Console  |
+| container.console.terminal | POST /nodes/{node}/lxc/{vmid}/termproxy                       | ticket descriptor                                | VM.Console  |
+| node.console.terminal      | POST /nodes/{node}/termproxy                                  | ticket descriptor                                | Sys.Console |
+| vm.console.spice           | POST /nodes/{node}/qemu/{vmid}/spiceproxy                     | remote-viewer config                             | VM.Console  |
+
+Native GET scope/vncwebsocket upgrade uses port and vncticket plus HTTP auth;
+returned as a descriptor only, never invoked as an ordinary JSON GET.
+Local descriptor tests verify paths, private credentials and local disposal.
+Actual WebSocket/terminal/RFB interoperability, session expiry and TLS for a
+caller-owned adapter await authorized integration tests. No live certification.
