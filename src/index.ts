@@ -227,3 +227,11 @@ export type {
   NodeLogOptions,
   NodeJournalOptions,
 } from "./resources/nodes/system.js";
+
+export { RealmDefinitions } from "./resources/access/index.js";
+export type {
+  RealmConfig,
+  RealmBase,
+  DirectoryRealm,
+  OpenIDRealm,
+} from "./resources/access/index.js";

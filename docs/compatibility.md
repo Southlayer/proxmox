@@ -700,3 +700,12 @@ pve-cluster `2a8bc69a99a399771d746d7a76e42ab3ff75cc0e`,
 src/PVE/API2/ClusterConfig.pm: GET /cluster/config/nodes (array), GET
 /cluster/config/totem (object), Sys.Audit on /. Membership mutations not wrapped.
 All new operations have local contracts only, with no live host verification.
+
+Realm management: same access-control pin, API2/Domains.pm and Auth/{LDAP,AD,OpenId}.pm.
+GET/POST /access/domains and GET/PUT/DELETE /access/domains/{realm}; null writes,
+Realm.Allocate on /access/realm. Local plugin discriminator is omitted on update;
+LDAP/AD creation explicitly defaults mode=ldaps, verify=1. Pinned AccessControl.pm
+sets special role Administrator to the complete valid_privs map; privilege discovery
+uses GET /access/roles/Administrator (authenticated), not a fabricated endpoint.
+Local tests verify defaults, partial updates and catalog path. No live directory,
+interactive SSO, synchronization or realm-connectivity certification.

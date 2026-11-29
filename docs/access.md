@@ -44,7 +44,14 @@ raw access operations to tenants. ACL propagation can affect many descendants.
 No automatic elevation or rollback is performed. Resource paths reject traversal
 and unsafe separators; the server validates valid native resource roots.
 
-Realm plugin management and standalone native privilege-catalog discovery remain
-outside this initial access wrapper. Role privileges and effective permission maps
-are available without inventing a privilege-catalog endpoint. No live permission
+Realm definitions are managed through access.domains.list/info/create/configure/delete;
+existing access.realms() remains compatible. Verified LDAP/AD/OpenID subsets are
+typed, with a local plugin discriminator omitted from updates. Directory creation
+defaults to LDAPS with certificate verification; updates preserve existing trust
+unless explicitly changed. Native realm operations require Realm.Allocate on
+/access/realm. No directory synchronization or automatic user elevation occurs.
+Interactive OpenID login is not a password strategy.
+
+access.privileges() reads the native built-in Administrator role, whose source
+definition includes all native privileges, rather than inventing a catalog endpoint. No live permission
 matrix, realm or token revocation test has been run.

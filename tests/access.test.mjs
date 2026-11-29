@@ -86,3 +86,55 @@ test("access administration encodes identities once and preserves native ACL/tok
     await client.close();
   }
 });
+
+// Native realm administration must not silently enable plaintext directory traffic or accept terms.
+test("realm management preserves plugin schemas and secure directory creation defaults", async () => {
+  const calls = [];
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Returns native privilege maps only for the Administrator role. */ async request(
+        request,
+      ) {
+        calls.push(request);
+        return request.method === "GET"
+          ? { "VM.Audit": 1, "Sys.Audit": 1 }
+          : null;
+      },
+    },
+  });
+  try {
+    await client.access.domains.create("directory", {
+      type: "ldap",
+      server1: "ldap.example.invalid",
+      base_dn: "dc=example,dc=invalid",
+      user_attr: "uid",
+    });
+    assert.equal(calls.at(-1).parameters.verify, true);
+    assert.equal(calls.at(-1).parameters.mode, "ldaps");
+    await client.access.domains.configure("directory", {
+      type: "ldap",
+      comment: "configured",
+    });
+    assert.equal(calls.at(-1).parameters.type, undefined);
+    assert.equal(calls.at(-1).parameters.verify, undefined);
+    assert.throws(
+      () =>
+        client.access.domains.create("broken", {
+          type: "ldap",
+          server1: "ldap.example.invalid",
+        }),
+      { code: "validation" },
+    );
+    assert.deepEqual(await client.access.privileges(), [
+      "Sys.Audit",
+      "VM.Audit",
+    ]);
+    assert.deepEqual(calls.at(-1).path, ["access", "roles", "Administrator"]);
+    await client.access.domains.delete("directory");
+    assert.equal(calls.at(-1).method, "DELETE");
+  } finally {
+    await client.close();
+  }
+});

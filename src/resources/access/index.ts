@@ -1,4 +1,5 @@
 /** Explicit native access administration. @module @southlayer/proxmox/access */
+import { RealmDefinitions } from "./realms.js";
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import { responseArray, responseObject } from "../../shared/data.js";
@@ -81,6 +82,7 @@ export class ACLs {
 }
 /** Native users/groups/roles/ACLs; construction never performs a request. */
 export class Access {
+  /** Native realm definition administration; existing realms() discovery remains compatible. */ readonly domains: RealmDefinitions;
   /** User and group-membership administration. */ readonly users: Users;
   /** Group definitions; membership is changed through users.configure. */ readonly groups: AccessEntries<GroupConfig>;
   /** Custom role definitions; native predefined role restrictions remain enforced. */ readonly roles: AccessEntries<
@@ -92,6 +94,7 @@ export class Access {
   /** ACL assignment and removal. */ readonly acl: ACLs;
   /** Retains explicitly supplied authenticated access. @internal */
   constructor(private readonly raw: RawApi) {
+    this.domains = new RealmDefinitions(raw);
     this.users = new Users(raw);
     this.groups = new AccessEntries(raw, "groups", "groupid", {
       comment: "string",
@@ -125,6 +128,11 @@ export class Access {
       await this.raw.get(["access", "permissions"], { ...options, parameters }),
     );
   }
+  /** Discovers native privilege names through the built-in Administrator role, whose upstream definition contains all privileges. */
+  async privileges(options: ReadOptions = {}): Promise<string[]> {
+    const data = await this.roles.info("Administrator", options);
+    return Object.keys(data).sort();
+  }
   /** Lists configured native realms without pretending interactive login is a password flow. */
   async realms(options: ReadOptions = {}): Promise<Record<string, unknown>[]> {
     return responseArray(
@@ -133,3 +141,11 @@ export class Access {
     );
   }
 }
+
+export { RealmDefinitions } from "./realms.js";
+export type {
+  RealmConfig,
+  RealmBase,
+  DirectoryRealm,
+  OpenIDRealm,
+} from "./realms.js";
