@@ -10,7 +10,7 @@ Polling is inferred state comparison, never guaranteed native event delivery.
 
 > **cluster**: `string`
 
-Defined in: [src/resources/events/index.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L31)
+Defined in: [src/resources/events/index.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L32)
 
 Application cluster ID.
 
@@ -20,7 +20,7 @@ Application cluster ID.
 
 > **provenance**: `"inferred"`
 
-Defined in: [src/resources/events/index.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L36)
+Defined in: [src/resources/events/index.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L37)
 
 This subsystem does not expose a native push subscription.
 
@@ -30,7 +30,7 @@ This subsystem does not expose a native push subscription.
 
 > `optional` **resource?**: `string`
 
-Defined in: [src/resources/events/index.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L32)
+Defined in: [src/resources/events/index.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L33)
 
 Native resource ID when applicable.
 
@@ -40,7 +40,7 @@ Native resource ID when applicable.
 
 > `optional` **resourceType?**: `string`
 
-Defined in: [src/resources/events/index.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L33)
+Defined in: [src/resources/events/index.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L34)
 
 Native resource category.
 
@@ -50,7 +50,7 @@ Native resource category.
 
 > `optional` **status?**: `string`
 
-Defined in: [src/resources/events/index.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L34)
+Defined in: [src/resources/events/index.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L35)
 
 Native observed status, not configuration/guest readiness inference.
 
@@ -60,7 +60,7 @@ Native observed status, not configuration/guest readiness inference.
 
 > **timestamp**: `number`
 
-Defined in: [src/resources/events/index.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L35)
+Defined in: [src/resources/events/index.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L36)
 
 Wall-clock transition observation milliseconds.
 
@@ -68,7 +68,7 @@ Wall-clock transition observation milliseconds.
 
 ### type
 
-> **type**: `"resource-discovered"` \| `"resource-missing"` \| `"status-changed"` \| `"cluster-unavailable"` \| `"source-unavailable"` \| `"configuration-changed"` \| `"storage-health-changed"` \| `"ceph-health-changed"` \| `"ha-state-changed"` \| `"task-completed"` \| `"guest-readiness-observed"` \| `"placement-eligibility-changed"`
+> **type**: `"resource-discovered"` \| `"resource-missing"` \| `"status-changed"` \| `"cluster-unavailable"` \| `"cluster-available"` \| `"source-unavailable"` \| `"configuration-changed"` \| `"storage-health-changed"` \| `"ceph-health-changed"` \| `"ha-state-changed"` \| `"task-completed"` \| `"guest-readiness-observed"` \| `"placement-eligibility-changed"`
 
 Defined in: [src/resources/events/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L18)
 

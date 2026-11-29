@@ -20,6 +20,7 @@ export interface InfrastructureEvent {
     | "resource-missing"
     | "status-changed"
     | "cluster-unavailable"
+    | "cluster-available"
     | "source-unavailable"
     | "configuration-changed"
     | "storage-health-changed"
@@ -151,6 +152,7 @@ export class InfrastructureEvents {
     }
     const signal = AbortSignal.any(signals);
     const baseline = new Map<string, Map<string, EventResource>>();
+    const unavailableClusters = new Set<string>();
     let pending = false;
     let stopped = false;
     let initialized = false;
@@ -161,6 +163,7 @@ export class InfrastructureEvents {
       stopped = true;
       controller.abort();
       baseline.clear();
+      unavailableClusters.clear();
       queue.length = 0;
     };
     return {
@@ -201,8 +204,14 @@ export class InfrastructureEvents {
                 baseline.delete(cluster);
               }
             }
+            for (const cluster of unavailableClusters) {
+              if (!clusters.has(cluster)) {
+                unavailableClusters.delete(cluster);
+              }
+            }
             for (const observation of observations) {
               if (!observation.available) {
+                unavailableClusters.add(observation.cluster);
                 queue.push({
                   type: "cluster-unavailable",
                   cluster: observation.cluster,
@@ -210,6 +219,14 @@ export class InfrastructureEvents {
                   provenance: "inferred",
                 });
                 continue;
+              }
+              if (unavailableClusters.delete(observation.cluster)) {
+                queue.push({
+                  type: "cluster-available",
+                  cluster: observation.cluster,
+                  timestamp: observation.timestamp,
+                  provenance: "inferred",
+                });
               }
               for (const scope of observation.unavailableScopes ?? []) {
                 queue.push({
@@ -298,7 +315,12 @@ export class InfrastructureEvents {
               (total, resources) => total + resources.size,
               0,
             );
-            if (queue.length > 10000 || retained > 100000) {
+            if (
+              queue.length > 10000 ||
+              retained > 100000 ||
+              baseline.size > 10000 ||
+              unavailableClusters.size > 10000
+            ) {
               throw new ProxmoxCapacityError();
             }
           }

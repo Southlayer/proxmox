@@ -30,6 +30,10 @@ test("events are lazy and unavailable clusters never appear as resource removal"
   assert.equal(reads, 0);
   const first = await iterator.next();
   assert.equal(first.value.type, "cluster-unavailable");
+  const recovery = await iterator.next();
+  assert.equal(recovery.value.type, "cluster-available");
+  assert.equal(recovery.value.cluster, "a");
+  assert.equal(recovery.value.provenance, "inferred");
   const second = await iterator.next();
   assert.equal(second.value.type, "status-changed");
   assert.equal(second.value.provenance, "inferred");
@@ -85,5 +89,22 @@ test("source outages retain prior config baselines and do not generate false mis
   const recovered = await iterator.next();
   assert.equal(recovered.value.type, "configuration-changed");
   assert.ok(!JSON.stringify(recovered).includes("secret"));
+  await iterator.return();
+});
+
+test("empty cluster inventories cannot grow subscription state without a bound", async () => {
+  let reads = 0;
+  const iterator = new InfrastructureEvents(async () => {
+    reads += 1;
+    return Array.from({ length: 10001 }, (_, index) => ({
+      cluster: `cluster-${index}`,
+      timestamp: 1,
+      available: true,
+      value: [],
+    }));
+  }).watch({ interval: 10 });
+  await assert.rejects(iterator.next(), { code: "capacity" });
+  assert.equal(reads, 1);
+  assert.equal((await iterator.next()).done, true);
   await iterator.return();
 });

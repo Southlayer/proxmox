@@ -14,7 +14,7 @@ compared; configuration, readiness and backend health are not inferred from unre
 aggregate fields. Additional explicit sources can reuse `InfrastructureEvents`.
 
 Only comparison fields are retained, bounded to 100000 resources and 10000 pending
-transitions. Overflow fails explicitly instead of silently dropping events. No poll
+transitions and 10000 cluster baselines/availability records. Overflow fails explicitly instead of silently dropping events. No poll
 overlaps within a subscription. Backpressure pauses polling after each yielded event.
 Early return/break aborts pending local waits/reads and releases snapshots; cancellation
 never cancels remote tasks. Partial cluster failures remain explicit, and native
@@ -41,3 +41,9 @@ All events remain inferred observations, not guaranteed native push delivery.
 Caller cancellation, early break and client/Fleet shutdown stop local observation;
 no remote guest process or task is terminated. Native sources are queried only
 while next() is pending. Configuration/output secrets never enter event payloads.
+
+After an observed cluster outage, the next successful cluster observation emits
+`cluster-available` before resource transitions from the preserved baseline. This
+means the selected source is reachable again, not proof of healthy quorum, guests
+or every detail source. Unselected/removed clusters and iterator cleanup discard
+retained availability state. Handle additive event types in application consumers.

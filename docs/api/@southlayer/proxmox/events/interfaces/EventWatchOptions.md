@@ -1,6 +1,6 @@
 # Interface: EventWatchOptions
 
-Defined in: [src/resources/events/index.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L39)
+Defined in: [src/resources/events/index.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L40)
 
 Explicit bounded subscription controls.
 
@@ -43,7 +43,7 @@ Optional native source families; default aggregate lifecycle only.
 
 > `optional` **interval?**: `number`
 
-Defined in: [src/resources/events/index.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L40)
+Defined in: [src/resources/events/index.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L41)
 
 Poll interval milliseconds, minimum 10; default 2000.
 
@@ -123,7 +123,7 @@ Exact region; clusters without metadata do not match.
 
 > `optional` **resources?**: readonly `string`[]
 
-Defined in: [src/resources/events/index.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L42)
+Defined in: [src/resources/events/index.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L43)
 
 Native categories to compare, default all observed categories.
 
@@ -133,7 +133,7 @@ Native categories to compare, default all observed categories.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/resources/events/index.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L41)
+Defined in: [src/resources/events/index.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L42)
 
 Local cancellation only.
 
