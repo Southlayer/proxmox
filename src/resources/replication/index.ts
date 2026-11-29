@@ -6,6 +6,8 @@ import {
   responseObject,
   validateNodeName,
   validateVmid,
+  optionalNumber,
+  optionalText,
 } from "../../shared/data.js";
 import { operationParameters } from "../qemu/requests.js";
 import { throwValidationError } from "../../errors.js";
@@ -17,6 +19,28 @@ export interface ReplicationConfig {
   /** Disable execution without deleting configuration. */ disable?: boolean;
   /** Native job description. */ comment?: string;
   /** Skip filesystem freeze; never implies filesystem consistency. */ "skip-freeze-fs"?: boolean;
+}
+/** Native synchronization evidence; zero timestamps explicitly mean no run/due date. */
+export interface ReplicationObservation {
+  /** Stable native job identity. */ id: string;
+  /** Node serving this observation. */ node: string;
+  /** Local Unix milliseconds. */ timestamp: number;
+  /** Last successful run start, Unix seconds; zero means none. */ lastSuccessfulStart?:
+    number | undefined;
+  /** Last attempted run start, Unix seconds; zero means none. */ lastAttemptStart?:
+    number | undefined;
+  /** Next scheduled start, Unix seconds; zero means none due. */ nextScheduledStart?:
+    number | undefined;
+  /** Consecutive failed runs, not total lifetime failures. */ consecutiveFailures?:
+    number | undefined;
+  /** Last run duration in seconds. */ durationSeconds?: number | undefined;
+  /** Native current process ID when provided; not a UPID task reference. */ pid?:
+    number | undefined;
+  /** Native last-failure message, sensitive caller-owned data. */ error?:
+    string | undefined;
+  /** Original evidence, including native source/target and future fields. */ raw: Readonly<
+    Record<string, unknown>
+  >;
 }
 /** Digest-protected configuration settings. */
 export interface ReplicationWriteOptions extends ReadOptions {
@@ -129,6 +153,26 @@ export class ReplicationJob {
         options,
       ),
     );
+  }
+  /** Reads typed native synchronization evidence without treating schedule acceptance as completion. */
+  async observation(
+    node: string,
+    options: ReadOptions = {},
+  ): Promise<ReplicationObservation> {
+    const data = await this.status(node, options);
+    return {
+      id: this.id,
+      node,
+      timestamp: Date.now(),
+      lastSuccessfulStart: optionalNumber(data, "last_sync"),
+      lastAttemptStart: optionalNumber(data, "last_try"),
+      nextScheduledStart: optionalNumber(data, "next_sync"),
+      consecutiveFailures: optionalNumber(data, "fail_count"),
+      durationSeconds: optionalNumber(data, "duration"),
+      pid: optionalNumber(data, "pid"),
+      error: optionalText(data, "error"),
+      raw: structuredClone(data),
+    };
   }
   /** Schedules native execution as soon as possible, not a completed sync or an invented UPID. */
   scheduleNow(node: string, options: ReadOptions = {}): Promise<unknown> {

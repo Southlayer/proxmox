@@ -33,3 +33,11 @@ volumes. No force removal, implicit rollback, host reconfiguration, resubmitted
 write or automatic cleanup is performed. scheduleNow requests native execution as
 soon as possible and intentionally returns the native acknowledgement, not a task.
 No authorized live replication or storage-backend test has been run.
+
+job.observation(node) adds typed synchronization evidence while status(node) retains
+its existing native response. lastSuccessfulStart/lastAttemptStart/nextScheduledStart
+are native Unix seconds, with zero explicitly meaning none. durationSeconds is the
+last run duration; consecutiveFailures is the current failure streak. Missing pid
+never becomes an invented task or success flag. Native error text is caller-owned
+sensitive data and must be sanitized before tenant display/logging. No automatic
+synchronization wait or retry is added.

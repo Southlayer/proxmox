@@ -261,3 +261,5 @@ export type {
   ContainerMetricsObservation,
   ClusterMetricsObservation,
 } from "./resources/metrics/index.js";
+
+export type { ReplicationObservation } from "./resources/replication/index.js";

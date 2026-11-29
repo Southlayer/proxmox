@@ -58,3 +58,31 @@ test("replication preserves target volumes by default and schedules without inve
     await client.close();
   }
 });
+
+// Native timestamps and failure counts have explicit zero/absence semantics.
+test("replication observations retain synchronization evidence without fake task completion", async () => {
+  const { ReplicationJob } = await import("../dist/index.js");
+  const raw = {
+    last_sync: 0,
+    last_try: 123,
+    next_sync: 456,
+    fail_count: 2,
+    duration: 1.5,
+    error: "caller-owned fixture evidence",
+  };
+  const job = new ReplicationJob(
+    {
+      /** Supplies local native state only. */ async get() {
+        return raw;
+      },
+    },
+    "200-0",
+  );
+  const observation = await job.observation("pve01");
+  assert.equal(observation.lastSuccessfulStart, 0);
+  assert.equal(observation.durationSeconds, 1.5);
+  assert.equal(observation.consecutiveFailures, 2);
+  assert.equal(observation.pid, undefined);
+  raw.fail_count = 9;
+  assert.equal(observation.raw.fail_count, 2);
+});
