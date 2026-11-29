@@ -323,6 +323,29 @@ for (const specifier of ${JSON.stringify(subpaths)}) {
 `,
 );
 execFileSync(process.execPath, [join(directory, "all-exports.mjs")]);
+const typedFeatures = `import { ProxmoxClient, CloudInitBuilder, VMConfigBuilder, LXCConfigBuilder } from '@southlayer/proxmox';
+import { PlacementPolicyBuilder } from '@southlayer/proxmox/placement';
+import type { VmMetrics, VmHistoryPoint } from '@southlayer/proxmox/metrics';
+/** Compiles public workflows against the installed declarations without issuing any requests. */
+export async function typedWorkflow(client: ProxmoxClient): Promise<void> {
+  const vm = client.nodes.get('pve01').qemu.get(100);
+  const current: VmMetrics = await vm.metrics.current();
+  const history: VmHistoryPoint[] = await vm.metrics.history({timeframe:'hour',cf:'AVERAGE'});
+  for await (const sample of vm.metrics.watch({interval:2000})) { void sample.cpu.averageUsage; break; }
+  const policy = new PlacementPolicyBuilder().cpuOvercommit(3).reserveMemory(8192).build();
+  const candidates = await client.placement.find({cores:4,memory:16384,storage:'100GiB'},policy);
+  await client.access.domains.create('directory',{type:'ldap',server1:'ldap.invalid',base_dn:'dc=invalid',user_attr:'uid'});
+  await client.access.roles.configure('Observer',{privs:'VM.Audit',append:true});
+  await client.nodes.get('pve01').lxc.get(200).snapshots.create('before-update');
+  const config = new LXCConfigBuilder().interface(0,{name:'eth0',ipv4:'dhcp',ipv6:'auto'}).rootfs({storage:'local',size:'8GiB'}).build();
+  const hardware = new VMConfigBuilder().pci(0,{mapping:'gpu',pcie:true}).usb(0,{host:'spice'}).build();
+  const cloud = new CloudInitBuilder().username('debian').build();
+  void current; void history; void candidates; void config; void hardware; void cloud;
+}
+`;
+for (const extension of ["mts", "cts"]) {
+  writeFileSync(join(directory, `typed-features.${extension}`), typedFeatures);
+}
 const declarationImports = subpaths
   .map(
     (specifier, index) =>
@@ -348,6 +371,8 @@ execFileSync(
     "ES2024",
     join(directory, "all-exports.mts"),
     join(directory, "all-exports.cts"),
+    join(directory, "typed-features.mts"),
+    join(directory, "typed-features.cts"),
   ],
   { cwd: directory, stdio: "inherit" },
 );
@@ -358,6 +383,10 @@ for (const target of Object.values(metadata.exports)) {
   );
 }
 assert.equal(metadata.version, "0.1.2");
+assert.equal(
+  JSON.parse(readFileSync("package-lock.json", "utf8")).packages[""].version,
+  metadata.version,
+);
 assert.notStrictEqual(metadata.private, true);
 assert.strictEqual(metadata.publishConfig?.access, "public");
 assert.strictEqual(metadata.name, "@southlayer/proxmox");
