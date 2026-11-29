@@ -85,3 +85,8 @@ collection and partial-failure evidence. Do not average utilization percentages 
 sum shared-storage views blindly. Fleet metrics must preserve timestamps, sampling
 intervals, missing/unreachable observations and capacity-weighted CPU contributions.
 No Fleet registry, remote reservation or multi-cluster runtime is implemented here.
+
+Malformed JavaScript requirement shapes and unknown request fields are rejected
+before provider collection; future Fleet fields are not silently ignored today.
+Local regression coverage also checks bounded default-provider workers and partial
+node observations rather than merely testing the pure engine.

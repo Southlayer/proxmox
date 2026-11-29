@@ -1,3 +1,4 @@
+import { requireRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
 import { storageBytes } from "../qemu/units.js";
 import { operationParameters } from "../qemu/requests.js";
@@ -14,6 +15,7 @@ import type {
 
 /** Validates request scalars and capacity units before observation collection. */
 export function validatePlacementRequest(request: PlacementRequest): void {
+  validateRequestShape(request);
   operationParameters(
     {
       cores: request.cores,
@@ -376,4 +378,69 @@ function compareCandidates(
     compareText(left.cluster, right.cluster) ||
     compareText(left.node, right.node)
   );
+}
+
+/** Rejects malformed JavaScript planning input before asynchronous collection or cloning. */
+function validateRequestShape(value: unknown): void {
+  requireRecord(value, "parameters");
+  const allowed = new Set([
+    "cores",
+    "memory",
+    "storage",
+    "storageBackend",
+    "storageId",
+    "network",
+    "template",
+    "cpuModel",
+    "hardware",
+    "labels",
+    "allowedNodes",
+    "excludedNodes",
+    "strategy",
+    "includeRejected",
+    "reservations",
+    "weights",
+    "score",
+    "signal",
+  ]);
+  for (const key of Object.keys(value)) {
+    if (!allowed.has(key)) {
+      throwValidationError("parameters", "format");
+    }
+  }
+  for (const key of [
+    "storageBackend",
+    "storageId",
+    "network",
+    "template",
+    "cpuModel",
+  ]) {
+    if (
+      value[key] !== undefined &&
+      (typeof value[key] !== "string" || !value[key])
+    ) {
+      throwValidationError("parameters", "format");
+    }
+  }
+  if (value.labels !== undefined) {
+    requireRecord(value.labels, "parameters");
+    if (
+      Object.values(value.labels).some((label) => typeof label !== "string")
+    ) {
+      throwValidationError("parameters", "type");
+    }
+  }
+  if (value.weights !== undefined) {
+    requireRecord(value.weights, "parameters");
+    if (
+      Object.keys(value.weights).some(
+        (key) => !["cpu", "memory", "storage"].includes(key),
+      )
+    ) {
+      throwValidationError("parameters", "format");
+    }
+  }
+  if (value.reservations !== undefined && !Array.isArray(value.reservations)) {
+    throwValidationError("parameters", "type");
+  }
 }

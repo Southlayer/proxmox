@@ -326,3 +326,90 @@ test("Placement snapshots inputs before asynchronous provider work and does no i
   assert.equal((await result)[0].requested.cpu, 4);
   assert.equal(reads, 1);
 });
+
+// The default provider bounds concurrent node reads and retains partial observations safely.
+test("PVE capacity provider limits concurrency and retains failed-node evidence", async () => {
+  let active = 0;
+  let peak = 0;
+  const names = Array.from({ length: 12 }, (_, index) => `pve${index}`);
+  const provider = new PveCapacityProvider(
+    {
+      nodes: {
+        /** Supplies a local visible node inventory. */ async list() {
+          return names.map((node) => ({ node, status: "online" }));
+        },
+        /** Supplies independent local node readers without real HTTP. */ get(
+          name,
+        ) {
+          return {
+            /** Tracks active node status requests and models one partial failure. */ async status() {
+              active++;
+              peak = Math.max(peak, active);
+              await new Promise((resolve) => setTimeout(resolve, 1));
+              active--;
+              if (name === "pve0") {
+                throw new Error("local fixture failure");
+              }
+              return {
+                cpuinfo: { cores: 8, cpus: 16, model: "fixture" },
+                cpu: 0.2,
+                memory: { total: 1000, used: 100 },
+              };
+            },
+            storage: {
+              /** Supplies native storage observations. */ async list() {
+                return [];
+              },
+            },
+            network: {
+              /** Supplies native active bridge evidence. */ async list() {
+                return [{ iface: "vmbr0", active: true }];
+              },
+            },
+          };
+        },
+      },
+      cluster: {
+        /** No visible guest allocations in this local fixture. */ async guests() {
+          return [];
+        },
+      },
+      ha: {
+        /** Supplies explicit maintenance evidence. */ async status() {
+          return names.map((node) => ({
+            node,
+            type: "lrm",
+            "maintenance-requested": 0,
+          }));
+        },
+      },
+    },
+    "fra1",
+  );
+  const snapshot = await provider.snapshot();
+  assert.ok(peak <= 4);
+  assert.equal(snapshot.nodes.length, 12);
+  const failed = snapshot.nodes.find((entry) => entry.node === "pve0");
+  assert.equal(failed.logicalCpus, undefined);
+  assert.ok(failed.warnings.includes("node-observation-partially-unavailable"));
+});
+
+test("malformed placement requirements fail before provider collection", async () => {
+  let reads = 0;
+  const placement = new Placement({
+    /** Detects any accidental collection for invalid input. */ async snapshot() {
+      reads++;
+      return { nodes: [] };
+    },
+  });
+  for (const invalid of [
+    null,
+    request({ region: "unsupported-until-fleet" }),
+    request({ labels: { tier: 42 } }),
+    request({ weights: { unknown: 1 } }),
+    request({ reservations: "invalid" }),
+  ]) {
+    await assert.rejects(placement.find(invalid), { code: "validation" });
+  }
+  assert.equal(reads, 0);
+});
