@@ -2,9 +2,9 @@
 
 > **provisionLXC**(`lxc`, `plan`): [`ProvisioningExecution`](../../classes/ProvisioningExecution.md)
 
-Defined in: [src/resources/provisioning/index.ts:163](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/index.ts#L163)
+Defined in: [src/resources/provisioning/workflows.ts:266](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/workflows.ts#L266)
 
-Creates a finite LXC create/start execution without hidden cleanup on failure.
+Creates a finite native LXC template-create or clone/configure/start workflow, never destructive rollback.
 
 ## Parameters
 
@@ -14,7 +14,7 @@ Creates a finite LXC create/start execution without hidden cleanup on failure.
 
 ### plan
 
-[`LXCProvisioningPlan`](../interfaces/LXCProvisioningPlan.md)
+[`LXCProvisioningPlan`](../../interfaces/LXCProvisioningPlan.md)
 
 ## Returns
 

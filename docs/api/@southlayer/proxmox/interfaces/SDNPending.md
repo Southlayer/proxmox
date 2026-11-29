@@ -1,6 +1,6 @@
 # Interface: SDNPending
 
-Defined in: [src/resources/sdn/sdn.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L24)
+Defined in: [src/resources/sdn/sdn.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L25)
 
 Shared pending changes, not a transaction or atomic per-caller configuration snapshot.
 
@@ -10,7 +10,7 @@ Shared pending changes, not a transaction or atomic per-caller configuration sna
 
 > **controllers**: readonly [`SDNRecord`](SDNRecord.md)[]
 
-Defined in: [src/resources/sdn/sdn.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L30)
+Defined in: [src/resources/sdn/sdn.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L31)
 
 Native controller differences.
 
@@ -20,7 +20,7 @@ Native controller differences.
 
 > **vnets**: readonly [`SDNRecord`](SDNRecord.md)[]
 
-Defined in: [src/resources/sdn/sdn.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L28)
+Defined in: [src/resources/sdn/sdn.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L29)
 
 Native VNet differences.
 
@@ -30,6 +30,6 @@ Native VNet differences.
 
 > **zones**: readonly [`SDNRecord`](SDNRecord.md)[]
 
-Defined in: [src/resources/sdn/sdn.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L26)
+Defined in: [src/resources/sdn/sdn.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/sdn.ts#L27)
 
 Native zone differences and lifecycle states.

@@ -26,7 +26,7 @@ Cancels local I/O without cancelling remote operations.
 
 ### type?
 
-> `optional` **type?**: `"storage"` \| `"node"` \| `"vm"` \| `"sdn"`
+> `optional` **type?**: `"storage"` \| `"node"` \| `"sdn"` \| `"vm"`
 
 Defined in: [src/resources/cluster/cluster.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L69)
 

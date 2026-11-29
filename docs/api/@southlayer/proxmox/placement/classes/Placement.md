@@ -34,7 +34,7 @@ Saves an inert provider; no observations are collected until find().
 
 > **find**(`request`, `policy?`): `Promise`\<[`PlacementCandidate`](../../interfaces/PlacementCandidate.md)[]\>
 
-Defined in: [src/resources/placement/index.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L51)
+Defined in: [src/resources/placement/index.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L58)
 
 Collects a snapshot once and ranks eligible nodes; does not reserve or provision anything.
 

@@ -8,6 +8,10 @@ Client or owned transport has closed.
 
 - [`ProxmoxError`](ProxmoxError.md)
 
+## Extended by
+
+- [`ProxmoxGuestExecutionClosedError`](ProxmoxGuestExecutionClosedError.md)
+
 ## Constructors
 
 ### Constructor

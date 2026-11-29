@@ -1,12 +1,13 @@
 # Interface: EventWatchOptions
 
-Defined in: [src/resources/events/index.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L28)
+Defined in: [src/resources/events/index.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L39)
 
 Explicit bounded subscription controls.
 
 ## Extends
 
 - [`FleetOptions`](../../interfaces/FleetOptions.md)
+- [`EventDetailOptions`](EventDetailOptions.md)
 
 ## Properties
 
@@ -24,11 +25,25 @@ Exact cluster IDs.
 
 ***
 
+### details?
+
+> `optional` **details?**: readonly [`EventDetail`](../type-aliases/EventDetail.md)[]
+
+Defined in: [src/resources/events/sources.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/sources.ts#L35)
+
+Optional native source families; default aggregate lifecycle only.
+
+#### Inherited from
+
+[`EventDetailOptions`](EventDetailOptions.md).[`details`](EventDetailOptions.md#details)
+
+***
+
 ### interval?
 
 > `optional` **interval?**: `number`
 
-Defined in: [src/resources/events/index.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L29)
+Defined in: [src/resources/events/index.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L40)
 
 Poll interval milliseconds, minimum 10; default 2000.
 
@@ -62,6 +77,34 @@ Exact location.
 
 ***
 
+### maxGuestReads?
+
+> `optional` **maxGuestReads?**: `number`
+
+Defined in: [src/resources/events/sources.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/sources.ts#L36)
+
+Bound per-guest config/readiness reads, default 1000, maximum 10000.
+
+#### Inherited from
+
+[`EventDetailOptions`](EventDetailOptions.md).[`maxGuestReads`](EventDetailOptions.md#maxguestreads)
+
+***
+
+### placements?
+
+> `optional` **placements?**: readonly `object`[]
+
+Defined in: [src/resources/events/sources.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/sources.ts#L37)
+
+Explicit placement queries; no scheduling or reservation is performed.
+
+#### Inherited from
+
+[`EventDetailOptions`](EventDetailOptions.md).[`placements`](EventDetailOptions.md#placements)
+
+***
+
 ### region?
 
 > `optional` **region?**: `string`
@@ -80,7 +123,7 @@ Exact region; clusters without metadata do not match.
 
 > `optional` **resources?**: readonly `string`[]
 
-Defined in: [src/resources/events/index.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L31)
+Defined in: [src/resources/events/index.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L42)
 
 Native categories to compare, default all observed categories.
 
@@ -90,7 +133,7 @@ Native categories to compare, default all observed categories.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/resources/events/index.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L30)
+Defined in: [src/resources/events/index.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L41)
 
 Local cancellation only.
 

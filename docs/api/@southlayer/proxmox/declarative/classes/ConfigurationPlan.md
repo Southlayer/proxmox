@@ -1,6 +1,6 @@
 # Class: ConfigurationPlan
 
-Defined in: [src/resources/declarative/index.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L24)
+Defined in: [src/resources/declarative/index.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L29)
 
 Immutable application-held plan. Read sensitive values only through explicit changes().
 
@@ -10,7 +10,7 @@ Immutable application-held plan. Read sensitive values only through explicit cha
 
 > `readonly` **digest**: `string`
 
-Defined in: [src/resources/declarative/index.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L34)
+Defined in: [src/resources/declarative/index.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L39)
 
 Native concurrency digest.
 
@@ -20,7 +20,7 @@ Native concurrency digest.
 
 > `readonly` **identity**: `string`
 
-Defined in: [src/resources/declarative/index.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L33)
+Defined in: [src/resources/declarative/index.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L38)
 
 Qualified resource path within one client.
 
@@ -30,7 +30,7 @@ Qualified resource path within one client.
 
 > `readonly` **remove**: readonly `string`[]
 
-Defined in: [src/resources/declarative/index.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L29)
+Defined in: [src/resources/declarative/index.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L34)
 
 Defensive explicit removal list.
 
@@ -40,7 +40,7 @@ Defensive explicit removal list.
 
 > `readonly` **timestamp**: `number`
 
-Defined in: [src/resources/declarative/index.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L35)
+Defined in: [src/resources/declarative/index.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L40)
 
 Planning Unix milliseconds.
 
@@ -50,7 +50,7 @@ Planning Unix milliseconds.
 
 > **changes**(): [`ConfigurationChange`](../interfaces/ConfigurationChange.md)[]
 
-Defined in: [src/resources/declarative/index.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L64)
+Defined in: [src/resources/declarative/index.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L73)
 
 Returns managed-field drift evidence; caller controls sensitive output handling.
 
@@ -64,7 +64,7 @@ Returns managed-field drift evidence; caller controls sensitive output handling.
 
 > **configuration**(): [`NativeConfiguration`](../type-aliases/NativeConfiguration.md)
 
-Defined in: [src/resources/declarative/index.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L60)
+Defined in: [src/resources/declarative/index.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L69)
 
 Returns a defensive sensitive request snapshot for explicit execution.
 
@@ -78,7 +78,7 @@ Returns a defensive sensitive request snapshot for explicit execution.
 
 > **toJSON**(): `object`
 
-Defined in: [src/resources/declarative/index.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L68)
+Defined in: [src/resources/declarative/index.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L77)
 
 Automatic JSON excludes configuration values and secrets.
 
@@ -97,3 +97,17 @@ Automatic JSON excludes configuration values and secrets.
 ##### timestamp
 
 > **timestamp**: `number`
+
+***
+
+### wasSubmitted()
+
+> **wasSubmitted**(): `boolean`
+
+Defined in: [src/resources/declarative/index.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L58)
+
+Reports whether this exact plan has been claimed for one native submission.
+
+#### Returns
+
+`boolean`

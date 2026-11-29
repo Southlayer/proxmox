@@ -4,6 +4,10 @@ Defined in: [src/resources/cluster/types.ts:32](https://github.com/Southlayer/pr
 
 Native cluster resource. Optional utilization depends on type, permissions and node availability.
 
+## Extended by
+
+- [`EventResource`](../events/interfaces/EventResource.md)
+
 ## Properties
 
 ### cpu?

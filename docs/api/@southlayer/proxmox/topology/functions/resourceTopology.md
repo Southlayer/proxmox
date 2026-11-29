@@ -2,7 +2,7 @@
 
 > **resourceTopology**(`cluster`, `resources`, `timestamp?`): [`InfrastructureTopology`](../classes/InfrastructureTopology.md)
 
-Defined in: [src/resources/topology/index.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/topology/index.ts#L113)
+Defined in: [src/resources/topology/index.ts:170](https://github.com/Southlayer/proxmox/blob/main/src/resources/topology/index.ts#L170)
 
 Constructs only relationships established by native aggregate resource node placement.
 

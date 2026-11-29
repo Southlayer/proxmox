@@ -160,6 +160,12 @@ Re-exports [ProxmoxGuestExecutionCancellationError](../classes/ProxmoxGuestExecu
 
 ***
 
+### ProxmoxGuestExecutionClosedError
+
+Re-exports [ProxmoxGuestExecutionClosedError](../classes/ProxmoxGuestExecutionClosedError.md)
+
+***
+
 ### ProxmoxGuestExecutionTimeoutError
 
 Re-exports [ProxmoxGuestExecutionTimeoutError](../classes/ProxmoxGuestExecutionTimeoutError.md)

@@ -29,6 +29,7 @@ Read-only I/O options for typed resources.
 - [`SDNApplyVerificationOptions`](SDNApplyVerificationOptions.md)
 - [`SDNMutationOptions`](SDNMutationOptions.md)
 - [`SDNReadOptions`](SDNReadOptions.md)
+- [`FabricWriteOptions`](FabricWriteOptions.md)
 - [`FirewallWriteOptions`](FirewallWriteOptions.md)
 - [`NodeStorageListOptions`](NodeStorageListOptions.md)
 - [`StorageContentOptions`](StorageContentOptions.md)
@@ -40,6 +41,8 @@ Read-only I/O options for typed resources.
 - [`CephPoolUpdateOptions`](CephPoolUpdateOptions.md)
 - [`CephPoolDeleteOptions`](CephPoolDeleteOptions.md)
 - [`CephFilesystemDeleteOptions`](CephFilesystemDeleteOptions.md)
+- [`ConfigurationPlanningOptions`](../declarative/interfaces/ConfigurationPlanningOptions.md)
+- [`TopologyDiscoveryOptions`](../topology/interfaces/TopologyDiscoveryOptions.md)
 
 ## Properties
 

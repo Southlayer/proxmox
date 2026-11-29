@@ -1,8 +1,8 @@
 # Type Alias: EventSource
 
-> **EventSource** = (`signal`, `options`) => `Promise`\<readonly [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`ClusterResource`](../../interfaces/ClusterResource.md)[]\>[]\>
+> **EventSource** = (`signal`, `options`) => `Promise`\<readonly ([`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`EventResource`](../interfaces/EventResource.md)[]\> & `object`)[]\>
 
-Defined in: [src/resources/events/index.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L34)
+Defined in: [src/resources/events/index.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L45)
 
 Read-only source returns failures explicitly so unavailable clusters never look empty.
 
@@ -18,4 +18,4 @@ Read-only source returns failures explicitly so unavailable clusters never look 
 
 ## Returns
 
-`Promise`\<readonly [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`ClusterResource`](../../interfaces/ClusterResource.md)[]\>[]\>
+`Promise`\<readonly ([`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`EventResource`](../interfaces/EventResource.md)[]\> & `object`)[]\>

@@ -10,7 +10,7 @@ Node-local virtual machine collection; all handles are synchronous and inert.
 
 > **new Qemu**(`raw`, `node`, `tasks`): `Qemu`
 
-Defined in: [src/resources/qemu/collection.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L47)
+Defined in: [src/resources/qemu/collection.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L59)
 
 Composes existing native/task access without network activity or polling.
 
@@ -32,13 +32,53 @@ Composes existing native/task access without network activity or polling.
 
 `Qemu`
 
+## Accessors
+
+### nodeName
+
+#### Get Signature
+
+> **get** **nodeName**(): `string`
+
+Defined in: [src/resources/qemu/collection.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L24)
+
+Native node identity for explicit provisioning scope checks.
+
+##### Returns
+
+`string`
+
 ## Methods
+
+### assertVmidAvailable()
+
+> **assertVmidAvailable**(`vmid`, `options?`): `Promise`\<`number`\>
+
+Defined in: [src/resources/qemu/collection.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L28)
+
+Checks global ACL-visible VMID availability; native creation remains authoritative and non-atomic.
+
+#### Parameters
+
+##### vmid
+
+`number`
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<`number`\>
+
+***
 
 ### create()
 
 > **create**(`vmid`, `config?`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/collection.ts:79](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L79)
+Defined in: [src/resources/qemu/collection.ts:91](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L91)
 
 Creates a VM without implicit start/overwrite. May allocate disks/network resources.
 
@@ -74,7 +114,7 @@ Native create task; requires VM.Allocate and relevant storage/network privileges
 
 > **get**(`vmid`): [`VirtualMachine`](VirtualMachine.md)
 
-Defined in: [src/resources/qemu/collection.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L63)
+Defined in: [src/resources/qemu/collection.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L75)
 
 Creates an inert VM handle without proving remote existence.
 
@@ -94,7 +134,7 @@ Creates an inert VM handle without proving remote existence.
 
 > **list**(`options?`): `Promise`\<[`VMStatus`](../interfaces/VMStatus.md)[]\>
 
-Defined in: [src/resources/qemu/collection.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L55)
+Defined in: [src/resources/qemu/collection.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L67)
 
 Lists visible VMs on this node; requires VM.Audit per VM.
 
@@ -114,7 +154,7 @@ Lists visible VMs on this node; requires VM.Audit per VM.
 
 > **provision**(`plan`): [`ProvisioningExecution`](ProvisioningExecution.md)
 
-Defined in: [src/resources/qemu/collection.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L24)
+Defined in: [src/resources/qemu/collection.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L36)
 
 Creates an explicit demand-driven provisioning execution; no write is issued until wait().
 
@@ -122,7 +162,7 @@ Creates an explicit demand-driven provisioning execution; no write is issued unt
 
 ##### plan
 
-[`VMProvisioningPlan`](../provisioning/interfaces/VMProvisioningPlan.md)
+[`VMProvisioningPlan`](../interfaces/VMProvisioningPlan.md)
 
 #### Returns
 
@@ -134,7 +174,7 @@ Creates an explicit demand-driven provisioning execution; no write is issued unt
 
 > **restore**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/collection.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L33)
+Defined in: [src/resources/qemu/collection.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L45)
 
 Explicitly restores a backup to this node. Never starts the guest or overwrites without overwrite:true.
 

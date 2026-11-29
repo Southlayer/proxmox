@@ -1,6 +1,6 @@
 # Class: ProxmoxFleet
 
-Defined in: [src/resources/fleet/index.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L31)
+Defined in: [src/resources/fleet/index.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L42)
 
 Inert application registry; supplied clients remain caller-owned unless explicitly transferred.
 
@@ -8,9 +8,9 @@ Inert application registry; supplied clients remain caller-owned unless explicit
 
 ### Constructor
 
-> **new ProxmoxFleet**(`concurrency?`): `ProxmoxFleet`
+> **new ProxmoxFleet**(`concurrency?`, `id?`): `ProxmoxFleet`
 
-Defined in: [src/resources/fleet/index.ts:170](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L170)
+Defined in: [src/resources/fleet/index.ts:333](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L333)
 
 Validates bounded cluster concurrency; performs no network operations.
 
@@ -20,9 +20,25 @@ Validates bounded cluster concurrency; performs no network operations.
 
 `number` = `4`
 
+##### id?
+
+`string` = `...`
+
+Stable application Fleet identity; default random per registry.
+
 #### Returns
 
 `ProxmoxFleet`
+
+## Properties
+
+### id
+
+> `readonly` **id**: `string`
+
+Defined in: [src/resources/fleet/index.ts:335](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L335)
+
+Stable application Fleet identity; default random per registry.
 
 ## Accessors
 
@@ -32,7 +48,7 @@ Validates bounded cluster concurrency; performs no network operations.
 
 > **get** **clusters**(): `ProxmoxFleet`
 
-Defined in: [src/resources/fleet/index.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L77)
+Defined in: [src/resources/fleet/index.ts:206](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L206)
 
 Registry namespace; get(id) returns the existing caller client.
 
@@ -48,7 +64,7 @@ Registry namespace; get(id) returns the existing caller client.
 
 > **get** **events**(): [`InfrastructureEvents`](../../events/classes/InfrastructureEvents.md)
 
-Defined in: [src/resources/fleet/index.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L33)
+Defined in: [src/resources/fleet/index.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L63)
 
 Constructs an explicit polling source; creating it never starts observation.
 
@@ -58,13 +74,29 @@ Constructs an explicit polling source; creating it never starts observation.
 
 ***
 
+### inventory
+
+#### Get Signature
+
+> **get** **inventory**(): [`FleetInventory`](FleetInventory.md)
+
+Defined in: [src/resources/fleet/index.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L58)
+
+Additional native inventories; construction starts no I/O.
+
+##### Returns
+
+[`FleetInventory`](FleetInventory.md)
+
+***
+
 ### lxc
 
 #### Get Signature
 
 > **get** **lxc**(): `object`
 
-Defined in: [src/resources/fleet/index.ts:99](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L99)
+Defined in: [src/resources/fleet/index.ts:228](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L228)
 
 ACL-filtered qualified container discovery.
 
@@ -122,29 +154,15 @@ Lists cluster-qualified native container observations.
 
 #### Get Signature
 
-> **get** **metrics**(): `object`
+> **get** **metrics**(): [`FleetMetrics`](FleetMetrics.md)
 
-Defined in: [src/resources/fleet/index.ts:126](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L126)
+Defined in: [src/resources/fleet/index.ts:255](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L255)
 
 Explicit capacity-derived metrics; source timestamps and missing observations remain visible.
 
 ##### Returns
 
-###### current
-
-> **current**: (`options`) => `Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
-
-Collects weighted host/allocated capacity observations, not guest-memory estimates.
-
-###### Parameters
-
-###### options?
-
-[`FleetOptions`](../../interfaces/FleetOptions.md) = `{}`
-
-###### Returns
-
-`Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
+[`FleetMetrics`](FleetMetrics.md)
 
 ***
 
@@ -154,7 +172,7 @@ Collects weighted host/allocated capacity observations, not guest-memory estimat
 
 > **get** **nodes**(): [`FleetDiscovery`](FleetDiscovery.md)
 
-Defined in: [src/resources/fleet/index.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L116)
+Defined in: [src/resources/fleet/index.ts:245](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L245)
 
 Native aggregate node discovery.
 
@@ -170,7 +188,7 @@ Native aggregate node discovery.
 
 > **get** **placement**(): [`FleetPlacement`](FleetPlacement.md)
 
-Defined in: [src/resources/fleet/index.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L156)
+Defined in: [src/resources/fleet/index.ts:317](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L317)
 
 Cross-cluster planner, created lazily without observations.
 
@@ -186,7 +204,7 @@ Cross-cluster planner, created lazily without observations.
 
 > **get** **qemu**(): `object`
 
-Defined in: [src/resources/fleet/index.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L82)
+Defined in: [src/resources/fleet/index.ts:211](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L211)
 
 ACL-filtered qualified QEMU discovery.
 
@@ -246,7 +264,7 @@ Lists cluster-qualified native QEMU observations.
 
 > **get** **storage**(): [`FleetDiscovery`](FleetDiscovery.md)
 
-Defined in: [src/resources/fleet/index.ts:121](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L121)
+Defined in: [src/resources/fleet/index.ts:250](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L250)
 
 Native aggregate storage discovery; shared entries remain qualified rather than blindly summed.
 
@@ -262,7 +280,7 @@ Native aggregate storage discovery; shared entries remain qualified rather than 
 
 > **get** **topology**(): `object`
 
-Defined in: [src/resources/fleet/index.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L45)
+Defined in: [src/resources/fleet/index.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L115)
 
 Explicit aggregate topology collection; unavailable clusters remain partial-graph warnings.
 
@@ -278,7 +296,7 @@ Collects only native observed aggregate placement relationships.
 
 ###### options?
 
-[`FleetOptions`](../../interfaces/FleetOptions.md) = `{}`
+[`FleetOptions`](../../interfaces/FleetOptions.md) & [`TopologyDiscoveryOptions`](../../topology/interfaces/TopologyDiscoveryOptions.md) = `{}`
 
 ###### Returns
 
@@ -288,9 +306,9 @@ Collects only native observed aggregate placement relationships.
 
 ### capacity()
 
-> **capacity**(`options?`): `Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
+> **capacity**(`options?`): `Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `regions`: `object`[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
 
-Defined in: [src/resources/fleet/index.ts:133](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L133)
+Defined in: [src/resources/fleet/index.ts:260](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L260)
 
 Collects all selected administrative nodes, including nodes excluded from placement.
 
@@ -302,7 +320,27 @@ Collects all selected administrative nodes, including nodes excluded from placem
 
 #### Returns
 
-`Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
+`Promise`\<\{ `clusters`: [`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)\>[]; `regions`: `object`[]; `snapshot`: \{ `nodes`: `object`[]; `warnings`: `string`[]; \}; `totals`: [`CapacityTotals`](../../capacity/interfaces/CapacityTotals.md); \}\>
+
+***
+
+### capacityProvider()
+
+> **capacityProvider**(`id`): [`CapacityProvider`](../../interfaces/CapacityProvider.md)
+
+Defined in: [src/resources/fleet/index.ts:378](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L378)
+
+Resolves the registered evidence provider or an inert native default. No collection is performed.
+
+#### Parameters
+
+##### id
+
+`string`
+
+#### Returns
+
+[`CapacityProvider`](../../interfaces/CapacityProvider.md)
 
 ***
 
@@ -310,7 +348,7 @@ Collects all selected administrative nodes, including nodes excluded from placem
 
 > **close**(): `Promise`\<`void`\>
 
-Defined in: [src/resources/fleet/index.ts:341](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L341)
+Defined in: [src/resources/fleet/index.ts:524](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L524)
 
 Aborts local fleet reads and closes only explicitly owned clients.
 
@@ -324,7 +362,7 @@ Aborts local fleet reads and closes only explicitly owned clients.
 
 > **configure**(`id`, `metadata`): `void`
 
-Defined in: [src/resources/fleet/index.ts:196](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L196)
+Defined in: [src/resources/fleet/index.ts:385](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L385)
 
 Updates metadata defensively; ownership transfer is not an implicit metadata operation.
 
@@ -348,7 +386,7 @@ Updates metadata defensively; ownership transfer is not an implicit metadata ope
 
 > **get**(`id`): [`ProxmoxClient`](../../classes/ProxmoxClient.md)
 
-Defined in: [src/resources/fleet/index.ts:209](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L209)
+Defined in: [src/resources/fleet/index.ts:398](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L398)
 
 Returns the caller's original cluster client for ordinary administrative operations.
 
@@ -368,7 +406,7 @@ Returns the caller's original cluster client for ordinary administrative operati
 
 > **list**(): `object`[]
 
-Defined in: [src/resources/fleet/index.ts:213](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L213)
+Defined in: [src/resources/fleet/index.ts:402](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L402)
 
 Returns defensive metadata snapshots without exposing client credentials.
 
@@ -382,7 +420,7 @@ Returns defensive metadata snapshots without exposing client credentials.
 
 > **observe**\<`T`\>(`read`, `options?`): `Promise`\<[`FleetObservation`](../../type-aliases/FleetObservation.md)\<`T`\>[]\>
 
-Defined in: [src/resources/fleet/index.ts:230](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L230)
+Defined in: [src/resources/fleet/index.ts:419](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L419)
 
 Executes one explicit read callback per selected cluster with bounded concurrency and safe partial failures. No writes are retried.
 
@@ -396,7 +434,7 @@ Executes one explicit read callback per selected cluster with bounded concurrenc
 
 ##### read
 
-(`client`, `options`) => `Promise`\<`T`\>
+(`client`, `options`, `cluster`) => `Promise`\<`T`\>
 
 ##### options?
 
@@ -412,7 +450,7 @@ Executes one explicit read callback per selected cluster with bounded concurrenc
 
 > **register**(`id`, `client`, `metadata?`): `void`
 
-Defined in: [src/resources/fleet/index.ts:180](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L180)
+Defined in: [src/resources/fleet/index.ts:349](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L349)
 
 Registers one stable identity without contacting or authenticating the cluster.
 
@@ -440,7 +478,7 @@ Registers one stable identity without contacting or authenticating the cluster.
 
 > **remove**(`id`): [`ProxmoxClient`](../../classes/ProxmoxClient.md)
 
-Defined in: [src/resources/fleet/index.ts:224](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L224)
+Defined in: [src/resources/fleet/index.ts:413](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L413)
 
 Removes a registration, returning its client and transferring any owned lifecycle back to caller. Existing reads retain their snapshot.
 
@@ -456,11 +494,35 @@ Removes a registration, returning its client and transferring any owned lifecycl
 
 ***
 
+### setCapacityProvider()
+
+> **setCapacityProvider**(`id`, `provider`): `void`
+
+Defined in: [src/resources/fleet/index.ts:368](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L368)
+
+Installs a caller-owned capacity evidence provider; no snapshot or remote mutation is performed.
+
+#### Parameters
+
+##### id
+
+`string`
+
+##### provider
+
+[`CapacityProvider`](../../interfaces/CapacityProvider.md)
+
+#### Returns
+
+`void`
+
+***
+
 ### status()
 
 > **status**(`options?`): `Promise`\<[`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`ClusterStatus`](../../interfaces/ClusterStatus.md)[]\>[]\>
 
-Defined in: [src/resources/fleet/index.ts:334](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L334)
+Defined in: [src/resources/fleet/index.ts:517](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L517)
 
 Observes cluster membership/quorum independently; an unreachable cluster is reported explicitly.
 
@@ -473,3 +535,33 @@ Observes cluster membership/quorum independently; an unreachable cluster is repo
 #### Returns
 
 `Promise`\<[`FleetObservation`](../../type-aliases/FleetObservation.md)\<[`ClusterStatus`](../../interfaces/ClusterStatus.md)[]\>[]\>
+
+***
+
+### toJSON()
+
+> **toJSON**(): `object`
+
+Defined in: [src/resources/fleet/index.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/fleet/index.ts#L44)
+
+Safe automatic serialization without credentials, transport state or registered client objects.
+
+#### Returns
+
+`object`
+
+##### closed
+
+> **closed**: `boolean`
+
+##### clusters
+
+> **clusters**: `number`
+
+##### id
+
+> **id**: `string`
+
+##### type
+
+> **type**: `string` = `"ProxmoxFleet"`

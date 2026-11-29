@@ -20,6 +20,7 @@
 - [@southlayer/proxmox/hardware](@southlayer/proxmox/hardware/README.md)
 - [@southlayer/proxmox/lxc](@southlayer/proxmox/lxc/README.md)
 - [@southlayer/proxmox/metrics](@southlayer/proxmox/metrics/README.md)
+- [@southlayer/proxmox/notifications](@southlayer/proxmox/notifications/README.md)
 - [@southlayer/proxmox/placement](@southlayer/proxmox/placement/README.md)
 - [@southlayer/proxmox/pools](@southlayer/proxmox/pools/README.md)
 - [@southlayer/proxmox/provisioning](@southlayer/proxmox/provisioning/README.md)

@@ -2,9 +2,9 @@
 
 > **provisionVM**(`qemu`, `plan`): [`ProvisioningExecution`](../../classes/ProvisioningExecution.md)
 
-Defined in: [src/resources/provisioning/index.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/index.ts#L83)
+Defined in: [src/resources/provisioning/workflows.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/workflows.ts#L75)
 
-Creates a finite clone/configure/start execution; tasks are awaited before dependent writes.
+Creates explicit preflight/clone/configuration/storage/init/firewall/start/readiness stages.
 
 ## Parameters
 
@@ -14,7 +14,7 @@ Creates a finite clone/configure/start execution; tasks are awaited before depen
 
 ### plan
 
-[`VMProvisioningPlan`](../interfaces/VMProvisioningPlan.md)
+[`VMProvisioningPlan`](../../interfaces/VMProvisioningPlan.md)
 
 ## Returns
 

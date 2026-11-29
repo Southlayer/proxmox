@@ -50,6 +50,7 @@ Public @southlayer/proxmox package entry point.
 - [LXC](classes/LXC.md)
 - [LXCConfigBuilder](classes/LXCConfigBuilder.md)
 - [LXCConfigurationResource](classes/LXCConfigurationResource.md)
+- [LXCProvisioningBuilder](classes/LXCProvisioningBuilder.md)
 - [LXCSnapshots](classes/LXCSnapshots.md)
 - [Metrics](classes/Metrics.md)
 - [MetricServer](classes/MetricServer.md)
@@ -62,6 +63,7 @@ Public @southlayer/proxmox package entry point.
 - [NodeStorages](classes/NodeStorages.md)
 - [NodeSystem](classes/NodeSystem.md)
 - [NodeTasks](classes/NodeTasks.md)
+- [NotificationConfiguration](classes/NotificationConfiguration.md)
 - [PlacementPolicyBuilder](classes/PlacementPolicyBuilder.md)
 - [ProvisioningExecution](classes/ProvisioningExecution.md)
 - [ProxmoxApiError](classes/ProxmoxApiError.md)
@@ -73,6 +75,7 @@ Public @southlayer/proxmox package entry point.
 - [ProxmoxConnectionError](classes/ProxmoxConnectionError.md)
 - [ProxmoxError](classes/ProxmoxError.md)
 - [ProxmoxGuestExecutionCancellationError](classes/ProxmoxGuestExecutionCancellationError.md)
+- [ProxmoxGuestExecutionClosedError](classes/ProxmoxGuestExecutionClosedError.md)
 - [ProxmoxGuestExecutionTimeoutError](classes/ProxmoxGuestExecutionTimeoutError.md)
 - [ProxmoxGuestProcessError](classes/ProxmoxGuestProcessError.md)
 - [ProxmoxGuestProcessStaleError](classes/ProxmoxGuestProcessStaleError.md)
@@ -93,6 +96,10 @@ Public @southlayer/proxmox package entry point.
 - [SDNAddresses](classes/SDNAddresses.md)
 - [SDNController](classes/SDNController.md)
 - [SDNControllers](classes/SDNControllers.md)
+- [SDNFabric](classes/SDNFabric.md)
+- [SDNFabricNode](classes/SDNFabricNode.md)
+- [SDNFabricNodes](classes/SDNFabricNodes.md)
+- [SDNFabrics](classes/SDNFabrics.md)
 - [SDNIPAM](classes/SDNIPAM.md)
 - [SDNIPAMs](classes/SDNIPAMs.md)
 - [SDNLock](classes/SDNLock.md)
@@ -121,6 +128,7 @@ Public @southlayer/proxmox package entry point.
 - [VMMetrics](classes/VMMetrics.md)
 - [VMNetworkInterface](classes/VMNetworkInterface.md)
 - [VMPassthrough](classes/VMPassthrough.md)
+- [VMProvisioningBuilder](classes/VMProvisioningBuilder.md)
 - [VMSnapshot](classes/VMSnapshot.md)
 - [VMSnapshots](classes/VMSnapshots.md)
 
@@ -194,6 +202,9 @@ Public @southlayer/proxmox package entry point.
 - [DiskEntry](interfaces/DiskEntry.md)
 - [DiskMetrics](interfaces/DiskMetrics.md)
 - [DiskProperties](interfaces/DiskProperties.md)
+- [FabricConfig](interfaces/FabricConfig.md)
+- [FabricNodeConfig](interfaces/FabricNodeConfig.md)
+- [FabricWriteOptions](interfaces/FabricWriteOptions.md)
 - [FirewallAliasInfo](interfaces/FirewallAliasInfo.md)
 - [FirewallIPSetEntry](interfaces/FirewallIPSetEntry.md)
 - [FirewallIPSetInfo](interfaces/FirewallIPSetInfo.md)
@@ -247,6 +258,7 @@ Public @southlayer/proxmox package entry point.
 - [LXCMigrateOptions](interfaces/LXCMigrateOptions.md)
 - [LXCNetwork](interfaces/LXCNetwork.md)
 - [LXCPendingChange](interfaces/LXCPendingChange.md)
+- [LXCProvisioningPlan](interfaces/LXCProvisioningPlan.md)
 - [LXCSnapshotInfo](interfaces/LXCSnapshotInfo.md)
 - [LXCVolume](interfaces/LXCVolume.md)
 - [LXCWriteOptions](interfaces/LXCWriteOptions.md)
@@ -357,6 +369,7 @@ Public @southlayer/proxmox package entry point.
 - [VmHistoryOptions](interfaces/VmHistoryOptions.md)
 - [VmHistoryPoint](interfaces/VmHistoryPoint.md)
 - [VmMetrics](interfaces/VmMetrics.md)
+- [VMProvisioningPlan](interfaces/VMProvisioningPlan.md)
 - [VMSnapshotInfo](interfaces/VMSnapshotInfo.md)
 - [VMStatus](interfaces/VMStatus.md)
 - [VNetConfiguration](interfaces/VNetConfiguration.md)
@@ -387,6 +400,7 @@ Public @southlayer/proxmox package entry point.
 - [DiskId](type-aliases/DiskId.md)
 - [DiskSource](type-aliases/DiskSource.md)
 - [ErrorCode](type-aliases/ErrorCode.md)
+- [FabricProtocol](type-aliases/FabricProtocol.md)
 - [FileStorageSettings](type-aliases/FileStorageSettings.md)
 - [FirewallAction](type-aliases/FirewallAction.md)
 - [FirewallLogLevel](type-aliases/FirewallLogLevel.md)
@@ -444,8 +458,10 @@ Public @southlayer/proxmox package entry point.
 - [counterRate](functions/counterRate.md)
 - [evaluatePlacement](functions/evaluatePlacement.md)
 - [inspectCertificateChain](functions/inspectCertificateChain.md)
+- [notificationValue](functions/notificationValue.md)
 - [parseTaskProgress](functions/parseTaskProgress.md)
 - [parseUPID](functions/parseUPID.md)
+- [provisionGuestSoftware](functions/provisionGuestSoftware.md)
 - [qemuCloneProgress](functions/qemuCloneProgress.md)
 - [qemuDiskImportProgress](functions/qemuDiskImportProgress.md)
 - [qemuDiskMoveProgress](functions/qemuDiskMoveProgress.md)
@@ -647,12 +663,6 @@ Re-exports [InfrastructureTopology](topology/classes/InfrastructureTopology.md)
 
 ***
 
-### LXCProvisioningPlan
-
-Re-exports [LXCProvisioningPlan](provisioning/interfaces/LXCProvisioningPlan.md)
-
-***
-
 ### NativeConfiguration
 
 Re-exports [NativeConfiguration](declarative/type-aliases/NativeConfiguration.md)
@@ -662,6 +672,12 @@ Re-exports [NativeConfiguration](declarative/type-aliases/NativeConfiguration.md
 ### NodeDevices
 
 Re-exports [NodeDevices](hardware/classes/NodeDevices.md)
+
+***
+
+### Notifications
+
+Re-exports [Notifications](notifications/classes/Notifications.md)
 
 ***
 
@@ -758,15 +774,3 @@ Re-exports [TopologyNode](topology/interfaces/TopologyNode.md)
 ### validateACLPath
 
 Re-exports [validateACLPath](access/functions/validateACLPath.md)
-
-***
-
-### VMProvisioningBuilder
-
-Re-exports [VMProvisioningBuilder](provisioning/classes/VMProvisioningBuilder.md)
-
-***
-
-### VMProvisioningPlan
-
-Re-exports [VMProvisioningPlan](provisioning/interfaces/VMProvisioningPlan.md)

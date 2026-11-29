@@ -10,11 +10,25 @@ Caller-defined batch identity plus ordinary hard requirements.
 
 ## Properties
 
+### affinity?
+
+> `optional` **affinity?**: readonly `object`[]
+
+Defined in: [src/resources/placement/types.ts:128](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L128)
+
+Qualified resources required on the same node; all must match.
+
+#### Inherited from
+
+[`PlacementRequest`](../../interfaces/PlacementRequest.md).[`affinity`](../../interfaces/PlacementRequest.md#affinity)
+
+***
+
 ### allowedNodes?
 
 > `optional` **allowedNodes?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L112)
+Defined in: [src/resources/placement/types.ts:118](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L118)
 
 Request allowlist intersects policy allowlist.
 
@@ -24,11 +38,25 @@ Request allowlist intersects policy allowlist.
 
 ***
 
+### antiAffinity?
+
+> `optional` **antiAffinity?**: readonly `object`[]
+
+Defined in: [src/resources/placement/types.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L132)
+
+Qualified resources prohibited on this node.
+
+#### Inherited from
+
+[`PlacementRequest`](../../interfaces/PlacementRequest.md).[`antiAffinity`](../../interfaces/PlacementRequest.md#antiaffinity)
+
+***
+
 ### cores
 
 > **cores**: `number`
 
-Defined in: [src/resources/placement/types.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L102)
+Defined in: [src/resources/placement/types.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L108)
 
 Requested virtual CPUs, positive integer.
 
@@ -42,7 +70,7 @@ Requested virtual CPUs, positive integer.
 
 > `optional` **cpuModel?**: `string`
 
-Defined in: [src/resources/placement/types.ts:109](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L109)
+Defined in: [src/resources/placement/types.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L115)
 
 Required CPU compatibility evidence.
 
@@ -52,11 +80,35 @@ Required CPU compatibility evidence.
 
 ***
 
+### eligibility?
+
+> `optional` **eligibility?**: (`node`) => `boolean`
+
+Defined in: [src/resources/placement/types.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L136)
+
+Explicit application hard constraint, evaluated on a defensive observation.
+
+#### Parameters
+
+##### node
+
+[`NodeCapacity`](../../interfaces/NodeCapacity.md)
+
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`PlacementRequest`](../../interfaces/PlacementRequest.md).[`eligibility`](../../interfaces/PlacementRequest.md#eligibility)
+
+***
+
 ### excludedNodes?
 
 > `optional` **excludedNodes?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L113)
+Defined in: [src/resources/placement/types.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L119)
 
 Request exclusions add to policy exclusions.
 
@@ -70,7 +122,7 @@ Request exclusions add to policy exclusions.
 
 > `optional` **guestType?**: `"qemu"` \| `"lxc"`
 
-Defined in: [src/resources/placement/types.ts:100](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L100)
+Defined in: [src/resources/placement/types.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L106)
 
 Target native guest storage capability; default qemu.
 
@@ -84,7 +136,7 @@ Target native guest storage capability; default qemu.
 
 > `optional` **hardware?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:110](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L110)
+Defined in: [src/resources/placement/types.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L116)
 
 Required hardware mapping/device labels.
 
@@ -108,7 +160,7 @@ Unique application request ID; never a native VMID reservation.
 
 > `optional` **includeRejected?**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L115)
+Defined in: [src/resources/placement/types.ts:121](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L121)
 
 Include ineligible candidates with explanations; default false.
 
@@ -122,7 +174,7 @@ Include ineligible candidates with explanations; default false.
 
 > `optional` **labels?**: `Readonly`\<`Record`\<`string`, `string`\>\>
 
-Defined in: [src/resources/placement/types.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L111)
+Defined in: [src/resources/placement/types.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L117)
 
 Required application labels.
 
@@ -136,7 +188,7 @@ Required application labels.
 
 > **memory**: `number`
 
-Defined in: [src/resources/placement/types.ts:103](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L103)
+Defined in: [src/resources/placement/types.ts:109](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L109)
 
 Requested memory in MiB, positive integer.
 
@@ -150,7 +202,7 @@ Requested memory in MiB, positive integer.
 
 > `optional` **network?**: `string`
 
-Defined in: [src/resources/placement/types.ts:107](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L107)
+Defined in: [src/resources/placement/types.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L113)
 
 Required network/VNet.
 
@@ -160,11 +212,49 @@ Required network/VNet.
 
 ***
 
+### preferences?
+
+> `optional` **preferences?**: `object`
+
+Defined in: [src/resources/placement/types.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L139)
+
+Soft preferences never relax hard constraints.
+
+#### clusters?
+
+> `optional` **clusters?**: readonly `string`[]
+
+Preferred cluster identities.
+
+#### regions?
+
+> `optional` **regions?**: readonly `string`[]
+
+Preferred application regions, ranked in caller order.
+
+#### storage?
+
+> `optional` **storage?**: readonly `string`[]
+
+Preferred native storage IDs.
+
+#### weight?
+
+> `optional` **weight?**: `number`
+
+Nonnegative preference weight; default 1.
+
+#### Inherited from
+
+[`PlacementRequest`](../../interfaces/PlacementRequest.md).[`preferences`](../../interfaces/PlacementRequest.md#preferences)
+
+***
+
 ### reservations?
 
 > `optional` **reservations?**: readonly [`PlacementReservation`](../../interfaces/PlacementReservation.md)[]
 
-Defined in: [src/resources/placement/types.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L116)
+Defined in: [src/resources/placement/types.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L122)
 
 Explicit caller-owned reservation snapshot.
 
@@ -178,7 +268,7 @@ Explicit caller-owned reservation snapshot.
 
 > `optional` **score?**: (`candidate`) => `number`
 
-Defined in: [src/resources/placement/types.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L122)
+Defined in: [src/resources/placement/types.ts:145](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L145)
 
 Application scorer over a defensive candidate snapshot; cannot override eligibility.
 
@@ -216,7 +306,7 @@ Cancels local I/O without cancelling remote operations.
 
 > **storage**: `` `${number}B` `` \| `` `${number}K` `` \| `` `${number}M` `` \| `` `${number}G` `` \| `` `${number}T` `` \| `` `${number}KiB` `` \| `` `${number}MiB` `` \| `` `${number}GiB` `` \| `` `${number}TiB` `` \| `` `${number}KB` `` \| `` `${number}MB` `` \| `` `${number}GB` `` \| `` `${number}TB` ``
 
-Defined in: [src/resources/placement/types.ts:104](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L104)
+Defined in: [src/resources/placement/types.ts:110](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L110)
 
 Requested disk capacity with explicit units.
 
@@ -230,7 +320,7 @@ Requested disk capacity with explicit units.
 
 > `optional` **storageBackend?**: `string`
 
-Defined in: [src/resources/placement/types.ts:105](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L105)
+Defined in: [src/resources/placement/types.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L111)
 
 Required native backend type.
 
@@ -244,7 +334,7 @@ Required native backend type.
 
 > `optional` **storageId?**: `string`
 
-Defined in: [src/resources/placement/types.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L106)
+Defined in: [src/resources/placement/types.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L112)
 
 Required storage ID.
 
@@ -258,7 +348,7 @@ Required storage ID.
 
 > `optional` **strategy?**: [`PlacementStrategy`](../../type-aliases/PlacementStrategy.md)
 
-Defined in: [src/resources/placement/types.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L114)
+Defined in: [src/resources/placement/types.ts:120](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L120)
 
 Ranking strategy; default least-utilized.
 
@@ -272,7 +362,7 @@ Ranking strategy; default least-utilized.
 
 > `optional` **template?**: `string`
 
-Defined in: [src/resources/placement/types.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L108)
+Defined in: [src/resources/placement/types.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L114)
 
 Required template volume.
 
@@ -286,7 +376,7 @@ Required template volume.
 
 > `optional` **weights?**: `object`
 
-Defined in: [src/resources/placement/types.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L117)
+Defined in: [src/resources/placement/types.ts:123](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L123)
 
 Nonnegative score weights for weighted ranking.
 

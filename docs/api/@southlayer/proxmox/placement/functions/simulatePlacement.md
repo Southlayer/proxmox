@@ -1,6 +1,6 @@
 # Function: simulatePlacement()
 
-> **simulatePlacement**(`snapshot`, `requests`, `policy?`): [`SimulationResult`](../interfaces/SimulationResult.md)[]
+> **simulatePlacement**(`snapshot`, `requests`, `policy?`, `select?`): [`SimulationResult`](../interfaces/SimulationResult.md)[]
 
 Defined in: [src/resources/placement/simulation.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/simulation.ts#L23)
 
@@ -19,6 +19,10 @@ readonly [`SimulationRequest`](../interfaces/SimulationRequest.md)[]
 ### policy?
 
 [`PlacementPolicy`](../../interfaces/PlacementPolicy.md) = `defaultPlacementPolicy`
+
+### select?
+
+(`request`) => [`CapacitySnapshot`](../../interfaces/CapacitySnapshot.md)
 
 ## Returns
 

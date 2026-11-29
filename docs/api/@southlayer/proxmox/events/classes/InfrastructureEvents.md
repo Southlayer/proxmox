@@ -1,6 +1,6 @@
 # Class: InfrastructureEvents
 
-Defined in: [src/resources/events/index.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L39)
+Defined in: [src/resources/events/index.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L54)
 
 Demand-driven subscription retaining only previous inventory and a bounded transition batch.
 
@@ -10,7 +10,7 @@ Demand-driven subscription retaining only previous inventory and a bounded trans
 
 > **new InfrastructureEvents**(`source`, `lifetime?`): `InfrastructureEvents`
 
-Defined in: [src/resources/events/index.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L41)
+Defined in: [src/resources/events/index.ts:56](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L56)
 
 Saves an inert source with no polling or background timers.
 
@@ -34,7 +34,7 @@ Saves an inert source with no polling or background timers.
 
 > **watch**(`options?`): `AsyncIterableIterator`\<[`InfrastructureEvent`](../interfaces/InfrastructureEvent.md)\>
 
-Defined in: [src/resources/events/index.ts:46](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L46)
+Defined in: [src/resources/events/index.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/events/index.ts#L61)
 
 Starts no I/O until the caller requests next(); backpressure pauses polling after each event.
 

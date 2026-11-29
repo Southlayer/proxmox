@@ -1,6 +1,6 @@
 # Interface: ClientOptions
 
-Defined in: [src/core/client.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L43)
+Defined in: [src/core/client.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L49)
 
 Cluster connection settings. Keep endpoint/CA configuration under application control.
 
@@ -14,7 +14,7 @@ Cluster connection settings. Keep endpoint/CA configuration under application co
 
 > **auth**: [`Authentication`](../type-aliases/Authentication.md)
 
-Defined in: [src/core/client.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L47)
+Defined in: [src/core/client.ts:53](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L53)
 
 Credentials scoped to this cluster.
 
@@ -24,7 +24,7 @@ Credentials scoped to this cluster.
 
 > `optional` **ca?**: `string`
 
-Defined in: [src/core/transport.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L82)
+Defined in: [src/core/transport.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L83)
 
 PEM trust roots replacing defaults; hostname verification is still required.
 
@@ -38,7 +38,7 @@ PEM trust roots replacing defaults; hostname verification is still required.
 
 > `optional` **concurrency?**: `number`
 
-Defined in: [src/core/transport.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L88)
+Defined in: [src/core/transport.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L89)
 
 Maximum active requests; excess requests fail without queuing. Default 16.
 
@@ -52,7 +52,7 @@ Maximum active requests; excess requests fail without queuing. Default 16.
 
 > **endpoint**: `string`
 
-Defined in: [src/core/transport.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L78)
+Defined in: [src/core/transport.ts:79](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L79)
 
 HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
@@ -66,7 +66,7 @@ HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
 > `optional` **maxResponseBytes?**: `number`
 
-Defined in: [src/core/transport.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L86)
+Defined in: [src/core/transport.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L87)
 
 Maximum response bytes buffered per request; default 1 MiB.
 
@@ -80,7 +80,7 @@ Maximum response bytes buffered per request; default 1 MiB.
 
 > `optional` **taskMonitoring?**: [`TaskMonitoringOptions`](TaskMonitoringOptions.md)
 
-Defined in: [src/core/client.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L45)
+Defined in: [src/core/client.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L51)
 
 Bounded task monitoring capacity; no background polling is started by configuration.
 
@@ -90,7 +90,7 @@ Bounded task monitoring capacity; no background polling is started by configurat
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: [src/core/transport.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L84)
+Defined in: [src/core/transport.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L85)
 
 Deadline covering connection and response consumption; default 15000 milliseconds.
 
@@ -104,7 +104,7 @@ Deadline covering connection and response consumption; default 15000 millisecond
 
 > `optional` **tls?**: [`TlsOptions`](TlsOptions.md)
 
-Defined in: [src/core/transport.ts:80](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L80)
+Defined in: [src/core/transport.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L81)
 
 Owned transport TLS policy; never changes process-global trust.
 
@@ -118,6 +118,6 @@ Owned transport TLS policy; never changes process-global trust.
 
 > `optional` **transport?**: [`Transport`](Transport.md)
 
-Defined in: [src/core/client.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L49)
+Defined in: [src/core/client.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L55)
 
 Optional caller-owned transport, never closed by this client.

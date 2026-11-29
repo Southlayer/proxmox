@@ -2,7 +2,7 @@
 
 > **diffConfiguration**(`observed`, `desired`, `remove?`): [`ConfigurationChange`](../interfaces/ConfigurationChange.md)[]
 
-Defined in: [src/resources/declarative/index.ts:99](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L99)
+Defined in: [src/resources/declarative/index.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L112)
 
 Compares only managed properties and explicit safe removals; never interprets omission as deletion.
 

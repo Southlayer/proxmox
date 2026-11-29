@@ -2,7 +2,7 @@
 
 > **applyConfigurationPlan**\<`T`\>(`binding`, `identity`, `plan`, `read`, `write`, `options?`): `Promise`\<`T`\>
 
-Defined in: [src/resources/declarative/index.ts:182](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L182)
+Defined in: [src/resources/declarative/index.ts:233](https://github.com/Southlayer/proxmox/blob/main/src/resources/declarative/index.ts#L233)
 
 Checks identity and stale digest before dispatch; native digest closes the subsequent read/write race.
 

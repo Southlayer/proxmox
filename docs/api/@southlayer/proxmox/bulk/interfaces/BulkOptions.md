@@ -1,8 +1,8 @@
 # Interface: BulkOptions
 
-Defined in: [src/resources/bulk/index.ts:4](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L4)
+Defined in: [src/resources/bulk/index.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L10)
 
-Execution controls; callbacks must honor cancellation and never silently replay writes.
+Explicit execution controls; no remote operation is silently replayed.
 
 ## Properties
 
@@ -10,9 +10,9 @@ Execution controls; callbacks must honor cancellation and never silently replay 
 
 > `optional` **concurrency?**: `number`
 
-Defined in: [src/resources/bulk/index.ts:5](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L5)
+Defined in: [src/resources/bulk/index.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L11)
 
-Maximum concurrent callbacks; default 4, maximum 64.
+Active callback limit, default min(4, client limit), maximum 64.
 
 ***
 
@@ -20,9 +20,19 @@ Maximum concurrent callbacks; default 4, maximum 64.
 
 > `optional` **failFast?**: `boolean`
 
-Defined in: [src/resources/bulk/index.ts:6](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L6)
+Defined in: [src/resources/bulk/index.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L12)
 
-Stop scheduling after the first failure; active writes may still complete.
+Stop scheduling after first observed failure; active writes may finish.
+
+***
+
+### mode?
+
+> `optional` **mode?**: `"write"` \| `"read"`
+
+Defined in: [src/resources/bulk/index.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L15)
+
+Explicit read-only callbacks may use precise local cancellation outcome; default write is conservative.
 
 ***
 
@@ -30,6 +40,16 @@ Stop scheduling after the first failure; active writes may still complete.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [src/resources/bulk/index.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L7)
+Defined in: [src/resources/bulk/index.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L13)
 
-Cancel queued work and notify active callbacks.
+Local cancellation, never remote cancellation.
+
+***
+
+### timeoutMs?
+
+> `optional` **timeoutMs?**: `number`
+
+Defined in: [src/resources/bulk/index.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/bulk/index.ts#L14)
+
+Whole batch deadline milliseconds, including queued work.

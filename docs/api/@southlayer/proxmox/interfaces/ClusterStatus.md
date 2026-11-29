@@ -78,7 +78,7 @@ Additional native fields, without fabricated defaults.
 
 ### type
 
-> **type**: `"node"` \| `"cluster"`
+> **type**: `"cluster"` \| `"node"`
 
 Defined in: [src/resources/cluster/types.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/types.ts#L13)
 

@@ -1,6 +1,6 @@
 # Interface: PlacementPolicy
 
-Defined in: [src/resources/placement/types.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L82)
+Defined in: [src/resources/placement/types.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L88)
 
 Explicit admission policy; memory/storage overcommit never enabled by default.
 
@@ -10,7 +10,7 @@ Explicit admission policy; memory/storage overcommit never enabled by default.
 
 > `optional` **allowedNodes?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:92](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L92)
+Defined in: [src/resources/placement/types.ts:98](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L98)
 
 Policy node allowlist, intersected with request allowlist.
 
@@ -20,7 +20,7 @@ Policy node allowlist, intersected with request allowlist.
 
 > **allowThin**: `boolean`
 
-Defined in: [src/resources/placement/types.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L90)
+Defined in: [src/resources/placement/types.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L96)
 
 Permit explicitly known thin backends; still bounded by reported free bytes.
 
@@ -30,7 +30,7 @@ Permit explicitly known thin backends; still bounded by reported free bytes.
 
 > **cpuOvercommit**: `number`
 
-Defined in: [src/resources/placement/types.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L83)
+Defined in: [src/resources/placement/types.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L89)
 
 Virtual CPUs per logical CPU; default 1.
 
@@ -40,7 +40,7 @@ Virtual CPUs per logical CPU; default 1.
 
 > `optional` **excludedNodes?**: readonly `string`[]
 
-Defined in: [src/resources/placement/types.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L93)
+Defined in: [src/resources/placement/types.ts:99](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L99)
 
 Policy node denylist, never overridden by a request.
 
@@ -50,7 +50,7 @@ Policy node denylist, never overridden by a request.
 
 > **maxAgeMs**: `number`
 
-Defined in: [src/resources/placement/types.ts:91](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L91)
+Defined in: [src/resources/placement/types.ts:97](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L97)
 
 Maximum observation age in milliseconds; default 30000.
 
@@ -60,7 +60,7 @@ Maximum observation age in milliseconds; default 30000.
 
 > **memoryOvercommit**: `number`
 
-Defined in: [src/resources/placement/types.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L84)
+Defined in: [src/resources/placement/types.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L90)
 
 Configured memory/physical memory ratio; default 1.
 
@@ -70,7 +70,7 @@ Configured memory/physical memory ratio; default 1.
 
 > **minimumCpu**: `number`
 
-Defined in: [src/resources/placement/types.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L87)
+Defined in: [src/resources/placement/types.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L93)
 
 Required remaining vCPUs after request; default 0.
 
@@ -80,7 +80,7 @@ Required remaining vCPUs after request; default 0.
 
 > **minimumMemory**: `number`
 
-Defined in: [src/resources/placement/types.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L88)
+Defined in: [src/resources/placement/types.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L94)
 
 Required remaining memory in MiB; default 0.
 
@@ -90,7 +90,7 @@ Required remaining memory in MiB; default 0.
 
 > **minimumStorage**: `number`
 
-Defined in: [src/resources/placement/types.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L89)
+Defined in: [src/resources/placement/types.ts:95](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L95)
 
 Required remaining storage bytes; default 0.
 
@@ -100,7 +100,7 @@ Required remaining storage bytes; default 0.
 
 > **reserveMemory**: `number`
 
-Defined in: [src/resources/placement/types.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L85)
+Defined in: [src/resources/placement/types.ts:91](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L91)
 
 Host memory reservation in MiB; default 0.
 
@@ -110,6 +110,6 @@ Host memory reservation in MiB; default 0.
 
 > **reserveStorage**: `number`
 
-Defined in: [src/resources/placement/types.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L86)
+Defined in: [src/resources/placement/types.ts:92](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L92)
 
 Storage reservation in bytes per selected backend; default 0.

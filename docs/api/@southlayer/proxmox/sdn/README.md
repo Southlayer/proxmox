@@ -22,6 +22,30 @@ Re-exports [DHCPRange](../interfaces/DHCPRange.md)
 
 ***
 
+### FabricConfig
+
+Re-exports [FabricConfig](../interfaces/FabricConfig.md)
+
+***
+
+### FabricNodeConfig
+
+Re-exports [FabricNodeConfig](../interfaces/FabricNodeConfig.md)
+
+***
+
+### FabricProtocol
+
+Re-exports [FabricProtocol](../type-aliases/FabricProtocol.md)
+
+***
+
+### FabricWriteOptions
+
+Re-exports [FabricWriteOptions](../interfaces/FabricWriteOptions.md)
+
+***
+
 ### IPAMAllocation
 
 Re-exports [IPAMAllocation](../interfaces/IPAMAllocation.md)
@@ -79,6 +103,30 @@ Re-exports [SDNController](../classes/SDNController.md)
 ### SDNControllers
 
 Re-exports [SDNControllers](../classes/SDNControllers.md)
+
+***
+
+### SDNFabric
+
+Re-exports [SDNFabric](../classes/SDNFabric.md)
+
+***
+
+### SDNFabricNode
+
+Re-exports [SDNFabricNode](../classes/SDNFabricNode.md)
+
+***
+
+### SDNFabricNodes
+
+Re-exports [SDNFabricNodes](../classes/SDNFabricNodes.md)
+
+***
+
+### SDNFabrics
+
+Re-exports [SDNFabrics](../classes/SDNFabrics.md)
 
 ***
 

@@ -46,7 +46,7 @@ Applies decoded native settings without regenerating, booting or restarting a VM
 
 ##### config
 
-[`NativeCloudInitConfig`](../interfaces/NativeCloudInitConfig.md) \| [`CloudInitConfiguration`](../interfaces/CloudInitConfiguration.md)
+[`CloudInitConfiguration`](../interfaces/CloudInitConfiguration.md) \| [`NativeCloudInitConfig`](../interfaces/NativeCloudInitConfig.md)
 
 Native settings; existing user snippets require explicit replacement acknowledgement.
 

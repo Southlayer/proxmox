@@ -8,10 +8,17 @@ Qualified observed infrastructure graphs.
 
 ## Interfaces
 
+- [TopologyDiscoveryOptions](interfaces/TopologyDiscoveryOptions.md)
 - [TopologyEdge](interfaces/TopologyEdge.md)
+- [TopologyIdentity](interfaces/TopologyIdentity.md)
 - [TopologyNode](interfaces/TopologyNode.md)
+
+## Type Aliases
+
+- [TopologySection](type-aliases/TopologySection.md)
 
 ## Functions
 
+- [discoverTopology](functions/discoverTopology.md)
 - [resourceTopology](functions/resourceTopology.md)
 - [topologyIdentity](functions/topologyIdentity.md)

@@ -1,6 +1,6 @@
 # Class: LXCConfigurationResource
 
-Defined in: [src/resources/lxc/config-resource.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L36)
+Defined in: [src/resources/lxc/config-resource.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L42)
 
 Explicit current/desired/pending configuration reads with synchronous pending reversion.
 
@@ -10,7 +10,7 @@ Explicit current/desired/pending configuration reads with synchronous pending re
 
 > **apply**(`plan`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/lxc/config-resource.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L58)
+Defined in: [src/resources/lxc/config-resource.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L102)
 
 Applies once using native synchronous PUT and digest protection; never restarts or rolls back infrastructure.
 
@@ -30,11 +30,35 @@ Applies once using native synchronous PUT and digest protection; never restarts 
 
 ***
 
+### applyDetailed()
+
+> **applyDetailed**(`plan`, `options?`): `Promise`\<[`ConfigurationApplication`](../declarative/interfaces/ConfigurationApplication.md)\<`unknown`\>\>
+
+Defined in: [src/resources/lxc/config-resource.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L83)
+
+Returns safe native submission/partial-outcome evidence without treating acknowledgements as convergence.
+
+#### Parameters
+
+##### plan
+
+[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`ConfigurationApplication`](../declarative/interfaces/ConfigurationApplication.md)\<`unknown`\>\>
+
+***
+
 ### current()
 
 > **current**(`options?`): `Promise`\<[`LXCConfiguration`](../interfaces/LXCConfiguration.md)\>
 
-Defined in: [src/resources/lxc/config-resource.ts:99](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L99)
+Defined in: [src/resources/lxc/config-resource.ts:143](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L143)
 
 Reads active values explicitly; does not imply every desired change is hot-pluggable.
 
@@ -54,7 +78,7 @@ Reads active values explicitly; does not imply every desired change is hot-plugg
 
 > **diff**(`config`, `options?`): `Promise`\<[`ConfigurationChange`](../declarative/interfaces/ConfigurationChange.md)[]\>
 
-Defined in: [src/resources/lxc/config-resource.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L43)
+Defined in: [src/resources/lxc/config-resource.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L49)
 
 Compares only managed desired native fields, preserving omitted configuration.
 
@@ -66,7 +90,7 @@ Compares only managed desired native fields, preserving omitted configuration.
 
 ##### options?
 
-[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+[`ConfigurationPlanningOptions`](../declarative/interfaces/ConfigurationPlanningOptions.md) = `{}`
 
 #### Returns
 
@@ -78,7 +102,7 @@ Compares only managed desired native fields, preserving omitted configuration.
 
 > **get**(`options?`): `Promise`\<[`LXCConfiguration`](../interfaces/LXCConfiguration.md)\>
 
-Defined in: [src/resources/lxc/config-resource.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L77)
+Defined in: [src/resources/lxc/config-resource.ts:121](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L121)
 
 Reads desired configuration by default, or current with current=true.
 
@@ -98,7 +122,7 @@ Reads desired configuration by default, or current with current=true.
 
 > **pending**(`options?`): `Promise`\<[`LXCPendingChange`](../interfaces/LXCPendingChange.md)[]\>
 
-Defined in: [src/resources/lxc/config-resource.ts:103](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L103)
+Defined in: [src/resources/lxc/config-resource.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L147)
 
 Reads pending evidence without inventing restart requirements.
 
@@ -118,9 +142,9 @@ Reads pending evidence without inventing restart requirements.
 
 > **plan**(`config`, `options?`): `Promise`\<[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)\>
 
-Defined in: [src/resources/lxc/config-resource.ts:48](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L48)
+Defined in: [src/resources/lxc/config-resource.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L63)
 
-Creates a read-only native digest plan without treating containers as QEMU guests.
+Creates a digest-protected plan for an explicit active/desired/pending comparison view.
 
 #### Parameters
 
@@ -130,7 +154,7 @@ Creates a read-only native digest plan without treating containers as QEMU guest
 
 ##### options?
 
-[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+[`ConfigurationPlanningOptions`](../declarative/interfaces/ConfigurationPlanningOptions.md) = `{}`
 
 #### Returns
 
@@ -138,11 +162,35 @@ Creates a read-only native digest plan without treating containers as QEMU guest
 
 ***
 
+### reconcile()
+
+> **reconcile**(`plan`, `options?`): `Promise`\<[`ConfigurationChange`](../declarative/interfaces/ConfigurationChange.md)[]\>
+
+Defined in: [src/resources/lxc/config-resource.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L87)
+
+Re-observes managed drift after submission/failure; never retries, restarts or rolls back infrastructure.
+
+#### Parameters
+
+##### plan
+
+[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`ConfigurationChange`](../declarative/interfaces/ConfigurationChange.md)[]\>
+
+***
+
 ### revert()
 
 > **revert**(`keys`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/lxc/config-resource.ts:118](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L118)
+Defined in: [src/resources/lxc/config-resource.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L162)
 
 Reverts explicitly named pending fields, with optional optimistic concurrency.
 

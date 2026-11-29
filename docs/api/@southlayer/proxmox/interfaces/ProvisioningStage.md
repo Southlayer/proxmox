@@ -1,8 +1,8 @@
 # Interface: ProvisioningStage
 
-Defined in: [src/resources/provisioning/execution.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L15)
+Defined in: [src/resources/provisioning/execution.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L32)
 
-Safe checkpoint evidence, without payloads, passwords or guest command output.
+Safe checkpoint evidence, without passwords or guest command output.
 
 ## Properties
 
@@ -10,9 +10,9 @@ Safe checkpoint evidence, without payloads, passwords or guest command output.
 
 > `optional` **code?**: `string`
 
-Defined in: [src/resources/provisioning/execution.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L21)
+Defined in: [src/resources/provisioning/execution.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L38)
 
-Stable error code only.
+Safe error category.
 
 ***
 
@@ -20,9 +20,29 @@ Stable error code only.
 
 > `optional` **finishedAt?**: `number`
 
-Defined in: [src/resources/provisioning/execution.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L20)
+Defined in: [src/resources/provisioning/execution.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L37)
 
-Finish wall-clock milliseconds.
+Wall-clock finish milliseconds.
+
+***
+
+### guestExitCode?
+
+> `optional` **guestExitCode?**: `number`
+
+Defined in: [src/resources/provisioning/execution.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L42)
+
+Native guest exit code, if available.
+
+***
+
+### guestPid?
+
+> `optional` **guestPid?**: `number`
+
+Defined in: [src/resources/provisioning/execution.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L41)
+
+Known native guest PID, never a host UPID.
 
 ***
 
@@ -30,7 +50,7 @@ Finish wall-clock milliseconds.
 
 > **id**: `string`
 
-Defined in: [src/resources/provisioning/execution.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L16)
+Defined in: [src/resources/provisioning/execution.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L33)
 
 Stable stage ID.
 
@@ -40,9 +60,19 @@ Stable stage ID.
 
 > `optional` **outcomeUnknown?**: `boolean`
 
-Defined in: [src/resources/provisioning/execution.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L22)
+Defined in: [src/resources/provisioning/execution.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L39)
 
-Submitted remote operation may have executed.
+Remote operation may have executed.
+
+***
+
+### percent?
+
+> `optional` **percent?**: `number` \| `null`
+
+Defined in: [src/resources/provisioning/execution.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L43)
+
+Native parser percentage, not a fabricated universal progress value.
 
 ***
 
@@ -50,9 +80,9 @@ Submitted remote operation may have executed.
 
 > `optional` **startedAt?**: `number`
 
-Defined in: [src/resources/provisioning/execution.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L19)
+Defined in: [src/resources/provisioning/execution.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L36)
 
-Start wall-clock milliseconds.
+Wall-clock start milliseconds.
 
 ***
 
@@ -60,6 +90,16 @@ Start wall-clock milliseconds.
 
 > **status**: `"failed"` \| `"completed"` \| `"running"` \| `"pending"`
 
-Defined in: [src/resources/provisioning/execution.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L17)
+Defined in: [src/resources/provisioning/execution.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L34)
 
-Local execution status, not a claim of remote rollback.
+Local status; never proof of remote rollback.
+
+***
+
+### task?
+
+> `optional` **task?**: [`TaskReference`](TaskReference.md)
+
+Defined in: [src/resources/provisioning/execution.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/provisioning/execution.ts#L40)
+
+Credential-free native operation reference, recorded before monitoring.

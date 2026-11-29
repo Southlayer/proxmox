@@ -1,6 +1,6 @@
 # Interface: LXCConfiguration
 
-Defined in: [src/resources/lxc/config-resource.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L21)
+Defined in: [src/resources/lxc/config-resource.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L27)
 
 Native configuration with known scalar types and preserved future fields.
 
@@ -18,7 +18,7 @@ Native configuration with known scalar types and preserved future fields.
 
 > `optional` **cores?**: `number`
 
-Defined in: [src/resources/lxc/config-resource.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L25)
+Defined in: [src/resources/lxc/config-resource.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L31)
 
 Native configured core count.
 
@@ -28,7 +28,7 @@ Native configured core count.
 
 > `optional` **digest?**: `string`
 
-Defined in: [src/resources/lxc/config-resource.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L22)
+Defined in: [src/resources/lxc/config-resource.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L28)
 
 Config SHA-1 digest.
 
@@ -38,7 +38,7 @@ Config SHA-1 digest.
 
 > `optional` **hostname?**: `string`
 
-Defined in: [src/resources/lxc/config-resource.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L26)
+Defined in: [src/resources/lxc/config-resource.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L32)
 
 Native hostname.
 
@@ -48,7 +48,7 @@ Native hostname.
 
 > `optional` **memory?**: `number`
 
-Defined in: [src/resources/lxc/config-resource.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L23)
+Defined in: [src/resources/lxc/config-resource.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L29)
 
 Native configured memory limit in MiB.
 
@@ -58,6 +58,6 @@ Native configured memory limit in MiB.
 
 > `optional` **swap?**: `number`
 
-Defined in: [src/resources/lxc/config-resource.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L24)
+Defined in: [src/resources/lxc/config-resource.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L30)
 
 Native configured swap in MiB.

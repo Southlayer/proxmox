@@ -1,6 +1,6 @@
 # Class: ClusterQemu
 
-Defined in: [src/resources/qemu/collection.ts:100](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L100)
+Defined in: [src/resources/qemu/collection.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L112)
 
 Fresh cluster-wide QEMU discovery; never caches node placement across migrations.
 
@@ -10,7 +10,7 @@ Fresh cluster-wide QEMU discovery; never caches node placement across migrations
 
 > **new ClusterQemu**(`cluster`, `forNode`): `ClusterQemu`
 
-Defined in: [src/resources/qemu/collection.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L102)
+Defined in: [src/resources/qemu/collection.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L114)
 
 Stores lazy resolvers; construction does not instantiate network sessions or resources.
 
@@ -34,7 +34,7 @@ Stores lazy resolvers; construction does not instantiate network sessions or res
 
 > **find**(`vmid`, `options?`): `Promise`\<[`VirtualMachine`](VirtualMachine.md) \| `undefined`\>
 
-Defined in: [src/resources/qemu/collection.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L119)
+Defined in: [src/resources/qemu/collection.ts:131](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L131)
 
 Resolves a current node on demand; undefined means absent from ACL-filtered discovery.
 Saved handles can stale after migration; call find again to resolve their location.
@@ -59,7 +59,7 @@ Saved handles can stale after migration; call find again to resolve their locati
 
 > **list**(`options?`): `Promise`\<[`ClusterResource`](../interfaces/ClusterResource.md)[]\>
 
-Defined in: [src/resources/qemu/collection.ts:107](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L107)
+Defined in: [src/resources/qemu/collection.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/collection.ts#L119)
 
 Lists only visible QEMU resources, excluding LXC entries.
 

@@ -8,6 +8,7 @@ Read-only capacity planning.
 
 ## Interfaces
 
+- [PveCapacitySnapshot](interfaces/PveCapacitySnapshot.md)
 - [SimulationRequest](interfaces/SimulationRequest.md)
 - [SimulationResult](interfaces/SimulationResult.md)
 

@@ -1,6 +1,6 @@
 # Class: PveCapacityProvider
 
-Defined in: [src/resources/placement/provider.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L13)
+Defined in: [src/resources/placement/provider.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L18)
 
 Single-cluster provider with bounded node workers; no placement/execution side effects.
 
@@ -14,7 +14,7 @@ Single-cluster provider with bounded node workers; no placement/execution side e
 
 > **new PveCapacityProvider**(`client`, `cluster?`): `PveCapacityProvider`
 
-Defined in: [src/resources/placement/provider.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L15)
+Defined in: [src/resources/placement/provider.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L20)
 
 Saves independent client and application cluster identity without network access.
 
@@ -36,9 +36,9 @@ Saves independent client and application cluster identity without network access
 
 ### snapshot()
 
-> **snapshot**(`options?`, `evidence?`): `Promise`\<[`CapacitySnapshot`](../interfaces/CapacitySnapshot.md)\>
+> **snapshot**(`options?`, `evidence?`): `Promise`\<[`PveCapacitySnapshot`](../placement/interfaces/PveCapacitySnapshot.md)\>
 
-Defined in: [src/resources/placement/provider.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L20)
+Defined in: [src/resources/placement/provider.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/provider.ts#L25)
 
 Collects visible allocations, host status, maintenance and node storage with at most four active node workers.
 
@@ -54,7 +54,7 @@ Collects visible allocations, host status, maintenance and node storage with at 
 
 #### Returns
 
-`Promise`\<[`CapacitySnapshot`](../interfaces/CapacitySnapshot.md)\>
+`Promise`\<[`PveCapacitySnapshot`](../placement/interfaces/PveCapacitySnapshot.md)\>
 
 #### Implementation of
 

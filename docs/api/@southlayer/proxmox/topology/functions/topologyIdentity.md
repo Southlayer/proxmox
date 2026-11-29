@@ -2,7 +2,7 @@
 
 > **topologyIdentity**(`cluster`, `type`, `resource`): `string`
 
-Defined in: [src/resources/topology/index.ts:105](https://github.com/Southlayer/proxmox/blob/main/src/resources/topology/index.ts#L105)
+Defined in: [src/resources/topology/index.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/resources/topology/index.ts#L162)
 
 Encodes identity tuples without delimiter collision across clusters.
 

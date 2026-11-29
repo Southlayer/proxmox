@@ -1,6 +1,6 @@
 # Interface: TransportOptions
 
-Defined in: [src/core/transport.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L76)
+Defined in: [src/core/transport.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L77)
 
 Client-local HTTPS settings. Endpoint and CA are trusted deployment configuration.
 
@@ -14,7 +14,7 @@ Client-local HTTPS settings. Endpoint and CA are trusted deployment configuratio
 
 > `optional` **ca?**: `string`
 
-Defined in: [src/core/transport.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L82)
+Defined in: [src/core/transport.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L83)
 
 PEM trust roots replacing defaults; hostname verification is still required.
 
@@ -24,7 +24,7 @@ PEM trust roots replacing defaults; hostname verification is still required.
 
 > `optional` **concurrency?**: `number`
 
-Defined in: [src/core/transport.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L88)
+Defined in: [src/core/transport.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L89)
 
 Maximum active requests; excess requests fail without queuing. Default 16.
 
@@ -34,7 +34,7 @@ Maximum active requests; excess requests fail without queuing. Default 16.
 
 > **endpoint**: `string`
 
-Defined in: [src/core/transport.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L78)
+Defined in: [src/core/transport.ts:79](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L79)
 
 HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
@@ -44,7 +44,7 @@ HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
 > `optional` **maxResponseBytes?**: `number`
 
-Defined in: [src/core/transport.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L86)
+Defined in: [src/core/transport.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L87)
 
 Maximum response bytes buffered per request; default 1 MiB.
 
@@ -54,7 +54,7 @@ Maximum response bytes buffered per request; default 1 MiB.
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: [src/core/transport.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L84)
+Defined in: [src/core/transport.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L85)
 
 Deadline covering connection and response consumption; default 15000 milliseconds.
 
@@ -64,6 +64,6 @@ Deadline covering connection and response consumption; default 15000 millisecond
 
 > `optional` **tls?**: [`TlsOptions`](TlsOptions.md)
 
-Defined in: [src/core/transport.ts:80](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L80)
+Defined in: [src/core/transport.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L81)
 
 Owned transport TLS policy; never changes process-global trust.

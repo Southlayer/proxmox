@@ -1,6 +1,6 @@
 # Interface: LXCPendingChange
 
-Defined in: [src/resources/lxc/config-resource.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L29)
+Defined in: [src/resources/lxc/config-resource.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L35)
 
 Native pending-change evidence; values may have endpoint-specific native types.
 
@@ -10,7 +10,7 @@ Native pending-change evidence; values may have endpoint-specific native types.
 
 > `optional` **delete?**: `number`
 
-Defined in: [src/resources/lxc/config-resource.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L33)
+Defined in: [src/resources/lxc/config-resource.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L39)
 
 Native pending-delete code (0, 1 or 2).
 
@@ -20,7 +20,7 @@ Native pending-delete code (0, 1 or 2).
 
 > **key**: `string`
 
-Defined in: [src/resources/lxc/config-resource.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L30)
+Defined in: [src/resources/lxc/config-resource.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L36)
 
 Native option name.
 
@@ -30,7 +30,7 @@ Native option name.
 
 > `optional` **pending?**: `unknown`
 
-Defined in: [src/resources/lxc/config-resource.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L32)
+Defined in: [src/resources/lxc/config-resource.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L38)
 
 Desired pending value, if available.
 
@@ -40,6 +40,6 @@ Desired pending value, if available.
 
 > `optional` **value?**: `unknown`
 
-Defined in: [src/resources/lxc/config-resource.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L31)
+Defined in: [src/resources/lxc/config-resource.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L37)
 
 Current native value, if available.
