@@ -271,3 +271,6 @@ export type {
   FleetObservation,
   FleetPlacementRequest,
 } from "./resources/fleet/index.js";
+
+export { Bulk } from "./resources/bulk/index.js";
+export type { BulkOptions, BulkResult } from "./resources/bulk/index.js";

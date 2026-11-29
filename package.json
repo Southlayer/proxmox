@@ -92,6 +92,10 @@
     "./fleet": {
       "types": "./dist/resources/fleet/index.d.ts",
       "default": "./dist/resources/fleet/index.js"
+    },
+    "./bulk": {
+      "types": "./dist/resources/bulk/index.d.ts",
+      "default": "./dist/resources/bulk/index.js"
     }
   },
   "files": [

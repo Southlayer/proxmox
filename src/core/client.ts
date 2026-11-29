@@ -1,3 +1,4 @@
+import { Bulk } from "../resources/bulk/index.js";
 import { Hardware } from "../resources/hardware/index.js";
 import { ACMEAccounts } from "../resources/certificates/index.js";
 import {
@@ -128,6 +129,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Explicit bounded operations; each callback uses the existing client transport limits. */
+  get bulk(): Bulk {
+    return new Bulk();
+  }
+
   private hardwareResource?: Hardware;
   /** Explicit cluster hardware mappings; no device scan occurs on access. */
   get hardware(): Hardware {

@@ -20,7 +20,8 @@
     "src/resources/backups/index.ts",
     "src/resources/ceph/index.ts",
     "src/tasks/index.ts",
-    "src/resources/fleet/index.ts"
+    "src/resources/fleet/index.ts",
+    "src/resources/bulk/index.ts"
   ],
   "plugin": [
     "typedoc-plugin-markdown"
