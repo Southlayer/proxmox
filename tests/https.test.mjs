@@ -836,3 +836,61 @@ test("certificate chain inspection reports validity without modifying trust", as
     code: "validation",
   });
 });
+
+// Native journal downloads are gzip JSON without an API envelope; both byte domains must be bounded.
+test("native JSON downloads are explicit, gzip-bounded and retain secure transport defaults", async () => {
+  const { gzipSync } = await import("node:zlib");
+  /** Sends a native JSON array or a highly compressed oversized array. */
+  function respond(request, response) {
+    response.setHeader("content-encoding", "gzip");
+    response.end(
+      gzipSync(
+        request.url.endsWith("/large")
+          ? JSON.stringify(["x".repeat(4096)])
+          : JSON.stringify(["fixture-line"]),
+      ),
+    );
+  }
+  const { server, endpoint, ca } = await startTestServer(respond);
+  const transport = new HttpsTransport({
+    endpoint,
+    ca,
+    maxResponseBytes: 1024,
+  });
+  try {
+    assert.deepEqual(
+      await transport.request(
+        { method: "GET", path: ["journal"], responseFormat: "native-json" },
+        {},
+      ),
+      ["fixture-line"],
+    );
+    await assert.rejects(
+      transport.request({ method: "GET", path: ["journal"] }, {}),
+      { code: "response" },
+    );
+    await assert.rejects(
+      transport.request(
+        { method: "GET", path: ["large"], responseFormat: "native-json" },
+        {},
+      ),
+      { code: "response" },
+    );
+    await assert.rejects(
+      transport.request(
+        {
+          method: "GET",
+          path: ["journal"],
+          responseFormat: "native-json",
+          responseEnvelope: true,
+        },
+        {},
+      ),
+      { code: "validation" },
+    );
+  } finally {
+    transport.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

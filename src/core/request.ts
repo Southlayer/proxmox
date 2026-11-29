@@ -127,6 +127,13 @@ export function prepareRequest(options: RequestOptions): RequestOptions {
   }
   validateSignal(options.signal);
   if (
+    options.responseFormat !== undefined &&
+    (options.responseFormat !== "native-json" ||
+      options.responseEnvelope !== undefined)
+  ) {
+    throwValidationError("request", "format");
+  }
+  if (
     options.responseEnvelope !== undefined &&
     typeof options.responseEnvelope !== "boolean"
   ) {

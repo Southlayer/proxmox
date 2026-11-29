@@ -232,3 +232,10 @@ boundary/engine rather than duplicating algorithms or coupling independent clien
 Access administration reuses RawApi and explicit native schemas; token secrets are
 privately retained only in a caller-owned one-time result container. No new runtime
 or development dependencies were introduced by these features.
+
+Native journal downloads opt into responseFormat=native-json rather than faking a
+normal data envelope. Owned HTTPS transport bounds compressed input and decompressed
+output independently with the existing response cap; gzip decode errors stay safe
+SDK response errors. Default envelope behavior remains unchanged, and combining
+native-json with responseEnvelope is rejected. No global decompressor/HTTP state
+or runtime dependency is introduced.

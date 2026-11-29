@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import type { RequestBody } from "./body-types.js";
 import { sendRequestBody } from "./request-body.js";
 import { Agent, request } from "node:https";
@@ -36,6 +37,8 @@ export type Parameters = Readonly<
 export interface RequestOptions {
   /** Explicit bounded multipart stream, POST only and mutually exclusive with parameters. */
   body?: RequestBody;
+  /** Opt-in native JSON download without the usual data envelope (e.g. node journal). */
+  responseFormat?: "native-json";
 
   /** Preserve the native success envelope (including pagination metadata); default false unwraps data. */
   responseEnvelope?: boolean;
@@ -188,12 +191,16 @@ function parseResponseBody(
   body: Buffer,
   isWrite: boolean,
   envelope: boolean,
+  direct = false,
 ): unknown {
   if (body.length === 0) {
     return undefined;
   }
   try {
     const parsed: unknown = JSON.parse(body.toString("utf8"));
+    if (direct) {
+      return parsed;
+    }
     if (
       !parsed ||
       typeof parsed !== "object" ||
@@ -401,13 +408,26 @@ export class HttpsTransport implements Transport {
     response: IncomingMessage,
     isWrite: boolean,
     envelope: boolean,
+    direct = false,
   ): Promise<unknown> {
-    const body = await readResponseBody(response, this.limit, isWrite);
+    let body = await readResponseBody(response, this.limit, isWrite);
+    if (response.headers["content-encoding"] === "gzip") {
+      try {
+        body = gunzipSync(body, { maxOutputLength: this.limit });
+      } catch {
+        throw new ProxmoxResponseError(isWrite);
+      }
+    } else if (
+      response.headers["content-encoding"] &&
+      response.headers["content-encoding"] !== "identity"
+    ) {
+      throw new ProxmoxResponseError(isWrite);
+    }
     const status = response.statusCode ?? 0;
     if (status < 200 || status >= 300) {
       throw classifyHttpError(status, isWrite, body);
     }
-    return parseResponseBody(body, isWrite, envelope);
+    return parseResponseBody(body, isWrite, envelope, direct);
   }
   /**
    * Bridges native HTTPS events while preserving cancellation during response reads.
@@ -445,6 +465,7 @@ export class HttpsTransport implements Transport {
               response,
               options.method !== "GET",
               options.responseEnvelope === true,
+              options.responseFormat === "native-json",
             ).then(resolve, reject);
           });
           outgoingRequest.once("error", reject);
