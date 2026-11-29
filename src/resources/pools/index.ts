@@ -1,4 +1,6 @@
 /** Native resource pool management. @module @southlayer/proxmox/pools */
+import { requireRecord } from "../../core/validation.js";
+
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import {
@@ -91,6 +93,7 @@ export class Pool {
   }
   /** Adds/removes only explicitly supplied memberships; server enforces guest/storage permissions. */
   configure(config: PoolUpdate, options: ReadOptions = {}): Promise<unknown> {
+    requireRecord(config, "parameters");
     const { vms, storage, network, allowMove, ...scalars } = config;
     const parameters = operationParameters(
       scalars,
@@ -144,7 +147,7 @@ function validatePool(id: string): void {
   }
 }
 /** Serializes explicit member identifiers without allowing delimiter injection. */
-function stringList(values: readonly string[], pattern: RegExp): string {
+function stringList(values: unknown, pattern: RegExp): string {
   if (
     !Array.isArray(values) ||
     !values.length ||
