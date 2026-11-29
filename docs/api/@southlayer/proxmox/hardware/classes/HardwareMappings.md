@@ -1,6 +1,6 @@
 # Class: HardwareMappings
 
-Defined in: src/resources/hardware/index.ts:22
+Defined in: [src/resources/hardware/index.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L22)
 
 Cluster logical hardware mappings with explicit type and native digest updates.
 
@@ -10,7 +10,7 @@ Cluster logical hardware mappings with explicit type and native digest updates.
 
 > **configure**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/hardware/index.ts:70
+Defined in: [src/resources/hardware/index.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L70)
 
 Updates native mapping definitions with optional optimistic digest protection.
 
@@ -38,7 +38,7 @@ Updates native mapping definitions with optional optimistic digest protection.
 
 > **create**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/hardware/index.ts:54
+Defined in: [src/resources/hardware/index.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L54)
 
 Creates a mapping definition; requires Mapping.Modify and does not bind hardware automatically.
 
@@ -66,7 +66,7 @@ Creates a mapping definition; requires Mapping.Modify and does not bind hardware
 
 > **delete**(`id`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/hardware/index.ts:88
+Defined in: [src/resources/hardware/index.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L88)
 
 Removes only the mapping definition; guest and host hardware are not cleaned up.
 
@@ -90,7 +90,7 @@ Removes only the mapping definition; guest and host hardware are not cleaned up.
 
 > **info**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/hardware/index.ts:44
+Defined in: [src/resources/hardware/index.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L44)
 
 Reads a native mapping and digest; requires mapping audit/use/modify permissions.
 
@@ -114,7 +114,7 @@ Reads a native mapping and digest; requires mapping audit/use/modify permissions
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/hardware/index.ts:29
+Defined in: [src/resources/hardware/index.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L29)
 
 Lists ACL-visible mappings, optionally asking native validation for a node.
 

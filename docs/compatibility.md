@@ -683,3 +683,20 @@ hostpci0–15 and usb0–13, source exclusivity, native GPU/mdev flags and host 
 Guest config POST and vacant-slot digest protection reuse existing QEMU contracts.
 Local tests verify compounds, false flags, repeated maps, bounds and digest use;
 no host preparation, device availability or live migration certification.
+
+## Advanced native node/cluster administration
+
+Pinned pve-manager PVE/API2/{Nodes,Services,APT,Subscription,Capabilities}.pm:
+GET /nodes/{node}/{dns,time,subscription,capabilities}; PUT dns (search,dns1–3),
+PUT time (timezone); DNS writes can restart postfix. GET apt/update is read-only,
+GET apt/repositories returns object. GET services and services/{id}/state;
+POST services/{id}/{start|stop|restart|reload} returns UPID. POST node/status with
+command reboot/shutdown returns null and requires Sys.PowerMgmt. Sys.Audit reads,
+Sys.Modify writes and Sys.Syslog logs apply as documented in node-administration.md.
+GET syslog returns line objects; GET journal is a native gzip JSON download (not
+a data envelope) with string or structured entries. Local transport tests bound
+both compressed and decompressed payloads. Cluster configuration source pin:
+pve-cluster `2a8bc69a99a399771d746d7a76e42ab3ff75cc0e`,
+src/PVE/API2/ClusterConfig.pm: GET /cluster/config/nodes (array), GET
+/cluster/config/totem (object), Sys.Audit on /. Membership mutations not wrapped.
+All new operations have local contracts only, with no live host verification.

@@ -1,6 +1,6 @@
 # Interface: USBPassthrough
 
-Defined in: src/resources/hardware/passthrough.ts:22
+Defined in: [src/resources/hardware/passthrough.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L22)
 
 Explicit USB source/options.
 
@@ -10,7 +10,7 @@ Explicit USB source/options.
 
 > `optional` **host?**: `string`
 
-Defined in: src/resources/hardware/passthrough.ts:23
+Defined in: [src/resources/hardware/passthrough.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L23)
 
 Native vendor:product, bus-port path, or spice redirection.
 
@@ -20,7 +20,7 @@ Native vendor:product, bus-port path, or spice redirection.
 
 > `optional` **mapping?**: `string`
 
-Defined in: src/resources/hardware/passthrough.ts:24
+Defined in: [src/resources/hardware/passthrough.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L24)
 
 Cluster logical mapping; mutually exclusive with host.
 
@@ -30,6 +30,6 @@ Cluster logical mapping; mutually exclusive with host.
 
 > `optional` **usb3?**: `boolean`
 
-Defined in: src/resources/hardware/passthrough.ts:25
+Defined in: [src/resources/hardware/passthrough.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L25)
 
 Native USB3 flag; relevance depends on guest machine version.

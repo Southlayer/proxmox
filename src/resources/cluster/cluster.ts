@@ -69,6 +69,23 @@ export interface ResourceOptions extends ReadOptions {
 }
 /** Cluster-wide reads. Construction never fetches data or allocates VMIDs. */
 export class Cluster {
+  /** Reads native Corosync membership configuration; requires Sys.Audit on /. */
+  async membership(
+    options: ReadOptions = {},
+  ): Promise<Record<string, unknown>[]> {
+    return responseArray(
+      await this.raw.get(["cluster", "config", "nodes"], options),
+      responseObject,
+    );
+  }
+  /** Reads native Corosync totem settings without modifying quorum or cluster membership. */
+  async configuration(
+    options: ReadOptions = {},
+  ): Promise<Record<string, unknown>> {
+    return responseObject(
+      await this.raw.get(["cluster", "config", "totem"], options),
+    );
+  }
   /** Shares authenticated native access. @param raw - Client-local raw API. */
   constructor(private readonly raw: RawApi) {}
   /**

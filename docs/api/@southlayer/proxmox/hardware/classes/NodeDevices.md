@@ -1,6 +1,6 @@
 # Class: NodeDevices
 
-Defined in: src/resources/hardware/index.ts:115
+Defined in: [src/resources/hardware/index.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L115)
 
 Node-local hardware observation; no VFIO, kernel or driver setup.
 
@@ -10,7 +10,7 @@ Node-local hardware observation; no VFIO, kernel or driver setup.
 
 > **mediated**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/hardware/index.ts:150
+Defined in: [src/resources/hardware/index.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L150)
 
 Reads mediated-device types for a native PCI address or mapping.
 
@@ -34,7 +34,7 @@ Reads mediated-device types for a native PCI address or mapping.
 
 > **pci**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/hardware/index.ts:124
+Defined in: [src/resources/hardware/index.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L124)
 
 Lists native PCI devices with default upstream class filtering.
 
@@ -54,7 +54,7 @@ Lists native PCI devices with default upstream class filtering.
 
 > **usb**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/hardware/index.ts:143
+Defined in: [src/resources/hardware/index.ts:143](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L143)
 
 Lists native USB device observations.
 

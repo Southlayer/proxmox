@@ -1,6 +1,6 @@
 # Class: VMPassthrough
 
-Defined in: src/resources/hardware/passthrough.ts:101
+Defined in: [src/resources/hardware/passthrough.ts:101](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L101)
 
 QEMU device attachment/removal; no host setup, reboot, driver changes or resource reservation.
 
@@ -10,7 +10,7 @@ QEMU device attachment/removal; no host setup, reboot, driver changes or resourc
 
 > **attachPCI**(`index`, `config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: src/resources/hardware/passthrough.ts:105
+Defined in: [src/resources/hardware/passthrough.ts:105](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L105)
 
 Attaches PCI only to a vacant slot using a digest-protected config update.
 
@@ -38,7 +38,7 @@ Attaches PCI only to a vacant slot using a digest-protected config update.
 
 > **attachUSB**(`index`, `config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: src/resources/hardware/passthrough.ts:119
+Defined in: [src/resources/hardware/passthrough.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L119)
 
 Attaches USB only to a vacant slot using the existing native config/task workflow.
 
@@ -66,7 +66,7 @@ Attaches USB only to a vacant slot using the existing native config/task workflo
 
 > **removePCI**(`index`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: src/resources/hardware/passthrough.ts:133
+Defined in: [src/resources/hardware/passthrough.ts:133](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L133)
 
 Detaches a guest PCI assignment, never removes a host device/mapping.
 
@@ -90,7 +90,7 @@ Detaches a guest PCI assignment, never removes a host device/mapping.
 
 > **removeUSB**(`index`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: src/resources/hardware/passthrough.ts:145
+Defined in: [src/resources/hardware/passthrough.ts:145](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/passthrough.ts#L145)
 
 Detaches a guest USB assignment, never removes a host device/mapping.
 

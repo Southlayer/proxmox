@@ -1,6 +1,6 @@
 # Interface: HardwareMappingConfig
 
-Defined in: src/resources/hardware/index.ts:15
+Defined in: [src/resources/hardware/index.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L15)
 
 Native logical hardware mapping definitions.
 
@@ -10,7 +10,7 @@ Native logical hardware mapping definitions.
 
 > `optional` **description?**: `string`
 
-Defined in: src/resources/hardware/index.ts:17
+Defined in: [src/resources/hardware/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L17)
 
 Mapping description.
 
@@ -20,7 +20,7 @@ Mapping description.
 
 > `optional` **live-migration-capable?**: `boolean`
 
-Defined in: src/resources/hardware/index.ts:19
+Defined in: [src/resources/hardware/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L19)
 
 PCI-only native live migration capability declaration, not a compatibility guarantee.
 
@@ -30,7 +30,7 @@ PCI-only native live migration capability declaration, not a compatibility guara
 
 > `optional` **map?**: readonly `string`[]
 
-Defined in: src/resources/hardware/index.ts:16
+Defined in: [src/resources/hardware/index.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L16)
 
 Native per-node compounds encoded as repeated map keys.
 
@@ -40,6 +40,6 @@ Native per-node compounds encoded as repeated map keys.
 
 > `optional` **mdev?**: `boolean`
 
-Defined in: src/resources/hardware/index.ts:18
+Defined in: [src/resources/hardware/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/hardware/index.ts#L18)
 
 PCI-only mediated capability flag, not host setup.

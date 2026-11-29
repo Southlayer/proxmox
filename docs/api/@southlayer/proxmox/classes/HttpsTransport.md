@@ -1,6 +1,6 @@
 # Class: HttpsTransport
 
-Defined in: [src/core/transport.ts:243](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L243)
+Defined in: [src/core/transport.ts:250](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L250)
 
 Owned HTTPS pool with explicit trust verification, bounded admission and no retries.
 
@@ -14,7 +14,7 @@ Owned HTTPS pool with explicit trust verification, bounded admission and no retr
 
 > **new HttpsTransport**(`options`): `HttpsTransport`
 
-Defined in: [src/core/transport.ts:258](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L258)
+Defined in: [src/core/transport.ts:265](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L265)
 
 Validates settings synchronously; opens no connection.
 
@@ -40,7 +40,7 @@ For invalid JavaScript inputs.
 
 > **close**(): `void`
 
-Defined in: [src/core/transport.ts:287](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L287)
+Defined in: [src/core/transport.ts:294](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L294)
 
 Aborts local requests and destroys owned sockets; never cancels remote tasks. Idempotent.
 
@@ -54,7 +54,7 @@ Aborts local requests and destroys owned sockets; never cancels remote tasks. Id
 
 > **request**(`options`, `headers`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/transport.ts:298](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L298)
+Defined in: [src/core/transport.ts:305](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L305)
 
 Validates and submits one native request without retrying.
 

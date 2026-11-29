@@ -24,7 +24,7 @@ Credentials scoped to this cluster.
 
 > `optional` **ca?**: `string`
 
-Defined in: [src/core/transport.ts:79](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L79)
+Defined in: [src/core/transport.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L82)
 
 PEM trust roots replacing defaults; hostname verification is still required.
 
@@ -38,7 +38,7 @@ PEM trust roots replacing defaults; hostname verification is still required.
 
 > `optional` **concurrency?**: `number`
 
-Defined in: [src/core/transport.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L85)
+Defined in: [src/core/transport.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L88)
 
 Maximum active requests; excess requests fail without queuing. Default 16.
 
@@ -52,7 +52,7 @@ Maximum active requests; excess requests fail without queuing. Default 16.
 
 > **endpoint**: `string`
 
-Defined in: [src/core/transport.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L75)
+Defined in: [src/core/transport.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L78)
 
 HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
@@ -66,7 +66,7 @@ HTTPS origin or exact /api2/json base; no credentials, query or fragment.
 
 > `optional` **maxResponseBytes?**: `number`
 
-Defined in: [src/core/transport.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L83)
+Defined in: [src/core/transport.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L86)
 
 Maximum response bytes buffered per request; default 1 MiB.
 
@@ -90,7 +90,7 @@ Bounded task monitoring capacity; no background polling is started by configurat
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: [src/core/transport.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L81)
+Defined in: [src/core/transport.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L84)
 
 Deadline covering connection and response consumption; default 15000 milliseconds.
 
@@ -104,7 +104,7 @@ Deadline covering connection and response consumption; default 15000 millisecond
 
 > `optional` **tls?**: [`TlsOptions`](TlsOptions.md)
 
-Defined in: [src/core/transport.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L77)
+Defined in: [src/core/transport.ts:80](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L80)
 
 Owned transport TLS policy; never changes process-global trust.
 

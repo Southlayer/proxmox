@@ -219,3 +219,11 @@ export type {
   USBPassthrough,
   HardwareMappingConfig,
 } from "./resources/hardware/index.js";
+
+export { NodeSystem, NodeServices } from "./resources/nodes/system.js";
+export type {
+  NodeDNSConfig,
+  NodeTime,
+  NodeLogOptions,
+  NodeJournalOptions,
+} from "./resources/nodes/system.js";

@@ -1,6 +1,6 @@
 # Interface: TlsOptions
 
-Defined in: [src/core/transport.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L66)
+Defined in: [src/core/transport.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L69)
 
 Explicit client-local TLS trust policy.
 
@@ -10,7 +10,7 @@ Explicit client-local TLS trust policy.
 
 > `optional` **ca?**: `string`
 
-Defined in: [src/core/transport.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L68)
+Defined in: [src/core/transport.ts:71](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L71)
 
 PEM trust roots replacing system defaults; cannot be combined with top-level ca.
 
@@ -20,6 +20,6 @@ PEM trust roots replacing system defaults; cannot be combined with top-level ca.
 
 > `optional` **rejectUnauthorized?**: `boolean`
 
-Defined in: [src/core/transport.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L70)
+Defined in: [src/core/transport.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/core/transport.ts#L73)
 
 Verify certificates and hostnames by default. False is only for isolated test infrastructure.

@@ -1,3 +1,4 @@
+import { NodeSystem } from "./system.js";
 import { NodeDevices } from "../hardware/index.js";
 import { Certificates } from "../certificates/index.js";
 import { Metrics } from "../metrics/index.js";
@@ -92,6 +93,10 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  /** Explicit host services/DNS/time/logs/power administration. */
+  get system(): NodeSystem {
+    return new NodeSystem(this.raw, this.name, this.getTasks);
+  }
   /** Native PCI/USB discovery, separate from the existing hardware() CPU method. */
   get devices(): NodeDevices {
     return new NodeDevices(this.raw, this.name);
