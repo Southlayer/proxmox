@@ -1,3 +1,5 @@
+import { provisionVM } from "../provisioning/index.js";
+import type { VMProvisioningPlan } from "../provisioning/index.js";
 import { restoreVirtualMachine } from "./restore.js";
 import type { RestoreVMConfiguration } from "./restore.js";
 import type { RawApi } from "../../core/client.js";
@@ -18,6 +20,11 @@ import type { VMStatus, VMConfig, CreateVMOptions } from "./types.js";
 
 /** Node-local virtual machine collection; all handles are synchronous and inert. */
 export class Qemu {
+  /** Creates an explicit demand-driven provisioning execution; no write is issued until wait(). */
+  provision(plan: VMProvisioningPlan) {
+    return provisionVM(this, plan);
+  }
+
   /** Explicitly restores a backup to this node. Never starts the guest or overwrites without overwrite:true.
    * @param config - Target VMID, qualified backup volume and native placement settings.
    * @param options - Local cancellation; remote restore may continue after cancellation.

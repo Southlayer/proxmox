@@ -1,3 +1,5 @@
+import { provisionLXC } from "../provisioning/index.js";
+import type { LXCProvisioningPlan } from "../provisioning/index.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
@@ -28,6 +30,11 @@ export interface LXCCreateOptions extends ReadOptions {
 }
 /** Node-local LXC discovery and provisioning; construction is inert. */
 export class LXC {
+  /** Creates an explicit demand-driven provisioning execution; no write is issued until wait(). */
+  provision(plan: LXCProvisioningPlan) {
+    return provisionLXC(this, plan);
+  }
+
   /** Retains shared client resources without opening connections. @internal */
   constructor(
     private readonly raw: RawApi,

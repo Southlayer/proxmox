@@ -108,6 +108,10 @@
     "./declarative": {
       "types": "./dist/resources/declarative/index.d.ts",
       "default": "./dist/resources/declarative/index.js"
+    },
+    "./provisioning": {
+      "types": "./dist/resources/provisioning/index.d.ts",
+      "default": "./dist/resources/provisioning/index.js"
     }
   },
   "files": [

@@ -289,3 +289,14 @@ export type {
   ConfigurationChange,
   NativeConfiguration,
 } from "./resources/declarative/index.js";
+
+export {
+  ProvisioningExecution,
+  VMProvisioningBuilder,
+} from "./resources/provisioning/index.js";
+export type {
+  ProvisioningStep,
+  ProvisioningStage,
+  VMProvisioningPlan,
+  LXCProvisioningPlan,
+} from "./resources/provisioning/index.js";
