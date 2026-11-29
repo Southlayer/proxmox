@@ -540,3 +540,53 @@ test("default capacity collection inventories native volume sizes and requested 
   assert.ok(snapshot.nodes[0].templates.includes("local:vztmpl/base.tar.zst"));
   assert.ok(snapshot.nodes[0].timestamp >= before);
 });
+
+test("greedy simulation accounts for earlier proposals and never mutates observations", async () => {
+  const { simulatePlacement } =
+    await import("../dist/resources/placement/index.js");
+  const snapshot = {
+    nodes: [
+      {
+        cluster: "c",
+        node: "n",
+        timestamp: Date.now(),
+        online: true,
+        maintenance: false,
+        logicalCpus: 4,
+        allocatedCpus: 0,
+        cpuUsage: 0,
+        memoryBytes: 8 * 1024 ** 3,
+        allocatedMemoryBytes: 0,
+        hostMemoryUsedBytes: 0,
+        storage: [
+          {
+            id: "s",
+            backend: "lvm",
+            contents: ["images"],
+            thin: false,
+            available: true,
+            totalBytes: 100 * 1024 ** 3,
+            availableBytes: 100 * 1024 ** 3,
+          },
+        ],
+      },
+    ],
+  };
+  const original = structuredClone(snapshot);
+  const results = simulatePlacement(snapshot, [
+    { id: "a", cores: 4, memory: 1024, storage: "1GiB" },
+    { id: "b", cores: 1, memory: 1024, storage: "1GiB" },
+  ]);
+  assert.equal(results[0].candidate.node, "n");
+  assert.equal(results[1].candidate, undefined);
+  assert.ok(results[1].candidates[0].rejections.includes("insufficient-cpu"));
+  assert.deepEqual(snapshot, original);
+  assert.throws(
+    () =>
+      simulatePlacement(snapshot, [
+        { id: "a", cores: 1, memory: 1, storage: "1GiB" },
+        { id: "a", cores: 1, memory: 1, storage: "1GiB" },
+      ]),
+    { code: "validation" },
+  );
+});

@@ -102,3 +102,14 @@ and LVM-thin plugin allocation semantics establish known thickness for those two
 backends; others remain unknown rather than guessed from free-space figures.
 Collection timestamps conservatively mark the start of the snapshot, preventing
 slow collection from presenting old components as newly measured.
+
+## Batch simulation
+
+`placement.simulate([{id:"first",cores:4,memory:8192,storage:"100GiB"}])`
+collects one snapshot and applies the same eligibility/ranking algorithm greedily
+in input order. Each selected proposal adds simulated CPU/RAM/storage reservations
+for subsequent requests; shared storage uses existing cluster-qualified accounting.
+`simulatePlacement(snapshot,requests,policy)` provides a pure no-I/O alternative.
+Results expose selected candidates, all rejection evidence and cumulative simulated
+reservations. This is not global optimization or an atomic capacity reservation.
+Caller reservations must exclude allocations already present in observed resources.

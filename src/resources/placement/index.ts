@@ -1,3 +1,5 @@
+import { simulatePlacement } from "./simulation.js";
+import type { SimulationRequest } from "./simulation.js";
 /** Read-only capacity planning. @module @southlayer/proxmox/placement */
 import type {
   CapacityProvider,
@@ -33,6 +35,16 @@ export class Placement {
   ) {
     this.policy = placementPolicy(policy);
   }
+  /** Collects one read-only capacity snapshot and simulates sequential allocations without reserving resources. */
+  async simulate(
+    requests: readonly SimulationRequest[],
+    policy: PlacementPolicy = this.policy,
+  ) {
+    // Validate all request identities/shapes before performing any network request.
+    simulatePlacement({ nodes: [] }, requests, policy);
+    const snapshot = await this.provider.snapshot();
+    return simulatePlacement(snapshot, requests, policy);
+  }
   /** Collects a snapshot once and ranks eligible nodes; does not reserve or provision anything. */
   async find(
     request: PlacementRequest,
@@ -57,3 +69,6 @@ export class Placement {
     return evaluatePlacement(snapshot, snapshotRequest, snapshotPolicy);
   }
 }
+
+export { simulatePlacement } from "./simulation.js";
+export type { SimulationRequest, SimulationResult } from "./simulation.js";
