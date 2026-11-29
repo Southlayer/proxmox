@@ -1,11 +1,23 @@
+
 {
   "name": "@southlayer/proxmox",
   "version": "0.1.0",
   "description": "The developer-first SDK for Proxmox VE",
-  "private": true,
+  "author": "SOUTHLayer",
+  "license": "MIT",
+  "homepage": "https://southlayer.de",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/southlayer/proxmox.git"
+  },
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./firewall": {
       "types": "./dist/resources/firewall/index.d.ts",
       "default": "./dist/resources/firewall/index.js"
@@ -30,10 +42,6 @@
       "types": "./dist/tasks/index.d.ts",
       "default": "./dist/tasks/index.js"
     },
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
     "./storage": {
       "types": "./dist/resources/storage/index.d.ts",
       "default": "./dist/resources/storage/index.js"
@@ -50,11 +58,16 @@
   "files": [
     "dist",
     "README.md",
+    "LICENSE",
     "docs",
     "CHANGELOG.md"
   ],
   "engines": {
     "node": "^24.0.0 || ^26.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "docs:check": "node scripts/docs-check.mjs",
@@ -64,12 +77,30 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "format": "prettier --write src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
     "lint": "prettier --check src tests scripts docs package.json tsconfig.json README.md CHANGELOG.md .github",
-    "docs:generate": "node scripts/docs-generate.mjs"
+    "docs:generate": "node scripts/docs-generate.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run test:package && npm run docs:check"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
-  "type": "module",
+  "keywords": [
+    "proxmox",
+    "proxmox-ve",
+    "proxmox-api",
+    "pve",
+    "sdk",
+    "typescript",
+    "virtualization",
+    "hypervisor",
+    "kvm",
+    "qemu",
+    "lxc",
+    "sdn",
+    "ceph",
+    "cloud-init",
+    "firewall",
+    "guest-agent",
+    "infrastructure",
+    "automation"
+  ],
   "devDependencies": {
     "@types/node": "26.6.11",
     "@typescript/native": "npm:typescript@7.0.2",

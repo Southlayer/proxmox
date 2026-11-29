@@ -4,22 +4,37 @@
 
 A lightweight, type-safe TypeScript and JavaScript SDK for building infrastructure
 automation, cloud platforms and virtualization management systems on Proxmox VE.
-An independent Southlayer open-source project, with no official affiliation with
-or endorsement by Proxmox.
+Developed by [SOUTHLayer](https://southlayer.de) as an independent open-source
+project, with no official affiliation with or endorsement by Proxmox.
 
+[![npm version](https://img.shields.io/npm/v/@southlayer/proxmox)](https://www.npmjs.com/package/@southlayer/proxmox)
+[![Documentation](https://img.shields.io/badge/docs-GitBook-3884ff)](https://southlayer.gitbook.io/pvekit/)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Node.js 24 and 26](https://img.shields.io/badge/Node.js-24%20%7C%2026-339933)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178c6)](docs/architecture.md)
 [![Zero runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-blue)](package.json)
 
-## Development status and installation
+[Documentation](https://southlayer.gitbook.io/pvekit/) ·
+[npm package](https://www.npmjs.com/package/@southlayer/proxmox) ·
+[Changelog](CHANGELOG.md)
 
-PVEKit is **private and unpublished at version 0.1.0**. Public npm installation is
-not available yet; publication requires an explicitly approved release. The SDK
-covers milestones M1–M8, with documented native API limitations. Live PVE, guest,
-networking, PBS recovery and Ceph integration verification remains outstanding.
+## Installation
 
-Build a source checkout with Node.js 24 or 26. Repository access may be required:
+Install PVEKit from the public npm registry once the release is available:
+
+```bash
+npm install @southlayer/proxmox
+```
+
+**Requirements:** Node.js 24 or 26. The package includes compiled JavaScript,
+TypeScript declarations and guides. No TypeScript tooling is required at runtime.
+ESM and native CommonJS loading are supported on the specified Node.js versions.
+
+PVEKit 0.1.0 is an early release covering milestones M1–M8. Live Proxmox VE,
+guest, networking, PBS recovery and Ceph integration verification remains
+outstanding. Evaluate the SDK in a disposable environment before production use.
+
+## Build from source
 
 ```bash
 git clone https://github.com/southlayer/proxmox.git
@@ -29,14 +44,11 @@ npm run build
 npm pack
 ```
 
-Install the resulting tarball in your application:
+Repository access may be required. To install the resulting tarball locally:
 
 ```bash
 npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.0.tgz
 ```
-
-The package contains JavaScript, declarations and guides. Consumers do not need
-TypeScript tooling to run it. Native CommonJS loading is supported on Node 24/26.
 
 ## Quick start
 
@@ -317,8 +329,14 @@ authorization, placement policy and operational coordination.
 
 ## Documentation
 
-Start at the [documentation landing page](docs/README.md) or browse the
-[generated API reference](docs/api/README.md) for all public package subpaths.
+**[Read the PVEKit documentation on GitBook](https://southlayer.gitbook.io/pvekit/).**
+
+The documentation is the starting point for installation, SDK usage and native
+Proxmox VE concepts. The repository also includes a
+[documentation index](docs/README.md) and
+[generated API reference](docs/api/README.md) for the public package subpaths.
+
+### Repository guides
 
 | Guide                                    | Guide                                                       |
 | ---------------------------------------- | ----------------------------------------------------------- |
@@ -353,7 +371,7 @@ before relying on a particular release, storage backend or operation.
 
 M1–M8 cover the foundation through Ceph. Next: **M9** LXC, console, HA and
 replication; **M10** integration testing, benchmarks and stabilization; **M11**
-documentation website, published API reference and explicitly approved public release.
+documentation and API reference improvements and public-release stabilization.
 Phase 9 has not been started. See the [complete roadmap](docs/roadmap.md).
 
 ## Contributing
@@ -379,5 +397,5 @@ separately authorized disposable environment.
 
 ## License
 
-[MIT](LICENSE) · PVEKit is an independent project developed by Southlayer.
+[MIT](LICENSE) · PVEKit is an independent project developed by SOUTHLayer.
 Proxmox VE is a product of Proxmox Server Solutions GmbH.
