@@ -88,6 +88,10 @@
     "./ceph": {
       "types": "./dist/resources/ceph/index.d.ts",
       "default": "./dist/resources/ceph/index.js"
+    },
+    "./fleet": {
+      "types": "./dist/resources/fleet/index.d.ts",
+      "default": "./dist/resources/fleet/index.js"
     }
   },
   "files": [

@@ -263,3 +263,11 @@ export type {
 } from "./resources/metrics/index.js";
 
 export type { ReplicationObservation } from "./resources/replication/index.js";
+
+export { ProxmoxFleet } from "./resources/fleet/index.js";
+export type {
+  FleetOptions,
+  FleetRegistration,
+  FleetObservation,
+  FleetPlacementRequest,
+} from "./resources/fleet/index.js";
