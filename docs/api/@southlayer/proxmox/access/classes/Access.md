@@ -1,6 +1,6 @@
 # Class: Access
 
-Defined in: [src/resources/access/index.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L83)
+Defined in: [src/resources/access/index.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L84)
 
 Native users/groups/roles/ACLs; construction never performs a request.
 
@@ -10,9 +10,19 @@ Native users/groups/roles/ACLs; construction never performs a request.
 
 > `readonly` **acl**: [`ACLs`](ACLs.md)
 
-Defined in: [src/resources/access/index.ts:92](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L92)
+Defined in: [src/resources/access/index.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L94)
 
 ACL assignment and removal.
+
+***
+
+### domains
+
+> `readonly` **domains**: [`RealmDefinitions`](../../classes/RealmDefinitions.md)
+
+Defined in: [src/resources/access/index.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L85)
+
+Native realm definition administration; existing realms() discovery remains compatible.
 
 ***
 
@@ -20,7 +30,7 @@ ACL assignment and removal.
 
 > `readonly` **groups**: [`AccessEntries`](../../classes/AccessEntries.md)\<[`GroupConfig`](../../interfaces/GroupConfig.md)\>
 
-Defined in: [src/resources/access/index.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L85)
+Defined in: [src/resources/access/index.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L87)
 
 Group definitions; membership is changed through users.configure.
 
@@ -30,7 +40,7 @@ Group definitions; membership is changed through users.configure.
 
 > `readonly` **roles**: [`AccessEntries`](../../classes/AccessEntries.md)\<[`RoleConfig`](../../interfaces/RoleConfig.md) & `object`\>
 
-Defined in: [src/resources/access/index.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L86)
+Defined in: [src/resources/access/index.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L88)
 
 Custom role definitions; native predefined role restrictions remain enforced.
 
@@ -40,7 +50,7 @@ Custom role definitions; native predefined role restrictions remain enforced.
 
 > `readonly` **users**: [`Users`](../../classes/Users.md)
 
-Defined in: [src/resources/access/index.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L84)
+Defined in: [src/resources/access/index.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L86)
 
 User and group-membership administration.
 
@@ -50,7 +60,7 @@ User and group-membership administration.
 
 > **permissions**(`config?`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/access/index.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L106)
+Defined in: [src/resources/access/index.ts:109](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L109)
 
 Reads effective permissions for the caller, user or full token identity; requires native audit privileges for others.
 
@@ -80,11 +90,31 @@ User or full token ID; omit for caller.
 
 ***
 
+### privileges()
+
+> **privileges**(`options?`): `Promise`\<`string`[]\>
+
+Defined in: [src/resources/access/index.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L132)
+
+Discovers native privilege names through the built-in Administrator role, whose upstream definition contains all privileges.
+
+#### Parameters
+
+##### options?
+
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<`string`[]\>
+
+***
+
 ### realms()
 
 > **realms**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: [src/resources/access/index.ts:129](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L129)
+Defined in: [src/resources/access/index.ts:137](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L137)
 
 Lists configured native realms without pretending interactive login is a password flow.
 

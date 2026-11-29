@@ -1,6 +1,6 @@
 # Class: NodeServices
 
-Defined in: src/resources/nodes/system.ts:46
+Defined in: [src/resources/nodes/system.ts:46](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L46)
 
 Explicit host service collection and lifecycle requests.
 
@@ -10,7 +10,7 @@ Explicit host service collection and lifecycle requests.
 
 > **action**(`service`, `action`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: src/resources/nodes/system.ts:74
+Defined in: [src/resources/nodes/system.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L74)
 
 Requests start/stop/restart/reload once; requires Sys.Modify and may interrupt management.
 
@@ -38,7 +38,7 @@ Requests start/stop/restart/reload once; requires Sys.Modify and may interrupt m
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/nodes/system.ts:54
+Defined in: [src/resources/nodes/system.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L54)
 
 Lists native services and states; requires Sys.Audit on node.
 
@@ -58,7 +58,7 @@ Lists native services and states; requires Sys.Audit on node.
 
 > **state**(`service`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/nodes/system.ts:61
+Defined in: [src/resources/nodes/system.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L61)
 
 Reads native state for an explicit managed service ID.
 

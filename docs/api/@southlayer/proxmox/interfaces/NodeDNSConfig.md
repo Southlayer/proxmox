@@ -1,6 +1,6 @@
 # Interface: NodeDNSConfig
 
-Defined in: src/resources/nodes/system.ts:16
+Defined in: [src/resources/nodes/system.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L16)
 
 Native host DNS settings.
 
@@ -10,7 +10,7 @@ Native host DNS settings.
 
 > `optional` **dns1?**: `string`
 
-Defined in: src/resources/nodes/system.ts:18
+Defined in: [src/resources/nodes/system.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L18)
 
 First resolver IP.
 
@@ -20,7 +20,7 @@ First resolver IP.
 
 > `optional` **dns2?**: `string`
 
-Defined in: src/resources/nodes/system.ts:19
+Defined in: [src/resources/nodes/system.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L19)
 
 Second resolver IP.
 
@@ -30,7 +30,7 @@ Second resolver IP.
 
 > `optional` **dns3?**: `string`
 
-Defined in: src/resources/nodes/system.ts:20
+Defined in: [src/resources/nodes/system.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L20)
 
 Third resolver IP.
 
@@ -40,6 +40,6 @@ Third resolver IP.
 
 > **search**: `string`
 
-Defined in: src/resources/nodes/system.ts:17
+Defined in: [src/resources/nodes/system.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L17)
 
 Required resolver search domain.

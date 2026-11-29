@@ -1,6 +1,6 @@
 # Interface: LXCWriteOptions
 
-Defined in: [src/resources/lxc/container.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L20)
+Defined in: [src/resources/lxc/container.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L22)
 
 Digest-protected synchronous native config update settings.
 
@@ -14,7 +14,7 @@ Digest-protected synchronous native config update settings.
 
 > `optional` **delete?**: `string`
 
-Defined in: [src/resources/lxc/container.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L22)
+Defined in: [src/resources/lxc/container.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L24)
 
 Explicit native keys to delete; volume deletion may leave unused storage.
 
@@ -24,7 +24,7 @@ Explicit native keys to delete; volume deletion may leave unused storage.
 
 > `optional` **digest?**: `string`
 
-Defined in: [src/resources/lxc/container.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L21)
+Defined in: [src/resources/lxc/container.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L23)
 
 SHA-1 native config digest for optimistic concurrency.
 
@@ -34,7 +34,7 @@ SHA-1 native config digest for optimistic concurrency.
 
 > `optional` **revert?**: `string`
 
-Defined in: [src/resources/lxc/container.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L23)
+Defined in: [src/resources/lxc/container.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L25)
 
 Explicit pending keys to revert.
 

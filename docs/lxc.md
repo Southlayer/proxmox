@@ -52,6 +52,16 @@ Firewall and vzdump reuse `container.firewall` and `container.backup`.
 Restore uses create with a backup ostemplate and explicit restore=true, without
 force/overwrite. Live restore and backup integrity remain unverified.
 
-Snapshot wrappers, typed network/mount compounds and complete typed status/pending
-response catalogs remain outstanding; raw API access is available. This guide does
-not claim comprehensive M9 LXC completion or live compatibility.
+Typed builder interface() supports native guest names, static IPv4/IPv6 CIDRs,
+DHCP/auto/manual, gateways, MAC, VLAN, MTU, firewall and link state. mount()/rootfs()
+accept typed volume/allocation definitions; new typed allocations require whole
+GiB while native strings retain fractional/native escape hatches. dns(), startup(),
+features(), cpuLimit() and cpuUnits() validate and preserve false/zero settings.
+Feature availability and privileged/unprivileged restrictions remain upstream.
+
+container.config.get()/current()/pending()/revert() expose explicit configuration
+states and synchronous native reversion with optional digest. Legacy configuration()
+and pending() remain compatible. Snapshot list/create/configuration/rollback/delete
+expose native disk/config operations; rollback start and deletion force are opt-in.
+current/vzdump reserved names cannot be mutated. No RAM-state snapshot is invented.
+No live snapshot, mount, networking, storage recovery or guest compatibility claim.

@@ -235,3 +235,17 @@ export type {
   DirectoryRealm,
   OpenIDRealm,
 } from "./resources/access/index.js";
+
+export {
+  serializeLXCNetwork,
+  serializeLXCVolume,
+  LXCSnapshots,
+  LXCConfigurationResource,
+} from "./resources/lxc/index.js";
+export type {
+  LXCNetwork,
+  LXCVolume,
+  LXCSnapshotInfo,
+  LXCConfiguration,
+  LXCPendingChange,
+} from "./resources/lxc/index.js";

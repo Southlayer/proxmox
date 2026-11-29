@@ -1,6 +1,6 @@
 # Interface: NodeLogOptions
 
-Defined in: src/resources/nodes/system.ts:29
+Defined in: [src/resources/nodes/system.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L29)
 
 Bounded native text-log request.
 
@@ -14,7 +14,7 @@ Bounded native text-log request.
 
 > `optional` **limit?**: `number`
 
-Defined in: src/resources/nodes/system.ts:31
+Defined in: [src/resources/nodes/system.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L31)
 
 Maximum lines, default 100; SDK range 1–10000.
 
@@ -24,7 +24,7 @@ Maximum lines, default 100; SDK range 1–10000.
 
 > `optional` **service?**: `string`
 
-Defined in: src/resources/nodes/system.ts:34
+Defined in: [src/resources/nodes/system.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L34)
 
 Native service ID filter.
 
@@ -48,7 +48,7 @@ Cancels local I/O without cancelling remote operations.
 
 > `optional` **since?**: `string`
 
-Defined in: src/resources/nodes/system.ts:32
+Defined in: [src/resources/nodes/system.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L32)
 
 Native date-time lower bound.
 
@@ -58,7 +58,7 @@ Native date-time lower bound.
 
 > `optional` **start?**: `number`
 
-Defined in: src/resources/nodes/system.ts:30
+Defined in: [src/resources/nodes/system.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L30)
 
 Start offset; default native zero.
 
@@ -68,6 +68,6 @@ Start offset; default native zero.
 
 > `optional` **until?**: `string`
 
-Defined in: src/resources/nodes/system.ts:33
+Defined in: [src/resources/nodes/system.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L33)
 
 Native date-time upper bound.

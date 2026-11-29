@@ -1,3 +1,7 @@
+import { serializeLXCNetwork, serializeLXCVolume } from "./devices.js";
+import type { LXCNetwork, LXCVolume } from "./devices.js";
+import { isIP } from "node:net";
+import { propertyString } from "../qemu/devices.js";
 import { throwValidationError } from "../../errors.js";
 import { operationParameters } from "../qemu/requests.js";
 import { requireRecord } from "../../core/validation.js";
@@ -137,19 +141,94 @@ export class LXCConfigBuilder {
     return this.configure({ unprivileged: value });
   }
   /** Sets root filesystem storage using an explicit native compound. */
-  rootfs(value: string): this {
-    return this.configure({ rootfs: value });
+  rootfs(value: string | LXCVolume): this {
+    return this.configure({
+      rootfs:
+        typeof value === "string" ? value : serializeLXCVolume(value, true),
+    });
   }
   /** Sets a native network interface compound including name, IP and optional bridge/VLAN. */
-  interface(index: number, value: string): this {
+  interface(index: number, value: string | LXCNetwork): this {
     return this.configure({
-      interfaces: { ...this.config.interfaces, [`net${index}`]: value },
+      interfaces: {
+        ...this.config.interfaces,
+        [`net${index}`]:
+          typeof value === "string" ? value : serializeLXCNetwork(value),
+      },
     });
   }
   /** Sets a native mount compound; bind mounts require privileged host access. */
-  mount(index: number, value: string): this {
+  mount(index: number, value: string | LXCVolume): this {
     return this.configure({
-      mounts: { ...this.config.mounts, [`mp${index}`]: value },
+      mounts: {
+        ...this.config.mounts,
+        [`mp${index}`]:
+          typeof value === "string" ? value : serializeLXCVolume(value),
+      },
+    });
+  }
+  /** Configures explicit native resolver IPs and optional search domains. */
+  dns(nameservers: readonly string[], searchdomain?: string): this {
+    if (
+      !Array.isArray(nameservers) ||
+      !nameservers.length ||
+      nameservers.some(
+        (address) => typeof address !== "string" || !isIP(address),
+      )
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    return this.configure({
+      nameserver: nameservers.join(" "),
+      ...(searchdomain === undefined ? {} : { searchdomain }),
+    });
+  }
+  /** Configures native startup order and delays in seconds. */
+  startup(config: {
+    /** Native order. */ order?: number;
+    /** Delay after start, seconds. */ up?: number;
+    /** Shutdown grace, seconds. */ down?: number;
+  }): this {
+    return this.configure({
+      startup: propertyString(
+        operationParameters(
+          config,
+          { order: "integer", up: "integer", down: "integer" },
+          false,
+        ),
+      ),
+    });
+  }
+  /** Sets native CPU time limit; zero means unlimited. */
+  cpuLimit(value: number): this {
+    return this.configure({ cpulimit: value });
+  }
+  /** Sets native CPU scheduler weight; upstream cgroup clamping remains authoritative. */
+  cpuUnits(value: number): this {
+    return this.configure({ cpuunits: value });
+  }
+  /** Sets explicit native feature flags; no host feature preparation occurs. */
+  features(config: {
+    /** Nested container support. */ nesting?: boolean;
+    /** Unprivileged keyctl support. */ keyctl?: boolean;
+    /** FUSE support. */ fuse?: boolean;
+    /** Native mknod permission. */ mknod?: boolean;
+    /** Writable sysfs policy. */ force_rw_sys?: boolean;
+  }): this {
+    return this.configure({
+      features: propertyString(
+        operationParameters(
+          config,
+          {
+            nesting: "boolean",
+            keyctl: "boolean",
+            fuse: "boolean",
+            mknod: "boolean",
+            force_rw_sys: "boolean",
+          },
+          false,
+        ),
+      ),
     });
   }
   /** Returns a fresh snapshot without file or network I/O. */

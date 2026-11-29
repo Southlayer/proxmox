@@ -1,6 +1,6 @@
 # Class: NodeSystem
 
-Defined in: src/resources/nodes/system.ts:95
+Defined in: [src/resources/nodes/system.ts:95](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L95)
 
 Native host administration, separate from guest orchestration or arbitrary shell execution.
 
@@ -10,7 +10,7 @@ Native host administration, separate from guest orchestration or arbitrary shell
 
 > `readonly` **services**: [`NodeServices`](NodeServices.md)
 
-Defined in: src/resources/nodes/system.ts:96
+Defined in: [src/resources/nodes/system.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L96)
 
 Explicit native service access.
 
@@ -20,7 +20,7 @@ Explicit native service access.
 
 > **capabilities**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/nodes/system.ts:183
+Defined in: [src/resources/nodes/system.ts:183](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L183)
 
 Reads the native capability index; does not claim compatibility from index presence alone.
 
@@ -40,7 +40,7 @@ Reads the native capability index; does not claim compatibility from index prese
 
 > **configureDNS**(`config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/nodes/system.ts:113
+Defined in: [src/resources/nodes/system.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L113)
 
 Writes explicit host resolvers; native side effects may restart postfix and affect management resolution.
 
@@ -64,7 +64,7 @@ Writes explicit host resolvers; native side effects may restart postfix and affe
 
 > **dns**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/nodes/system.ts:107
+Defined in: [src/resources/nodes/system.ts:107](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L107)
 
 Reads DNS configuration; requires Sys.Audit.
 
@@ -84,7 +84,7 @@ Reads DNS configuration; requires Sys.Audit.
 
 > **journal**(`options?`): `Promise`\<(`string` \| `Record`\<`string`, `unknown`\>)[]\>
 
-Defined in: src/resources/nodes/system.ts:213
+Defined in: [src/resources/nodes/system.ts:213](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L213)
 
 Reads a finite native journal page; conflicting cursor/range/tail options fail before dispatch.
 
@@ -104,7 +104,7 @@ Reads a finite native journal page; conflicting cursor/range/tail options fail b
 
 > **logs**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/nodes/system.ts:192
+Defined in: [src/resources/nodes/system.ts:192](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L192)
 
 Reads bounded system log lines; caller owns sensitive log data. Requires Sys.Syslog.
 
@@ -124,7 +124,7 @@ Reads bounded system log lines; caller owns sensitive log data. Requires Sys.Sys
 
 > **power**(`command`, `options`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/nodes/system.ts:255
+Defined in: [src/resources/nodes/system.ts:255](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L255)
 
 Submits explicit host reboot/shutdown, returning native null acknowledgement rather than a task.
 
@@ -148,7 +148,7 @@ Submits explicit host reboot/shutdown, returning native null acknowledgement rat
 
 > **repositories**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/nodes/system.ts:167
+Defined in: [src/resources/nodes/system.ts:167](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L167)
 
 Reads native repository metadata; never enables/disables repositories.
 
@@ -168,7 +168,7 @@ Reads native repository metadata; never enables/disables repositories.
 
 > **subscription**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/nodes/system.ts:175
+Defined in: [src/resources/nodes/system.ts:175](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L175)
 
 Reads subscription metadata; response may contain sensitive subscription identifiers.
 
@@ -188,7 +188,7 @@ Reads subscription metadata; response may contain sensitive subscription identif
 
 > **time**(`options?`): `Promise`\<[`NodeTime`](../interfaces/NodeTime.md)\>
 
-Defined in: src/resources/nodes/system.ts:137
+Defined in: [src/resources/nodes/system.ts:137](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L137)
 
 Reads native wall-clock/timezone information.
 
@@ -208,7 +208,7 @@ Reads native wall-clock/timezone information.
 
 > **timezone**(`timezone`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/nodes/system.ts:148
+Defined in: [src/resources/nodes/system.ts:148](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L148)
 
 Sets host timezone only; requires Sys.Modify. Never sets arbitrary wall-clock time.
 
@@ -232,7 +232,7 @@ Sets host timezone only; requires Sys.Modify. Never sets arbitrary wall-clock ti
 
 > **updates**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/nodes/system.ts:160
+Defined in: [src/resources/nodes/system.ts:160](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L160)
 
 Reads available update metadata only; never refreshes apt or installs packages implicitly.
 

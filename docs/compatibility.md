@@ -709,3 +709,14 @@ sets special role Administrator to the complete valid_privs map; privilege disco
 uses GET /access/roles/Administrator (authenticated), not a fabricated endpoint.
 Local tests verify defaults, partial updates and catalog path. No live directory,
 interactive SSO, synchronization or realm-connectivity certification.
+
+LXC completion uses the same pve-container pin, Config.pm netconf_desc,
+rootfs/mp feature descriptors and API2/LXC/{Config,Snapshot}.pm. Snapshot
+GET/POST /nodes/{node}/lxc/{vmid}/snapshot and GET saved config,
+POST {snapshot}/rollback (optional start), DELETE {snapshot} (optional force)
+return native tree/config or UPID as appropriate. VM.Audit reads, VM.Snapshot
+create/delete and VM.Snapshot/VM.Snapshot.Rollback rollback privileges apply.
+PUT config revert uses explicit native key list/digest and returns null. Typed
+network compounds use IPv4/IPv6 CIDR/modes, VLAN 1–4094, MTU 64–65535, native
+megabytes/sec rate. Root/mount typed allocations use whole binary GiB; raw native
+strings preserve other supported formats. Local validation and request tests only.

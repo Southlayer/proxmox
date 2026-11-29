@@ -1,6 +1,6 @@
 # Interface: NodeTime
 
-Defined in: src/resources/nodes/system.ts:23
+Defined in: [src/resources/nodes/system.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L23)
 
 Native host time observation, not a system-clock mutation interface.
 
@@ -10,7 +10,7 @@ Native host time observation, not a system-clock mutation interface.
 
 > **localtime**: `number`
 
-Defined in: src/resources/nodes/system.ts:26
+Defined in: [src/resources/nodes/system.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L26)
 
 Native localtime wall representation in seconds; not an independent UTC instant.
 
@@ -20,7 +20,7 @@ Native localtime wall representation in seconds; not an independent UTC instant.
 
 > **time**: `number`
 
-Defined in: src/resources/nodes/system.ts:25
+Defined in: [src/resources/nodes/system.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L25)
 
 Unix seconds UTC.
 
@@ -30,6 +30,6 @@ Unix seconds UTC.
 
 > **timezone**: `string`
 
-Defined in: src/resources/nodes/system.ts:24
+Defined in: [src/resources/nodes/system.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/system.ts#L24)
 
 IANA timezone reported by PVE.

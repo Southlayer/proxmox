@@ -1,3 +1,5 @@
+import { LXCSnapshots } from "./snapshots.js";
+import { LXCConfigurationResource } from "./config-resource.js";
 import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import type { RawApi } from "../../core/client.js";
@@ -43,6 +45,14 @@ export interface LXCMigrateOptions extends ReadOptions {
 }
 /** Inert native LXC handle; does not expose an invented Guest Agent. */
 export class Container {
+  /** Native disk/config snapshot lifecycle; no RAM-state emulation. */
+  get snapshots(): LXCSnapshots {
+    return new LXCSnapshots(this.raw, this.path(), this.tasks);
+  }
+  /** Current/desired/pending configuration access, separate from configure(). */
+  get config(): LXCConfigurationResource {
+    return new LXCConfigurationResource(this.raw, this.path());
+  }
   /** Explicit native historical data access; no collection starts on access. */
   get metrics(): Metrics {
     return new Metrics(this.raw, this.path());

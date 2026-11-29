@@ -1,6 +1,6 @@
 # Class: LXCConfigBuilder
 
-Defined in: [src/resources/lxc/configuration.ts:104](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L104)
+Defined in: [src/resources/lxc/configuration.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L108)
 
 In-memory container builder; build never performs I/O and returns an independent snapshot.
 
@@ -10,7 +10,7 @@ In-memory container builder; build never performs I/O and returns an independent
 
 > **new LXCConfigBuilder**(`config?`): `LXCConfigBuilder`
 
-Defined in: [src/resources/lxc/configuration.ts:107](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L107)
+Defined in: [src/resources/lxc/configuration.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L111)
 
 Copies an optional preset without mutating it.
 
@@ -30,7 +30,7 @@ Copies an optional preset without mutating it.
 
 > **build**(): [`LXCConfig`](../interfaces/LXCConfig.md)
 
-Defined in: [src/resources/lxc/configuration.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L156)
+Defined in: [src/resources/lxc/configuration.ts:235](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L235)
 
 Returns a fresh snapshot without file or network I/O.
 
@@ -44,7 +44,7 @@ Returns a fresh snapshot without file or network I/O.
 
 > **configure**(`config`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L115)
+Defined in: [src/resources/lxc/configuration.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L119)
 
 Merges a validated configuration patch; slot maps replace the corresponding preset maps.
 
@@ -64,7 +64,7 @@ Merges a validated configuration patch; slot maps replace the corresponding pres
 
 > **cores**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L132)
+Defined in: [src/resources/lxc/configuration.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L136)
 
 Sets the native core allocation.
 
@@ -80,11 +80,123 @@ Sets the native core allocation.
 
 ***
 
+### cpuLimit()
+
+> **cpuLimit**(`value`): `this`
+
+Defined in: [src/resources/lxc/configuration.ts:203](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L203)
+
+Sets native CPU time limit; zero means unlimited.
+
+#### Parameters
+
+##### value
+
+`number`
+
+#### Returns
+
+`this`
+
+***
+
+### cpuUnits()
+
+> **cpuUnits**(`value`): `this`
+
+Defined in: [src/resources/lxc/configuration.ts:207](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L207)
+
+Sets native CPU scheduler weight; upstream cgroup clamping remains authoritative.
+
+#### Parameters
+
+##### value
+
+`number`
+
+#### Returns
+
+`this`
+
+***
+
+### dns()
+
+> **dns**(`nameservers`, `searchdomain?`): `this`
+
+Defined in: [src/resources/lxc/configuration.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L171)
+
+Configures explicit native resolver IPs and optional search domains.
+
+#### Parameters
+
+##### nameservers
+
+readonly `string`[]
+
+##### searchdomain?
+
+`string`
+
+#### Returns
+
+`this`
+
+***
+
+### features()
+
+> **features**(`config`): `this`
+
+Defined in: [src/resources/lxc/configuration.ts:211](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L211)
+
+Sets explicit native feature flags; no host feature preparation occurs.
+
+#### Parameters
+
+##### config
+
+###### force_rw_sys?
+
+`boolean`
+
+Writable sysfs policy.
+
+###### fuse?
+
+`boolean`
+
+FUSE support.
+
+###### keyctl?
+
+`boolean`
+
+Unprivileged keyctl support.
+
+###### mknod?
+
+`boolean`
+
+Native mknod permission.
+
+###### nesting?
+
+`boolean`
+
+Nested container support.
+
+#### Returns
+
+`this`
+
+***
+
 ### hostname()
 
 > **hostname**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:120](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L120)
+Defined in: [src/resources/lxc/configuration.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L124)
 
 Sets the container hostname.
 
@@ -104,7 +216,7 @@ Sets the container hostname.
 
 > **interface**(`index`, `value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L144)
+Defined in: [src/resources/lxc/configuration.ts:151](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L151)
 
 Sets a native network interface compound including name, IP and optional bridge/VLAN.
 
@@ -116,7 +228,7 @@ Sets a native network interface compound including name, IP and optional bridge/
 
 ##### value
 
-`string`
+`string` \| [`LXCNetwork`](../interfaces/LXCNetwork.md)
 
 #### Returns
 
@@ -128,7 +240,7 @@ Sets a native network interface compound including name, IP and optional bridge/
 
 > **memory**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:124](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L124)
+Defined in: [src/resources/lxc/configuration.ts:128](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L128)
 
 Sets memory in MiB.
 
@@ -148,7 +260,7 @@ Sets memory in MiB.
 
 > **mount**(`index`, `value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L150)
+Defined in: [src/resources/lxc/configuration.ts:161](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L161)
 
 Sets a native mount compound; bind mounts require privileged host access.
 
@@ -160,7 +272,7 @@ Sets a native mount compound; bind mounts require privileged host access.
 
 ##### value
 
-`string`
+`string` \| [`LXCVolume`](../interfaces/LXCVolume.md)
 
 #### Returns
 
@@ -172,7 +284,7 @@ Sets a native mount compound; bind mounts require privileged host access.
 
 > **rootfs**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L140)
+Defined in: [src/resources/lxc/configuration.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L144)
 
 Sets root filesystem storage using an explicit native compound.
 
@@ -180,7 +292,43 @@ Sets root filesystem storage using an explicit native compound.
 
 ##### value
 
-`string`
+`string` \| [`LXCVolume`](../interfaces/LXCVolume.md)
+
+#### Returns
+
+`this`
+
+***
+
+### startup()
+
+> **startup**(`config`): `this`
+
+Defined in: [src/resources/lxc/configuration.ts:187](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L187)
+
+Configures native startup order and delays in seconds.
+
+#### Parameters
+
+##### config
+
+###### down?
+
+`number`
+
+Shutdown grace, seconds.
+
+###### order?
+
+`number`
+
+Native order.
+
+###### up?
+
+`number`
+
+Delay after start, seconds.
 
 #### Returns
 
@@ -192,7 +340,7 @@ Sets root filesystem storage using an explicit native compound.
 
 > **swap**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:128](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L128)
+Defined in: [src/resources/lxc/configuration.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L132)
 
 Sets swap in MiB; preserves zero.
 
@@ -212,7 +360,7 @@ Sets swap in MiB; preserves zero.
 
 > **unprivileged**(`value`): `this`
 
-Defined in: [src/resources/lxc/configuration.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L136)
+Defined in: [src/resources/lxc/configuration.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L140)
 
 Sets user namespace isolation; changing an existing container remains subject to native restrictions.
 
@@ -232,7 +380,7 @@ Sets user namespace isolation; changing an existing container remains subject to
 
 > `static` **from**(`config`): `LXCConfigBuilder`
 
-Defined in: [src/resources/lxc/configuration.ts:111](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L111)
+Defined in: [src/resources/lxc/configuration.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/configuration.ts#L115)
 
 Creates an independent builder from a preset.
 

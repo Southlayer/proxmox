@@ -31,9 +31,39 @@ Re-exports [CreatedToken](../classes/CreatedToken.md)
 
 ***
 
+### DirectoryRealm
+
+Re-exports [DirectoryRealm](../interfaces/DirectoryRealm.md)
+
+***
+
 ### GroupConfig
 
 Re-exports [GroupConfig](../interfaces/GroupConfig.md)
+
+***
+
+### OpenIDRealm
+
+Re-exports [OpenIDRealm](../interfaces/OpenIDRealm.md)
+
+***
+
+### RealmBase
+
+Re-exports [RealmBase](../interfaces/RealmBase.md)
+
+***
+
+### RealmConfig
+
+Re-exports [RealmConfig](../type-aliases/RealmConfig.md)
+
+***
+
+### RealmDefinitions
+
+Re-exports [RealmDefinitions](../classes/RealmDefinitions.md)
 
 ***
 
