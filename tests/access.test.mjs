@@ -163,3 +163,32 @@ test("LDAP rejects the AD-only domain field before dispatch", async () => {
   );
   assert.equal(writes, 0);
 });
+
+// Native role creation and updates have different schemas.
+test("role append is update-only and requires a privilege list", () => {
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Must not dispatch invalid native input. */ async request() {
+        throw new Error("Unexpected dispatch");
+      },
+    },
+  });
+  try {
+    assert.throws(
+      () =>
+        client.access.roles.create("LabRole", {
+          privs: "VM.Audit",
+          append: true,
+        }),
+      { code: "validation" },
+    );
+    assert.throws(
+      () => client.access.roles.configure("LabRole", { append: true }),
+      { code: "validation" },
+    );
+  } finally {
+    void client.close();
+  }
+});

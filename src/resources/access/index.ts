@@ -86,6 +86,7 @@ export class Access {
   /** User and group-membership administration. */ readonly users: Users;
   /** Group definitions; membership is changed through users.configure. */ readonly groups: AccessEntries<GroupConfig>;
   /** Custom role definitions; native predefined role restrictions remain enforced. */ readonly roles: AccessEntries<
+    RoleConfig,
     RoleConfig & {
       /** Append privilege names on update. */
       append?: boolean;
@@ -99,10 +100,16 @@ export class Access {
     this.groups = new AccessEntries(raw, "groups", "groupid", {
       comment: "string",
     });
-    this.roles = new AccessEntries(raw, "roles", "roleid", {
-      privs: "string",
-      append: "boolean",
-    });
+    this.roles = new AccessEntries(
+      raw,
+      "roles",
+      "roleid",
+      {
+        privs: "string",
+        append: "boolean",
+      },
+      { privs: "string" },
+    );
     this.acl = new ACLs(raw);
   }
   /** Reads effective permissions for the caller, user or full token identity; requires native audit privileges for others. */

@@ -18,13 +18,17 @@ export function validateAccessId(id: string): void {
   }
 }
 /** Shared collection mechanics for native groups and roles with endpoint-specific schemas. */
-export class AccessEntries<Config extends object> {
+export class AccessEntries<
+  Config extends object,
+  Update extends object = Config,
+> {
   /** Retains explicit native schema without listing entries. @internal */
   constructor(
     private readonly raw: RawApi,
     private readonly family: string,
     private readonly identifier: string,
     private readonly rules: Readonly<Record<string, OptionRule>>,
+    private readonly createRules: Readonly<Record<string, OptionRule>> = rules,
   ) {}
   /** Lists ACL-visible native entries; no authorization-independent existence guarantee. */
   async list(options: ReadOptions = {}): Promise<Record<string, unknown>[]> {
@@ -53,7 +57,7 @@ export class AccessEntries<Config extends object> {
     return this.raw.post(["access", this.family], {
       ...options,
       parameters: {
-        ...operationParameters(config, this.rules, false),
+        ...operationParameters(config, this.createRules, false),
         [this.identifier]: id,
       },
     });
@@ -61,13 +65,21 @@ export class AccessEntries<Config extends object> {
   /** Replaces specified native fields; role append semantics must be selected explicitly. */
   configure(
     id: string,
-    config: Config,
+    config: Update,
     options: ReadOptions = {},
   ): Promise<unknown> {
     validateAccessId(id);
+    const parameters = operationParameters(config, this.rules, false);
+    if (
+      this.family === "roles" &&
+      parameters.append !== undefined &&
+      parameters.privs === undefined
+    ) {
+      throwValidationError("parameters", "required");
+    }
     return this.raw.put(["access", this.family, id], {
       ...options,
-      parameters: operationParameters(config, this.rules, false),
+      parameters,
     });
   }
   /** Deletes native configuration, subject to server permissions and in-use restrictions. */
