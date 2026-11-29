@@ -1,3 +1,5 @@
+import { summarizeCapacity } from "../capacity/index.js";
+import { PveCapacityProvider } from "../placement/index.js";
 /** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
 import { FleetPlacement } from "./placement.js";
 
@@ -20,6 +22,29 @@ export type {
 } from "./types.js";
 /** Inert application registry; supplied clients remain caller-owned unless explicitly transferred. */
 export class ProxmoxFleet {
+  /** Collects all selected administrative nodes, including nodes excluded from placement. */
+  async capacity(options: FleetOptions = {}) {
+    const clusters = await this.observe(
+      (client, readOptions) =>
+        new PveCapacityProvider(client).snapshot(readOptions),
+      options,
+    );
+    const nodes = clusters.flatMap((observation) =>
+      observation.available
+        ? observation.value.nodes.map((node) => ({
+            ...node,
+            cluster: observation.cluster,
+          }))
+        : [],
+    );
+    const warnings = clusters.flatMap((observation) =>
+      observation.available
+        ? [...(observation.value.warnings ?? [])]
+        : [`cluster-unavailable:${observation.cluster}:${observation.code}`],
+    );
+    const snapshot = { nodes, warnings };
+    return { clusters, snapshot, totals: summarizeCapacity(snapshot) };
+  }
   /** Cross-cluster planner, created lazily without observations. */
   get placement(): FleetPlacement {
     this.assertOpen();

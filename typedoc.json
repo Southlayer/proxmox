@@ -21,7 +21,8 @@
     "src/resources/ceph/index.ts",
     "src/tasks/index.ts",
     "src/resources/fleet/index.ts",
-    "src/resources/bulk/index.ts"
+    "src/resources/bulk/index.ts",
+    "src/resources/capacity/index.ts"
   ],
   "plugin": [
     "typedoc-plugin-markdown"

@@ -274,3 +274,6 @@ export type {
 
 export { Bulk } from "./resources/bulk/index.js";
 export type { BulkOptions, BulkResult } from "./resources/bulk/index.js";
+
+export { summarizeCapacity } from "./resources/capacity/index.js";
+export type { CapacityTotals } from "./resources/capacity/index.js";
