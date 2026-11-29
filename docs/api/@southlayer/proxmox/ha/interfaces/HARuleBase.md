@@ -1,6 +1,6 @@
 # Interface: HARuleBase
 
-Defined in: src/resources/ha/index.ts:161
+Defined in: [src/resources/ha/index.ts:161](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L161)
 
 Common native affinity policy.
 
@@ -10,7 +10,7 @@ Common native affinity policy.
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/ha/index.ts:164
+Defined in: [src/resources/ha/index.ts:164](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L164)
 
 Description.
 
@@ -20,7 +20,7 @@ Description.
 
 > `optional` **disable?**: `boolean`
 
-Defined in: src/resources/ha/index.ts:163
+Defined in: [src/resources/ha/index.ts:163](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L163)
 
 Disable this rule.
 
@@ -30,6 +30,6 @@ Disable this rule.
 
 > **resources**: `string`
 
-Defined in: src/resources/ha/index.ts:162
+Defined in: [src/resources/ha/index.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L162)
 
 Native comma-separated HA resource IDs.

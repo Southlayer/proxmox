@@ -1,3 +1,4 @@
+import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
@@ -42,6 +43,10 @@ export interface LXCMigrateOptions extends ReadOptions {
 }
 /** Inert native LXC handle; does not expose an invented Guest Agent. */
 export class Container {
+  /** Explicit native historical data access; no collection starts on access. */
+  get metrics(): Metrics {
+    return new Metrics(this.raw, this.path());
+  }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {
     return new Consoles(this.raw, this.path(), "lxc");

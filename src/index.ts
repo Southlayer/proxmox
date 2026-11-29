@@ -141,3 +141,6 @@ export type {
   HARule,
   HARuleBase,
 } from "./resources/ha/index.js";
+
+export { Metrics } from "./resources/metrics/index.js";
+export type { RRDOptions, RRDPoint } from "./resources/metrics/index.js";

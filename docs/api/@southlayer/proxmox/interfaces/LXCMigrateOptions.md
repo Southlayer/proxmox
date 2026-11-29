@@ -1,6 +1,6 @@
 # Interface: LXCMigrateOptions
 
-Defined in: [src/resources/lxc/container.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L36)
+Defined in: [src/resources/lxc/container.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L37)
 
 Migration placement; native HA may handle managed container migration.
 
@@ -14,7 +14,7 @@ Migration placement; native HA may handle managed container migration.
 
 > `optional` **bwlimit?**: `number`
 
-Defined in: [src/resources/lxc/container.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L40)
+Defined in: [src/resources/lxc/container.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L41)
 
 Bandwidth limit in KiB/s.
 
@@ -24,7 +24,7 @@ Bandwidth limit in KiB/s.
 
 > `optional` **restart?**: `boolean`
 
-Defined in: [src/resources/lxc/container.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L38)
+Defined in: [src/resources/lxc/container.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L39)
 
 Restart container migration, rather than live QEMU migration.
 
@@ -48,7 +48,7 @@ Cancels local I/O without cancelling remote operations.
 
 > **target**: `string`
 
-Defined in: [src/resources/lxc/container.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L37)
+Defined in: [src/resources/lxc/container.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L38)
 
 Required destination node.
 
@@ -58,7 +58,7 @@ Required destination node.
 
 > `optional` **target-storage?**: `string`
 
-Defined in: [src/resources/lxc/container.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L41)
+Defined in: [src/resources/lxc/container.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L42)
 
 Destination storage mapping.
 
@@ -68,6 +68,6 @@ Destination storage mapping.
 
 > `optional` **timeout?**: `number`
 
-Defined in: [src/resources/lxc/container.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L39)
+Defined in: [src/resources/lxc/container.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L40)
 
 Restart timeout in seconds.

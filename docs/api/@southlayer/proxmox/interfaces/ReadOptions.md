@@ -8,6 +8,7 @@ Read-only I/O options for typed resources.
 
 - [`ReplicationWriteOptions`](../replication/interfaces/ReplicationWriteOptions.md)
 - [`HAWriteOptions`](../ha/interfaces/HAWriteOptions.md)
+- [`RRDOptions`](../metrics/interfaces/RRDOptions.md)
 - [`ResourceOptions`](ResourceOptions.md)
 - [`TaskWatchOptions`](TaskWatchOptions.md)
 - [`TaskLogOptions`](TaskLogOptions.md)

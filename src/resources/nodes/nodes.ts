@@ -1,3 +1,4 @@
+import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { LXC } from "../lxc/collection.js";
 import { Ceph } from "../ceph/ceph.js";
@@ -89,6 +90,10 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  /** Explicit native historical data access; no collection starts on access. */
+  get metrics(): Metrics {
+    return new Metrics(this.raw, ["nodes", this.name], true);
+  }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {
     return new Consoles(this.raw, ["nodes", this.name], "node");

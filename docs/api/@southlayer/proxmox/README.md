@@ -446,6 +446,12 @@ Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
 
 ***
 
+### Metrics
+
+Re-exports [Metrics](metrics/classes/Metrics.md)
+
+***
+
 ### Replication
 
 Re-exports [Replication](replication/classes/Replication.md)
@@ -467,3 +473,15 @@ Re-exports [ReplicationJob](replication/classes/ReplicationJob.md)
 ### ReplicationWriteOptions
 
 Re-exports [ReplicationWriteOptions](replication/interfaces/ReplicationWriteOptions.md)
+
+***
+
+### RRDOptions
+
+Re-exports [RRDOptions](metrics/interfaces/RRDOptions.md)
+
+***
+
+### RRDPoint
+
+Re-exports [RRDPoint](metrics/type-aliases/RRDPoint.md)

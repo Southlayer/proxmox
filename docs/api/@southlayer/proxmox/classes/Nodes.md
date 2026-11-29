@@ -1,6 +1,6 @@
 # Class: Nodes
 
-Defined in: [src/resources/nodes/nodes.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L61)
+Defined in: [src/resources/nodes/nodes.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L62)
 
 Cluster node collection; listing is explicit and handles do not perform I/O.
 
@@ -10,7 +10,7 @@ Cluster node collection; listing is explicit and handles do not perform I/O.
 
 > **new Nodes**(`raw`, `getTasks`): `Nodes`
 
-Defined in: [src/resources/nodes/nodes.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L67)
+Defined in: [src/resources/nodes/nodes.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L68)
 
 Creates an inert collection.
 
@@ -38,7 +38,7 @@ Lazy client-local task resolver; never called by listing.
 
 > **get**(`name`): [`Node`](Node.md)
 
-Defined in: [src/resources/nodes/nodes.ts:85](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L85)
+Defined in: [src/resources/nodes/nodes.ts:86](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L86)
 
 Creates a node-scoped handle synchronously, without validating remote existence.
 
@@ -66,7 +66,7 @@ For invalid node names.
 
 > **list**(`options?`): `Promise`\<[`NodeInfo`](../interfaces/NodeInfo.md)[]\>
 
-Defined in: [src/resources/nodes/nodes.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L76)
+Defined in: [src/resources/nodes/nodes.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/nodes/nodes.ts#L77)
 
 Lists nodes; utilization is ACL-sensitive and offline data may be missing.
 

@@ -591,3 +591,15 @@ not certification of every PVE 9 point release. No automatic version fallback.
 Local tests cover native paths, scalar preservation, acknowledgements and no
 implicit task/convergence claims. Rule/group lifecycle completion and live
 failover/evacuation verification remain pending.
+
+## M9.1 historical metrics
+
+Authority: existing pinned pve-manager PVE/API2/Nodes.pm, qemu-server
+src/PVE/API2/Qemu.pm, pve-container src/PVE/API2/LXC.pm and pve-storage
+src/PVE/API2/Storage/Status.pm. GET scope/rrddata returns an array of native
+numeric buckets; timeframe is required, cf optionally AVERAGE/MAX. Node timeframe
+also includes decade; guest/storage windows stop at year. Privileges: Sys.Audit,
+VM.Audit, or storage Datastore.Audit/Datastore.AllocateSpace as appropriate.
+Local tests verify all four paths, native query serialization, scope limitations,
+malformed measurements and preserved gaps/zero. Live metric availability and
+release/backend-specific field sets remain unverified; no normalized usage claim.

@@ -1,3 +1,4 @@
+import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { VMBackup } from "../backups/backups.js";
 import type { ReadOptions } from "../../shared/data.js";
@@ -58,6 +59,10 @@ export function parseVMStatus(value: unknown): VMStatus {
  * All writes are submitted once. Cancellation stops local waiting, never remote execution.
  */
 export class VirtualMachine {
+  /** Explicit native historical data access; no collection starts on access. */
+  get metrics(): Metrics {
+    return new Metrics(this.scope.raw, vmPath(this.scope));
+  }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {
     return new Consoles(this.scope.raw, vmPath(this.scope), "qemu");

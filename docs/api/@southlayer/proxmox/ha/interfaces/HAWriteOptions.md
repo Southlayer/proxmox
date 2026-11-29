@@ -1,6 +1,6 @@
 # Interface: HAWriteOptions
 
-Defined in: src/resources/ha/index.ts:27
+Defined in: [src/resources/ha/index.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L27)
 
 Native concurrency protection for updates.
 
@@ -14,7 +14,7 @@ Native concurrency protection for updates.
 
 > `optional` **digest?**: `string`
 
-Defined in: src/resources/ha/index.ts:28
+Defined in: [src/resources/ha/index.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L28)
 
 Native config digest.
 

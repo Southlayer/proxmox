@@ -1,6 +1,6 @@
 # Class: NodeStorages
 
-Defined in: [src/resources/storage/storage.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L38)
+Defined in: [src/resources/storage/storage.ts:39](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L39)
 
 Storage availability on one node, distinct from cluster-wide storage definitions.
 
@@ -10,7 +10,7 @@ Storage availability on one node, distinct from cluster-wide storage definitions
 
 > **new NodeStorages**(`raw`, `node`, `getTasks`): `NodeStorages`
 
-Defined in: [src/resources/storage/storage.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L40)
+Defined in: [src/resources/storage/storage.ts:41](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L41)
 
 Retains authenticated node scope without probing devices or mounting storage.
 
@@ -38,7 +38,7 @@ Retains authenticated node scope without probing devices or mounting storage.
 
 > **get**(`id`): [`Storage`](Storage.md)
 
-Defined in: [src/resources/storage/storage.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L76)
+Defined in: [src/resources/storage/storage.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L77)
 
 Creates an inert node-local storage handle; no capacity query or activation occurs.
 
@@ -58,7 +58,7 @@ Creates an inert node-local storage handle; no capacity query or activation occu
 
 > **list**(`options?`): `Promise`\<[`StorageStatus`](../interfaces/StorageStatus.md)[]\>
 
-Defined in: [src/resources/storage/storage.ts:48](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L48)
+Defined in: [src/resources/storage/storage.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/storage.ts#L49)
 
 Lists ACL-filtered backend availability once. Native capacity may describe thin logical space.
 

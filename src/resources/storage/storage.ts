@@ -1,3 +1,4 @@
+import { Metrics } from "../metrics/index.js";
 import { StorageBackupPruning } from "../backups/pruning.js";
 import { requireRecord } from "../../core/validation.js";
 import type { RawApi } from "../../core/client.js";
@@ -84,6 +85,15 @@ export class NodeStorages {
 }
 /** Native storage access on a requesting node, sharing existing transport and task state. */
 export class Storage {
+  /** Explicit native historical data access; no collection starts on access. */
+  get metrics(): Metrics {
+    return new Metrics(this.scope.raw, [
+      "nodes",
+      this.scope.node,
+      "storage",
+      this.scope.storage,
+    ]);
+  }
   private pruningResource?: StorageBackupPruning;
   /** Lazy explicit backup retention preview/pruning. Discovery and restore never prune. */
   get pruning(): StorageBackupPruning {

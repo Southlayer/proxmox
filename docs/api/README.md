@@ -11,6 +11,7 @@
 - [@southlayer/proxmox/guest-agent](@southlayer/proxmox/guest-agent/README.md)
 - [@southlayer/proxmox/ha](@southlayer/proxmox/ha/README.md)
 - [@southlayer/proxmox/lxc](@southlayer/proxmox/lxc/README.md)
+- [@southlayer/proxmox/metrics](@southlayer/proxmox/metrics/README.md)
 - [@southlayer/proxmox/qemu](@southlayer/proxmox/qemu/README.md)
 - [@southlayer/proxmox/replication](@southlayer/proxmox/replication/README.md)
 - [@southlayer/proxmox/sdn](@southlayer/proxmox/sdn/README.md)

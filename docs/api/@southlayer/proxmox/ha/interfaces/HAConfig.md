@@ -1,6 +1,6 @@
 # Interface: HAConfig
 
-Defined in: src/resources/ha/index.ts:17
+Defined in: [src/resources/ha/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L17)
 
 Native HA resource policy. Defaults and constraints are enforced by Proxmox.
 
@@ -10,7 +10,7 @@ Native HA resource policy. Defaults and constraints are enforced by Proxmox.
 
 > `optional` **auto-rebalance?**: `boolean`
 
-Defined in: src/resources/ha/index.ts:21
+Defined in: [src/resources/ha/index.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L21)
 
 Permit native automatic rebalancing.
 
@@ -20,7 +20,7 @@ Permit native automatic rebalancing.
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/ha/index.ts:24
+Defined in: [src/resources/ha/index.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L24)
 
 Human-readable description.
 
@@ -30,7 +30,7 @@ Human-readable description.
 
 > `optional` **failback?**: `boolean`
 
-Defined in: src/resources/ha/index.ts:20
+Defined in: [src/resources/ha/index.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L20)
 
 Automatically return to higher priority node.
 
@@ -40,7 +40,7 @@ Automatically return to higher priority node.
 
 > `optional` **group?**: `string`
 
-Defined in: src/resources/ha/index.ts:19
+Defined in: [src/resources/ha/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L19)
 
 Legacy group, unavailable after migration to HA rules.
 
@@ -50,7 +50,7 @@ Legacy group, unavailable after migration to HA rules.
 
 > `optional` **max\_relocate?**: `number`
 
-Defined in: src/resources/ha/index.ts:23
+Defined in: [src/resources/ha/index.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L23)
 
 Maximum relocation attempts.
 
@@ -60,7 +60,7 @@ Maximum relocation attempts.
 
 > `optional` **max\_restart?**: `number`
 
-Defined in: src/resources/ha/index.ts:22
+Defined in: [src/resources/ha/index.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L22)
 
 Maximum local start retries.
 
@@ -70,6 +70,6 @@ Maximum local start retries.
 
 > `optional` **state?**: [`HAState`](../type-aliases/HAState.md)
 
-Defined in: src/resources/ha/index.ts:18
+Defined in: [src/resources/ha/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L18)
 
 Desired service state; does not prove convergence.
