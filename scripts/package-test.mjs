@@ -340,6 +340,14 @@ export async function typedWorkflow(client: ProxmoxClient): Promise<void> {
   const config = new LXCConfigBuilder().interface(0,{name:'eth0',ipv4:'dhcp',ipv6:'auto'}).rootfs({storage:'local',size:'8GiB'}).build();
   const hardware = new VMConfigBuilder().pci(0,{mapping:'gpu',pcie:true}).usb(0,{host:'spice'}).build();
   const cloud = new CloudInitBuilder().username('debian').build();
+  const fleet = new (await import('@southlayer/proxmox/fleet')).ProxmoxFleet();
+  fleet.register('primary',client,{region:'application-region'});
+  await fleet.placement.find({cores:1,memory:1024,storage:'1GiB',region:'application-region'});
+  const configurationPlan = await vm.config.plan({cores:4});
+  await vm.config.apply(configurationPlan);
+  await client.bulk.execute([vm],async guest => guest.status(),{concurrency:1});
+  const topology = await fleet.topology.get(); void topology.toJSON();
+  await fleet.close();
   void current; void history; void candidates; void config; void hardware; void cloud;
 }
 `;

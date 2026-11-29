@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ProxmoxClient, auth } from "../../dist/index.js";
+import { ProxmoxClient, ProxmoxFleet, auth } from "../../dist/index.js";
 import { integrationConfig } from "./config.mjs";
 
 const config = integrationConfig(process.env);
@@ -37,6 +37,20 @@ test(
     });
     const node = client.nodes.get(config.node);
     try {
+      await context.test(
+        "read-only SDK fleet capacity and topology",
+        async () => {
+          const fleet = new ProxmoxFleet(1);
+          fleet.register("lab", client);
+          try {
+            await fleet.status();
+            await fleet.capacity();
+            await fleet.topology.get();
+          } finally {
+            await fleet.close();
+          }
+        },
+      );
       await context.test(
         "node administration and storage observations",
         async () => {
