@@ -1,6 +1,6 @@
 # Class: Cluster
 
-Defined in: [src/resources/cluster/cluster.ts:71](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L71)
+Defined in: [src/resources/cluster/cluster.ts:72](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L72)
 
 Cluster-wide reads. Construction never fetches data or allocates VMIDs.
 
@@ -10,7 +10,7 @@ Cluster-wide reads. Construction never fetches data or allocates VMIDs.
 
 > **new Cluster**(`raw`): `Cluster`
 
-Defined in: [src/resources/cluster/cluster.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L90)
+Defined in: [src/resources/cluster/cluster.ts:95](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L95)
 
 Shares authenticated native access.
 
@@ -26,13 +26,29 @@ Client-local raw API.
 
 `Cluster`
 
+## Accessors
+
+### metrics
+
+#### Get Signature
+
+> **get** **metrics**(): [`ClusterMetrics`](ClusterMetrics.md)
+
+Defined in: [src/resources/cluster/cluster.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L74)
+
+Explicit ACL-visible native resource metrics, without unsafe aggregate totals.
+
+##### Returns
+
+[`ClusterMetrics`](ClusterMetrics.md)
+
 ## Methods
 
 ### assertVmidAvailable()
 
 > **assertVmidAvailable**(`vmid`, `options?`): `Promise`\<`number`\>
 
-Defined in: [src/resources/cluster/cluster.ts:149](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L149)
+Defined in: [src/resources/cluster/cluster.ts:154](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L154)
 
 Asserts a VMID is free and satisfies cluster next-id policy at request time.
 
@@ -62,7 +78,7 @@ The candidate when accepted; upstream validation errors propagate rather than me
 
 > **configuration**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/cluster/cluster.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L82)
+Defined in: [src/resources/cluster/cluster.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L87)
 
 Reads native Corosync totem settings without modifying quorum or cluster membership.
 
@@ -82,7 +98,7 @@ Reads native Corosync totem settings without modifying quorum or cluster members
 
 > **findGuest**(`vmid`, `options?`): `Promise`\<[`ClusterResource`](../interfaces/ClusterResource.md) \| `undefined`\>
 
-Defined in: [src/resources/cluster/cluster.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L134)
+Defined in: [src/resources/cluster/cluster.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L139)
 
 Finds a visible guest by VMID without caching its migration-sensitive node.
 
@@ -106,7 +122,7 @@ Finds a visible guest by VMID without caching its migration-sensitive node.
 
 > **guests**(`options?`): `Promise`\<[`ClusterResource`](../interfaces/ClusterResource.md)[]\>
 
-Defined in: [src/resources/cluster/cluster.ts:127](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L127)
+Defined in: [src/resources/cluster/cluster.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L132)
 
 Lists visible QEMU VMs and LXC containers on demand.
 
@@ -130,7 +146,7 @@ Current discovery snapshots; migration can invalidate recorded nodes.
 
 > **membership**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: [src/resources/cluster/cluster.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L73)
+Defined in: [src/resources/cluster/cluster.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L78)
 
 Reads native Corosync membership configuration; requires Sys.Audit on /.
 
@@ -150,7 +166,7 @@ Reads native Corosync membership configuration; requires Sys.Audit on /.
 
 > **nextVmid**(`options?`): `Promise`\<`number`\>
 
-Defined in: [src/resources/cluster/cluster.ts:157](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L157)
+Defined in: [src/resources/cluster/cluster.ts:162](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L162)
 
 Returns a free VMID under cluster policy; concurrent allocators must coordinate externally.
 
@@ -170,7 +186,7 @@ Returns a free VMID under cluster policy; concurrent allocators must coordinate 
 
 > **resources**(`options?`): `Promise`\<[`ClusterResource`](../interfaces/ClusterResource.md)[]\>
 
-Defined in: [src/resources/cluster/cluster.ts:107](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L107)
+Defined in: [src/resources/cluster/cluster.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L112)
 
 Discovers only resources visible through the caller's ACLs.
 
@@ -194,7 +210,7 @@ Typed native resources; no implicit per-node requests.
 
 > **status**(`options?`): `Promise`\<[`ClusterStatus`](../interfaces/ClusterStatus.md)[]\>
 
-Defined in: [src/resources/cluster/cluster.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L96)
+Defined in: [src/resources/cluster/cluster.ts:101](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L101)
 
 Reads quorum and member status; requires Sys.Audit on /.
 

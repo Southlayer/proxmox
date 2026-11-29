@@ -1,6 +1,6 @@
 # Class: LXCSnapshots
 
-Defined in: src/resources/lxc/snapshots.ts:22
+Defined in: [src/resources/lxc/snapshots.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L22)
 
 Native container disk/config snapshots; no QEMU RAM-state abstraction.
 
@@ -10,7 +10,7 @@ Native container disk/config snapshots; no QEMU RAM-state abstraction.
 
 > **configuration**(`name`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/lxc/snapshots.ts:64
+Defined in: [src/resources/lxc/snapshots.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L64)
 
 Reads saved native configuration without rolling back.
 
@@ -34,7 +34,7 @@ Reads saved native configuration without rolling back.
 
 > **create**(`name`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: src/resources/lxc/snapshots.ts:45
+Defined in: [src/resources/lxc/snapshots.ts:45](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L45)
 
 Creates a snapshot; backend support and VM.Snapshot privilege remain native requirements.
 
@@ -58,7 +58,7 @@ Creates a snapshot; backend support and VM.Snapshot privilege remain native requ
 
 > **delete**(`name`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: src/resources/lxc/snapshots.ts:90
+Defined in: [src/resources/lxc/snapshots.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L90)
 
 Deletes a storage snapshot; force is explicit and can leave storage artifacts.
 
@@ -82,7 +82,7 @@ Deletes a storage snapshot; force is explicit and can leave storage artifacts.
 
 > **list**(`options?`): `Promise`\<[`LXCSnapshotInfo`](../interfaces/LXCSnapshotInfo.md)[]\>
 
-Defined in: src/resources/lxc/snapshots.ts:30
+Defined in: [src/resources/lxc/snapshots.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L30)
 
 Lists native snapshot tree including current; requires VM.Audit.
 
@@ -102,7 +102,7 @@ Lists native snapshot tree including current; requires VM.Audit.
 
 > **rollback**(`name`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: src/resources/lxc/snapshots.ts:74
+Defined in: [src/resources/lxc/snapshots.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/snapshots.ts#L74)
 
 Replaces container disk/config state; start after rollback is opt-in.
 

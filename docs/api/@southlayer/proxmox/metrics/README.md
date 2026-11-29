@@ -4,6 +4,30 @@ Native historical and explicit sampled metrics.
 
 ## References
 
+### ClusterMetrics
+
+Re-exports [ClusterMetrics](../classes/ClusterMetrics.md)
+
+***
+
+### ClusterMetricsObservation
+
+Re-exports [ClusterMetricsObservation](../interfaces/ClusterMetricsObservation.md)
+
+***
+
+### ContainerMetrics
+
+Re-exports [ContainerMetrics](../classes/ContainerMetrics.md)
+
+***
+
+### ContainerMetricsObservation
+
+Re-exports [ContainerMetricsObservation](../interfaces/ContainerMetricsObservation.md)
+
+***
+
 ### counterRate
 
 Re-exports [counterRate](../functions/counterRate.md)
@@ -25,6 +49,18 @@ Re-exports [Metrics](../classes/Metrics.md)
 ### MetricsWatchOptions
 
 Re-exports [MetricsWatchOptions](../interfaces/MetricsWatchOptions.md)
+
+***
+
+### NodeMetrics
+
+Re-exports [NodeMetrics](../classes/NodeMetrics.md)
+
+***
+
+### NodeMetricsObservation
+
+Re-exports [NodeMetricsObservation](../interfaces/NodeMetricsObservation.md)
 
 ***
 

@@ -1,7 +1,7 @@
 import { NodeSystem } from "./system.js";
 import { NodeDevices } from "../hardware/index.js";
 import { Certificates } from "../certificates/index.js";
-import { Metrics } from "../metrics/index.js";
+import { NodeMetrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { LXC } from "../lxc/collection.js";
 import { Ceph } from "../ceph/ceph.js";
@@ -106,8 +106,13 @@ export class Node {
     return new Certificates(this.raw, this.name, this.getTasks);
   }
   /** Explicit native historical data access; no collection starts on access. */
-  get metrics(): Metrics {
-    return new Metrics(this.raw, ["nodes", this.name], true);
+  get metrics(): NodeMetrics {
+    return new NodeMetrics(
+      this.raw,
+      ["nodes", this.name],
+      this.name,
+      (options) => this.status(options),
+    );
   }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {

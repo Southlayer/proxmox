@@ -1,6 +1,6 @@
 # Interface: LXCPendingChange
 
-Defined in: src/resources/lxc/config-resource.ts:21
+Defined in: [src/resources/lxc/config-resource.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L21)
 
 Native pending-change evidence; values may have endpoint-specific native types.
 
@@ -10,7 +10,7 @@ Native pending-change evidence; values may have endpoint-specific native types.
 
 > `optional` **delete?**: `number`
 
-Defined in: src/resources/lxc/config-resource.ts:25
+Defined in: [src/resources/lxc/config-resource.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L25)
 
 Native pending-delete code (0, 1 or 2).
 
@@ -20,7 +20,7 @@ Native pending-delete code (0, 1 or 2).
 
 > **key**: `string`
 
-Defined in: src/resources/lxc/config-resource.ts:22
+Defined in: [src/resources/lxc/config-resource.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L22)
 
 Native option name.
 
@@ -30,7 +30,7 @@ Native option name.
 
 > `optional` **pending?**: `unknown`
 
-Defined in: src/resources/lxc/config-resource.ts:24
+Defined in: [src/resources/lxc/config-resource.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L24)
 
 Desired pending value, if available.
 
@@ -40,6 +40,6 @@ Desired pending value, if available.
 
 > `optional` **value?**: `unknown`
 
-Defined in: src/resources/lxc/config-resource.ts:23
+Defined in: [src/resources/lxc/config-resource.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/config-resource.ts#L23)
 
 Current native value, if available.

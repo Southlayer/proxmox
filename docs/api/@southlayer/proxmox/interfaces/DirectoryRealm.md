@@ -1,6 +1,6 @@
 # Interface: DirectoryRealm
 
-Defined in: src/resources/access/realms.ts:12
+Defined in: [src/resources/access/realms.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L12)
 
 Verified LDAP/AD configuration subset; native escape hatch supports other plugin options.
 
@@ -14,7 +14,7 @@ Verified LDAP/AD configuration subset; native escape hatch supports other plugin
 
 > `optional` **base\_dn?**: `string`
 
-Defined in: src/resources/access/realms.ts:16
+Defined in: [src/resources/access/realms.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L16)
 
 LDAP search base; required for LDAP creation.
 
@@ -24,7 +24,7 @@ LDAP search base; required for LDAP creation.
 
 > `optional` **bind\_dn?**: `string`
 
-Defined in: src/resources/access/realms.ts:19
+Defined in: [src/resources/access/realms.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L19)
 
 Sensitive bind identity.
 
@@ -34,7 +34,7 @@ Sensitive bind identity.
 
 > `optional` **capath?**: `string`
 
-Defined in: src/resources/access/realms.ts:25
+Defined in: [src/resources/access/realms.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L25)
 
 Trusted node-side CA directory path, not a local SDK path.
 
@@ -44,7 +44,7 @@ Trusted node-side CA directory path, not a local SDK path.
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/access/realms.ts:9
+Defined in: [src/resources/access/realms.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L9)
 
 Description.
 
@@ -58,7 +58,7 @@ Description.
 
 > `optional` **default?**: `boolean`
 
-Defined in: src/resources/access/realms.ts:8
+Defined in: [src/resources/access/realms.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L8)
 
 Select as native default login realm.
 
@@ -72,7 +72,7 @@ Select as native default login realm.
 
 > `optional` **domain?**: `string`
 
-Defined in: src/resources/access/realms.ts:18
+Defined in: [src/resources/access/realms.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L18)
 
 AD domain; required for AD creation.
 
@@ -82,7 +82,7 @@ AD domain; required for AD creation.
 
 > `optional` **mode?**: `"ldap"` \| `"ldaps"` \| `"ldap+starttls"`
 
-Defined in: src/resources/access/realms.ts:21
+Defined in: [src/resources/access/realms.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L21)
 
 Node-side directory protocol; SDK creation default ldaps.
 
@@ -92,7 +92,7 @@ Node-side directory protocol; SDK creation default ldaps.
 
 > `optional` **password?**: `string`
 
-Defined in: src/resources/access/realms.ts:20
+Defined in: [src/resources/access/realms.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L20)
 
 Sensitive bind password; stored remotely by PVE.
 
@@ -102,7 +102,7 @@ Sensitive bind password; stored remotely by PVE.
 
 > `optional` **port?**: `number`
 
-Defined in: src/resources/access/realms.ts:24
+Defined in: [src/resources/access/realms.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L24)
 
 Port override.
 
@@ -112,7 +112,7 @@ Port override.
 
 > `optional` **server1?**: `string`
 
-Defined in: src/resources/access/realms.ts:14
+Defined in: [src/resources/access/realms.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L14)
 
 Trusted node-side server address.
 
@@ -122,7 +122,7 @@ Trusted node-side server address.
 
 > `optional` **server2?**: `string`
 
-Defined in: src/resources/access/realms.ts:15
+Defined in: [src/resources/access/realms.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L15)
 
 Optional fallback server.
 
@@ -132,7 +132,7 @@ Optional fallback server.
 
 > **type**: `"ldap"` \| `"ad"`
 
-Defined in: src/resources/access/realms.ts:13
+Defined in: [src/resources/access/realms.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L13)
 
 LDAP or Active Directory native plugin.
 
@@ -142,7 +142,7 @@ LDAP or Active Directory native plugin.
 
 > `optional` **user\_attr?**: `string`
 
-Defined in: src/resources/access/realms.ts:17
+Defined in: [src/resources/access/realms.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L17)
 
 Username attribute; required for LDAP creation.
 
@@ -152,6 +152,6 @@ Username attribute; required for LDAP creation.
 
 > `optional` **verify?**: `boolean`
 
-Defined in: src/resources/access/realms.ts:23
+Defined in: [src/resources/access/realms.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L23)
 
 Node-side remote TLS validation; SDK creation default true.

@@ -7,6 +7,8 @@ Reusable native numeric-series boundary, retaining resource-specific semantics a
 ## Extended by
 
 - [`VMMetrics`](VMMetrics.md)
+- [`NodeMetrics`](NodeMetrics.md)
+- [`ContainerMetrics`](ContainerMetrics.md)
 
 ## Methods
 

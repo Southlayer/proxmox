@@ -1,6 +1,6 @@
 # Interface: LXCNetwork
 
-Defined in: src/resources/lxc/devices.ts:8
+Defined in: [src/resources/lxc/devices.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L8)
 
 Typed native container veth configuration; no network/host application is implicit.
 
@@ -10,7 +10,7 @@ Typed native container veth configuration; no network/host application is implic
 
 > `optional` **bridge?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:10
+Defined in: [src/resources/lxc/devices.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L10)
 
 Host bridge or VNet.
 
@@ -20,7 +20,7 @@ Host bridge or VNet.
 
 > `optional` **firewall?**: `boolean`
 
-Defined in: src/resources/lxc/devices.ts:18
+Defined in: [src/resources/lxc/devices.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L18)
 
 Enable native guest firewall for this interface.
 
@@ -30,7 +30,7 @@ Enable native guest firewall for this interface.
 
 > `optional` **gateway4?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:12
+Defined in: [src/resources/lxc/devices.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L12)
 
 IPv4 gateway address.
 
@@ -40,7 +40,7 @@ IPv4 gateway address.
 
 > `optional` **gateway6?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:14
+Defined in: [src/resources/lxc/devices.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L14)
 
 IPv6 gateway address.
 
@@ -50,7 +50,7 @@ IPv6 gateway address.
 
 > `optional` **ipv4?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:11
+Defined in: [src/resources/lxc/devices.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L11)
 
 Static CIDR, dhcp or manual.
 
@@ -60,7 +60,7 @@ Static CIDR, dhcp or manual.
 
 > `optional` **ipv6?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:13
+Defined in: [src/resources/lxc/devices.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L13)
 
 Static CIDR, auto, dhcp or manual.
 
@@ -70,7 +70,7 @@ Static CIDR, auto, dhcp or manual.
 
 > `optional` **linkDown?**: `boolean`
 
-Defined in: src/resources/lxc/devices.ts:19
+Defined in: [src/resources/lxc/devices.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L19)
 
 Disconnect this link explicitly.
 
@@ -80,7 +80,7 @@ Disconnect this link explicitly.
 
 > `optional` **mac?**: `string`
 
-Defined in: src/resources/lxc/devices.ts:15
+Defined in: [src/resources/lxc/devices.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L15)
 
 Explicit MAC address.
 
@@ -90,7 +90,7 @@ Explicit MAC address.
 
 > `optional` **mtu?**: `number`
 
-Defined in: src/resources/lxc/devices.ts:17
+Defined in: [src/resources/lxc/devices.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L17)
 
 MTU 64–65535 bytes.
 
@@ -100,7 +100,7 @@ MTU 64–65535 bytes.
 
 > **name**: `string`
 
-Defined in: src/resources/lxc/devices.ts:9
+Defined in: [src/resources/lxc/devices.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L9)
 
 Guest-visible interface name.
 
@@ -110,7 +110,7 @@ Guest-visible interface name.
 
 > `optional` **rate?**: `number`
 
-Defined in: src/resources/lxc/devices.ts:20
+Defined in: [src/resources/lxc/devices.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L20)
 
 Native interface rate limit in megabytes/second.
 
@@ -120,6 +120,6 @@ Native interface rate limit in megabytes/second.
 
 > `optional` **tag?**: `number`
 
-Defined in: src/resources/lxc/devices.ts:16
+Defined in: [src/resources/lxc/devices.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/devices.ts#L16)
 
 VLAN tag 1–4094.

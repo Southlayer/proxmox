@@ -88,3 +88,12 @@ For multiple VMs use a bounded application worker pool. Do not average CPU ratio
 without capacity weighting or double-count shared storage in aggregation. Cluster
 and future Fleet aggregation must retain qualified identities, missing/stale
 observations and partial failures; no Fleet API is introduced here.
+
+Node and LXC metrics additionally expose current(), reusing existing validated
+status readers. Node observations distinguish physical cores/logical threads and
+host memory; LXC preserves cgroup/native status without inventing balloon or QGA
+data. cluster.metrics.current() returns an explicitly ACL-filtered resource
+snapshot rather than unsafe summed storage or averaged utilization. These resources
+retain rrd() unchanged where native endpoints exist. Counter-derived rates are
+unavailable above JavaScript safe-integer precision; raw numeric evidence remains.
+Node/container watchers and Fleet aggregation are not exposed as implemented APIs.

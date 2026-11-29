@@ -10,7 +10,7 @@ Inert native LXC handle; does not expose an invented Guest Agent.
 
 > `readonly` **node**: `string`
 
-Defined in: [src/resources/lxc/container.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L67)
+Defined in: [src/resources/lxc/container.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L73)
 
 Source node; refresh placement after migration.
 
@@ -20,7 +20,7 @@ Source node; refresh placement after migration.
 
 > `readonly` **vmid**: `number`
 
-Defined in: [src/resources/lxc/container.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L68)
+Defined in: [src/resources/lxc/container.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L74)
 
 Container identifier.
 
@@ -32,7 +32,7 @@ Container identifier.
 
 > **get** **backup**(): [`VMBackup`](VMBackup.md)
 
-Defined in: [src/resources/lxc/container.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L83)
+Defined in: [src/resources/lxc/container.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L89)
 
 Creates explicit vzdump backup access; no pruning or restore occurs on access.
 
@@ -64,7 +64,7 @@ Current/desired/pending configuration access, separate from configure().
 
 > **get** **console**(): [`Consoles`](../console/classes/Consoles.md)
 
-Defined in: [src/resources/lxc/container.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L61)
+Defined in: [src/resources/lxc/container.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L67)
 
 Native console creation; caller owns authenticated connection and cleanup.
 
@@ -80,7 +80,7 @@ Native console creation; caller owns authenticated connection and cleanup.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/resources/lxc/container.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L75)
+Defined in: [src/resources/lxc/container.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L81)
 
 Creates native guest firewall access without activating it.
 
@@ -94,7 +94,7 @@ Creates native guest firewall access without activating it.
 
 #### Get Signature
 
-> **get** **metrics**(): [`Metrics`](Metrics.md)
+> **get** **metrics**(): [`ContainerMetrics`](ContainerMetrics.md)
 
 Defined in: [src/resources/lxc/container.ts:57](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L57)
 
@@ -102,7 +102,7 @@ Explicit native historical data access; no collection starts on access.
 
 ##### Returns
 
-[`Metrics`](Metrics.md)
+[`ContainerMetrics`](ContainerMetrics.md)
 
 ***
 
@@ -126,7 +126,7 @@ Native disk/config snapshot lifecycle; no RAM-state emulation.
 
 > **clone**(`vmid`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:158](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L158)
+Defined in: [src/resources/lxc/container.ts:164](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L164)
 
 Clones explicitly to an allocated target ID; requires VM.Clone and target allocation privileges.
 
@@ -150,7 +150,7 @@ Clones explicitly to an allocated target ID; requires VM.Clone and target alloca
 
 > **configuration**(`current?`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/lxc/container.ts:97](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L97)
+Defined in: [src/resources/lxc/container.ts:103](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L103)
 
 Reads desired config by default, or active config with current=true; requires VM.Audit.
 
@@ -174,7 +174,7 @@ Reads desired config by default, or active config with current=true; requires VM
 
 > **configure**(`config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/lxc/container.ts:113](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L113)
+Defined in: [src/resources/lxc/container.ts:119](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L119)
 
 Updates config synchronously; acceptance does not mean every setting is live.
 
@@ -198,7 +198,7 @@ Updates config synchronously; acceptance does not mean every setting is live.
 
 > **delete**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:211](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L211)
+Defined in: [src/resources/lxc/container.ts:217](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L217)
 
 Explicitly destroys this container and native owned volumes; requires VM.Allocate.
 
@@ -218,7 +218,7 @@ Explicitly destroys this container and native owned volumes; requires VM.Allocat
 
 > **migrate**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:180](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L180)
+Defined in: [src/resources/lxc/container.ts:186](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L186)
 
 Migrates to an explicit node; stored handles can stale after completion. Requires VM.Migrate.
 
@@ -238,7 +238,7 @@ Migrates to an explicit node; stored handles can stale after completion. Require
 
 > **pending**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/lxc/container.ts:109](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L109)
+Defined in: [src/resources/lxc/container.ts:115](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L115)
 
 Reads native pending evidence without inventing restart requirements; requires VM.Audit.
 
@@ -258,7 +258,7 @@ Reads native pending evidence without inventing restart requirements; requires V
 
 > **reboot**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:142](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L142)
+Defined in: [src/resources/lxc/container.ts:148](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L148)
 
 Requests reboot through the native container lifecycle.
 
@@ -278,7 +278,7 @@ Requests reboot through the native container lifecycle.
 
 > **resize**(`disk`, `size`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:196](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L196)
+Defined in: [src/resources/lxc/container.ts:202](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L202)
 
 Grows rootfs or a volume mount using native absolute or +relative binary units; never shrinks upstream.
 
@@ -306,7 +306,7 @@ Grows rootfs or a volume mount using native absolute or +relative binary units; 
 
 > **resume**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L150)
+Defined in: [src/resources/lxc/container.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L156)
 
 Resumes a suspended container.
 
@@ -326,7 +326,7 @@ Resumes a suspended container.
 
 > **shutdown**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:138](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L138)
+Defined in: [src/resources/lxc/container.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L144)
 
 Requests graceful shutdown; does not silently force-stop.
 
@@ -346,7 +346,7 @@ Requests graceful shutdown; does not silently force-stop.
 
 > **start**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:130](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L130)
+Defined in: [src/resources/lxc/container.ts:136](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L136)
 
 Starts the container; requires VM.PowerMgmt.
 
@@ -366,7 +366,7 @@ Starts the container; requires VM.PowerMgmt.
 
 > **status**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/lxc/container.ts:91](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L91)
+Defined in: [src/resources/lxc/container.ts:97](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L97)
 
 Reads host-side utilization and state; requires VM.Audit.
 
@@ -386,7 +386,7 @@ Reads host-side utilization and state; requires VM.Audit.
 
 > **stop**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L134)
+Defined in: [src/resources/lxc/container.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L140)
 
 Stops the container forcibly; requires VM.PowerMgmt.
 
@@ -406,7 +406,7 @@ Stops the container forcibly; requires VM.PowerMgmt.
 
 > **suspend**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/container.ts:146](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L146)
+Defined in: [src/resources/lxc/container.ts:152](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L152)
 
 Suspends container processes; not a QEMU RAM snapshot.
 
@@ -426,7 +426,7 @@ Suspends container processes; not a QEMU RAM snapshot.
 
 > **template**(`options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/resources/lxc/container.ts:154](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L154)
+Defined in: [src/resources/lxc/container.ts:160](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/container.ts#L160)
 
 Converts a stopped container to a template; native response is synchronous null.
 

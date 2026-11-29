@@ -1,6 +1,6 @@
 # Interface: RealmBase
 
-Defined in: src/resources/access/realms.ts:7
+Defined in: [src/resources/access/realms.ts:7](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L7)
 
 Common native realm presentation and login defaults.
 
@@ -15,7 +15,7 @@ Common native realm presentation and login defaults.
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/access/realms.ts:9
+Defined in: [src/resources/access/realms.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L9)
 
 Description.
 
@@ -25,6 +25,6 @@ Description.
 
 > `optional` **default?**: `boolean`
 
-Defined in: src/resources/access/realms.ts:8
+Defined in: [src/resources/access/realms.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L8)
 
 Select as native default login realm.

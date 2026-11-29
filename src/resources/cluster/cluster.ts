@@ -1,3 +1,4 @@
+import { ClusterMetrics } from "../metrics/index.js";
 import type { RawApi } from "../../core/client.js";
 import { requireRecord } from "../../core/validation.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
@@ -69,6 +70,10 @@ export interface ResourceOptions extends ReadOptions {
 }
 /** Cluster-wide reads. Construction never fetches data or allocates VMIDs. */
 export class Cluster {
+  /** Explicit ACL-visible native resource metrics, without unsafe aggregate totals. */
+  get metrics(): ClusterMetrics {
+    return new ClusterMetrics((options) => this.resources(options));
+  }
   /** Reads native Corosync membership configuration; requires Sys.Audit on /. */
   async membership(
     options: ReadOptions = {},

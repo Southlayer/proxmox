@@ -243,3 +243,35 @@ test("watch cancellation, early return and client close interrupt pending timers
     await client.close();
   }
 });
+
+// Resource-specific snapshots share transport/history components without QEMU memory assumptions.
+test("node container and cluster metrics preserve their distinct observation sources", async () => {
+  const { NodeMetrics, ContainerMetrics, ClusterMetrics } =
+    await import("../dist/index.js");
+  const node = new NodeMetrics({}, ["fixture"], "pve01", async () => ({
+    cpu: 0.5,
+    cpuinfo: { cpus: 16, cores: 8 },
+    memory: { total: 100, used: 50, available: 40 },
+    raw: { host: "fixture" },
+  }));
+  const current = await node.current();
+  assert.equal(current.cpu.physical, 8);
+  assert.equal(current.cpu.logical, 16);
+  const container = new ContainerMetrics(
+    {},
+    ["fixture"],
+    "pve01",
+    200,
+    async () => ({ status: "stopped", maxmem: 100 }),
+  );
+  const observed = await container.current();
+  assert.equal(observed.memoryUsed, undefined);
+  assert.equal(observed.memoryAllocated, 100);
+  const cluster = new ClusterMetrics(async () => []);
+  assert.deepEqual((await cluster.current()).resources, []);
+  assert.equal((await cluster.current()).partial, true);
+  assert.equal(
+    counterRate(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER + 1, 1),
+    undefined,
+  );
+});

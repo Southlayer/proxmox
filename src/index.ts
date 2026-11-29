@@ -249,3 +249,14 @@ export type {
   LXCConfiguration,
   LXCPendingChange,
 } from "./resources/lxc/index.js";
+
+export {
+  NodeMetrics,
+  ContainerMetrics,
+  ClusterMetrics,
+} from "./resources/metrics/index.js";
+export type {
+  NodeMetricsObservation,
+  ContainerMetricsObservation,
+  ClusterMetricsObservation,
+} from "./resources/metrics/index.js";

@@ -1,6 +1,6 @@
 import { LXCSnapshots } from "./snapshots.js";
 import { LXCConfigurationResource } from "./config-resource.js";
-import { Metrics } from "../metrics/index.js";
+import { ContainerMetrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
@@ -54,8 +54,14 @@ export class Container {
     return new LXCConfigurationResource(this.raw, this.path());
   }
   /** Explicit native historical data access; no collection starts on access. */
-  get metrics(): Metrics {
-    return new Metrics(this.raw, this.path());
+  get metrics(): ContainerMetrics {
+    return new ContainerMetrics(
+      this.raw,
+      this.path(),
+      this.node,
+      this.vmid,
+      (options) => this.status(options),
+    );
   }
   /** Native console creation; caller owns authenticated connection and cleanup. */
   get console(): Consoles {

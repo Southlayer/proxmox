@@ -1,6 +1,6 @@
 # Interface: OpenIDRealm
 
-Defined in: src/resources/access/realms.ts:28
+Defined in: [src/resources/access/realms.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L28)
 
 Verified OpenID realm configuration; interactive login is separate from SDK password authentication.
 
@@ -14,7 +14,7 @@ Verified OpenID realm configuration; interactive login is separate from SDK pass
 
 > `optional` **autocreate?**: `boolean`
 
-Defined in: src/resources/access/realms.ts:33
+Defined in: [src/resources/access/realms.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L33)
 
 Explicit native user auto-creation, default native false.
 
@@ -24,7 +24,7 @@ Explicit native user auto-creation, default native false.
 
 > `optional` **client-id?**: `string`
 
-Defined in: src/resources/access/realms.ts:31
+Defined in: [src/resources/access/realms.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L31)
 
 Native client ID.
 
@@ -34,7 +34,7 @@ Native client ID.
 
 > `optional` **client-key?**: `string`
 
-Defined in: src/resources/access/realms.ts:32
+Defined in: [src/resources/access/realms.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L32)
 
 Sensitive client secret.
 
@@ -44,7 +44,7 @@ Sensitive client secret.
 
 > `optional` **comment?**: `string`
 
-Defined in: src/resources/access/realms.ts:9
+Defined in: [src/resources/access/realms.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L9)
 
 Description.
 
@@ -58,7 +58,7 @@ Description.
 
 > `optional` **default?**: `boolean`
 
-Defined in: src/resources/access/realms.ts:8
+Defined in: [src/resources/access/realms.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L8)
 
 Select as native default login realm.
 
@@ -72,7 +72,7 @@ Select as native default login realm.
 
 > `optional` **issuer-url?**: `string`
 
-Defined in: src/resources/access/realms.ts:30
+Defined in: [src/resources/access/realms.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L30)
 
 Trusted HTTPS issuer URL.
 
@@ -82,6 +82,6 @@ Trusted HTTPS issuer URL.
 
 > **type**: `"openid"`
 
-Defined in: src/resources/access/realms.ts:29
+Defined in: [src/resources/access/realms.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/realms.ts#L29)
 
 Native interactive OpenID plugin.

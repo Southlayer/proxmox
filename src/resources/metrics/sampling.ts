@@ -34,8 +34,8 @@ export function counterRate(
   if (
     previous === undefined ||
     current === undefined ||
-    !Number.isFinite(previous) ||
-    !Number.isFinite(current) ||
+    !Number.isSafeInteger(previous) ||
+    !Number.isSafeInteger(current) ||
     previous < 0 ||
     current < previous ||
     !Number.isFinite(seconds) ||

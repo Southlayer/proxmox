@@ -12,3 +12,10 @@ export type {
   DiskMetrics,
   PressureMetrics,
 } from "./vm-types.js";
+
+export { NodeMetrics, ContainerMetrics, ClusterMetrics } from "./resource.js";
+export type {
+  NodeMetricsObservation,
+  ContainerMetricsObservation,
+  ClusterMetricsObservation,
+} from "./resource.js";

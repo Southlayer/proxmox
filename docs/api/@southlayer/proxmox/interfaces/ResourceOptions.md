@@ -1,6 +1,6 @@
 # Interface: ResourceOptions
 
-Defined in: [src/resources/cluster/cluster.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L66)
+Defined in: [src/resources/cluster/cluster.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L67)
 
 Native resource selection supported by GET /cluster/resources.
 
@@ -28,6 +28,6 @@ Cancels local I/O without cancelling remote operations.
 
 > `optional` **type?**: `"storage"` \| `"node"` \| `"vm"` \| `"sdn"`
 
-Defined in: [src/resources/cluster/cluster.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L68)
+Defined in: [src/resources/cluster/cluster.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/cluster/cluster.ts#L69)
 
 Upstream resource category; vm includes both QEMU and LXC.
