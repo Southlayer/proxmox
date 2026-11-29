@@ -1,4 +1,6 @@
 /** Explicit configuration comparison and concurrency-protected planning. @module @southlayer/proxmox/declarative */
+import { requireRecord } from "../../core/validation.js";
+
 import {
   ProxmoxError,
   ProxmoxResponseError,
@@ -23,6 +25,8 @@ export class ConfigurationPlan {
   #desired: NativeConfiguration;
   #binding: object;
   #submitted = false;
+  /** Defensive explicit removal list. */
+  readonly remove: readonly string[];
   #changes: ConfigurationChange[];
   /** Pins identity, digest and timestamp to a validated request snapshot. @internal */
   constructor(
@@ -32,8 +36,9 @@ export class ConfigurationPlan {
     binding: object,
     desired: NativeConfiguration,
     changes: ConfigurationChange[],
-    /** Explicit configuration field removals; never disk destruction. */ readonly remove: readonly string[],
+    remove: readonly string[],
   ) {
+    this.remove = [...remove];
     this.#binding = binding;
     this.#desired = structuredClone(desired);
     this.#changes = structuredClone(changes);
@@ -96,6 +101,21 @@ export function diffConfiguration(
   desired: NativeConfiguration,
   remove: readonly string[] = [],
 ): ConfigurationChange[] {
+  requireRecord(observed, "parameters");
+  requireRecord(desired, "parameters");
+  if (!Array.isArray(remove)) {
+    throwValidationError("parameters", "type");
+  }
+  for (const [key, value] of Object.entries(desired)) {
+    if (
+      !/^[a-z][a-z0-9_-]*$/i.test(key) ||
+      ["digest", "delete", "revert", "force", "skiplock"].includes(key) ||
+      !["string", "number", "boolean"].includes(typeof value) ||
+      (typeof value === "number" && !Number.isFinite(value))
+    ) {
+      throwValidationError("parameters", "format");
+    }
+  }
   const changes: ConfigurationChange[] = [];
   for (const [key, value] of Object.entries(desired)) {
     let kind: ConfigurationChange["kind"] = "added";
@@ -183,6 +203,7 @@ export async function applyConfigurationPlan<T>(
   if (observed.digest !== plan.digest) {
     throw new ProxmoxError("api", "Configuration plan is stale.", 409);
   }
+  diffConfiguration(observed, plan.configuration(), plan.remove);
   plan.claim();
   return write(plan.configuration(), plan.digest, plan.remove, options);
 }

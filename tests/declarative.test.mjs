@@ -59,3 +59,25 @@ test("QEMU plans pin client identity and digest and prevent replay after submiss
   await first.close();
   await second.close();
 });
+
+test("declarative snapshots do not freeze caller inputs or accept native control injection", async () => {
+  const { ConfigurationPlan } = await import("../dist/index.js");
+  const remove = ["description"];
+  const plan = new ConfigurationPlan(
+    "resource",
+    "a".repeat(40),
+    1,
+    {},
+    {},
+    [],
+    remove,
+  );
+  remove.push("tags");
+  assert.deepEqual(plan.remove, ["description"]);
+  assert.throws(() => diffConfiguration({}, { delete: "scsi0" }), {
+    code: "validation",
+  });
+  assert.throws(() => diffConfiguration({}, { memory: Infinity }), {
+    code: "validation",
+  });
+});
