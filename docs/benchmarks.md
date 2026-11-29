@@ -96,3 +96,47 @@ JIT/allocator/GC effects; twenty samples provide limited tail precision.
 | configuration-diff-1000        | 1.086 / 6.345 / 6.345         | 0.439 / 5.279 / 5.279         |
 | bulk-1000-concurrency-4        | 0.082 / 0.380 / 0.380         | 0.059 / 0.314 / 0.314         |
 | provisioning-1000-local-stages | 0.569 / 0.922 / 0.922         | 0.505 / 0.968 / 0.968         |
+
+## Feature-freeze measurements
+
+All four benchmark commands were rerun independently with Node 24.13.0 and
+26.13.1 on Apple M4 / Darwin 27.0.0 ARM64. Raw finite measurements (including
+heap/RSS, active resources and request counts) are retained in
+[Node 24 local](benchmark-results/node-24-local.json),
+[Node 24 placement](benchmark-results/node-24-placement.json),
+[Node 24 roadmap](benchmark-results/node-24-roadmap.json),
+[Node 24 transport](benchmark-results/node-24-transport.json),
+[Node 26 local](benchmark-results/node-26-local.json),
+[Node 26 placement](benchmark-results/node-26-placement.json),
+[Node 26 roadmap](benchmark-results/node-26-roadmap.json) and
+[Node 26 transport](benchmark-results/node-26-transport.json).
+
+The expanded roadmap suite includes 30 qualified Fleet reads with four workers,
+a 1000-transition event batch and 32 simultaneous explicitly opened/read/closed
+subscriptions. Twenty samples include loop/allocation and event-loop overhead;
+event sampling includes its explicitly requested 10 ms polling interval and
+initial baseline read. Event throughput is per **whole measured batch**, not
+per native event. All network request counts are zero in this suite; injected
+source reads are separately counted (600 Fleet, 40 single-event-batch and 1280
+multiple-subscription reads across twenty samples). Local event comparisons retain
+bounded state and honor consumer backpressure; these are not native push events.
+
+| Roadmap batch                            | Node 24 median / P95 / P99 ms | Node 26 median / P95 / P99 ms |
+| ---------------------------------------- | ----------------------------- | ----------------------------- |
+| topology-10000-resources                 | 19.7908 / 25.0424 / 25.0424   | 18.3118 / 23.9903 / 23.9903   |
+| fleet-capacity-1000-nodes                | 0.2520 / 0.8330 / 0.8330      | 0.1815 / 0.6621 / 0.6621      |
+| configuration-diff-1000                  | 1.1698 / 3.0495 / 3.0495      | 0.7005 / 1.7436 / 1.7436      |
+| bulk-1000-concurrency-4                  | 1.4427 / 7.7791 / 7.7791      | 1.4309 / 10.4559 / 10.4559    |
+| provisioning-1000-local-stages           | 0.5121 / 1.1985 / 1.1985      | 0.5238 / 2.1078 / 2.1078      |
+| fleet-30-cluster-reads-concurrency-4     | 0.1483 / 0.8875 / 0.8875      | 0.1302 / 0.6231 / 0.6231      |
+| event-subscription-1000-transition-batch | 11.6335 / 11.9364 / 11.9364   | 11.6955 / 15.7202 / 15.7202   |
+| 32-event-subscriptions-open-read-close   | 16.9498 / 20.8106 / 20.8106   | 19.2725 / 50.4046 / 50.4046   |
+
+The controlled transport suite again used 133 localhost HTTPS requests over eight
+connections and three 8 MiB streamed uploads (25166769 multipart bytes). Sixteen
+task waiters shared four status reads. Each runtime completed its sixty-second
+client-lifecycle profile with zero recorded errors. After drainage only PipeWrap
+remained in active-resource snapshots. Heap deltas may be negative because GC is
+not forced; RSS includes JIT/allocator effects. No thresholds are asserted, no
+production performance comparison is claimed, and a finite run cannot certify
+absence of every leak or real-infrastructure failure mode.

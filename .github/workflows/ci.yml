@@ -17,7 +17,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
+      - run: npm run docs:generate
       - run: npm run docs:check
+      - run: node --test tests/integration/*.test.mjs
+        env:
+          PVEKIT_INTEGRATION: disabled
       - run: npm run lint
       - run: npm run test:package
       - run: npm audit

@@ -79,3 +79,22 @@ procedures; no automated profile claims live certification of these behaviors.
 
 No live profile was authorized or run during implementation. Default-disabled harness
 validation checks authorization/fixture safeguards and reports skipped live suites.
+
+## Feature-freeze read profiles
+
+`PVEKIT_READ_FEATURES` additionally accepts `catalogs`, `routing`, `notifications`,
+`metric-servers`, `detailed-topology` and `events`. All are explicit read-only
+profiles; no notification is sent and no route or metric destination is applied.
+Catalogs use the configured node. Routing inspects at most ten lists/maps per
+family. Detailed topology requests existing verified native families and reports
+missing privileges as partial graph warnings; it also exercises region-qualified
+Fleet metrics and inventories. The event profile waits at most fifteen seconds
+for an inferred transition and verifies local cleanup; an unchanged baseline
+legitimately yields no event. These profiles require the same explicit lab
+credentials/authorization as other reads and were not executed against live hosts.
+
+Unit/contract fixtures exercise provisioning reconciliation, plan identity/digests,
+Fleet outages/exclusions, advanced reservations, topology and events deterministically.
+The opt-in disposable profile performs the underlying native writes on isolated
+IDs. Neither mocked workflows nor default-skipped profiles establish successful
+live failover, routing convergence or production release qualification.

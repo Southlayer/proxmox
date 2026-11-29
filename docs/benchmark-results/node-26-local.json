@@ -1,0 +1,77 @@
+{
+  "runtime": "v26.13.1",
+  "platform": "darwin",
+  "osRelease": "27.0.0",
+  "architecture": "arm64",
+  "cpuModel": "Apple M4",
+  "methodology": "Local injected transport; no network; 500 warmup iterations for synchronous cases; per-operation timer overhead included; heap observations without forced GC.",
+  "activeResourceTypes": ["PipeWrap"],
+  "results": [
+    {
+      "name": "resource-handle",
+      "iterations": 5000,
+      "opsPerSecond": 2904514.6614091108,
+      "medianUs": 0.12500000000414957,
+      "p95Us": 0.37499999999823785,
+      "p99Us": 1.0830000000012774,
+      "heapDeltaBytes": 779712,
+      "rssBytes": 99450880
+    },
+    {
+      "name": "qemu-builder",
+      "iterations": 5000,
+      "opsPerSecond": 905838.1267267547,
+      "medianUs": 0.7500000000035811,
+      "p95Us": 1.6660000000001673,
+      "p99Us": 6.6670000000002005,
+      "heapDeltaBytes": 7696432,
+      "rssBytes": 115458048
+    },
+    {
+      "name": "lxc-builder",
+      "iterations": 5000,
+      "opsPerSecond": 900630.3872332409,
+      "medianUs": 1.0000000000047748,
+      "p95Us": 1.9580000000019027,
+      "p99Us": 2.16700000000003,
+      "heapDeltaBytes": 7944584,
+      "rssBytes": 119373824
+    },
+    {
+      "name": "native-form-serialization",
+      "iterations": 5000,
+      "opsPerSecond": 1547568.3831779328,
+      "medianUs": 0.6249999999994316,
+      "p95Us": 0.7080000000030395,
+      "p99Us": 0.9579999999971278,
+      "heapDeltaBytes": -5798256,
+      "rssBytes": 120127488
+    },
+    {
+      "name": "json-response-parsing",
+      "iterations": 5000,
+      "opsPerSecond": 4575440.317498932,
+      "medianUs": 0.2080000000006521,
+      "p95Us": 0.20899999999812735,
+      "p99Us": 0.25000000000829914,
+      "heapDeltaBytes": 758128,
+      "rssBytes": 120127488
+    },
+    {
+      "name": "client-create-close",
+      "iterations": 5000,
+      "opsPerSecond": 265482.03626420884,
+      "medianUs": 3.084000000001197,
+      "p95Us": 4.292000000006624,
+      "p99Us": 7.415999999992096,
+      "heapDeltaBytes": 10956552,
+      "rssBytes": 121503744
+    },
+    {
+      "name": "injected-concurrent-dispatch",
+      "requests": 1600,
+      "elapsedMs": 5.0715,
+      "errorCount": 0
+    }
+  ]
+}

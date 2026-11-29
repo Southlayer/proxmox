@@ -17,7 +17,7 @@ for (const file of packed[0].files) {
     "Local agent instructions must not ship.",
   );
   assert.ok(
-    !/(^|\/)(\.env|\.idea|tests|node_modules)(\/|$)|\.pem$|\.log$/.test(
+    !/(^|\/)(\.env(?:\.[^/]*)?|\.idea|tests|node_modules)(\/|$)|\.(?:pem|key|p12|pfx|crt|cer|csr)$|\.log$/.test(
       file.path,
     ),
     `Unexpected package entry: ${file.path}`,
@@ -47,6 +47,17 @@ execFileSync("npm", [
   directory,
   join(directory, packed[0].filename),
 ]);
+const installedRoot = join(directory, "node_modules/@southlayer/proxmox");
+// Detect private key material even when disguised with an ordinary source/document suffix.
+for (const file of packed[0].files) {
+  if (/\.(?:js|ts|json|md)$/.test(file.path)) {
+    const content = readFileSync(join(installedRoot, file.path), "utf8");
+    assert.ok(
+      !/-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----/.test(content),
+      `Private key material in ${file.path}`,
+    );
+  }
+}
 writeFileSync(
   join(directory, "consumer.mjs"),
   String.raw`import assert from 'node:assert/strict';
@@ -300,7 +311,6 @@ execFileSync(
   ],
   { cwd: directory, stdio: "inherit" },
 );
-const installedRoot = join(directory, "node_modules/@southlayer/proxmox");
 const metadata = JSON.parse(
   readFileSync(join(installedRoot, "package.json"), "utf8"),
 );
@@ -347,6 +357,14 @@ export async function typedWorkflow(client: ProxmoxClient): Promise<void> {
   await vm.config.apply(configurationPlan);
   await client.bulk.execute([vm],async guest => guest.status(),{concurrency:1});
   const topology = await fleet.topology.get(); void topology.toJSON();
+  await client.templates.find('qemu',9000);
+  await client.images.list({node:'pve01',storage:'local',content:'iso'});
+  await fleet.inventory.templates({region:'application-region'});
+  await client.sdn.prefixLists.createPrefixList('public',[{action:'permit',prefix:'192.0.2.0/24'}]);
+  const prefix = client.sdn.prefixLists.prefixEntries('public');
+  await prefix.configure(10,{delete:['le']});
+  await client.sdn.routeMaps.configureEntry('outbound',10,{delete:['call']});
+  await client.sdn.routeMaps.info('outbound',{pending:true});
   await fleet.close();
   void current; void history; void candidates; void config; void hardware; void cloud;
 }

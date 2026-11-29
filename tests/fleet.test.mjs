@@ -364,3 +364,41 @@ test("aligned history weights native CPU capacity and preserves incomplete gauge
   assert.equal(result[0].memoryUsedBytes, 11);
   assert.equal(result[0].memoryTotalBytes, 30);
 });
+
+test("Fleet template catalogs keep region selection and unavailable clusters explicit", async () => {
+  const fleet = new ProxmoxFleet(2);
+  let reads = 0;
+  const healthy = client();
+  healthy.templates = {
+    /** Preserves native template family and cluster-local identity. */
+    async list() {
+      reads += 1;
+      return [{ type: "lxc", vmid: 9000, node: "pve01", template: true }];
+    },
+  };
+  const failed = client();
+  failed.templates = {
+    /** Failure text must not escape the Fleet safe envelope. */
+    async list() {
+      throw new Error("private-catalog-error");
+    },
+  };
+  fleet.register("fra", healthy, { region: "eu" });
+  fleet.register("unreachable", failed, { region: "eu" });
+  fleet.register("unlocated", client());
+  try {
+    const observations = await fleet.inventory.templates({ region: "eu" });
+    assert.equal(observations.length, 2);
+    assert.equal(reads, 1);
+    assert.equal(observations[0].cluster, "fra");
+    assert.equal(observations[0].value[0].vmid, 9000);
+    assert.equal(observations[1].available, false);
+    assert.ok(!JSON.stringify(observations).includes("private-catalog-error"));
+    await assert.rejects(
+      fleet.inventory.templates({ region: "eu", strict: true }),
+    );
+  } finally {
+    await fleet.close();
+  }
+  assert.equal(healthy.closes, 0);
+});

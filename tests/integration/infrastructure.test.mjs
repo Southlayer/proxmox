@@ -21,6 +21,12 @@ if (
         "ha",
         "replication",
         "ceph",
+        "catalogs",
+        "routing",
+        "notifications",
+        "metric-servers",
+        "detailed-topology",
+        "events",
       ].includes(feature),
   )
 ) {
@@ -142,6 +148,94 @@ test(
         async () => {
           await node.ceph.status();
           await node.ceph.pools.list();
+        },
+      );
+      await context.test(
+        "native image and template catalogs",
+        { skip: !features.has("catalogs") },
+        async () => {
+          await client.templates.list();
+          await client.images.list({ node: config.node });
+        },
+      );
+      await context.test(
+        "native routing policy views",
+        { skip: !features.has("routing") },
+        async () => {
+          const prefixes = await client.sdn.prefixLists.list();
+          for (const prefix of prefixes.slice(0, 10)) {
+            await client.sdn.prefixLists.info(prefix.id);
+            await client.sdn.prefixLists.prefixEntries(prefix.id).list();
+          }
+          const maps = await client.sdn.routeMaps.list();
+          for (const map of maps.slice(0, 10)) {
+            await client.sdn.routeMaps.info(map.id);
+          }
+        },
+      );
+      await context.test(
+        "native notification inventories without delivery",
+        { skip: !features.has("notifications") },
+        async () => {
+          await client.notifications.targets();
+          await client.notifications.matchers.list();
+        },
+      );
+      await context.test(
+        "native external metric destinations without connection test",
+        { skip: !features.has("metric-servers") },
+        async () => {
+          await client.metricServers.list();
+        },
+      );
+      await context.test(
+        "qualified Fleet discovery and detailed topology",
+        { skip: !features.has("detailed-topology") },
+        async () => {
+          const fleet = new ProxmoxFleet(1);
+          fleet.register("lab", client, {
+            region: "test-region",
+            placement: { excludeNodes: ["excluded-fixture-node"] },
+          });
+          try {
+            await fleet.inventory.pools({ region: "test-region" });
+            await fleet.inventory.templates({ region: "test-region" });
+            await fleet.inventory.networks({ region: "test-region" });
+            await fleet.metrics.current({ region: "test-region" });
+            const graph = await fleet.topology.get({
+              region: "test-region",
+              include: ["all"],
+            });
+            assert.ok(
+              graph.toJSON().nodes.every((item) => item.cluster === "lab"),
+            );
+          } finally {
+            await fleet.close();
+          }
+        },
+      );
+      await context.test(
+        "explicit event subscription cleans up on timeout or observed transition",
+        { skip: !features.has("events") },
+        async () => {
+          const controller = new AbortController();
+          const deadline = setTimeout(() => controller.abort(), 15000);
+          try {
+            for await (const event of client.events.watch({
+              interval: 2000,
+              signal: controller.signal,
+            })) {
+              assert.equal(event.provenance, "inferred");
+              break;
+            }
+          } catch (error) {
+            if (!controller.signal.aborted || error?.code !== "cancelled") {
+              throw error;
+            }
+          } finally {
+            clearTimeout(deadline);
+            controller.abort();
+          }
         },
       );
       await context.test("capacity planning remains read-only", async () => {

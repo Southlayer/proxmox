@@ -1,0 +1,133 @@
+{
+  "runtime": "v24.13.0",
+  "platform": "darwin",
+  "osRelease": "27.0.0",
+  "cpu": "Apple M4",
+  "methodology": "Local verified HTTPS plus injected monitoring; no Proxmox or remote network; local latency includes TLS/kernel/event-loop costs; no forced GC or production claims.",
+  "requests": 133,
+  "connections": 8,
+  "uploadedBytes": 25166769,
+  "activeBeforeDrain": ["PipeWrap"],
+  "activeResources": ["PipeWrap"],
+  "results": [
+    {
+      "name": "owned-client-create-close-no-network",
+      "count": 100,
+      "medianMs": 0.011042000000003327,
+      "p95Ms": 0.03583299999999667,
+      "p99Ms": 0.15149999999999864,
+      "operationsPerSecond": 62334.424185756296,
+      "heapDeltaBytes": 1461840,
+      "rssBytes": 79806464
+    },
+    {
+      "name": "local-verified-HTTPS-keepalive",
+      "count": 50,
+      "medianMs": 0.16124999999999545,
+      "p95Ms": 0.6014160000000004,
+      "p99Ms": 7.111165999999997,
+      "operationsPerSecond": 2865.3224522140204,
+      "heapDeltaBytes": 4706184,
+      "rssBytes": 83460096
+    },
+    {
+      "name": "local-HTTPS-concurrency-8",
+      "count": 10,
+      "medianMs": 0.790582999999998,
+      "p95Ms": 5.476957999999996,
+      "p99Ms": 5.476957999999996,
+      "operationsPerSecond": 792.8590672393663,
+      "heapDeltaBytes": -216240,
+      "rssBytes": 86917120
+    },
+    {
+      "name": "storage-file-multipart-stream-8MiB",
+      "count": 3,
+      "medianMs": 10.579207999999994,
+      "p95Ms": 13.067167000000012,
+      "p99Ms": 13.067167000000012,
+      "operationsPerSecond": 89.51149103766194,
+      "heapDeltaBytes": -2043192,
+      "rssBytes": 126369792
+    },
+    {
+      "name": "current-metrics-normalization-1000",
+      "count": 10,
+      "medianMs": 1.0658329999999978,
+      "p95Ms": 1.780916999999988,
+      "p99Ms": 1.780916999999988,
+      "operationsPerSecond": 899.3749613830926,
+      "heapDeltaBytes": -1039424,
+      "rssBytes": 130187264
+    },
+    {
+      "name": "historical-normalization-1000",
+      "count": 10,
+      "medianMs": 0.01533399999999574,
+      "p95Ms": 0.16387499999999022,
+      "p99Ms": 0.16387499999999022,
+      "operationsPerSecond": 30139.182745923048,
+      "heapDeltaBytes": 1989840,
+      "rssBytes": 130187264
+    },
+    {
+      "name": "counter-deltas-100000",
+      "count": 10,
+      "medianMs": 0.09091600000002131,
+      "p95Ms": 0.7036249999999882,
+      "p99Ms": 0.7036249999999882,
+      "operationsPerSecond": 6550.21261990176,
+      "heapDeltaBytes": 157408,
+      "rssBytes": 130203648
+    },
+    {
+      "name": "shared-task-waiters-16",
+      "count": 1,
+      "medianMs": 4.702584000000002,
+      "p95Ms": 4.702584000000002,
+      "p99Ms": 4.702584000000002,
+      "operationsPerSecond": 212.64904571614238,
+      "heapDeltaBytes": 468592,
+      "rssBytes": 130236416
+    },
+    {
+      "name": "shared-task-native-read-count",
+      "observers": 16,
+      "statusReads": 4,
+      "logReads": 0
+    },
+    {
+      "name": "16-independent-metrics-watchers-10ms",
+      "count": 10,
+      "medianMs": 11.279833999999994,
+      "p95Ms": 11.643000000000029,
+      "p99Ms": 11.643000000000029,
+      "operationsPerSecond": 99.04528663488048,
+      "heapDeltaBytes": 1717648,
+      "rssBytes": 130285568
+    },
+    {
+      "name": "sustained-client-lifecycle",
+      "durationMs": 60000.589125,
+      "cycles": 4946900,
+      "retainedMemoryObservations": 61,
+      "first": {
+        "elapsedMs": 2.119416000000001,
+        "rss": 130383872,
+        "heapTotal": 30965760,
+        "heapUsed": 19005176,
+        "external": 5506887,
+        "arrayBuffers": 1833890
+      },
+      "last": {
+        "elapsedMs": 60000.493666,
+        "rss": 174768128,
+        "heapTotal": 151617536,
+        "heapUsed": 29276856,
+        "external": 3718242,
+        "arrayBuffers": 45245
+      },
+      "errors": 0
+    }
+  ]
+}

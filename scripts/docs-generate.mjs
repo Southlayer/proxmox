@@ -31,6 +31,11 @@ if (config.out !== "docs/api") {
 }
 execFileSync(
   process.execPath,
+  [resolve(root, "scripts/public-api-inventory.mjs")],
+  { cwd: root, stdio: "inherit" },
+);
+execFileSync(
+  process.execPath,
   [
     resolve(root, "node_modules/typedoc/bin/typedoc"),
     "--options",

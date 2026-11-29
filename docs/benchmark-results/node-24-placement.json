@@ -1,0 +1,57 @@
+{
+  "runtime": "v24.13.0",
+  "platform": "darwin",
+  "osRelease": "27.0.0",
+  "cpu": "Apple M4",
+  "methodology": "Synthetic provider snapshots; five warmups and twenty complete filtering/ranking samples per size; includes defensive copying and sorting; no network or forced GC.",
+  "results": [
+    {
+      "nodes": 10,
+      "iterations": 20,
+      "medianMs": 0.0625829999999965,
+      "p95Ms": 0.0720839999999967,
+      "p99Ms": 0.0720839999999967,
+      "evaluationsPerSecond": 15861.472245992143,
+      "heapDeltaBytes": 2040312,
+      "rssBytes": 76414976,
+      "networkRequests": 0,
+      "errors": 0
+    },
+    {
+      "nodes": 100,
+      "iterations": 20,
+      "medianMs": 0.35366600000000403,
+      "p95Ms": 0.5557080000000028,
+      "p99Ms": 0.5557080000000028,
+      "evaluationsPerSecond": 2687.7056682771695,
+      "heapDeltaBytes": 1112744,
+      "rssBytes": 84705280,
+      "networkRequests": 0,
+      "errors": 0
+    },
+    {
+      "nodes": 1000,
+      "iterations": 20,
+      "medianMs": 3.257666999999998,
+      "p95Ms": 4.0369579999999985,
+      "p99Ms": 4.0369579999999985,
+      "evaluationsPerSecond": 315.0807625250634,
+      "heapDeltaBytes": 11580520,
+      "rssBytes": 107544576,
+      "networkRequests": 0,
+      "errors": 0
+    },
+    {
+      "nodes": 10000,
+      "iterations": 20,
+      "medianMs": 34.59979199999998,
+      "p95Ms": 44.209457999999984,
+      "p99Ms": 44.209457999999984,
+      "evaluationsPerSecond": 28.380503961151373,
+      "heapDeltaBytes": 173561304,
+      "rssBytes": 485031936,
+      "networkRequests": 0,
+      "errors": 0
+    }
+  ]
+}

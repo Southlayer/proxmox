@@ -34,3 +34,33 @@ node storage list parsing received the item index as its optional ID override.
 The shared response-array boundary now invokes each parser with exactly one
 argument, preserving native storage names for discovery, capacity and topology.
 A multi-storage regression verifies the identities independently of topology.
+
+## Feature-freeze public and operational review
+
+The 28 explicit package entry points are inventoried from the TypeScript compiler
+API; private fields are excluded. A separately compiled 4161ef6 tree retained all
+357 runtime export occurrences and 1428 prototype members in the current build.
+This presence check complements strict installed consumer workflows and source
+review; it does not claim every semantic behavior can be proven equivalent.
+Root/subpath identities and actual declaration files are tested in independent
+ESM/CommonJS/TypeScript consumers. Existing native resource methods remain.
+
+Reviewed Fleet registry snapshots, owned/caller-owned close, exact region matching,
+partial error envelopes, concurrency, exclusions and reused placement engine;
+application reservations, greedy simulation and hard-constraint precedence;
+plan identity/digest/single-submission guards; provisioning preflight/checkpoint/
+reconciliation boundaries; bulk native task outcomes; inferred event backpressure,
+scoped outage retention and bounded baselines; graph deep snapshots/reference
+provenance/impact traversal. Existing targeted regressions exercise these paths.
+No public any shortcuts, global TLS mutation, implicit scheduler or write retry
+were introduced. Advanced native endpoint permissions and version limitations
+remain source-pinned, not inferred from similar endpoints.
+
+Routing now preserves different top-level versus per-map native views and rejects
+unsupported delete digests. Null mutation acknowledgements are checked without
+attaching response payloads to errors. Storage graph references never copy secret
+backend settings and never merge an external Ceph pool solely by its name.
+Default-disabled integration profiles cover the added read surfaces; actual live
+routing, certificates, consoles, failure recovery and production behavior remain
+outside local certification. The package artifact rejects private-key contents,
+certificate/key files, fixtures and IDE files in addition to checking every export.
