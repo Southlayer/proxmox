@@ -1,6 +1,6 @@
 # Class: VirtualMachine
 
-Defined in: [src/resources/qemu/virtual-machine.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L61)
+Defined in: [src/resources/qemu/virtual-machine.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L62)
 
 Inert node-scoped VM handle. A migration can stale its node; explicitly rediscover through client.qemu.find().
 All writes are submitted once. Cancellation stops local waiting, never remote execution.
@@ -13,7 +13,7 @@ All writes are submitted once. Cancellation stops local waiting, never remote ex
 
 > **get** **agent**(): [`GuestAgent`](GuestAgent.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:97](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L97)
+Defined in: [src/resources/qemu/virtual-machine.ts:102](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L102)
 
 Returns Guest Agent access lazily without probing or installing the guest service.
 
@@ -29,7 +29,7 @@ Returns Guest Agent access lazily without probing or installing the guest servic
 
 > **get** **backup**(): [`VMBackup`](VMBackup.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L78)
+Defined in: [src/resources/qemu/virtual-machine.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L83)
 
 Lazy explicit native backup operations; no backup, pruning or guest stop is implicit.
 
@@ -45,7 +45,7 @@ Lazy explicit native backup operations; no backup, pruning or guest stop is impl
 
 > **get** **cloudInit**(): [`CloudInit`](CloudInit.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:103](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L103)
+Defined in: [src/resources/qemu/virtual-machine.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L108)
 
 Returns inert native Cloud-Init management without reading configuration or snippets.
 
@@ -61,7 +61,7 @@ Returns inert native Cloud-Init management without reading configuration or snip
 
 > **get** **config**(): [`VMConfigurationResource`](VMConfigurationResource.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:142](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L142)
+Defined in: [src/resources/qemu/virtual-machine.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L147)
 
 Lazily creates config access without I/O.
 
@@ -77,7 +77,7 @@ Lazily creates config access without I/O.
 
 > **get** **console**(): [`Consoles`](../console/classes/Consoles.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L73)
+Defined in: [src/resources/qemu/virtual-machine.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L78)
 
 Native console creation; caller owns authenticated connection and cleanup.
 
@@ -93,7 +93,7 @@ Native console creation; caller owns authenticated connection and cleanup.
 
 > **get** **disks**(): [`VMDisks`](VMDisks.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:112](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L112)
+Defined in: [src/resources/qemu/virtual-machine.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L117)
 
 Creates disk management lazily without listing storage or devices.
 
@@ -109,7 +109,7 @@ Creates disk management lazily without listing storage or devices.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L88)
+Defined in: [src/resources/qemu/virtual-machine.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L93)
 
 Lazy VM firewall using the existing native VM scope; no guest or firewall activation.
 
@@ -125,7 +125,7 @@ Lazy VM firewall using the existing native VM scope; no guest or firewall activa
 
 > **get** **interfaces**(): [`VMInterfaces`](VMInterfaces.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:117](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L117)
+Defined in: [src/resources/qemu/virtual-machine.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L122)
 
 Creates NIC management lazily without reading configuration.
 
@@ -141,7 +141,7 @@ Creates NIC management lazily without reading configuration.
 
 > **get** **metrics**(): [`VMMetrics`](VMMetrics.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L63)
+Defined in: [src/resources/qemu/virtual-machine.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L68)
 
 Explicit native historical data access; no collection starts on access.
 
@@ -157,7 +157,7 @@ Explicit native historical data access; no collection starts on access.
 
 > **get** **node**(): `string`
 
-Defined in: [src/resources/qemu/virtual-machine.ts:138](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L138)
+Defined in: [src/resources/qemu/virtual-machine.ts:143](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L143)
 
 Source node; immutable even after migration completes.
 
@@ -167,13 +167,29 @@ Source node; immutable even after migration completes.
 
 ***
 
+### passthrough
+
+#### Get Signature
+
+> **get** **passthrough**(): [`VMPassthrough`](VMPassthrough.md)
+
+Defined in: [src/resources/qemu/virtual-machine.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L64)
+
+Explicit guest hardware assignment; access never configures the host.
+
+##### Returns
+
+[`VMPassthrough`](VMPassthrough.md)
+
+***
+
 ### snapshots
 
 #### Get Signature
 
 > **get** **snapshots**(): [`VMSnapshots`](VMSnapshots.md)
 
-Defined in: [src/resources/qemu/virtual-machine.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L122)
+Defined in: [src/resources/qemu/virtual-machine.ts:127](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L127)
 
 Creates snapshot access lazily; storage capability is checked remotely upon submission.
 
@@ -189,7 +205,7 @@ Creates snapshot access lazily; storage capability is checked remotely upon subm
 
 > **get** **vmid**(): `number`
 
-Defined in: [src/resources/qemu/virtual-machine.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L134)
+Defined in: [src/resources/qemu/virtual-machine.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L139)
 
 Stable VM identifier; not proof of remote existence or current node placement.
 
@@ -203,7 +219,7 @@ Stable VM identifier; not proof of remote existence or current node placement.
 
 > **clone**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:216](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L216)
+Defined in: [src/resources/qemu/virtual-machine.ts:221](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L221)
 
 Clones a VM/template; a full copy is automatic for ordinary VMs.
 
@@ -229,7 +245,7 @@ For allocation, storage, permission or unknown submission failure.
 
 > **configure**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:161](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L161)
+Defined in: [src/resources/qemu/virtual-machine.ts:166](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L166)
 
 Updates desired config without an automatic restart; returns null or a native task.
 
@@ -253,7 +269,7 @@ Updates desired config without an automatic restart; returns null or a native ta
 
 > **delete**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:264](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L264)
+Defined in: [src/resources/qemu/virtual-machine.ts:269](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L269)
 
 Destroys this VM, all owned/used volumes, VM ACLs and firewall rules. Never retried.
 Unreferenced-volume destruction and global reference purge require explicit options.
@@ -274,7 +290,7 @@ Unreferenced-volume destruction and global reference purge require explicit opti
 
 > **migrate**(`options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:246](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L246)
+Defined in: [src/resources/qemu/virtual-machine.ts:251](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L251)
 
 Migrates explicitly; this handle remains scoped to its original node afterwards.
 
@@ -294,7 +310,7 @@ Migrates explicitly; this handle remains scoped to its original node afterwards.
 
 > **reboot**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:183](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L183)
+Defined in: [src/resources/qemu/virtual-machine.ts:188](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L188)
 
 Explicitly shuts down and starts the guest; the upstream reboot applies pending configuration.
 
@@ -314,7 +330,7 @@ Explicitly shuts down and starts the guest; the upstream reboot applies pending 
 
 > **reset**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:187](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L187)
+Defined in: [src/resources/qemu/virtual-machine.ts:192](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L192)
 
 Hard resets the guest; may lose data and does not provide graceful shutdown semantics.
 
@@ -334,7 +350,7 @@ Hard resets the guest; may lose data and does not provide graceful shutdown sema
 
 > **resume**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:208](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L208)
+Defined in: [src/resources/qemu/virtual-machine.ts:213](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L213)
 
 Resumes a paused guest. A guest hibernated to disk is started using start(), per upstream.
 
@@ -354,7 +370,7 @@ Resumes a paused guest. A guest hibernated to disk is started using start(), per
 
 > **shutdown**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:176](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L176)
+Defined in: [src/resources/qemu/virtual-machine.ts:181](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L181)
 
 Requests graceful shutdown; no forced stop unless forceStop is explicitly true.
 
@@ -374,7 +390,7 @@ Requests graceful shutdown; no forced stop unless forceStop is explicitly true.
 
 > **start**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:168](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L168)
+Defined in: [src/resources/qemu/virtual-machine.ts:173](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L173)
 
 Starts the VM; task completion does not establish guest OS readiness. Requires VM.PowerMgmt.
 
@@ -394,7 +410,7 @@ Starts the VM; task completion does not establish guest OS readiness. Requires V
 
 > **status**(`options?`): `Promise`\<[`VMStatus`](../interfaces/VMStatus.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L147)
+Defined in: [src/resources/qemu/virtual-machine.ts:152](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L152)
 
 Reads native current power/utilization status; requires VM.Audit.
 
@@ -414,7 +430,7 @@ Reads native current power/utilization status; requires VM.Audit.
 
 > **stop**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:172](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L172)
+Defined in: [src/resources/qemu/virtual-machine.ts:177](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L177)
 
 Forces immediate power off; may lose guest data. Requires VM.PowerMgmt.
 
@@ -434,7 +450,7 @@ Forces immediate power off; may lose guest data. Requires VM.PowerMgmt.
 
 > **suspend**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L191)
+Defined in: [src/resources/qemu/virtual-machine.ts:196](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L196)
 
 Suspends to RAM or explicitly to disk; hibernation also requires disk/storage privileges.
 
@@ -454,7 +470,7 @@ Suspends to RAM or explicitly to disk; hibernation also requires disk/storage pr
 
 > **template**(`options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/qemu/virtual-machine.ts:236](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L236)
+Defined in: [src/resources/qemu/virtual-machine.ts:241](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/virtual-machine.ts#L241)
 
 Converts a stopped guest and its disks into a template; requires VM.Allocate.
 

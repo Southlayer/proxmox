@@ -1,3 +1,4 @@
+import { Hardware } from "../resources/hardware/index.js";
 import { ACMEAccounts } from "../resources/certificates/index.js";
 import {
   Placement,
@@ -127,6 +128,11 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  private hardwareResource?: Hardware;
+  /** Explicit cluster hardware mappings; no device scan occurs on access. */
+  get hardware(): Hardware {
+    return (this.hardwareResource ??= new Hardware(this.raw));
+  }
   private acmeAccountsResource?: ACMEAccounts;
   /** Explicit cluster ACME account administration. */
   get acmeAccounts(): ACMEAccounts {

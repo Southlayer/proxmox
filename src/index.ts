@@ -205,3 +205,17 @@ export type { CertificateChainEntry } from "./resources/certificates/index.js";
 
 export { HAGroups } from "./resources/ha/index.js";
 export type { HAGroupConfig } from "./resources/ha/index.js";
+
+export {
+  Hardware,
+  HardwareMappings,
+  NodeDevices,
+  VMPassthrough,
+  serializePCI,
+  serializeUSB,
+} from "./resources/hardware/index.js";
+export type {
+  PCIPassthrough,
+  USBPassthrough,
+  HardwareMappingConfig,
+} from "./resources/hardware/index.js";

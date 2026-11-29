@@ -26,7 +26,7 @@ Registers a guest with Proxmox HA; default native desired state can start the gu
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -66,7 +66,7 @@ Lists configured HA resources, including desired policy rather than completed fa
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

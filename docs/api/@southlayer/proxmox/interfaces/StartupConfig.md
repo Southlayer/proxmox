@@ -1,6 +1,6 @@
 # Interface: StartupConfig
 
-Defined in: [src/resources/qemu/builder.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L20)
+Defined in: [src/resources/qemu/builder.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L29)
 
 Native startup/shutdown sequencing; seconds, not milliseconds.
 
@@ -10,7 +10,7 @@ Native startup/shutdown sequencing; seconds, not milliseconds.
 
 > `optional` **down?**: `number`
 
-Defined in: [src/resources/qemu/builder.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L26)
+Defined in: [src/resources/qemu/builder.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L35)
 
 Maximum shutdown duration in seconds.
 
@@ -20,7 +20,7 @@ Maximum shutdown duration in seconds.
 
 > `optional` **order?**: `number`
 
-Defined in: [src/resources/qemu/builder.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L22)
+Defined in: [src/resources/qemu/builder.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L31)
 
 Nonnegative relative startup order.
 
@@ -30,6 +30,6 @@ Nonnegative relative startup order.
 
 > `optional` **up?**: `number`
 
-Defined in: [src/resources/qemu/builder.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L24)
+Defined in: [src/resources/qemu/builder.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L33)
 
 Delay in seconds after starting before proceeding to the next guest.

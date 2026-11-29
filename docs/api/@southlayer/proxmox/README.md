@@ -109,6 +109,7 @@ Public @southlayer/proxmox package entry point.
 - [VMInterfaces](classes/VMInterfaces.md)
 - [VMMetrics](classes/VMMetrics.md)
 - [VMNetworkInterface](classes/VMNetworkInterface.md)
+- [VMPassthrough](classes/VMPassthrough.md)
 - [VMSnapshot](classes/VMSnapshot.md)
 - [VMSnapshots](classes/VMSnapshots.md)
 
@@ -239,6 +240,7 @@ Public @southlayer/proxmox package entry point.
 - [NodeStorageListOptions](interfaces/NodeStorageListOptions.md)
 - [PasswordCredentials](interfaces/PasswordCredentials.md)
 - [PBSStorageSettings](interfaces/PBSStorageSettings.md)
+- [PCIPassthrough](interfaces/PCIPassthrough.md)
 - [PendingChange](interfaces/PendingChange.md)
 - [PlacementCandidate](interfaces/PlacementCandidate.md)
 - [PlacementPolicy](interfaces/PlacementPolicy.md)
@@ -313,6 +315,7 @@ Public @southlayer/proxmox package entry point.
 - [Transport](interfaces/Transport.md)
 - [TransportOptions](interfaces/TransportOptions.md)
 - [UpidInfo](interfaces/UpidInfo.md)
+- [USBPassthrough](interfaces/USBPassthrough.md)
 - [UserConfig](interfaces/UserConfig.md)
 - [VMConfig](interfaces/VMConfig.md)
 - [VMConfiguration](interfaces/VMConfiguration.md)
@@ -410,6 +413,8 @@ Public @southlayer/proxmox package entry point.
 - [qemuDiskMoveProgress](functions/qemuDiskMoveProgress.md)
 - [qemuMigrationProgress](functions/qemuMigrationProgress.md)
 - [restoreProgress](functions/restoreProgress.md)
+- [serializePCI](functions/serializePCI.md)
+- [serializeUSB](functions/serializeUSB.md)
 - [storageBytes](functions/storageBytes.md)
 - [storageDownloadProgress](functions/storageDownloadProgress.md)
 - [storageUploadProgress](functions/storageUploadProgress.md)
@@ -478,37 +483,61 @@ Re-exports [ConsoleSession](console/classes/ConsoleSession.md)
 
 ### HA
 
-Re-exports [HA](../../resources/ha/classes/HA.md)
+Re-exports [HA](ha/classes/HA.md)
 
 ***
 
 ### HAConfig
 
-Re-exports [HAConfig](../../resources/ha/interfaces/HAConfig.md)
+Re-exports [HAConfig](ha/interfaces/HAConfig.md)
+
+***
+
+### Hardware
+
+Re-exports [Hardware](hardware/classes/Hardware.md)
+
+***
+
+### HardwareMappingConfig
+
+Re-exports [HardwareMappingConfig](hardware/interfaces/HardwareMappingConfig.md)
+
+***
+
+### HardwareMappings
+
+Re-exports [HardwareMappings](hardware/classes/HardwareMappings.md)
 
 ***
 
 ### HAResource
 
-Re-exports [HAResource](../../resources/ha/classes/HAResource.md)
+Re-exports [HAResource](ha/classes/HAResource.md)
 
 ***
 
 ### HAResources
 
-Re-exports [HAResources](../../resources/ha/classes/HAResources.md)
+Re-exports [HAResources](ha/classes/HAResources.md)
 
 ***
 
 ### HAState
 
-Re-exports [HAState](../../resources/ha/type-aliases/HAState.md)
+Re-exports [HAState](ha/type-aliases/HAState.md)
 
 ***
 
 ### HAWriteOptions
 
-Re-exports [HAWriteOptions](../../resources/ha/interfaces/HAWriteOptions.md)
+Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
+
+***
+
+### NodeDevices
+
+Re-exports [NodeDevices](hardware/classes/NodeDevices.md)
 
 ***
 

@@ -1,4 +1,6 @@
-# resources/ha
+# @southlayer/proxmox/ha
+
+Native HA orchestration requests.
 
 ## Classes
 
@@ -19,28 +21,28 @@
 
 ### HAGroupConfig
 
-Re-exports [HAGroupConfig](../../@southlayer/proxmox/interfaces/HAGroupConfig.md)
+Re-exports [HAGroupConfig](../interfaces/HAGroupConfig.md)
 
 ***
 
 ### HAGroups
 
-Re-exports [HAGroups](../../@southlayer/proxmox/classes/HAGroups.md)
+Re-exports [HAGroups](../classes/HAGroups.md)
 
 ***
 
 ### HARule
 
-Re-exports [HARule](../../@southlayer/proxmox/type-aliases/HARule.md)
+Re-exports [HARule](../type-aliases/HARule.md)
 
 ***
 
 ### HARuleBase
 
-Re-exports [HARuleBase](../../@southlayer/proxmox/interfaces/HARuleBase.md)
+Re-exports [HARuleBase](../interfaces/HARuleBase.md)
 
 ***
 
 ### HARules
 
-Re-exports [HARules](../../@southlayer/proxmox/classes/HARules.md)
+Re-exports [HARules](../classes/HARules.md)

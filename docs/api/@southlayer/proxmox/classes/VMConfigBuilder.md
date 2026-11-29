@@ -1,6 +1,6 @@
 # Class: VMConfigBuilder
 
-Defined in: [src/resources/qemu/builder.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L58)
+Defined in: [src/resources/qemu/builder.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L67)
 
 Pure fluent native QEMU config builder. Setters mutate only this builder; build/from
 defensively snapshot all fields. No I/O, timers, host capability detection or guest reboot.
@@ -24,7 +24,7 @@ const config = new VMConfigBuilder().name('web-01').cpu(cpu.host(4))
 
 > **new VMConfigBuilder**(): `VMConfigBuilder`
 
-Defined in: [src/resources/qemu/builder.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L61)
+Defined in: [src/resources/qemu/builder.ts:82](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L82)
 
 Creates an empty pure builder without implicit configuration defaults.
 
@@ -38,7 +38,7 @@ Creates an empty pure builder without implicit configuration defaults.
 
 > **balloon**(`mib`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L114)
+Defined in: [src/resources/qemu/builder.ts:135](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L135)
 
 Sets balloon minimum in MiB; zero disables ballooning. Must not exceed configured RAM.
 
@@ -58,7 +58,7 @@ Sets balloon minimum in MiB; zero disables ballooning. Must not exceed configure
 
 > **bios**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L122)
+Defined in: [src/resources/qemu/builder.ts:143](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L143)
 
 Selects legacy SeaBIOS or UEFI OVMF; does not implicitly allocate an EFI vars disk.
 
@@ -78,7 +78,7 @@ Selects legacy SeaBIOS or UEFI OVMF; does not implicitly allocate an EFI vars di
 
 > **bootOrder**(...`devices`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:130](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L130)
+Defined in: [src/resources/qemu/builder.ts:151](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L151)
 
 Assigns ordered disk/NIC boot slots; duplicates and invalid slots are rejected.
 
@@ -98,7 +98,7 @@ Assigns ordered disk/NIC boot slots; duplicates and invalid slots are rejected.
 
 > **build**(): [`VMConfig`](../interfaces/VMConfig.md)
 
-Defined in: [src/resources/qemu/builder.ts:240](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L240)
+Defined in: [src/resources/qemu/builder.ts:261](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L261)
 
 Returns a defensive snapshot; mutating it never changes this builder or other snapshots.
 
@@ -118,7 +118,7 @@ If the current configuration is invalid.
 
 > **cpu**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L87)
+Defined in: [src/resources/qemu/builder.ts:108](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L108)
 
 Assigns CPU topology; omitted sockets default to one for this explicit setter.
 
@@ -138,7 +138,7 @@ Assigns CPU topology; omitted sockets default to one for this explicit setter.
 
 > **description**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:83](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L83)
+Defined in: [src/resources/qemu/builder.ts:104](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L104)
 
 Stores notes verbatim; descriptions may be sensitive and are never automatically logged.
 
@@ -158,7 +158,7 @@ Stores notes verbatim; descriptions may be sensitive and are never automatically
 
 > **disk**(`entry`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:143](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L143)
+Defined in: [src/resources/qemu/builder.ts:164](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L164)
 
 Assigns one disk slot using the authoritative disk serializer; no allocation occurs here.
 
@@ -178,7 +178,7 @@ Assigns one disk slot using the authoritative disk serializer; no allocation occ
 
 > **guestAgent**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:163](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L163)
+Defined in: [src/resources/qemu/builder.ts:184](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L184)
 
 Enables/configures QGA communication only; never installs a guest agent.
 
@@ -198,7 +198,7 @@ Enables/configures QGA communication only; never installs a guest agent.
 
 > **interface**(`entry`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L150)
+Defined in: [src/resources/qemu/builder.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L171)
 
 Assigns a complete NIC slot; adding it does not implicitly enable a cluster firewall.
 
@@ -218,7 +218,7 @@ Assigns a complete NIC slot; adding it does not implicitly enable a cluster fire
 
 > **machine**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:126](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L126)
+Defined in: [src/resources/qemu/builder.ts:147](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L147)
 
 Selects an installed native machine type/property string; no remote support is inferred.
 
@@ -238,7 +238,7 @@ Selects an installed native machine type/property string; no remote support is i
 
 > **memory**(`mib`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:110](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L110)
+Defined in: [src/resources/qemu/builder.ts:131](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L131)
 
 Sets RAM in exact MiB; memory.gib()/size() provide explicit conversions. Minimum 16 MiB.
 
@@ -258,7 +258,7 @@ Sets RAM in exact MiB; memory.gib()/size() provide explicit conversions. Minimum
 
 > **name**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L73)
+Defined in: [src/resources/qemu/builder.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L94)
 
 Assigns a DNS-style name; upstream enforces DNS rules, SDK rejects invalid separators.
 
@@ -278,7 +278,7 @@ Assigns a DNS-style name; upstream enforces DNS rules, SDK rejects invalid separ
 
 > **native**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:225](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L225)
+Defined in: [src/resources/qemu/builder.ts:246](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L246)
 
 Merges explicitly unwrapped native scalar options. Duplicate ownership is rejected.
 Use ordinary typed fields for supported keys; no endpoint/control fields may be injected.
@@ -299,7 +299,7 @@ Use ordinary typed fields for supported keys; no endpoint/control fields may be 
 
 > **numa**(`enabled?`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:118](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L118)
+Defined in: [src/resources/qemu/builder.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L139)
 
 Enables/disables NUMA emulation; explicit false is retained.
 
@@ -319,7 +319,7 @@ Enables/disables NUMA emulation; explicit false is retained.
 
 > **onBoot**(`enabled`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:214](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L214)
+Defined in: [src/resources/qemu/builder.ts:235](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L235)
 
 Controls automatic start on node boot; does not start the VM immediately.
 
@@ -335,11 +335,35 @@ Controls automatic start on node boot; does not start the VM immediately.
 
 ***
 
+### pci()
+
+> **pci**(`index`, `config`): `this`
+
+Defined in: [src/resources/qemu/builder.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L70)
+
+Adds a typed PCI/GPU/mediated device definition without host setup.
+
+#### Parameters
+
+##### index
+
+`number`
+
+##### config
+
+[`PCIPassthrough`](../interfaces/PCIPassthrough.md)
+
+#### Returns
+
+`this`
+
+***
+
 ### scsiController()
 
 > **scsiController**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:218](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L218)
+Defined in: [src/resources/qemu/builder.ts:239](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L239)
 
 Selects a verified SCSI controller; no disks are created implicitly.
 
@@ -359,7 +383,7 @@ Selects a verified SCSI controller; no disks are created implicitly.
 
 > **startup**(`value`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:198](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L198)
+Defined in: [src/resources/qemu/builder.ts:219](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L219)
 
 Configures startup/shutdown ordering and delays in seconds.
 
@@ -379,7 +403,7 @@ Configures startup/shutdown ordering and delays in seconds.
 
 > **tags**(...`values`): `this`
 
-Defined in: [src/resources/qemu/builder.ts:186](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L186)
+Defined in: [src/resources/qemu/builder.ts:207](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L207)
 
 Assigns validated tags in native semicolon form; empty input clears the tag string.
 
@@ -395,11 +419,35 @@ Assigns validated tags in native semicolon form; empty input clears the tag stri
 
 ***
 
+### usb()
+
+> **usb**(`index`, `config`): `this`
+
+Defined in: [src/resources/qemu/builder.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L76)
+
+Adds a typed USB assignment/redirection without host setup.
+
+#### Parameters
+
+##### index
+
+`number`
+
+##### config
+
+[`USBPassthrough`](../interfaces/USBPassthrough.md)
+
+#### Returns
+
+`this`
+
+***
+
 ### from()
 
 > `static` **from**(`config`): `VMConfigBuilder`
 
-Defined in: [src/resources/qemu/builder.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L63)
+Defined in: [src/resources/qemu/builder.ts:84](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L84)
 
 Copies a reusable preset; subsequent changes do not mutate the supplied object.
 

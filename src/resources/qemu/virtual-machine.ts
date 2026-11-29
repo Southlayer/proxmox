@@ -1,3 +1,4 @@
+import { VMPassthrough } from "../hardware/index.js";
 import { VMMetrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
 import { VMBackup } from "../backups/backups.js";
@@ -59,6 +60,10 @@ export function parseVMStatus(value: unknown): VMStatus {
  * All writes are submitted once. Cancellation stops local waiting, never remote execution.
  */
 export class VirtualMachine {
+  /** Explicit guest hardware assignment; access never configures the host. */
+  get passthrough(): VMPassthrough {
+    return new VMPassthrough(this.scope);
+  }
   /** Explicit native historical data access; no collection starts on access. */
   get metrics(): VMMetrics {
     return new VMMetrics(

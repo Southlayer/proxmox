@@ -11,6 +11,7 @@
     "src/resources/access/index.ts",
     "src/resources/placement/index.ts",
     "src/resources/certificates/index.ts",
+    "src/resources/hardware/index.ts",
     "src/resources/cloud-init/index.ts",
     "src/resources/guest-agent/index.ts",
     "src/resources/sdn/index.ts",

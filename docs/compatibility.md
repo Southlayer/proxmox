@@ -668,3 +668,18 @@ Sys.Console on /; reads require Sys.Audit. Legacy groups are rejected after nati
 migration; rules require that migration. Update rule disable=false is serialized
 as delete=disable because update_rule removes false input before updating stored
 configuration. Tests cover this source-specific re-enable regression and digests.
+
+## Hardware discovery, mappings and passthrough
+
+Existing pinned pve-manager PVE/API2/Hardware/{PCI,USB}.pm and
+PVE/API2/Cluster/Mapping/{PCI,USB}.pm; pinned pve-guest-common
+src/PVE/Mapping/{PCI,USB}.pm define repeated map compounds and capability flags.
+GET /nodes/{node}/hardware/pci (verbose, pci-class-blacklist), /hardware/usb and
+/hardware/pci/{pci-id-or-mapping}/mdev return native discovery arrays. Mapping
+GET/POST /cluster/mapping/{pci|usb} and GET/PUT/DELETE {id} expose synchronous
+configuration writes, native digests and Mapping.Modify/Audit/Use ACLs.
+Pinned qemu-server src/PVE/QemuServer/{PCI,USB}.pm plus schema loops define
+hostpci0–15 and usb0–13, source exclusivity, native GPU/mdev flags and host syntax.
+Guest config POST and vacant-slot digest protection reuse existing QEMU contracts.
+Local tests verify compounds, false flags, repeated maps, bounds and digest use;
+no host preparation, device availability or live migration certification.

@@ -6,7 +6,7 @@ Native concurrency protection for updates.
 
 ## Extends
 
-- [`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md)
+- [`ReadOptions`](../../interfaces/ReadOptions.md)
 
 ## Properties
 
@@ -30,4 +30,4 @@ Cancels local I/O without cancelling remote operations.
 
 #### Inherited from
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md).[`signal`](../../../@southlayer/proxmox/interfaces/ReadOptions.md#signal)
+[`ReadOptions`](../../interfaces/ReadOptions.md).[`signal`](../../interfaces/ReadOptions.md#signal)

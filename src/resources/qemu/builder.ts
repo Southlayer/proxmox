@@ -1,3 +1,12 @@
+import {
+  serializePCI,
+  serializeUSB,
+  passthroughSlot,
+} from "../hardware/passthrough.js";
+import type {
+  PCIPassthrough,
+  USBPassthrough,
+} from "../hardware/passthrough.js";
 import type { Parameters } from "../../core/transport.js";
 import { isRecord } from "../../core/validation.js";
 import { throwValidationError } from "../../errors.js";
@@ -57,6 +66,18 @@ export const cpu = {
  */
 export class VMConfigBuilder {
   private config: VMConfig = {};
+  /** Adds a typed PCI/GPU/mediated device definition without host setup. */
+  pci(index: number, config: PCIPassthrough): this {
+    return this.native({
+      [passthroughSlot("pci", index)]: serializePCI(config),
+    });
+  }
+  /** Adds a typed USB assignment/redirection without host setup. */
+  usb(index: number, config: USBPassthrough): this {
+    return this.native({
+      [passthroughSlot("usb", index)]: serializeUSB(config),
+    });
+  }
   /** Creates an empty pure builder without implicit configuration defaults. */
   constructor() {}
   /** Copies a reusable preset; subsequent changes do not mutate the supplied object. */

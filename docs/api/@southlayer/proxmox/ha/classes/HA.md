@@ -8,7 +8,7 @@ Native cluster HA facade; Proxmox owns placement, recovery and scheduling.
 
 ### groups
 
-> `readonly` **groups**: [`HAGroups`](../../../@southlayer/proxmox/classes/HAGroups.md)
+> `readonly` **groups**: [`HAGroups`](../../classes/HAGroups.md)
 
 Defined in: [src/resources/ha/index.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L59)
 
@@ -28,7 +28,7 @@ Inert native resource collection.
 
 ### rules
 
-> `readonly` **rules**: [`HARules`](../../../@southlayer/proxmox/classes/HARules.md)
+> `readonly` **rules**: [`HARules`](../../classes/HARules.md)
 
 Defined in: [src/resources/ha/index.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/index.ts#L61)
 
@@ -56,7 +56,7 @@ Requests node maintenance explicitly; acknowledgement is not evacuation completi
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -76,7 +76,7 @@ Reads quorum/master/LRM/service evidence; requires Sys.Audit on /.
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

@@ -1,6 +1,6 @@
 # Interface: GuestAgentConfig
 
-Defined in: [src/resources/qemu/builder.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L29)
+Defined in: [src/resources/qemu/builder.ts:38](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L38)
 
 Verified guest agent configuration; enabling it never installs software in the guest.
 
@@ -10,7 +10,7 @@ Verified guest agent configuration; enabling it never installs software in the g
 
 > **enabled**: `boolean`
 
-Defined in: [src/resources/qemu/builder.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L31)
+Defined in: [src/resources/qemu/builder.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L40)
 
 Enables host/guest QGA communication.
 
@@ -20,7 +20,7 @@ Enables host/guest QGA communication.
 
 > `optional` **freeze-fs?**: `boolean`
 
-Defined in: [src/resources/qemu/builder.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L37)
+Defined in: [src/resources/qemu/builder.ts:46](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L46)
 
 Explicit filesystem freeze policy; availability differs on older PVE schemas.
 
@@ -30,7 +30,7 @@ Explicit filesystem freeze policy; availability differs on older PVE schemas.
 
 > `optional` **fstrim\_cloned\_disks?**: `boolean`
 
-Defined in: [src/resources/qemu/builder.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L35)
+Defined in: [src/resources/qemu/builder.ts:44](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L44)
 
 Trim cloned/moved disks through QGA.
 
@@ -40,6 +40,6 @@ Trim cloned/moved disks through QGA.
 
 > `optional` **type?**: `"virtio"` \| `"isa"`
 
-Defined in: [src/resources/qemu/builder.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L33)
+Defined in: [src/resources/qemu/builder.ts:42](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L42)
 
 Agent transport, usually virtio.

@@ -52,7 +52,7 @@ Removes HA registration only; does not delete the guest.
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -72,7 +72,7 @@ Reads desired resource policy and config digest.
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -96,7 +96,7 @@ Requests native online migration; returns native acknowledgement, not a task or 
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 
@@ -120,7 +120,7 @@ Requests stop-and-start relocation; native affinity can affect other resources.
 
 ##### options?
 
-[`ReadOptions`](../../../@southlayer/proxmox/interfaces/ReadOptions.md) = `{}`
+[`ReadOptions`](../../interfaces/ReadOptions.md) = `{}`
 
 #### Returns
 

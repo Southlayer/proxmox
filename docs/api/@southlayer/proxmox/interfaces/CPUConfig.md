@@ -1,6 +1,6 @@
 # Interface: CPUConfig
 
-Defined in: [src/resources/qemu/builder.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L11)
+Defined in: [src/resources/qemu/builder.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L20)
 
 Structured CPU topology; CPU model support depends on node hardware and installed QEMU.
 
@@ -10,7 +10,7 @@ Structured CPU topology; CPU model support depends on node hardware and installe
 
 > **cores**: `number`
 
-Defined in: [src/resources/qemu/builder.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L13)
+Defined in: [src/resources/qemu/builder.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L22)
 
 Cores per socket, at least one.
 
@@ -20,7 +20,7 @@ Cores per socket, at least one.
 
 > `optional` **sockets?**: `number`
 
-Defined in: [src/resources/qemu/builder.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L15)
+Defined in: [src/resources/qemu/builder.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L24)
 
 Socket count; defaults to one in the builder.
 
@@ -30,6 +30,6 @@ Socket count; defaults to one in the builder.
 
 > `optional` **type?**: `string`
 
-Defined in: [src/resources/qemu/builder.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L17)
+Defined in: [src/resources/qemu/builder.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/builder.ts#L26)
 
 Native CPU model/property string, such as host or x86-64-v2-AES.

@@ -1,3 +1,4 @@
+import { NodeDevices } from "../hardware/index.js";
 import { Certificates } from "../certificates/index.js";
 import { Metrics } from "../metrics/index.js";
 import { Consoles } from "../console/index.js";
@@ -91,6 +92,10 @@ export class Nodes {
 }
 /** Lightweight node scope with explicitly requested host and VM operations. */
 export class Node {
+  /** Native PCI/USB discovery, separate from the existing hardware() CPU method. */
+  get devices(): NodeDevices {
+    return new NodeDevices(this.raw, this.name);
+  }
   /** Explicit certificate management; access performs no I/O or renewal. */
   get certificates(): Certificates {
     return new Certificates(this.raw, this.name, this.getTasks);

@@ -1,6 +1,6 @@
 # Class: HARules
 
-Defined in: src/resources/ha/rules.ts:31
+Defined in: [src/resources/ha/rules.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L31)
 
 Native HA rules; deliberately separate from deprecated HA groups.
 
@@ -10,7 +10,7 @@ Native HA rules; deliberately separate from deprecated HA groups.
 
 > **configure**(`id`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/ha/rules.ts:43
+Defined in: [src/resources/ha/rules.ts:43](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L43)
 
 Updates native rule fields; disable=false removes the stored disable key to match native update semantics.
 
@@ -60,7 +60,7 @@ Strict node placement.
 
 ##### options?
 
-[`HAWriteOptions`](../../../resources/ha/interfaces/HAWriteOptions.md) = `{}`
+[`HAWriteOptions`](../ha/interfaces/HAWriteOptions.md) = `{}`
 
 #### Returns
 
@@ -72,7 +72,7 @@ Strict node placement.
 
 > **create**(`rule`, `config`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/ha/rules.ts:96
+Defined in: [src/resources/ha/rules.ts:96](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L96)
 
 Creates affinity policy explicitly; requires Sys.Console on /.
 
@@ -100,7 +100,7 @@ Creates affinity policy explicitly; requires Sys.Console on /.
 
 > **delete**(`id`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: src/resources/ha/rules.ts:81
+Defined in: [src/resources/ha/rules.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L81)
 
 Deletes a native rule without deleting or migrating its resources automatically in the SDK.
 
@@ -124,7 +124,7 @@ Deletes a native rule without deleting or migrating its resources automatically 
 
 > **info**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/ha/rules.ts:33
+Defined in: [src/resources/ha/rules.ts:33](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L33)
 
 Reads a native affinity rule and its feasibility evidence/digest.
 
@@ -148,7 +148,7 @@ Reads a native affinity rule and its feasibility evidence/digest.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/ha/rules.ts:89
+Defined in: [src/resources/ha/rules.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/ha/rules.ts#L89)
 
 Lists rules; native server rejects use until legacy groups are migrated.
 

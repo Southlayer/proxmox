@@ -1,6 +1,6 @@
+/** Native HA orchestration requests. @module @southlayer/proxmox/ha */
 import { HARules } from "./rules.js";
 import { HAGroups } from "./groups.js";
-/** Native HA orchestration requests. @module @southlayer/proxmox/ha */
 import type { RawApi } from "../../core/client.js";
 import type { ReadOptions } from "../../shared/data.js";
 import {
