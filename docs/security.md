@@ -130,3 +130,8 @@ to report three moderate development-only findings; production runtime has no
 mandatory dependencies. No forced downgrade, audit exception or security-gate
 reduction was introduced. Keep documentation inputs trusted until an upstream
 compatible fix or separately verified replacement is available.
+
+The first patched minimatch 11.0.1 declarations were also inspected during this
+cycle: they omit the matchOne API required by the current TypeDoc adapter. Thus
+choosing the earliest patched 11.x release does not restore compatibility. No
+unsafe override is retained. Audit findings remain visible and development-only.

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — current package metadata 0.1.2
+
+- Add native access, realm and API token administration with protected one-time secrets.
+- Add VM current/history/watch metrics, explicit memory provenance and counter rates.
+- Add read-only placement policies, capacity providers and explainable ranking.
+- Complete typed LXC configuration/snapshots, HA groups/rules and replication observations.
+- Add certificates/ACME, hardware mappings/passthrough and node administration.
+- Expand disposable integration guards, local HTTPS/streaming/monitoring benchmarks
+  and independent packed consumer verification. Live verification remains pending.
+- Preserve the owner-selected 0.1.2 version and zero mandatory runtime dependencies.
+
+The initial public npm release has occurred. The historical section below records
+pre-publication development; it does not describe the current publication state.
+
 ## 0.1.0 — private development
 
 - Added warning-free API reference generation for all public package entry points,

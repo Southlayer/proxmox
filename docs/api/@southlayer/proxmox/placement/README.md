@@ -8,6 +8,12 @@ Read-only capacity planning.
 
 ## References
 
+### CapacityEvidenceRequest
+
+Re-exports [CapacityEvidenceRequest](../interfaces/CapacityEvidenceRequest.md)
+
+***
+
 ### CapacityProvider
 
 Re-exports [CapacityProvider](../interfaces/CapacityProvider.md)

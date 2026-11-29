@@ -1,6 +1,6 @@
 # Class: NodeMetrics
 
-Defined in: src/resources/metrics/resource.ts:26
+Defined in: [src/resources/metrics/resource.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L26)
 
 Host metrics share the RRD boundary but retain host-specific normalization.
 
@@ -14,7 +14,7 @@ Host metrics share the RRD boundary but retain host-specific normalization.
 
 > **current**(`options?`): `Promise`\<[`NodeMetricsObservation`](../interfaces/NodeMetricsObservation.md)\>
 
-Defined in: src/resources/metrics/resource.ts:37
+Defined in: [src/resources/metrics/resource.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L37)
 
 Collects one native host status observation without guest-side inference or polling.
 

@@ -1,3 +1,7 @@
+> Historical checkpoint. Superseded by [current evidence](requirements-cycle.md)
+> and [implementation status](implementation-status.md); outstanding lists below
+> describe the earlier checkpoint, not current implementation coverage.
+
 # M9 / M9.1 / M10 implementation checkpoint
 
 This report supersedes the initial TLS-only checkpoint. None of these milestones

@@ -1,6 +1,6 @@
 # Interface: ReplicationConfig
 
-Defined in: [src/resources/replication/index.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L14)
+Defined in: [src/resources/replication/index.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L16)
 
 Mutable native replication settings; target is fixed after job creation.
 
@@ -10,7 +10,7 @@ Mutable native replication settings; target is fixed after job creation.
 
 > `optional` **comment?**: `string`
 
-Defined in: [src/resources/replication/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L18)
+Defined in: [src/resources/replication/index.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L20)
 
 Native job description.
 
@@ -20,7 +20,7 @@ Native job description.
 
 > `optional` **disable?**: `boolean`
 
-Defined in: [src/resources/replication/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L17)
+Defined in: [src/resources/replication/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L19)
 
 Disable execution without deleting configuration.
 
@@ -30,7 +30,7 @@ Disable execution without deleting configuration.
 
 > `optional` **rate?**: `number`
 
-Defined in: [src/resources/replication/index.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L16)
+Defined in: [src/resources/replication/index.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L18)
 
 Maximum megabytes/second, minimum 1; native schema calls this mbps.
 
@@ -40,7 +40,7 @@ Maximum megabytes/second, minimum 1; native schema calls this mbps.
 
 > `optional` **schedule?**: `string`
 
-Defined in: [src/resources/replication/index.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L15)
+Defined in: [src/resources/replication/index.ts:17](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L17)
 
 Native calendar expression; upstream default is every 15 minutes.
 
@@ -50,6 +50,6 @@ Native calendar expression; upstream default is every 15 minutes.
 
 > `optional` **skip-freeze-fs?**: `boolean`
 
-Defined in: [src/resources/replication/index.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L19)
+Defined in: [src/resources/replication/index.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/replication/index.ts#L21)
 
 Skip filesystem freeze; never implies filesystem consistency.

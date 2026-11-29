@@ -1,6 +1,6 @@
 # Interface: CapacityProvider
 
-Defined in: [src/resources/placement/types.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L59)
+Defined in: [src/resources/placement/types.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L61)
 
 Read-only provider; constructing it must perform no I/O.
 
@@ -8,9 +8,9 @@ Read-only provider; constructing it must perform no I/O.
 
 ### snapshot()
 
-> **snapshot**(`options?`): `Promise`\<[`CapacitySnapshot`](CapacitySnapshot.md)\>
+> **snapshot**(`options?`, `evidence?`): `Promise`\<[`CapacitySnapshot`](CapacitySnapshot.md)\>
 
-Defined in: [src/resources/placement/types.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L60)
+Defined in: [src/resources/placement/types.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L62)
 
 Collects bounded observations explicitly, honoring cancellation.
 
@@ -19,6 +19,10 @@ Collects bounded observations explicitly, honoring cancellation.
 ##### options?
 
 [`ReadOptions`](ReadOptions.md)
+
+##### evidence?
+
+[`CapacityEvidenceRequest`](CapacityEvidenceRequest.md)
 
 #### Returns
 

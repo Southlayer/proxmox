@@ -54,3 +54,14 @@ explicit exports, no import-time I/O, no scheduler or telemetry, and separate
 release authorization. Official [API viewer](https://pbs.proxmox.com/docs/api-viewer/index.html)
 is the discovery starting point; implementation needs exact source provenance,
 parameter/response/permission tables and live disposable recovery verification.
+
+## Metrics and shared primitives
+
+PBS datastore capacity, task/job observations and native historical metrics require
+PBS-specific normalization and pinned Rust schemas. Preserve timestamp units,
+missing values and datastore/namespace identities; PVE VM counters must not be
+reused as PBS measurements. Reuse the concepts of bounded counter deltas,
+monotonic sampling, cancellation, provenance and caller-owned capacity providers.
+Initially duplicate no published transport package: extract a small internal shared
+library only after both clients demonstrate stable identical requirements. Keep
+PBS authentication, permissions, backup protocol and resource schemas independent.

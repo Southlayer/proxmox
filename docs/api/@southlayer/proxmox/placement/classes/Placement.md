@@ -1,6 +1,6 @@
 # Class: Placement
 
-Defined in: [src/resources/placement/index.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L26)
+Defined in: [src/resources/placement/index.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L27)
 
 Combines a read-only observation provider and pure admission/ranking engine.
 
@@ -10,7 +10,7 @@ Combines a read-only observation provider and pure admission/ranking engine.
 
 > **new Placement**(`provider`, `policy?`): `Placement`
 
-Defined in: [src/resources/placement/index.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L29)
+Defined in: [src/resources/placement/index.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L30)
 
 Saves an inert provider; no observations are collected until find().
 
@@ -34,7 +34,7 @@ Saves an inert provider; no observations are collected until find().
 
 > **find**(`request`, `policy?`): `Promise`\<[`PlacementCandidate`](../../interfaces/PlacementCandidate.md)[]\>
 
-Defined in: [src/resources/placement/index.ts:36](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L36)
+Defined in: [src/resources/placement/index.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/index.ts#L37)
 
 Collects a snapshot once and ranks eligible nodes; does not reserve or provision anything.
 

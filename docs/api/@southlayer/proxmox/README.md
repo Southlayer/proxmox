@@ -133,6 +133,7 @@ Public @southlayer/proxmox package entry point.
 - [BackupPruneOptions](interfaces/BackupPruneOptions.md)
 - [BackupRetention](interfaces/BackupRetention.md)
 - [BackupSelection](interfaces/BackupSelection.md)
+- [CapacityEvidenceRequest](interfaces/CapacityEvidenceRequest.md)
 - [CapacityProvider](interfaces/CapacityProvider.md)
 - [CapacitySnapshot](interfaces/CapacitySnapshot.md)
 - [CephCapacity](interfaces/CephCapacity.md)
@@ -588,6 +589,12 @@ Re-exports [ReplicationConfig](replication/interfaces/ReplicationConfig.md)
 ### ReplicationJob
 
 Re-exports [ReplicationJob](replication/classes/ReplicationJob.md)
+
+***
+
+### ReplicationObservation
+
+Re-exports [ReplicationObservation](replication/interfaces/ReplicationObservation.md)
 
 ***
 

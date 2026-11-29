@@ -1,6 +1,6 @@
 # Class: ContainerMetrics
 
-Defined in: src/resources/metrics/resource.ts:75
+Defined in: [src/resources/metrics/resource.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L75)
 
 Container-specific current observation over the existing LXC status/RRD resource.
 
@@ -14,7 +14,7 @@ Container-specific current observation over the existing LXC status/RRD resource
 
 > **current**(`options?`): `Promise`\<[`ContainerMetricsObservation`](../interfaces/ContainerMetricsObservation.md)\>
 
-Defined in: src/resources/metrics/resource.ts:89
+Defined in: [src/resources/metrics/resource.ts:89](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L89)
 
 Reads one cgroup/native status snapshot; absent fields remain absent.
 

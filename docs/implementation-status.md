@@ -1,21 +1,36 @@
 # Implementation status
 
-M1–M8 are implemented and the initial public npm release has occurred. The
-working package version is 0.1.2 (owner change). M9, M9.1 and M10 are authorized
-and in progress; none is complete. Zero mandatory runtime dependencies remain.
+The published package version remains **0.1.2**. M1–M8 precede this cycle.
+M9/M9.1/M9.2 now include native access and tokens, comprehensive metrics,
+read-only placement, typed LXC configuration/snapshots, HA rules/groups,
+replication observations, certificate/ACME administration, hardware mappings
+and passthrough, and explicit node administration.
 
-## Current implementation plan
+The current local suite has 293 tests. Full final runtime/package verification is
+being rerun independently on Node 24.13.0 and 26.13.1. See the
+[requirement matrix](requirements-cycle.md) for evidence and limitations.
+No authorized live cluster exists in this session; live infrastructure gates remain
+pending. M10 is not declared complete. Three moderate documentation-tool audit
+findings remain blocked by an incompatible patched minimatch API; runtime audit
+has no mandatory dependency exposure.
 
-1. Inspect architecture and establish local baseline (250 tests pass on Node 24).
-2. Implement client-scoped TLS policy with local HTTPS regression coverage.
-3. Verify pinned upstream contracts before LXC, console, HA and replication slices.
-4. Continue access/tokens, metrics, nodes, certificates and passthrough slices.
-5. Produce PBS proposal, opt-in integration harness, benchmarks and package review.
-6. Generate documentation and independently verify supported runtimes.
+The integration harness includes independently guarded disposable mutation
+profiles and read-only observations. All live suites are disabled by default.
+Benchmarks include local verified HTTPS, streaming uploads, task sharing, metrics
+sampling, synthetic placement and sixty-second client lifecycle runs on both
+runtimes. These establish reproducibility, not production certification.
 
-Live infrastructure verification is blocked by unavailable authorized lab settings
-and credentials. No infrastructure has been contacted. TLS fingerprint verification
-is deferred pending a precise additional-trust policy; no pinning API is exported.
+TLS fingerprint enforcement remains deliberately unimplemented: custom CA trust
+and explicit client-local verification opt-out are supported without silently
+weakening hostname or certificate verification. Cluster creation/join/removal,
+physical Ceph device preparation and host VFIO configuration require separate
+reviewed procedures; no shell substitutes or implicit mutations are exposed.
+
+## Historical verification checkpoints
+
+The sections below preserve earlier evidence and test counts. They are not the
+current implementation state; use the current requirement matrix and cycle
+handoff for current acceptance results.
 
 ## Phase 5 and 6 completion checkpoints
 
@@ -100,8 +115,8 @@ in [the handoff](phase-5-6-handoff.md). No live integration or benchmark was run
 typecheck/build, full tests, documentation guard, formatting, installed-tarball
 JavaScript ESM/CommonJS and strict TypeScript ESM/CommonJS consumers, and
 dependency audits (zero reported vulnerabilities). Reproducible npm installation
-passed. Package checks exclude AGENTS.md and private files and assert private
-version 0.1.0 with MIT metadata.
+passed. Historical package checks excluded AGENTS.md and private files and checked
+the then-private 0.1.0 metadata. Current checks require public 0.1.2 metadata.
 
 Tests use injected native contracts and local HTTPS fixtures, including real
 Cloud-Init form/key/password encoding, cancellation, malformed/null/UPID responses,
@@ -252,7 +267,7 @@ byte-identical and preserved authored guides. GitHub Actions/GitBook hosted runs
 were not performed. Existing development-tool audit limitations remain unchanged;
 no dependency or lockfile change was required.
 
-## M9 continuation checkpoint
+## Historical M9 continuation checkpoint (superseded)
 
 Implemented initial LXC provisioning/lifecycle, console descriptors, HA resource
 policy/status and rule creation, replication jobs, and node/guest/storage RRD.

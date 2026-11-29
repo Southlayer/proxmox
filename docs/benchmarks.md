@@ -13,12 +13,17 @@ cost is included. Heap changes include GC/JIT effects and are not retained-memor
 or leak estimates. No baseline threshold or regression claim is imposed from one
 run. Injected dispatch excludes TLS, connection reuse and Proxmox processing.
 
-Connection reuse, native HTTPS response consumption, streamed uploads, shared task
-polling, long-duration memory behavior and real network latency require additional
-controlled scenarios and remain outstanding. CPU microbenchmarks cannot establish
-those properties. Results from one developer workstation are not production
-performance claims. Reproduce on the same runtime/hardware and repeat runs before
-making performance decisions. No remote or live benchmark was executed.
+Additional controlled scenarios now run with
+`node benchmarks/transport-and-monitoring.mjs`. They create temporary localhost
+certificates, trust that CA on an owned client, and clean up files and sockets.
+OpenSSL is a benchmark-only prerequisite. Set
+`PVEKIT_BENCH_DURATION_MS=60000` for the measured one-minute lifecycle profile.
+The command emits JSON with runtime, CPU/OS, percentiles, request/connection and
+upload counts, memory samples, active resources and error counts. Samples are
+bounded to 100; GC is not forced. Monitoring fixtures exclude Proxmox processing.
+Run `node benchmarks/placement.mjs` for synthetic clusters of 10–10000 nodes.
+Neither command contacts live infrastructure. Results include local TLS/kernel
+and event-loop overhead and establish no production performance guarantee.
 
 ## Observed local run
 
@@ -37,3 +42,39 @@ measurement overhead; single-run observations, not comparative claims.
 Injected concurrent dispatch completed 1600 requests with zero errors per run.
 Only PipeWrap appeared in the end-of-run active-resource snapshot. This is not
 a long-duration leak test or a measure of network throughput.
+
+## Extended controlled run (2026-11-29)
+
+Both runtimes ran on the same Apple M4 / Darwin 27 ARM64 workstation. Each owned
+HTTPS scenario submitted 133 requests over eight connections and streamed three
+8 MiB payloads (25166769 multipart bytes). Error counts were zero. Sixteen task
+waiters shared four status reads. Independent metrics watchers preserve their own
+sampling semantics. After resource drainage only PipeWrap remained; this single
+snapshot and one-minute run are not proof of leak freedom.
+
+| Case                                 | Node 24 median / P95 / P99 ms | Node 26 median / P95 / P99 ms |
+| ------------------------------------ | ----------------------------- | ----------------------------- |
+| local-verified-HTTPS-keepalive       | 0.1628 / 0.4014 / 8.4665      | 0.1610 / 0.4085 / 11.1834     |
+| local-HTTPS-concurrency-8            | 0.8230 / 5.0730 / 5.0730      | 0.7577 / 5.1242 / 5.1242      |
+| storage-file-multipart-stream-8MiB   | 10.6707 / 12.2005 / 12.2005   | 9.3956 / 10.7016 / 10.7016    |
+| current-metrics-normalization-1000   | 1.0663 / 2.4905 / 2.4905      | 1.1151 / 2.0436 / 2.0436      |
+| historical-normalization-1000        | 0.0158 / 0.1966 / 0.1966      | 0.0154 / 0.1430 / 0.1430      |
+| counter-deltas-100000                | 0.0923 / 0.7579 / 0.7579      | 0.0964 / 1.0956 / 1.0956      |
+| 16-independent-metrics-watchers-10ms | 11.2512 / 11.3275 / 11.3275   | 11.2781 / 11.4409 / 11.4409   |
+
+Percentiles use 50 keepalive samples, ten batches for concurrency/normalization,
+three uploads and ten watcher batches; low sample counts limit tail interpretation.
+The sustained lifecycle profile ran 60 seconds on each runtime, recording process
+memory without forced GC; RSS includes allocator/JIT effects, not just SDK state.
+
+## Synthetic placement run
+
+Five warmups and twenty full defensive-copy/filter/rank samples per size;
+zero network requests and zero errors. Median / P95 / P99 in milliseconds:
+
+| Nodes | Node 24                     | Node 26                     |
+| ----- | --------------------------- | --------------------------- |
+| 10    | 0.0379 / 0.0593 / 0.0593    | 0.0448 / 0.0568 / 0.0568    |
+| 100   | 0.2236 / 1.8181 / 1.8181    | 0.2175 / 0.4665 / 0.4665    |
+| 1000  | 1.9554 / 2.9267 / 2.9267    | 1.7644 / 2.3841 / 2.3841    |
+| 10000 | 21.6251 / 25.6200 / 25.6200 | 21.2719 / 26.2361 / 26.2361 |

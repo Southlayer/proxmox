@@ -50,3 +50,10 @@ caller-owned socket. No live console/protocol interoperability is claimed.
 Malformed proxy creation descriptors report `outcomeUnknown: true`: the native
 worker may already have started. Reconcile explicitly before creating another
 session; no automatic resubmission is performed.
+
+The pinned access-control source verifies PVEVNC short-lived tickets with a
+maximum age of 40 seconds and a 20-second future-clock tolerance. This concerns
+handshake acceptance, not an established console session lifetime. The ticket is
+bound to username, resource path and port; connect promptly and request a fresh
+descriptor explicitly after expiration. See the access-control revision in the
+compatibility matrix. No renewal timer or socket ownership is implied.

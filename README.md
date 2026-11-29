@@ -408,5 +408,31 @@ Proxmox VE is a product of Proxmox Server Solutions GmbH.
 New resource guides: [LXC](docs/lxc.md), [consoles](docs/console.md),
 [HA](docs/ha.md), [replication](docs/replication.md), [metrics](docs/metrics.md),
 [integration testing](docs/integration-testing.md), [benchmarks](docs/benchmarks.md)
-and [PBS SDK proposal](docs/pbs-sdk-proposal.md). These are partial milestone
-slices; the guides state outstanding coverage and verification limits.
+and [PBS SDK proposal](docs/pbs-sdk-proposal.md). The
+[cycle handoff](docs/implementation-cycle-handoff.md) records implemented coverage,
+local results and outstanding live acceptance gates.
+
+## Metrics and placement
+
+```typescript
+const vm = proxmox.nodes.get("pve01").qemu.get(105);
+const current = await vm.metrics.current();
+const history = await vm.metrics.history({ timeframe: "hour", cf: "AVERAGE" });
+for await (const sample of vm.metrics.watch({ interval: 2000, signal })) {
+  console.log(sample.network.bytesInPerSecond);
+}
+const candidates = await proxmox.placement.find({
+  cores: 4,
+  memory: 16384,
+  storage: "100GiB",
+  strategy: "least-utilized",
+});
+```
+
+Memory requests use MiB. Observed host QEMU memory and allocated guest memory
+are different measurements; unavailable guest data stays unavailable. Watchers
+are explicitly requested polling. Placement returns read-only snapshots and does
+not reserve capacity. See [metrics](docs/metrics.md), [placement](docs/placement.md),
+[access](docs/access.md), [certificates](docs/certificates.md) and
+[hardware](docs/hardware.md). Live acceptance and development-tool audit limitations
+are recorded in the [requirement matrix](docs/requirements-cycle.md).

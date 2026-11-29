@@ -1,6 +1,6 @@
 # Interface: ContainerMetricsObservation
 
-Defined in: src/resources/metrics/resource.ts:57
+Defined in: [src/resources/metrics/resource.ts:57](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L57)
 
 Container observation; memory is native host cgroup evidence, not QEMU balloon/agent data.
 
@@ -10,7 +10,7 @@ Container observation; memory is native host cgroup evidence, not QEMU balloon/a
 
 > `optional` **cpuUsage?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:62
+Defined in: [src/resources/metrics/resource.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L62)
 
 Native CPU utilization ratio.
 
@@ -20,7 +20,7 @@ Native CPU utilization ratio.
 
 > `optional` **diskRead?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:69
+Defined in: [src/resources/metrics/resource.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L69)
 
 Native aggregate cumulative read bytes.
 
@@ -30,7 +30,7 @@ Native aggregate cumulative read bytes.
 
 > `optional` **diskWritten?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:70
+Defined in: [src/resources/metrics/resource.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L70)
 
 Native aggregate cumulative write bytes.
 
@@ -40,7 +40,7 @@ Native aggregate cumulative write bytes.
 
 > `optional` **memoryAllocated?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:64
+Defined in: [src/resources/metrics/resource.ts:64](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L64)
 
 Configured maximum bytes.
 
@@ -50,7 +50,7 @@ Configured maximum bytes.
 
 > `optional` **memoryUsed?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:63
+Defined in: [src/resources/metrics/resource.ts:63](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L63)
 
 Cgroup-observed native memory bytes.
 
@@ -60,7 +60,7 @@ Cgroup-observed native memory bytes.
 
 > `optional` **networkIn?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:65
+Defined in: [src/resources/metrics/resource.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L65)
 
 Native aggregate cumulative network bytes received.
 
@@ -70,7 +70,7 @@ Native aggregate cumulative network bytes received.
 
 > `optional` **networkOut?**: `number`
 
-Defined in: src/resources/metrics/resource.ts:67
+Defined in: [src/resources/metrics/resource.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L67)
 
 Native aggregate cumulative network bytes sent.
 
@@ -80,7 +80,7 @@ Native aggregate cumulative network bytes sent.
 
 > **node**: `string`
 
-Defined in: src/resources/metrics/resource.ts:58
+Defined in: [src/resources/metrics/resource.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L58)
 
 Native node.
 
@@ -90,7 +90,7 @@ Native node.
 
 > **raw**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/metrics/resource.ts:72
+Defined in: [src/resources/metrics/resource.ts:72](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L72)
 
 Preserved native status data.
 
@@ -100,7 +100,7 @@ Preserved native status data.
 
 > **status**: `string`
 
-Defined in: src/resources/metrics/resource.ts:61
+Defined in: [src/resources/metrics/resource.ts:61](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L61)
 
 Native container state.
 
@@ -110,7 +110,7 @@ Native container state.
 
 > **timestamp**: `number`
 
-Defined in: src/resources/metrics/resource.ts:60
+Defined in: [src/resources/metrics/resource.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L60)
 
 Local Unix milliseconds.
 
@@ -120,6 +120,6 @@ Local Unix milliseconds.
 
 > **vmid**: `number`
 
-Defined in: src/resources/metrics/resource.ts:59
+Defined in: [src/resources/metrics/resource.ts:59](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L59)
 
 Container ID.

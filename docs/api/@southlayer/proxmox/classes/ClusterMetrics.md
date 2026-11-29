@@ -1,6 +1,6 @@
 # Class: ClusterMetrics
 
-Defined in: src/resources/metrics/resource.ts:116
+Defined in: [src/resources/metrics/resource.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L116)
 
 Cluster observation facade without a fabricated cluster RRD endpoint or hidden fan-out.
 
@@ -10,7 +10,7 @@ Cluster observation facade without a fabricated cluster RRD endpoint or hidden f
 
 > **current**(`options?`): `Promise`\<[`ClusterMetricsObservation`](../interfaces/ClusterMetricsObservation.md)\>
 
-Defined in: src/resources/metrics/resource.ts:122
+Defined in: [src/resources/metrics/resource.ts:122](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L122)
 
 Reads one native cluster resource snapshot with no host/guest detail fan-out.
 

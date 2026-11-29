@@ -239,3 +239,23 @@ output independently with the existing response cap; gzip decode errors stay saf
 SDK response errors. Default envelope behavior remains unchanged, and combining
 native-json with responseEnvelope is rejected. No global decompressor/HTTP state
 or runtime dependency is introduced.
+
+## Metrics, placement and observation boundaries
+
+Native RRD retrieval remains the single historical endpoint implementation.
+Resource-specific normalizers retain original responses and missing values.
+Demand-driven samplers retain one baseline, use monotonic elapsed time and avoid
+request overlap. Consumers own iteration timing; independent samplers are not
+silently combined with task polling, whose subscription semantics differ.
+
+Placement separates a bounded read-only capacity provider from pure eligibility
+and ranking. Physical/logical CPU, configured vCPU, observed host consumption,
+allocated memory and storage content capabilities remain separate observations.
+Application reservations are inputs rather than persisted SDK state. A future
+Fleet provider can qualify identities and merge partial snapshots without copying
+ranking algorithms. No placement result authorizes or reserves provisioning.
+
+Console descriptors own sensitive metadata references only. Callers own sockets,
+protocol framing and TLS/authentication, since native Node WebSocket does not
+provide the required authenticated custom handshake options. No mandatory
+WebSocket dependency or credential-in-browser workaround is introduced.

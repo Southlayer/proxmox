@@ -10,4 +10,5 @@ Native storage replication.
 ## Interfaces
 
 - [ReplicationConfig](interfaces/ReplicationConfig.md)
+- [ReplicationObservation](interfaces/ReplicationObservation.md)
 - [ReplicationWriteOptions](interfaces/ReplicationWriteOptions.md)

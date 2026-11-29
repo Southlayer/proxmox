@@ -1,6 +1,6 @@
 # Interface: NodeMetricsObservation
 
-Defined in: src/resources/metrics/resource.ts:8
+Defined in: [src/resources/metrics/resource.ts:8](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L8)
 
 Host observation, distinct from guest memory or allocated vCPU totals.
 
@@ -10,7 +10,7 @@ Host observation, distinct from guest memory or allocated vCPU totals.
 
 > **cpu**: `object`
 
-Defined in: src/resources/metrics/resource.ts:11
+Defined in: [src/resources/metrics/resource.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L11)
 
 Native CPU utilization ratio, logical threads and physical cores.
 
@@ -38,7 +38,7 @@ Utilization ratio.
 
 > **memory**: `object`
 
-Defined in: src/resources/metrics/resource.ts:16
+Defined in: [src/resources/metrics/resource.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L16)
 
 Native host memory bytes.
 
@@ -66,7 +66,7 @@ Used host bytes.
 
 > **node**: `string`
 
-Defined in: src/resources/metrics/resource.ts:9
+Defined in: [src/resources/metrics/resource.ts:9](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L9)
 
 Native node identity.
 
@@ -76,7 +76,7 @@ Native node identity.
 
 > **raw**: `Readonly`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/metrics/resource.ts:21
+Defined in: [src/resources/metrics/resource.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L21)
 
 Unmodified native host status evidence.
 
@@ -86,6 +86,6 @@ Unmodified native host status evidence.
 
 > **timestamp**: `number`
 
-Defined in: src/resources/metrics/resource.ts:10
+Defined in: [src/resources/metrics/resource.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/metrics/resource.ts#L10)
 
 Local Unix milliseconds.

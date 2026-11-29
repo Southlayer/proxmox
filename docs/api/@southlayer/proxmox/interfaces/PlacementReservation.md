@@ -1,6 +1,6 @@
 # Interface: PlacementReservation
 
-Defined in: [src/resources/placement/types.ts:65](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L65)
+Defined in: [src/resources/placement/types.ts:73](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L73)
 
 Application-owned outstanding allocation, never remotely reserved by this SDK.
 
@@ -10,7 +10,7 @@ Application-owned outstanding allocation, never remotely reserved by this SDK.
 
 > **cluster**: `string`
 
-Defined in: [src/resources/placement/types.ts:66](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L66)
+Defined in: [src/resources/placement/types.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L74)
 
 Qualified cluster identity.
 
@@ -20,7 +20,7 @@ Qualified cluster identity.
 
 > `optional` **cores?**: `number`
 
-Defined in: [src/resources/placement/types.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L68)
+Defined in: [src/resources/placement/types.ts:76](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L76)
 
 Reserved vCPUs.
 
@@ -30,7 +30,7 @@ Reserved vCPUs.
 
 > `optional` **memory?**: `number`
 
-Defined in: [src/resources/placement/types.ts:69](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L69)
+Defined in: [src/resources/placement/types.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L77)
 
 Reserved memory in MiB.
 
@@ -40,7 +40,7 @@ Reserved memory in MiB.
 
 > **node**: `string`
 
-Defined in: [src/resources/placement/types.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L67)
+Defined in: [src/resources/placement/types.ts:75](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L75)
 
 Candidate node.
 
@@ -50,7 +50,7 @@ Candidate node.
 
 > `optional` **storageBytes?**: `number`
 
-Defined in: [src/resources/placement/types.ts:71](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L71)
+Defined in: [src/resources/placement/types.ts:79](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L79)
 
 Reserved disk bytes.
 
@@ -60,6 +60,6 @@ Reserved disk bytes.
 
 > `optional` **storageId?**: `string`
 
-Defined in: [src/resources/placement/types.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L70)
+Defined in: [src/resources/placement/types.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/resources/placement/types.ts#L78)
 
 Storage ID; shared reservations apply to every candidate seeing this shared backend.

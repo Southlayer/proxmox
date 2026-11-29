@@ -10,7 +10,7 @@ Native users/groups/roles/ACLs; construction never performs a request.
 
 > `readonly` **acl**: [`ACLs`](ACLs.md)
 
-Defined in: [src/resources/access/index.ts:94](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L94)
+Defined in: [src/resources/access/index.ts:95](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L95)
 
 ACL assignment and removal.
 
@@ -38,7 +38,7 @@ Group definitions; membership is changed through users.configure.
 
 ### roles
 
-> `readonly` **roles**: [`AccessEntries`](../../classes/AccessEntries.md)\<[`RoleConfig`](../../interfaces/RoleConfig.md) & `object`\>
+> `readonly` **roles**: [`AccessEntries`](../../classes/AccessEntries.md)\<[`RoleConfig`](../../interfaces/RoleConfig.md), [`RoleConfig`](../../interfaces/RoleConfig.md) & `object`\>
 
 Defined in: [src/resources/access/index.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L88)
 
@@ -60,7 +60,7 @@ User and group-membership administration.
 
 > **permissions**(`config?`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/resources/access/index.ts:109](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L109)
+Defined in: [src/resources/access/index.ts:116](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L116)
 
 Reads effective permissions for the caller, user or full token identity; requires native audit privileges for others.
 
@@ -94,7 +94,7 @@ User or full token ID; omit for caller.
 
 > **privileges**(`options?`): `Promise`\<`string`[]\>
 
-Defined in: [src/resources/access/index.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L132)
+Defined in: [src/resources/access/index.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L139)
 
 Discovers native privilege names through the built-in Administrator role, whose upstream definition contains all privileges.
 
@@ -114,7 +114,7 @@ Discovers native privilege names through the built-in Administrator role, whose 
 
 > **realms**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: [src/resources/access/index.ts:137](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L137)
+Defined in: [src/resources/access/index.ts:144](https://github.com/Southlayer/proxmox/blob/main/src/resources/access/index.ts#L144)
 
 Lists configured native realms without pretending interactive login is a password flow.
 
