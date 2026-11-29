@@ -143,3 +143,35 @@ test("Fleet placement honors region and registered exclusions before collection"
   assert.equal(calls, 1);
   await fleet.close();
 });
+
+test("Fleet deadlines and shutdown settle even when a callback ignores its signal", async () => {
+  const fleet = new ProxmoxFleet();
+  fleet.register("a", client());
+  await assert.rejects(
+    fleet.observe(() => new Promise(() => {}), { timeoutMs: 5 }),
+    { code: "timeout" },
+  );
+  const waiting = fleet.observe(() => new Promise(() => {}));
+  await fleet.close();
+  await assert.rejects(waiting, { code: "closed" });
+});
+test("Fleet qualified lookups never mix colliding VMIDs", async () => {
+  const fleet = new ProxmoxFleet();
+  const first = client();
+  const second = client();
+  first.qemu = {
+    /** Resolves a local fake identity. */ async find(vmid) {
+      return { owner: "a", vmid };
+    },
+  };
+  second.qemu = {
+    /** Resolves the other cluster's colliding ID. */ async find(vmid) {
+      return { owner: "b", vmid };
+    },
+  };
+  fleet.register("a", first);
+  fleet.register("b", second);
+  assert.equal((await fleet.qemu.find({ cluster: "b", vmid: 100 })).owner, "b");
+  assert.equal(fleet.clusters.get("a"), first);
+  await fleet.close();
+});

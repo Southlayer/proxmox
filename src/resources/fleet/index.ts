@@ -1,6 +1,10 @@
+/** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
+import { waitForOperation } from "../../core/cancellation.js";
+import { ProxmoxTimeoutError } from "../../errors.js";
 import { summarizeCapacity } from "../capacity/index.js";
 import { PveCapacityProvider } from "../placement/index.js";
-/** Explicit multi-cluster registry and bounded observation. @module @southlayer/proxmox/fleet */
+
+import { FleetDiscovery } from "./discovery.js";
 import { FleetPlacement } from "./placement.js";
 
 import type { ProxmoxClient } from "../../core/client.js";
@@ -22,6 +26,62 @@ export type {
 } from "./types.js";
 /** Inert application registry; supplied clients remain caller-owned unless explicitly transferred. */
 export class ProxmoxFleet {
+  /** Registry namespace; get(id) returns the existing caller client. */
+  get clusters(): ProxmoxFleet {
+    this.assertOpen();
+    return this;
+  }
+  /** ACL-filtered qualified QEMU discovery. */
+  get qemu() {
+    this.assertOpen();
+    return {
+      /** Lists cluster-qualified native QEMU observations. */
+      list: (options: FleetOptions = {}) =>
+        new FleetDiscovery(this, "qemu").list(options),
+      /** Resolves only the explicitly selected cluster, preserving VM handle types. */
+      find: (
+        identity: {
+          /** Cluster identity. */ cluster: string;
+          /** VMID. */ vmid: number;
+        },
+        options: import("../../shared/data.js").ReadOptions = {},
+      ) => this.get(identity.cluster).qemu.find(identity.vmid, options),
+    };
+  }
+  /** ACL-filtered qualified container discovery. */
+  get lxc() {
+    this.assertOpen();
+    return {
+      /** Lists cluster-qualified native container observations. */
+      list: (options: FleetOptions = {}) =>
+        new FleetDiscovery(this, "lxc").list(options),
+      /** Resolves only the explicitly selected cluster, preserving container handle types. */
+      find: (
+        identity: {
+          /** Cluster identity. */ cluster: string;
+          /** VMID. */ vmid: number;
+        },
+        options: import("../../shared/data.js").ReadOptions = {},
+      ) => this.get(identity.cluster).lxc.find(identity.vmid, options),
+    };
+  }
+  /** Native aggregate node discovery. */
+  get nodes(): FleetDiscovery {
+    this.assertOpen();
+    return new FleetDiscovery(this, "node");
+  }
+  /** Native aggregate storage discovery; shared entries remain qualified rather than blindly summed. */
+  get storage(): FleetDiscovery {
+    this.assertOpen();
+    return new FleetDiscovery(this, "storage");
+  }
+  /** Explicit capacity-derived metrics; source timestamps and missing observations remain visible. */
+  get metrics() {
+    return {
+      /** Collects weighted host/allocated capacity observations, not guest-memory estimates. */
+      current: (options: FleetOptions = {}) => this.capacity(options),
+    };
+  }
   /** Collects all selected administrative nodes, including nodes excluded from placement. */
   async capacity(options: FleetOptions = {}) {
     const clusters = await this.observe(
@@ -177,9 +237,19 @@ export class ProxmoxFleet {
             cluster,
             timestamp: Date.now(),
             available: true,
-            value: await read(client, { signal }),
+            value: await waitForOperation(
+              read(client, { signal }),
+              signal,
+              this.shutdown.signal,
+            ),
           };
         } catch (error) {
+          if (this.shutdown.signal.aborted) {
+            throw new ProxmoxClosedError();
+          }
+          if (deadline.signal.aborted) {
+            throw new ProxmoxTimeoutError();
+          }
           if (signal.aborted) {
             throw new ProxmoxCancellationError();
           }
@@ -308,3 +378,6 @@ function copyMetadata(metadata: FleetRegistration): FleetRegistration {
 
 export { FleetPlacement } from "./placement.js";
 export type { FleetPlacementRequest } from "./placement.js";
+
+export { FleetDiscovery } from "./discovery.js";
+export type { FleetResourceType } from "./discovery.js";

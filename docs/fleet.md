@@ -33,3 +33,12 @@ clusters, denylists and allowlists cannot be relaxed by request policies. Missin
 region metadata does not match an explicit region. `placement.capacity(request)`
 returns partial diagnostics. Planning does not reserve resources or imply
 cross-cluster native migration or HA support.
+
+`fleet.clusters.get(id)` returns the original cluster client. `fleet.qemu.list()`,
+`fleet.lxc.list()`, `fleet.nodes.list()` and `fleet.storage.list()` use native
+aggregate discovery without per-guest requests. Results remain wrapped by cluster
+identity, including partial failures. Qualified `qemu.find({cluster,vmid})` and
+`lxc.find({cluster,vmid})` resolve only within that explicit cluster. No cross-cluster
+migration is inferred. `fleet.metrics.current()` exposes capacity-derived weighted
+host and allocation observations with component timestamps; guest memory and
+network rate aggregation are not fabricated from unavailable capacity fields.
