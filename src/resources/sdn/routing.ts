@@ -110,14 +110,43 @@ export class SDNRouting {
     }
     return new PrefixListEntries(this.raw, id);
   }
-  /** Reads a native prefix list or the existing route-map entry collection. */
-  async info(id: string, options: ReadOptions = {}): Promise<unknown> {
+  /** Reads a prefix list or native route-map entries; only route-map entries support running/pending views. */
+  async info(
+    id: string,
+    options: SDNReadOptions = {},
+  ): Promise<Record<string, unknown> | Record<string, unknown>[]> {
     routingId(id, this.kind === "route-maps");
-    return this.raw.get(
-      this.kind === "route-maps"
-        ? ["cluster", "sdn", "route-maps", "entries", id]
-        : ["cluster", "sdn", "prefix-lists", id],
-      options,
+    if (this.kind === "route-maps") {
+      return responseArray(
+        await this.raw.get(["cluster", "sdn", "route-maps", "entries", id], {
+          ...(options.signal ? { signal: options.signal } : {}),
+          parameters: sdnReadParameters(options),
+        }),
+        responseObject,
+      );
+    }
+    operationParameters(options, {});
+    return responseObject(
+      await this.raw.get(["cluster", "sdn", "prefix-lists", id], options),
+    );
+  }
+  /** Reads one ordered native route-map entry in desired configuration. */
+  async entryInfo(
+    id: string,
+    order: number,
+    options: ReadOptions = {},
+  ): Promise<Record<string, unknown>> {
+    routingId(id, true);
+    sequence(order);
+    if (this.kind !== "route-maps") {
+      throwValidationError("parameters", "format");
+    }
+    operationParameters(options, {});
+    return responseObject(
+      await this.raw.get(
+        ["cluster", "sdn", "route-maps", "entries", id, "entry", String(order)],
+        options,
+      ),
     );
   }
   /** Replaces explicit native prefix-list entries, guarded by optional digest/lock. */

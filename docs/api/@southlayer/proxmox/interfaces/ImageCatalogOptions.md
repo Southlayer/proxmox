@@ -1,6 +1,6 @@
 # Interface: ImageCatalogOptions
 
-Defined in: src/resources/storage/catalog.ts:18
+Defined in: [src/resources/storage/catalog.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L18)
 
 Explicit image discovery scope; content is a native category, not an invented image registry.
 
@@ -14,7 +14,7 @@ Explicit image discovery scope; content is a native category, not an invented im
 
 > `optional` **content?**: [`StorageContentType`](../type-aliases/StorageContentType.md)
 
-Defined in: src/resources/storage/catalog.ts:21
+Defined in: [src/resources/storage/catalog.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L21)
 
 Native category: iso, vztmpl, import, images, rootdir, backup or snippets.
 
@@ -24,7 +24,7 @@ Native category: iso, vztmpl, import, images, rootdir, backup or snippets.
 
 > **node**: `string`
 
-Defined in: src/resources/storage/catalog.ts:19
+Defined in: [src/resources/storage/catalog.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L19)
 
 Native node identity.
 
@@ -48,6 +48,6 @@ Cancels local I/O without cancelling remote operations.
 
 > `optional` **storage?**: `string`
 
-Defined in: src/resources/storage/catalog.ts:20
+Defined in: [src/resources/storage/catalog.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L20)
 
 Optional native storage ID.

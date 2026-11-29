@@ -45,6 +45,7 @@
 - [Placement and capacity planning](placement.md)
 - [Native resource pools](pools.md)
 - [Explicit provisioning workflows](provisioning.md)
+- [Public API inventory](public-api-inventory.md)
 - [QEMU/KVM management](qemu.md)
 - [Native storage replication](replication.md)
 - [Implementation cycle requirement evidence](requirements-cycle.md)

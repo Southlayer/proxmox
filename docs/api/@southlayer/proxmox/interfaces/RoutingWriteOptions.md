@@ -1,6 +1,6 @@
 # Interface: RoutingWriteOptions
 
-Defined in: src/resources/sdn/routing.ts:13
+Defined in: [src/resources/sdn/routing.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L13)
 
 Explicit native routing concurrency controls; apply remains separate.
 
@@ -14,7 +14,7 @@ Explicit native routing concurrency controls; apply remains separate.
 
 > `optional` **digest?**: `string`
 
-Defined in: src/resources/sdn/routing.ts:14
+Defined in: [src/resources/sdn/routing.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L14)
 
 Native config digest where the endpoint supports it.
 
@@ -24,7 +24,7 @@ Native config digest where the endpoint supports it.
 
 > `optional` **lockToken?**: `string`
 
-Defined in: src/resources/sdn/routing.ts:15
+Defined in: [src/resources/sdn/routing.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L15)
 
 Existing native SDN lock ownership token.
 

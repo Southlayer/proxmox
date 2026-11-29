@@ -1,6 +1,6 @@
 # Interface: PrefixPolicyEntry
 
-Defined in: src/resources/sdn/routing.ts:18
+Defined in: [src/resources/sdn/routing.ts:18](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L18)
 
 Native prefix-list item, without inventing a route execution engine.
 
@@ -10,7 +10,7 @@ Native prefix-list item, without inventing a route execution engine.
 
 > **action**: `"permit"` \| `"deny"`
 
-Defined in: src/resources/sdn/routing.ts:19
+Defined in: [src/resources/sdn/routing.ts:19](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L19)
 
 Permit or deny the prefix.
 
@@ -20,7 +20,7 @@ Permit or deny the prefix.
 
 > `optional` **ge?**: `number`
 
-Defined in: src/resources/sdn/routing.ts:22
+Defined in: [src/resources/sdn/routing.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L22)
 
 Minimum matching prefix length.
 
@@ -30,7 +30,7 @@ Minimum matching prefix length.
 
 > `optional` **le?**: `number`
 
-Defined in: src/resources/sdn/routing.ts:21
+Defined in: [src/resources/sdn/routing.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L21)
 
 Maximum matching prefix length.
 
@@ -40,7 +40,7 @@ Maximum matching prefix length.
 
 > **prefix**: `string`
 
-Defined in: src/resources/sdn/routing.ts:20
+Defined in: [src/resources/sdn/routing.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L20)
 
 IPv4/IPv6 native prefix.
 
@@ -50,6 +50,6 @@ IPv4/IPv6 native prefix.
 
 > `optional` **seq?**: `number`
 
-Defined in: src/resources/sdn/routing.ts:23
+Defined in: [src/resources/sdn/routing.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L23)
 
 Native sequence, 1–4294967295.

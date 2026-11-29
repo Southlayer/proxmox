@@ -1,6 +1,6 @@
 # Class: TemplateCatalog
 
-Defined in: src/resources/storage/catalog.ts:31
+Defined in: [src/resources/storage/catalog.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L31)
 
 Unified read-only compute template catalog; conversion/clone remain explicit existing resource operations.
 
@@ -10,7 +10,7 @@ Unified read-only compute template catalog; conversion/clone remain explicit exi
 
 > **find**(`type`, `vmid`, `options?`): `Promise`\<[`TemplateDescriptor`](../interfaces/TemplateDescriptor.md) \| `undefined`\>
 
-Defined in: src/resources/storage/catalog.ts:58
+Defined in: [src/resources/storage/catalog.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L58)
 
 Resolves one explicitly typed template; absence is ACL-filtered absence, not guaranteed deletion.
 
@@ -38,7 +38,7 @@ Resolves one explicitly typed template; absence is ACL-filtered absence, not gua
 
 > **list**(`options?`): `Promise`\<[`TemplateDescriptor`](../interfaces/TemplateDescriptor.md)[]\>
 
-Defined in: src/resources/storage/catalog.ts:35
+Defined in: [src/resources/storage/catalog.ts:35](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L35)
 
 Reads one cluster aggregate response and returns only verified native template flags.
 

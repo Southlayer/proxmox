@@ -157,6 +157,14 @@ test("routing validates native views, removals, reserved names and synchronous a
       },
     );
     assert.equal(calls.length, 2);
+    response = [];
+    await client.sdn.routeMaps.info("outbound", { pending: true });
+    assert.equal(calls.at(-1).parameters.pending, true);
+    response = { action: "permit", order: 1 };
+    assert.equal(
+      (await client.sdn.routeMaps.entryInfo("outbound", 1)).order,
+      1,
+    );
   } finally {
     await client.close();
   }

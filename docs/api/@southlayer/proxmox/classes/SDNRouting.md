@@ -1,6 +1,6 @@
 # Class: SDNRouting
 
-Defined in: src/resources/sdn/routing.ts:67
+Defined in: [src/resources/sdn/routing.ts:67](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L67)
 
 Native ordered routing configuration with explicit synchronous writes.
 
@@ -10,7 +10,7 @@ Native ordered routing configuration with explicit synchronous writes.
 
 > **configureEntry**(`id`, `order`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:183
+Defined in: [src/resources/sdn/routing.ts:212](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L212)
 
 Updates only supplied native route-map entry fields.
 
@@ -42,7 +42,7 @@ Updates only supplied native route-map entry fields.
 
 > **configurePrefixList**(`id`, `entries`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:124
+Defined in: [src/resources/sdn/routing.ts:153](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L153)
 
 Replaces explicit native prefix-list entries, guarded by optional digest/lock.
 
@@ -70,7 +70,7 @@ readonly [`PrefixPolicyEntry`](../interfaces/PrefixPolicyEntry.md)[]
 
 > **createEntry**(`id`, `order`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:156
+Defined in: [src/resources/sdn/routing.ts:185](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L185)
 
 Creates an ordered native route-map entry, implicitly creating its native map when absent.
 
@@ -102,7 +102,7 @@ Creates an ordered native route-map entry, implicitly creating its native map wh
 
 > **createPrefixList**(`id`, `entries?`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:87
+Defined in: [src/resources/sdn/routing.ts:87](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L87)
 
 Creates a native prefix-list definition; route maps are created through their entries instead.
 
@@ -130,7 +130,7 @@ readonly [`PrefixPolicyEntry`](../interfaces/PrefixPolicyEntry.md)[] = `[]`
 
 > **deleteEntry**(`id`, `order`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:204
+Defined in: [src/resources/sdn/routing.ts:233](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L233)
 
 Deletes one ordered native route-map entry; pinned endpoint has no digest parameter.
 
@@ -158,7 +158,7 @@ Deletes one ordered native route-map entry; pinned endpoint has no digest parame
 
 > **deletePrefixList**(`id`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/routing.ts:142
+Defined in: [src/resources/sdn/routing.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L171)
 
 Explicitly removes prefix-list configuration; native references/in-use checks remain authoritative.
 
@@ -178,13 +178,41 @@ Explicitly removes prefix-list configuration; native references/in-use checks re
 
 ***
 
+### entryInfo()
+
+> **entryInfo**(`id`, `order`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
+
+Defined in: [src/resources/sdn/routing.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L134)
+
+Reads one ordered native route-map entry in desired configuration.
+
+#### Parameters
+
+##### id
+
+`string`
+
+##### order
+
+`number`
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<`Record`\<`string`, `unknown`\>\>
+
+***
+
 ### info()
 
-> **info**(`id`, `options?`): `Promise`\<`unknown`\>
+> **info**(`id`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\> \| `Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/sdn/routing.ts:114
+Defined in: [src/resources/sdn/routing.ts:114](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L114)
 
-Reads a native prefix list or the existing route-map entry collection.
+Reads a prefix list or native route-map entries; only route-map entries support running/pending views.
 
 #### Parameters
 
@@ -194,11 +222,11 @@ Reads a native prefix list or the existing route-map entry collection.
 
 ##### options?
 
-[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+[`SDNReadOptions`](../interfaces/SDNReadOptions.md) = `{}`
 
 #### Returns
 
-`Promise`\<`unknown`\>
+`Promise`\<`Record`\<`string`, `unknown`\> \| `Record`\<`string`, `unknown`\>[]\>
 
 ***
 
@@ -206,7 +234,7 @@ Reads a native prefix list or the existing route-map entry collection.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/sdn/routing.ts:74
+Defined in: [src/resources/sdn/routing.ts:74](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L74)
 
 Lists desired/running/pending policy observations with raw native fields retained.
 
@@ -226,7 +254,7 @@ Lists desired/running/pending policy observations with raw native fields retaine
 
 > **prefixEntries**(`id`): [`PrefixListEntries`](PrefixListEntries.md)
 
-Defined in: src/resources/sdn/routing.ts:106
+Defined in: [src/resources/sdn/routing.ts:106](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L106)
 
 Creates an inert sequence-specific resource for a native prefix list.
 

@@ -1,6 +1,6 @@
 # Class: ImageCatalog
 
-Defined in: src/resources/storage/catalog.ts:77
+Defined in: [src/resources/storage/catalog.ts:77](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L77)
 
 Unified native image/archive/ISO discovery without automatic downloads or implicit provisioning.
 
@@ -10,7 +10,7 @@ Unified native image/archive/ISO discovery without automatic downloads or implic
 
 > **content**(`node`, `storage`): [`StorageContent`](StorageContent.md)
 
-Defined in: src/resources/storage/catalog.ts:135
+Defined in: [src/resources/storage/catalog.ts:135](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L135)
 
 Returns the existing native storage-content resource for explicit download/upload/import/delete operations and checksum options.
 
@@ -34,7 +34,7 @@ Returns the existing native storage-content resource for explicit download/uploa
 
 > **list**(`options`): `Promise`\<[`ImageDescriptor`](../interfaces/ImageDescriptor.md)[]\>
 
-Defined in: src/resources/storage/catalog.ts:81
+Defined in: [src/resources/storage/catalog.ts:81](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L81)
 
 Collects explicit node/storage content with bounded backend concurrency.
 

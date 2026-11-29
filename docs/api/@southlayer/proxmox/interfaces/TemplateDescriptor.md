@@ -1,6 +1,6 @@
 # Interface: TemplateDescriptor
 
-Defined in: src/resources/storage/catalog.ts:10
+Defined in: [src/resources/storage/catalog.ts:10](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L10)
 
 Native compute template identity, distinct from an LXC archive or ISO.
 
@@ -10,7 +10,7 @@ Native compute template identity, distinct from an LXC archive or ISO.
 
 > `optional` **name?**: `string`
 
-Defined in: src/resources/storage/catalog.ts:14
+Defined in: [src/resources/storage/catalog.ts:14](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L14)
 
 Native display name when available.
 
@@ -20,7 +20,7 @@ Native display name when available.
 
 > **node**: `string`
 
-Defined in: src/resources/storage/catalog.ts:13
+Defined in: [src/resources/storage/catalog.ts:13](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L13)
 
 Last observed native node, which may become stale after migration.
 
@@ -30,7 +30,7 @@ Last observed native node, which may become stale after migration.
 
 > **template**: `true`
 
-Defined in: src/resources/storage/catalog.ts:15
+Defined in: [src/resources/storage/catalog.ts:15](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L15)
 
 Native template flag, not inferred from a name.
 
@@ -40,7 +40,7 @@ Native template flag, not inferred from a name.
 
 > **type**: `"qemu"` \| `"lxc"`
 
-Defined in: src/resources/storage/catalog.ts:11
+Defined in: [src/resources/storage/catalog.ts:11](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L11)
 
 Native guest family.
 
@@ -50,6 +50,6 @@ Native guest family.
 
 > **vmid**: `number`
 
-Defined in: src/resources/storage/catalog.ts:12
+Defined in: [src/resources/storage/catalog.ts:12](https://github.com/Southlayer/proxmox/blob/main/src/resources/storage/catalog.ts#L12)
 
 Cluster-local VMID; Fleet results supply the outer cluster identity.

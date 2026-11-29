@@ -1,6 +1,6 @@
 # Class: PrefixListEntries
 
-Defined in: src/resources/sdn/prefix-entries.ts:16
+Defined in: [src/resources/sdn/prefix-entries.ts:16](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L16)
 
 Native sequence-specific prefix edits, separate from whole-list replacement.
 
@@ -10,7 +10,7 @@ Native sequence-specific prefix edits, separate from whole-list replacement.
 
 > **configure**(`seq`, `config`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/prefix-entries.ts:48
+Defined in: [src/resources/sdn/prefix-entries.ts:48](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L48)
 
 Updates a sequence with optional native digest; prefix-relative constraints are checked upstream when the prefix is omitted.
 
@@ -38,7 +38,7 @@ Updates a sequence with optional native digest; prefix-relative constraints are 
 
 > **create**(`config`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/prefix-entries.ts:37
+Defined in: [src/resources/sdn/prefix-entries.ts:37](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L37)
 
 Creates an entry; this native POST has no digest parameter.
 
@@ -62,7 +62,7 @@ Creates an entry; this native POST has no digest parameter.
 
 > **delete**(`seq`, `options?`): `Promise`\<`void`\>
 
-Defined in: src/resources/sdn/prefix-entries.ts:93
+Defined in: [src/resources/sdn/prefix-entries.ts:93](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L93)
 
 Deletes one sequence with native reference checks; this endpoint has no digest parameter.
 
@@ -86,7 +86,7 @@ Deletes one sequence with native reference checks; this endpoint has no digest p
 
 > **info**(`seq`, `options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: src/resources/sdn/prefix-entries.ts:30
+Defined in: [src/resources/sdn/prefix-entries.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L30)
 
 Reads one native sequence without assuming a missing item is an empty list.
 
@@ -110,7 +110,7 @@ Reads one native sequence without assuming a missing item is an empty list.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: src/resources/sdn/prefix-entries.ts:23
+Defined in: [src/resources/sdn/prefix-entries.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/prefix-entries.ts#L23)
 
 Reads native entries with SDN.Audit on the parent list.
 

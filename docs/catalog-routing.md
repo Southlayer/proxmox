@@ -49,3 +49,8 @@ that a configured external Ceph backend belongs to the node-local Ceph cluster.
 Ceph backend reference identities are storage-qualified and use separate vertex
 types from node-local Ceph pool observations. Equal pool names alone never merge
 an external backend into the local Ceph graph.
+
+`routeMaps.info(id,{running:true})` and `info(id,{pending:true})` read the
+verified per-map entry views. These views are supported on `/entries/{id}` even
+though the top-level map list lacks pending. `entryInfo(id,order)` reads a single
+native desired entry; prefix-list item/sequence reads do not accept these views.

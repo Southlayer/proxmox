@@ -1,6 +1,6 @@
 # Interface: RoutePolicyEntry
 
-Defined in: src/resources/sdn/routing.ts:26
+Defined in: [src/resources/sdn/routing.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L26)
 
 Native route-map entry properties; compound rule semantics remain native.
 
@@ -10,7 +10,7 @@ Native route-map entry properties; compound rule semantics remain native.
 
 > `optional` **action?**: `"permit"` \| `"deny"`
 
-Defined in: src/resources/sdn/routing.ts:27
+Defined in: [src/resources/sdn/routing.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L27)
 
 Native permit/deny action.
 
@@ -20,7 +20,7 @@ Native permit/deny action.
 
 > `optional` **call?**: `string`
 
-Defined in: src/resources/sdn/routing.ts:31
+Defined in: [src/resources/sdn/routing.ts:31](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L31)
 
 Explicit referenced native route map.
 
@@ -30,7 +30,7 @@ Explicit referenced native route map.
 
 > `optional` **delete?**: readonly (`"match"` \| `"set"` \| `"call"` \| `"exit-action"`)[]
 
-Defined in: src/resources/sdn/routing.ts:32
+Defined in: [src/resources/sdn/routing.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L32)
 
 Explicit optional native fields to remove on update; never inferred from omission.
 
@@ -40,7 +40,7 @@ Explicit optional native fields to remove on update; never inferred from omissio
 
 > `optional` **exit-action?**: `string`
 
-Defined in: src/resources/sdn/routing.ts:30
+Defined in: [src/resources/sdn/routing.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L30)
 
 Native exit-action compound.
 
@@ -50,7 +50,7 @@ Native exit-action compound.
 
 > `optional` **match?**: readonly `string`[]
 
-Defined in: src/resources/sdn/routing.ts:29
+Defined in: [src/resources/sdn/routing.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L29)
 
 Native key/value match compounds.
 
@@ -60,6 +60,6 @@ Native key/value match compounds.
 
 > `optional` **set?**: readonly `string`[]
 
-Defined in: src/resources/sdn/routing.ts:28
+Defined in: [src/resources/sdn/routing.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/sdn/routing.ts#L28)
 
 Native key/value set compounds.
