@@ -1,6 +1,6 @@
 # Class: ProxmoxClient
 
-Defined in: [src/core/client.ts:132](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L132)
+Defined in: [src/core/client.ts:133](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L133)
 
 Independent cluster client; construction performs no I/O or background polling.
 Close it after use to release owned sockets and credential references.
@@ -22,7 +22,7 @@ try {
 
 > **new ProxmoxClient**(`options`): `ProxmoxClient`
 
-Defined in: [src/core/client.ts:262](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L262)
+Defined in: [src/core/client.ts:268](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L268)
 
 Composes one validated credential snapshot and transport.
 
@@ -48,7 +48,7 @@ For malformed JavaScript options or credentials.
 
 > `readonly` **raw**: [`RawApi`](RawApi.md)
 
-Defined in: [src/core/client.ts:218](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L218)
+Defined in: [src/core/client.ts:224](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L224)
 
 Authenticated low-level API; responses remain unknown.
 
@@ -60,7 +60,7 @@ Authenticated low-level API; responses remain unknown.
 
 > **get** **access**(): [`Access`](../access/classes/Access.md)
 
-Defined in: [src/core/client.ts:165](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L165)
+Defined in: [src/core/client.ts:171](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L171)
 
 Explicit native account/permission administration.
 
@@ -76,7 +76,7 @@ Explicit native account/permission administration.
 
 > **get** **acmeAccounts**(): [`ACMEAccounts`](../certificates/classes/ACMEAccounts.md)
 
-Defined in: [src/core/client.ts:150](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L150)
+Defined in: [src/core/client.ts:156](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L156)
 
 Explicit cluster ACME account administration.
 
@@ -92,7 +92,7 @@ Explicit cluster ACME account administration.
 
 > **get** **backups**(): [`Backups`](Backups.md)
 
-Defined in: [src/core/client.ts:188](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L188)
+Defined in: [src/core/client.ts:194](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L194)
 
 Lazy native backup schedules; no local scheduler or remote work starts on access.
 
@@ -108,7 +108,7 @@ Lazy native backup schedules; no local scheduler or remote work starts on access
 
 > **get** **bulk**(): [`Bulk`](../bulk/classes/Bulk.md)
 
-Defined in: [src/core/client.ts:139](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L139)
+Defined in: [src/core/client.ts:145](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L145)
 
 Explicit bounded operations; each callback uses the existing client transport limits.
 
@@ -124,7 +124,7 @@ Explicit bounded operations; each callback uses the existing client transport li
 
 > **get** **cluster**(): [`Cluster`](Cluster.md)
 
-Defined in: [src/core/client.ts:253](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L253)
+Defined in: [src/core/client.ts:259](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L259)
 
 Creates a cluster resource lazily without network activity.
 
@@ -140,7 +140,7 @@ Creates a cluster resource lazily without network activity.
 
 > **get** **firewall**(): [`Firewall`](Firewall.md)
 
-Defined in: [src/core/client.ts:203](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L203)
+Defined in: [src/core/client.ts:209](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L209)
 
 Lazy datacenter firewall; no activation or default policy change is implicit.
 
@@ -156,7 +156,7 @@ Lazy datacenter firewall; no activation or default policy change is implicit.
 
 > **get** **ha**(): [`HA`](../ha/classes/HA.md)
 
-Defined in: [src/core/client.ts:170](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L170)
+Defined in: [src/core/client.ts:176](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L176)
 
 Native HA policies and observations; never an SDK scheduler.
 
@@ -172,7 +172,7 @@ Native HA policies and observations; never an SDK scheduler.
 
 > **get** **hardware**(): [`Hardware`](../hardware/classes/Hardware.md)
 
-Defined in: [src/core/client.ts:145](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L145)
+Defined in: [src/core/client.ts:151](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L151)
 
 Explicit cluster hardware mappings; no device scan occurs on access.
 
@@ -188,7 +188,7 @@ Explicit cluster hardware mappings; no device scan occurs on access.
 
 > **get** **lxc**(): [`ClusterLXC`](ClusterLXC.md)
 
-Defined in: [src/core/client.ts:180](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L180)
+Defined in: [src/core/client.ts:186](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L186)
 
 On-demand cluster container discovery without caching node placement.
 
@@ -198,13 +198,29 @@ On-demand cluster container discovery without caching node placement.
 
 ***
 
+### metricServers
+
+#### Get Signature
+
+> **get** **metricServers**(): [`MetricServers`](MetricServers.md)
+
+Defined in: [src/core/client.ts:135](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L135)
+
+Native external metric exporter configuration; no SDK-owned export loop.
+
+##### Returns
+
+[`MetricServers`](MetricServers.md)
+
+***
+
 ### nodes
 
 #### Get Signature
 
 > **get** **nodes**(): [`Nodes`](Nodes.md)
 
-Defined in: [src/core/client.ts:247](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L247)
+Defined in: [src/core/client.ts:253](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L253)
 
 Returns the lazy node collection; accessing it performs no I/O.
 
@@ -220,7 +236,7 @@ Returns the lazy node collection; accessing it performs no I/O.
 
 > **get** **placement**(): [`Placement`](../placement/classes/Placement.md)
 
-Defined in: [src/core/client.ts:158](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L158)
+Defined in: [src/core/client.ts:164](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L164)
 
 Read-only capacity discovery and ranking; does not reserve resources.
 
@@ -236,7 +252,7 @@ Read-only capacity discovery and ranking; does not reserve resources.
 
 > **get** **pools**(): [`Pools`](../pools/classes/Pools.md)
 
-Defined in: [src/core/client.ts:134](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L134)
+Defined in: [src/core/client.ts:140](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L140)
 
 Inert native resource pool collection.
 
@@ -252,7 +268,7 @@ Inert native resource pool collection.
 
 > **get** **qemu**(): [`ClusterQemu`](ClusterQemu.md)
 
-Defined in: [src/core/client.ts:230](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L230)
+Defined in: [src/core/client.ts:236](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L236)
 
 Returns inert cluster-wide discovery; node placement is fetched only by list/find.
 
@@ -268,7 +284,7 @@ Returns inert cluster-wide discovery; node placement is fetched only by list/fin
 
 > **get** **replication**(): [`Replication`](../replication/classes/Replication.md)
 
-Defined in: [src/core/client.ts:175](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L175)
+Defined in: [src/core/client.ts:181](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L181)
 
 Native replication configuration; never starts a local scheduler.
 
@@ -284,7 +300,7 @@ Native replication configuration; never starts a local scheduler.
 
 > **get** **sdn**(): [`SDN`](SDN.md)
 
-Defined in: [src/core/client.ts:211](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L211)
+Defined in: [src/core/client.ts:217](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L217)
 
 Returns inert cluster SDN access; mutations never implicitly apply configuration.
 
@@ -300,7 +316,7 @@ Returns inert cluster SDN access; mutations never implicitly apply configuration
 
 > **get** **storage**(): [`StorageDefinitions`](StorageDefinitions.md)
 
-Defined in: [src/core/client.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L197)
+Defined in: [src/core/client.ts:203](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L203)
 
 Lazy cluster storage definitions; node-local capacity is exposed through node.storage.
 
@@ -316,7 +332,7 @@ Lazy cluster storage definitions; node-local capacity is exposed through node.st
 
 > **get** **tasks**(): [`Tasks`](Tasks.md)
 
-Defined in: [src/core/client.ts:238](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L238)
+Defined in: [src/core/client.ts:244](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L244)
 
 Creates inert task access lazily; no task is polled until explicitly requested.
 
@@ -330,7 +346,7 @@ Creates inert task access lazily; no task is polled until explicitly requested.
 
 > **close**(): `Promise`\<`void`\>
 
-Defined in: [src/core/client.ts:307](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L307)
+Defined in: [src/core/client.ts:313](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L313)
 
 Releases local waiters, drops credentials and destroys owned connections.
 Never closes injected transports or cancels remote tasks. Idempotent.
@@ -348,7 +364,7 @@ When local shutdown has been requested; remote work may continue.
 
 > **version**(`options?`): `Promise`\<[`ProxmoxVersion`](../interfaces/ProxmoxVersion.md)\>
 
-Defined in: [src/core/client.ts:298](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L298)
+Defined in: [src/core/client.ts:304](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L304)
 
 Fetches native version details from GET /version; requires authentication.
 

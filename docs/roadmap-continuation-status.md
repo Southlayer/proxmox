@@ -9,13 +9,13 @@ Implemented additions include inert Fleet registration/ownership, qualified gues
 lookup and aggregate discovery, bounded partial observations, capacity-derived
 metrics, cross-cluster placement reusing the existing engine, conservative shared
 storage totals, greedy batch simulation, native nested pools, managed scalar
-configuration comparison, digest-bound single-attempt plans, explicit provisioning
+configuration comparison, native InfluxDB/Graphite exporter management, digest-bound single-attempt plans, explicit provisioning
 stages, bounded bulk outcomes, inferred aggregate events and observed topology.
 See [requirement tracking](roadmap-next-checklist.md) for missing requirements.
 
 ## Verified local gates
 
-Node 24.13.0 and 26.13.1 each pass 312 automated tests, strict typecheck, build,
+Node 24.13.0 and 26.13.1 each pass 313 automated tests, strict typecheck, build,
 format/JSDoc checks and independent installed tarball ESM/CommonJS/TypeScript
 consumers. Package consumers compile Fleet, placement, declarative, bulk and
 topology workflows. Generated API exports cover the new public subpaths:
@@ -54,7 +54,7 @@ Registry review still reports TypeDoc 0.28.20 using minimatch ^10.2.5; patched
 
 Release readiness policies and contribution/security guidance are documented,
 but 1.0 requires live integration, security review and owner authorization.
-M12 native notification/metric destination/fabric APIs, richer declarative and
+M12 native notification/fabric APIs, richer declarative and
 provisioning behavior, complete Fleet metrics/discovery, advanced placement
 constraints and full specialized event/topology sources remain independently
 implementable work. They are not mislabeled as unsupported native features or

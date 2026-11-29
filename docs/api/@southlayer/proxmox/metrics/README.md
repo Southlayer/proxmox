@@ -40,9 +40,45 @@ Re-exports [DiskMetrics](../interfaces/DiskMetrics.md)
 
 ***
 
+### GraphiteSettings
+
+Re-exports [GraphiteSettings](../interfaces/GraphiteSettings.md)
+
+***
+
+### InfluxDBSettings
+
+Re-exports [InfluxDBSettings](../interfaces/InfluxDBSettings.md)
+
+***
+
 ### Metrics
 
 Re-exports [Metrics](../classes/Metrics.md)
+
+***
+
+### MetricServer
+
+Re-exports [MetricServer](../classes/MetricServer.md)
+
+***
+
+### MetricServerCreate
+
+Re-exports [MetricServerCreate](../type-aliases/MetricServerCreate.md)
+
+***
+
+### MetricServers
+
+Re-exports [MetricServers](../classes/MetricServers.md)
+
+***
+
+### MetricServerSettings
+
+Re-exports [MetricServerSettings](../interfaces/MetricServerSettings.md)
 
 ***
 
