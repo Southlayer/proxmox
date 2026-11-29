@@ -39,6 +39,17 @@ export class ProxmoxGuestExecutionCancellationError extends ProxmoxCancellationE
     super(outcomeUnknown);
   }
 }
+/** Local shutdown preserves acknowledged guest PID evidence without terminating remote work. */
+export class ProxmoxGuestExecutionClosedError extends ProxmoxClosedError {
+  /** Saves only the known PID and existing unknown-submission semantics. */
+  constructor(
+    /** Acknowledged guest PID, if available. */ public readonly pid:
+      number | undefined,
+    outcomeUnknown: boolean,
+  ) {
+    super(outcomeUnknown);
+  }
+}
 /**
  * Owns an overall convenience-exec deadline covering submission and process monitoring.
  * @param spawn - Single submission using the composed local cancellation signal.
@@ -79,7 +90,7 @@ export async function executeGuest(
       error instanceof ProxmoxError &&
       error.outcomeUnknown;
     if (closeSignal.aborted) {
-      throw new ProxmoxClosedError(unknownSubmission);
+      throw new ProxmoxGuestExecutionClosedError(pid, unknownSubmission);
     }
     if (options.signal?.aborted) {
       throw new ProxmoxGuestExecutionCancellationError(pid, unknownSubmission);

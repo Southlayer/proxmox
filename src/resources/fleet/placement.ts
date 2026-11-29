@@ -1,6 +1,6 @@
 import { fleetOptions } from "./validation.js";
 import { requireRecord } from "../../core/validation.js";
-import { throwValidationError } from "../../errors.js";
+import { ProxmoxError, throwValidationError } from "../../errors.js";
 import type { ProxmoxFleet } from "./index.js";
 import { simulatePlacement, evaluatePlacement } from "../placement/index.js";
 import { validatePlacementRequest } from "../placement/engine.js";
@@ -208,6 +208,49 @@ export class FleetPlacement {
         }),
       };
     });
+  }
+  /** Rechecks an explicitly selected candidate against fresh evidence and current registry restrictions; never reserves capacity. */
+  async revalidate(
+    candidate: import("../placement/types.js").PlacementCandidate,
+    request: FleetPlacementRequest,
+    policy: PlacementPolicy = defaultPlacementPolicy,
+  ) {
+    const copy = snapshotRequest(request);
+    if (
+      !candidate.eligible ||
+      (copy.allow?.clusters &&
+        !copy.allow.clusters.includes(candidate.cluster)) ||
+      (copy.allow?.nodes &&
+        !copy.allow.nodes.some(
+          (node) =>
+            node.cluster === candidate.cluster && node.node === candidate.node,
+        ))
+    ) {
+      throwValidationError("parameters", "format");
+    }
+    const candidates = await this.find(
+      {
+        ...copy,
+        includeRejected: true,
+        allow: {
+          clusters: [candidate.cluster],
+          nodes: [{ cluster: candidate.cluster, node: candidate.node }],
+        },
+      },
+      policy,
+    );
+    const selected = candidates.find(
+      (node) =>
+        node.cluster === candidate.cluster && node.node === candidate.node,
+    );
+    if (!selected?.eligible) {
+      throw new ProxmoxError(
+        "api",
+        "Selected placement is no longer eligible.",
+        409,
+      );
+    }
+    return selected;
   }
   /** Ranks selected clusters together; hard eligibility remains authoritative. */
   async find(

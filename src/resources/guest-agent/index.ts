@@ -35,3 +35,5 @@ export type {
   GuestFilesystem,
   GuestHostname,
 } from "./types.js";
+
+export { ProxmoxGuestExecutionClosedError } from "./execution.js";

@@ -5,7 +5,7 @@ import type { RestoreVMConfiguration } from "./restore.js";
 import type { RawApi } from "../../core/client.js";
 import type { Tasks } from "../../tasks/collection.js";
 import type { ProxmoxTask } from "../../tasks/task.js";
-import type { Cluster } from "../cluster/cluster.js";
+import { Cluster } from "../cluster/cluster.js";
 import {
   responseArray,
   validateNodeName,
@@ -20,6 +20,18 @@ import type { VMStatus, VMConfig, CreateVMOptions } from "./types.js";
 
 /** Node-local virtual machine collection; all handles are synchronous and inert. */
 export class Qemu {
+  /** Native node identity for explicit provisioning scope checks. */
+  get nodeName(): string {
+    return this.node;
+  }
+  /** Checks global ACL-visible VMID availability; native creation remains authoritative and non-atomic. */
+  assertVmidAvailable(
+    vmid: number,
+    options: ReadOptions = {},
+  ): Promise<number> {
+    return new Cluster(this.raw).assertVmidAvailable(vmid, options);
+  }
+
   /** Creates an explicit demand-driven provisioning execution; no write is issued until wait(). */
   provision(plan: VMProvisioningPlan) {
     return provisionVM(this, plan);

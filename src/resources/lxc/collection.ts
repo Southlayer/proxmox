@@ -10,7 +10,7 @@ import {
   validateNodeName,
   validateVmid,
 } from "../../shared/data.js";
-import type { Cluster } from "../cluster/cluster.js";
+import { Cluster } from "../cluster/cluster.js";
 import type { ClusterResource } from "../cluster/types.js";
 import { ProxmoxResponseError, throwValidationError } from "../../errors.js";
 import { operationParameters, taskResponse } from "../qemu/requests.js";
@@ -30,6 +30,18 @@ export interface LXCCreateOptions extends ReadOptions {
 }
 /** Node-local LXC discovery and provisioning; construction is inert. */
 export class LXC {
+  /** Native node identity for explicit provisioning scope checks. */
+  get nodeName(): string {
+    return this.node;
+  }
+  /** Checks global ACL-visible VMID availability; native creation remains authoritative and non-atomic. */
+  assertVmidAvailable(
+    vmid: number,
+    options: ReadOptions = {},
+  ): Promise<number> {
+    return new Cluster(this.raw).assertVmidAvailable(vmid, options);
+  }
+
   /** Creates an explicit demand-driven provisioning execution; no write is issued until wait(). */
   provision(plan: LXCProvisioningPlan) {
     return provisionLXC(this, plan);

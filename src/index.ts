@@ -293,6 +293,8 @@ export type {
 export {
   ProvisioningExecution,
   VMProvisioningBuilder,
+  LXCProvisioningBuilder,
+  provisionGuestSoftware,
 } from "./resources/provisioning/index.js";
 export type {
   ProvisioningStep,
