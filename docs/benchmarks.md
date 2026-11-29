@@ -78,3 +78,21 @@ zero network requests and zero errors. Median / P95 / P99 in milliseconds:
 | 100   | 0.2236 / 1.8181 / 1.8181    | 0.2175 / 0.4665 / 0.4665    |
 | 1000  | 1.9554 / 2.9267 / 2.9267    | 1.7644 / 2.3841 / 2.3841    |
 | 10000 | 21.6251 / 25.6200 / 25.6200 | 21.2719 / 26.2361 / 26.2361 |
+
+## Roadmap-local workloads
+
+Run `node benchmarks/roadmap.mjs` after building. Twenty finite batches measure
+Fleet-style capacity aggregation (1000 nodes), graph construction/traversal (10000
+resources), 1000 managed configuration diffs, 1000 bounded bulk callbacks and 1000
+local provisioning stages. JSON includes runtime, Darwin/CPU identity, median/P95/
+P99 milliseconds, heap delta, RSS, request counts and errors. There is no network,
+forced GC, Proxmox processing or production-throughput claim. Memory includes
+JIT/allocator/GC effects; twenty samples provide limited tail precision.
+
+| Roadmap-local case             | Node 24 median / P95 / P99 ms | Node 26 median / P95 / P99 ms |
+| ------------------------------ | ----------------------------- | ----------------------------- |
+| topology-10000-resources       | 19.596 / 23.725 / 23.725      | 18.784 / 24.563 / 24.563      |
+| fleet-capacity-1000-nodes      | 0.221 / 0.760 / 0.760         | 0.172 / 0.966 / 0.966         |
+| configuration-diff-1000        | 1.086 / 6.345 / 6.345         | 0.439 / 5.279 / 5.279         |
+| bulk-1000-concurrency-4        | 0.082 / 0.380 / 0.380         | 0.059 / 0.314 / 0.314         |
+| provisioning-1000-local-stages | 0.569 / 0.922 / 0.922         | 0.505 / 0.968 / 0.968         |

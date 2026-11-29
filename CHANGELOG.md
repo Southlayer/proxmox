@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased — current package metadata 0.1.2
+## Unreleased — roadmap continuation
+
+- Preserve the owner-selected 0.1.3 version.
+- Add Fleet registration, qualified observations/discovery, cross-cluster placement
+  and capacity-derived metrics with independent client ownership.
+- Add read-only greedy batch simulation, weighted capacity totals and native pools.
+- Add managed configuration comparison and digest-bound single-attempt plans.
+- Add explicit provisioning stages, bounded bulk execution, inferred events and
+  observed topology traversal. Broader roadmap requirements remain in progress.
+
+## Earlier implementation cycle — package metadata 0.1.2
 
 - Add native access, realm and API token administration with protected one-time secrets.
 - Add VM current/history/watch metrics, explicit memory provenance and counter rates.

@@ -1,3 +1,7 @@
+> Current roadmap continuation: the owner advanced package metadata to **0.1.3**
+> in d7b0ec0. See [M10–M18 tracking](roadmap-next-checklist.md) for current work.
+> The earlier cycle results below remain historical evidence, not roadmap completion.
+
 # Implementation status
 
 The published package version remains **0.1.2**. M1–M8 precede this cycle.

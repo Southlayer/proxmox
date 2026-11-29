@@ -8,6 +8,11 @@ Read-only placement request; memory is MiB and storage requires explicit units.
 
 - [`ReadOptions`](ReadOptions.md)
 
+## Extended by
+
+- [`FleetPlacementRequest`](FleetPlacementRequest.md)
+- [`SimulationRequest`](../placement/interfaces/SimulationRequest.md)
+
 ## Properties
 
 ### allowedNodes?

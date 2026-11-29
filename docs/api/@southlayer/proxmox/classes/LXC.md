@@ -1,6 +1,6 @@
 # Class: LXC
 
-Defined in: [src/resources/lxc/collection.ts:30](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L30)
+Defined in: [src/resources/lxc/collection.ts:32](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L32)
 
 Node-local LXC discovery and provisioning; construction is inert.
 
@@ -10,7 +10,7 @@ Node-local LXC discovery and provisioning; construction is inert.
 
 > **create**(`vmid`, `config`, `options`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md)\>
 
-Defined in: [src/resources/lxc/collection.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L51)
+Defined in: [src/resources/lxc/collection.ts:58](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L58)
 
 Creates or restores a container once; requires VM.Allocate, Datastore.AllocateSpace and native feature privileges.
 
@@ -38,7 +38,7 @@ Creates or restores a container once; requires VM.Allocate, Datastore.AllocateSp
 
 > **get**(`vmid`): [`Container`](Container.md)
 
-Defined in: [src/resources/lxc/collection.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L47)
+Defined in: [src/resources/lxc/collection.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L54)
 
 Constructs a handle without fetching existence or status.
 
@@ -58,7 +58,7 @@ Constructs a handle without fetching existence or status.
 
 > **list**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>[]\>
 
-Defined in: [src/resources/lxc/collection.ts:40](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L40)
+Defined in: [src/resources/lxc/collection.ts:47](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L47)
 
 Lists ACL-visible containers with native optional utilization fields; requires VM.Audit.
 
@@ -71,3 +71,23 @@ Lists ACL-visible containers with native optional utilization fields; requires V
 #### Returns
 
 `Promise`\<`Record`\<`string`, `unknown`\>[]\>
+
+***
+
+### provision()
+
+> **provision**(`plan`): [`ProvisioningExecution`](ProvisioningExecution.md)
+
+Defined in: [src/resources/lxc/collection.ts:34](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L34)
+
+Creates an explicit demand-driven provisioning execution; no write is issued until wait().
+
+#### Parameters
+
+##### plan
+
+[`LXCProvisioningPlan`](../provisioning/interfaces/LXCProvisioningPlan.md)
+
+#### Returns
+
+[`ProvisioningExecution`](ProvisioningExecution.md)

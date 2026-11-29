@@ -23,6 +23,7 @@ Read-only I/O options for typed resources.
 - [`PlacementRequest`](PlacementRequest.md)
 - [`NodeLogOptions`](NodeLogOptions.md)
 - [`NodeJournalOptions`](NodeJournalOptions.md)
+- [`FleetOptions`](FleetOptions.md)
 - [`GuestWaitOptions`](GuestWaitOptions.md)
 - [`GuestFileReadOptions`](GuestFileReadOptions.md)
 - [`SDNApplyVerificationOptions`](SDNApplyVerificationOptions.md)

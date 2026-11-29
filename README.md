@@ -436,3 +436,14 @@ not reserve capacity. See [metrics](docs/metrics.md), [placement](docs/placement
 [access](docs/access.md), [certificates](docs/certificates.md) and
 [hardware](docs/hardware.md). Live acceptance and development-tool audit limitations
 are recorded in the [requirement matrix](docs/requirements-cycle.md).
+
+## Roadmap continuation
+
+The primary package now includes Fleet, capacity, pools, declarative configuration,
+provisioning, bulk operations, inferred events and observed topology modules.
+These additions have explicitly bounded supported subsets; the complete roadmap
+is still in progress. See [current requirement tracking](docs/roadmap-next-checklist.md),
+[Fleet](docs/fleet.md), [declarative configuration](docs/declarative.md),
+[provisioning](docs/provisioning.md), [bulk](docs/bulk.md), [events](docs/events.md),
+[topology](docs/topology.md) and [stability policy](docs/stability-and-release.md).
+CLI, MCP and independent PBS administration are outside the SDK roadmap.

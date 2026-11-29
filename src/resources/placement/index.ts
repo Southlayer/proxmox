@@ -1,6 +1,8 @@
+/** Read-only capacity planning. @module @southlayer/proxmox/placement */
+
 import { simulatePlacement } from "./simulation.js";
 import type { SimulationRequest } from "./simulation.js";
-/** Read-only capacity planning. @module @southlayer/proxmox/placement */
+
 import type {
   CapacityProvider,
   PlacementRequest,

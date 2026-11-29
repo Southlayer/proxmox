@@ -1,6 +1,6 @@
 # Class: RawApi
 
-Defined in: [src/core/client.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L55)
+Defined in: [src/core/client.ts:57](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L57)
 
 Native API escape hatch. Responses remain unknown; callers validate endpoint-specific data.
 Path strings are relative to /api2/json and may start with a single slash.
@@ -17,7 +17,7 @@ await client.raw.get('/nodes/pve01/status', { signal });
 
 > **new RawApi**(`send`): `RawApi`
 
-Defined in: [src/core/client.ts:60](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L60)
+Defined in: [src/core/client.ts:62](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L62)
 
 Shares the client's authenticated request workflow; construction performs no I/O.
 
@@ -39,7 +39,7 @@ Callback responsible for authentication, dispatch and lifecycle.
 
 > **delete**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:98](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L98)
+Defined in: [src/core/client.ts:100](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L100)
 
 Explicitly requests a native deletion; potentially destructive, never retried.
 
@@ -73,7 +73,7 @@ Local cancellation does not undo a remote deletion.
 
 > **get**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:68](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L68)
+Defined in: [src/core/client.ts:70](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L70)
 
 Reads native data once. Required privileges depend on the chosen endpoint.
 
@@ -107,7 +107,7 @@ For invalid input, auth, network, timeout or cancellation.
 
 > **post**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:78](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L78)
+Defined in: [src/core/client.ts:80](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L80)
 
 Submits a native write once; may start remote tasks or change configuration.
 
@@ -141,7 +141,7 @@ Check outcomeUnknown before deciding whether to resubmit.
 
 > **put**(`path`, `options?`): `Promise`\<`unknown`\>
 
-Defined in: [src/core/client.ts:88](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L88)
+Defined in: [src/core/client.ts:90](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L90)
 
 Updates native configuration once, without automatic retries.
 

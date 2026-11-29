@@ -1,6 +1,6 @@
 # Interface: LXCCreateOptions
 
-Defined in: [src/resources/lxc/collection.ts:20](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L20)
+Defined in: [src/resources/lxc/collection.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L22)
 
 Explicit creation inputs; no implicit guest start, HA registration or overwrite.
 
@@ -14,7 +14,7 @@ Explicit creation inputs; no implicit guest start, HA registration or overwrite.
 
 > **ostemplate**: `string`
 
-Defined in: [src/resources/lxc/collection.ts:21](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L21)
+Defined in: [src/resources/lxc/collection.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L23)
 
 Qualified template or backup volume; restore additionally requires restore=true.
 
@@ -24,7 +24,7 @@ Qualified template or backup volume; restore additionally requires restore=true.
 
 > `optional` **password?**: `string`
 
-Defined in: [src/resources/lxc/collection.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L24)
+Defined in: [src/resources/lxc/collection.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L26)
 
 Initial root password; sensitive, never logged by the SDK.
 
@@ -34,7 +34,7 @@ Initial root password; sensitive, never logged by the SDK.
 
 > `optional` **pool?**: `string`
 
-Defined in: [src/resources/lxc/collection.ts:23](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L23)
+Defined in: [src/resources/lxc/collection.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L25)
 
 Target resource pool.
 
@@ -44,7 +44,7 @@ Target resource pool.
 
 > `optional` **restore?**: `boolean`
 
-Defined in: [src/resources/lxc/collection.ts:26](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L26)
+Defined in: [src/resources/lxc/collection.ts:28](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L28)
 
 Restore from an archive instead of extracting an OS template.
 
@@ -68,7 +68,7 @@ Cancels local I/O without cancelling remote operations.
 
 > `optional` **ssh-public-keys?**: `string`
 
-Defined in: [src/resources/lxc/collection.ts:25](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L25)
+Defined in: [src/resources/lxc/collection.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L27)
 
 Literal OpenSSH public keys separated by newlines.
 
@@ -78,7 +78,7 @@ Literal OpenSSH public keys separated by newlines.
 
 > `optional` **storage?**: `string`
 
-Defined in: [src/resources/lxc/collection.ts:22](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L22)
+Defined in: [src/resources/lxc/collection.ts:24](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L24)
 
 Target storage.
 
@@ -88,6 +88,6 @@ Target storage.
 
 > `optional` **unique?**: `boolean`
 
-Defined in: [src/resources/lxc/collection.ts:27](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L27)
+Defined in: [src/resources/lxc/collection.ts:29](https://github.com/Southlayer/proxmox/blob/main/src/resources/lxc/collection.ts#L29)
 
 Generate new guest identity during restore.

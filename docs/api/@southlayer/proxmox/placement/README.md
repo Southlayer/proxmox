@@ -6,6 +6,15 @@ Read-only capacity planning.
 
 - [Placement](classes/Placement.md)
 
+## Interfaces
+
+- [SimulationRequest](interfaces/SimulationRequest.md)
+- [SimulationResult](interfaces/SimulationResult.md)
+
+## Functions
+
+- [simulatePlacement](functions/simulatePlacement.md)
+
 ## References
 
 ### CapacityEvidenceRequest

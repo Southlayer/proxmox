@@ -61,6 +61,7 @@ Public @southlayer/proxmox package entry point.
 - [NodeSystem](classes/NodeSystem.md)
 - [NodeTasks](classes/NodeTasks.md)
 - [PlacementPolicyBuilder](classes/PlacementPolicyBuilder.md)
+- [ProvisioningExecution](classes/ProvisioningExecution.md)
 - [ProxmoxApiError](classes/ProxmoxApiError.md)
 - [ProxmoxAuthenticationError](classes/ProxmoxAuthenticationError.md)
 - [ProxmoxCancellationError](classes/ProxmoxCancellationError.md)
@@ -200,6 +201,9 @@ Public @southlayer/proxmox package entry point.
 - [FirewallRuleInfo](interfaces/FirewallRuleInfo.md)
 - [FirewallRuleMatch](interfaces/FirewallRuleMatch.md)
 - [FirewallWriteOptions](interfaces/FirewallWriteOptions.md)
+- [FleetOptions](interfaces/FleetOptions.md)
+- [FleetPlacementRequest](interfaces/FleetPlacementRequest.md)
+- [FleetRegistration](interfaces/FleetRegistration.md)
 - [GroupConfig](interfaces/GroupConfig.md)
 - [GuestAgentConfig](interfaces/GuestAgentConfig.md)
 - [GuestCapabilities](interfaces/GuestCapabilities.md)
@@ -271,6 +275,8 @@ Public @southlayer/proxmox package entry point.
 - [PlacementReservation](interfaces/PlacementReservation.md)
 - [PowerOptions](interfaces/PowerOptions.md)
 - [PressureMetrics](interfaces/PressureMetrics.md)
+- [ProvisioningStage](interfaces/ProvisioningStage.md)
+- [ProvisioningStep](interfaces/ProvisioningStep.md)
 - [ProxmoxVersion](interfaces/ProxmoxVersion.md)
 - [ReadOptions](interfaces/ReadOptions.md)
 - [RealmBase](interfaces/RealmBase.md)
@@ -382,6 +388,7 @@ Public @southlayer/proxmox package entry point.
 - [FirewallRuleConfiguration](type-aliases/FirewallRuleConfiguration.md)
 - [FirewallRuleUpdate](type-aliases/FirewallRuleUpdate.md)
 - [FirewallScope](type-aliases/FirewallScope.md)
+- [FleetObservation](type-aliases/FleetObservation.md)
 - [HARule](type-aliases/HARule.md)
 - [HostNetworkType](type-aliases/HostNetworkType.md)
 - [IPAMConfiguration](type-aliases/IPAMConfiguration.md)
@@ -472,6 +479,30 @@ Re-exports [ACMEAccounts](certificates/classes/ACMEAccounts.md)
 
 ***
 
+### Bulk
+
+Re-exports [Bulk](bulk/classes/Bulk.md)
+
+***
+
+### BulkOptions
+
+Re-exports [BulkOptions](bulk/interfaces/BulkOptions.md)
+
+***
+
+### BulkResult
+
+Re-exports [BulkResult](bulk/type-aliases/BulkResult.md)
+
+***
+
+### CapacityTotals
+
+Re-exports [CapacityTotals](capacity/interfaces/CapacityTotals.md)
+
+***
+
 ### CertificateInfo
 
 Re-exports [CertificateInfo](certificates/interfaces/CertificateInfo.md)
@@ -490,6 +521,18 @@ Re-exports [Certificates](certificates/classes/Certificates.md)
 
 ***
 
+### ConfigurationChange
+
+Re-exports [ConfigurationChange](declarative/interfaces/ConfigurationChange.md)
+
+***
+
+### ConfigurationPlan
+
+Re-exports [ConfigurationPlan](declarative/classes/ConfigurationPlan.md)
+
+***
+
 ### ConsoleCredentials
 
 Re-exports [ConsoleCredentials](console/interfaces/ConsoleCredentials.md)
@@ -505,6 +548,24 @@ Re-exports [Consoles](console/classes/Consoles.md)
 ### ConsoleSession
 
 Re-exports [ConsoleSession](console/classes/ConsoleSession.md)
+
+***
+
+### diffConfiguration
+
+Re-exports [diffConfiguration](declarative/functions/diffConfiguration.md)
+
+***
+
+### EventSource
+
+Re-exports [EventSource](events/type-aliases/EventSource.md)
+
+***
+
+### EventWatchOptions
+
+Re-exports [EventWatchOptions](events/interfaces/EventWatchOptions.md)
 
 ***
 
@@ -562,6 +623,36 @@ Re-exports [HAWriteOptions](ha/interfaces/HAWriteOptions.md)
 
 ***
 
+### InfrastructureEvent
+
+Re-exports [InfrastructureEvent](events/interfaces/InfrastructureEvent.md)
+
+***
+
+### InfrastructureEvents
+
+Re-exports [InfrastructureEvents](events/classes/InfrastructureEvents.md)
+
+***
+
+### InfrastructureTopology
+
+Re-exports [InfrastructureTopology](topology/classes/InfrastructureTopology.md)
+
+***
+
+### LXCProvisioningPlan
+
+Re-exports [LXCProvisioningPlan](provisioning/interfaces/LXCProvisioningPlan.md)
+
+***
+
+### NativeConfiguration
+
+Re-exports [NativeConfiguration](declarative/type-aliases/NativeConfiguration.md)
+
+***
+
 ### NodeDevices
 
 Re-exports [NodeDevices](hardware/classes/NodeDevices.md)
@@ -571,6 +662,30 @@ Re-exports [NodeDevices](hardware/classes/NodeDevices.md)
 ### Placement
 
 Re-exports [Placement](placement/classes/Placement.md)
+
+***
+
+### Pool
+
+Re-exports [Pool](pools/classes/Pool.md)
+
+***
+
+### Pools
+
+Re-exports [Pools](pools/classes/Pools.md)
+
+***
+
+### PoolUpdate
+
+Re-exports [PoolUpdate](pools/interfaces/PoolUpdate.md)
+
+***
+
+### ProxmoxFleet
+
+Re-exports [ProxmoxFleet](fleet/classes/ProxmoxFleet.md)
 
 ***
 
@@ -604,6 +719,48 @@ Re-exports [ReplicationWriteOptions](replication/interfaces/ReplicationWriteOpti
 
 ***
 
+### resourceTopology
+
+Re-exports [resourceTopology](topology/functions/resourceTopology.md)
+
+***
+
+### summarizeCapacity
+
+Re-exports [summarizeCapacity](capacity/functions/summarizeCapacity.md)
+
+***
+
+### TopologyEdge
+
+Re-exports [TopologyEdge](topology/interfaces/TopologyEdge.md)
+
+***
+
+### topologyIdentity
+
+Re-exports [topologyIdentity](topology/functions/topologyIdentity.md)
+
+***
+
+### TopologyNode
+
+Re-exports [TopologyNode](topology/interfaces/TopologyNode.md)
+
+***
+
 ### validateACLPath
 
 Re-exports [validateACLPath](access/functions/validateACLPath.md)
+
+***
+
+### VMProvisioningBuilder
+
+Re-exports [VMProvisioningBuilder](provisioning/classes/VMProvisioningBuilder.md)
+
+***
+
+### VMProvisioningPlan
+
+Re-exports [VMProvisioningPlan](provisioning/interfaces/VMProvisioningPlan.md)

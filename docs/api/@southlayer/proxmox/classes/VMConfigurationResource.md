@@ -1,16 +1,40 @@
 # Class: VMConfigurationResource
 
-Defined in: [src/resources/qemu/configuration.ts:191](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L191)
+Defined in: [src/resources/qemu/configuration.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L197)
 
 Active/pending configuration access. Writes never restart a VM implicitly.
 
 ## Methods
 
+### apply()
+
+> **apply**(`plan`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
+
+Defined in: [src/resources/qemu/configuration.ts:220](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L220)
+
+Verifies client/resource identity and current digest before one native write. Returned task/null keeps existing native semantics.
+
+#### Parameters
+
+##### plan
+
+[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
+
+***
+
 ### desired()
 
 > **desired**(`options?`): `Promise`\<[`VMConfiguration`](../interfaces/VMConfiguration.md)\>
 
-Defined in: [src/resources/qemu/configuration.ts:207](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L207)
+Defined in: [src/resources/qemu/configuration.ts:249](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L249)
 
 Reads the effective desired config (native default includes pending values).
 
@@ -26,11 +50,35 @@ Reads the effective desired config (native default includes pending values).
 
 ***
 
+### diff()
+
+> **diff**(`config`, `options?`): `Promise`\<[`ConfigurationChange`](../declarative/interfaces/ConfigurationChange.md)[]\>
+
+Defined in: [src/resources/qemu/configuration.ts:203](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L203)
+
+Compares managed desired fields against effective desired native configuration; omitted properties stay unmanaged.
+
+#### Parameters
+
+##### config
+
+[`VMConfig`](../interfaces/VMConfig.md)
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`ConfigurationChange`](../declarative/interfaces/ConfigurationChange.md)[]\>
+
+***
+
 ### get()
 
 > **get**(`options?`): `Promise`\<[`VMConfiguration`](../interfaces/VMConfiguration.md)\>
 
-Defined in: [src/resources/qemu/configuration.ts:197](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L197)
+Defined in: [src/resources/qemu/configuration.ts:239](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L239)
 
 Reads active values explicitly using current=1; pending values are excluded.
 
@@ -50,7 +98,7 @@ Reads active values explicitly using current=1; pending values are excluded.
 
 > **pending**(`options?`): `Promise`\<[`PendingChange`](../interfaces/PendingChange.md)[]\>
 
-Defined in: [src/resources/qemu/configuration.ts:214](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L214)
+Defined in: [src/resources/qemu/configuration.ts:256](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L256)
 
 Reads both active and pending fields, preserving pending deletion flags and absent values.
 
@@ -66,11 +114,35 @@ Reads both active and pending fields, preserving pending deletion flags and abse
 
 ***
 
+### plan()
+
+> **plan**(`config`, `options?`): `Promise`\<[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)\>
+
+Defined in: [src/resources/qemu/configuration.ts:209](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L209)
+
+Creates an explicit digest-protected read-only configuration plan, without disk deletion or implicit restart.
+
+#### Parameters
+
+##### config
+
+[`VMConfig`](../interfaces/VMConfig.md)
+
+##### options?
+
+[`ReadOptions`](../interfaces/ReadOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`ConfigurationPlan`](../declarative/classes/ConfigurationPlan.md)\>
+
+***
+
 ### remove()
 
 > **remove**(`fields`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/configuration.ts:245](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L245)
+Defined in: [src/resources/qemu/configuration.ts:287](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L287)
 
 Removes named configuration fields; disk removal should use the explicit disk API.
 Disk fields are rejected here because removing unused disks can destroy volumes.
@@ -95,7 +167,7 @@ readonly `string`[]
 
 > **revert**(`fields`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/configuration.ts:235](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L235)
+Defined in: [src/resources/qemu/configuration.ts:277](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L277)
 
 Reverts only named pending fields; does not restore an arbitrary prior active configuration.
 
@@ -119,7 +191,7 @@ readonly `string`[]
 
 > **update**(`config`, `options?`): `Promise`\<[`ProxmoxTask`](ProxmoxTask.md) \| `null`\>
 
-Defined in: [src/resources/qemu/configuration.ts:228](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L228)
+Defined in: [src/resources/qemu/configuration.ts:270](https://github.com/Southlayer/proxmox/blob/main/src/resources/qemu/configuration.ts#L270)
 
 Applies configuration once via the native asynchronous API. May hotplug/allocate storage.
 
