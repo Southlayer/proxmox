@@ -182,6 +182,7 @@ export {
 } from "./resources/placement/index.js";
 export type {
   CapacityProvider,
+  CapacityEvidenceRequest,
   CapacitySnapshot,
   NodeCapacity,
   StorageCapacity,

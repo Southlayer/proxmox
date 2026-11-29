@@ -35,6 +35,7 @@ function node(name = "pve01", overrides = {}) {
       {
         id: "local",
         backend: "lvm",
+        contents: ["images", "rootdir"],
         thin: false,
         shared: false,
         available: true,
@@ -203,6 +204,7 @@ test("shared capacity reservations apply across nodes and thin provisioning is e
     {
       id: "shared",
       backend: "rbd",
+      contents: ["images", "rootdir"],
       thin: true,
       shared: true,
       available: true,
@@ -412,4 +414,129 @@ test("malformed placement requirements fail before provider collection", async (
     await assert.rejects(placement.find(invalid), { code: "validation" });
   }
   assert.equal(reads, 0);
+});
+
+// Capacity is irrelevant when the backend cannot hold the requested native workload.
+test("placement rejects backup-only stores and distinguishes QEMU images from LXC rootdir", () => {
+  const storage = node().storage[0];
+  const backup = node("pve01", {
+    storage: [{ ...storage, contents: ["backup"] }],
+  });
+  assert.equal(
+    evaluatePlacement(
+      { nodes: [backup] },
+      request(),
+      defaultPlacementPolicy,
+      now,
+    ).length,
+    0,
+  );
+  const containers = node("pve01", {
+    storage: [{ ...storage, contents: ["rootdir"] }],
+  });
+  assert.equal(
+    evaluatePlacement(
+      { nodes: [containers] },
+      request(),
+      defaultPlacementPolicy,
+      now,
+    ).length,
+    0,
+  );
+  assert.equal(
+    evaluatePlacement(
+      { nodes: [containers] },
+      request({ guestType: "lxc" }),
+      defaultPlacementPolicy,
+      now,
+    ).length,
+    1,
+  );
+});
+
+test("default capacity collection inventories native volume sizes and requested template availability", async () => {
+  const calls = [];
+  const provider = new PveCapacityProvider(
+    {
+      nodes: {
+        /** Supplies one visible native node. */ async list() {
+          return [{ node: "pve01", status: "online" }];
+        },
+        /** Supplies local status/storage/network contract readers. */ get() {
+          return {
+            /** Native physical/logical topology and host memory. */ async status() {
+              return {
+                cpuinfo: { cores: 8, cpus: 16, model: "fixture" },
+                cpu: 0.1,
+                memory: { total: 1000, used: 100 },
+              };
+            },
+            storage: {
+              /** Native content capability and backend capacity. */ async list() {
+                return [
+                  {
+                    id: "local",
+                    type: "lvm",
+                    active: true,
+                    enabled: true,
+                    totalBytes: 1000,
+                    availableBytes: 900,
+                    content: ["images", "rootdir", "vztmpl"],
+                  },
+                ];
+              },
+              /** Native exact logical-volume and template inventory. */ get() {
+                return {
+                  content: {
+                    /** Return the requested native content family. */
+                    async list(options) {
+                      calls.push(options.content);
+                      if (options.content === "vztmpl") {
+                        return [{ volumeId: "local:vztmpl/base.tar.zst" }];
+                      }
+                      return [
+                        {
+                          volumeId: `local:${options.content}/fixture`,
+                          sizeBytes: 10,
+                        },
+                      ];
+                    },
+                  },
+                };
+              },
+            },
+            network: {
+              /** Native active network inventory. */ async list() {
+                return [];
+              },
+            },
+          };
+        },
+      },
+      cluster: {
+        /** Supplies an ACL-visible local template identity. */ async guests() {
+          return [
+            { type: "qemu", node: "pve01", vmid: 900000, raw: { template: 1 } },
+          ];
+        },
+      },
+      ha: {
+        /** Supplies explicit maintenance evidence. */ async status() {
+          return [{ type: "lrm", node: "pve01", "maintenance-requested": 0 }];
+        },
+      },
+    },
+    "fra1",
+  );
+  const before = Date.now();
+  const snapshot = await provider.snapshot(
+    {},
+    { template: "local:vztmpl/base.tar.zst" },
+  );
+  assert.deepEqual(calls, ["images", "rootdir", "vztmpl"]);
+  assert.equal(snapshot.nodes[0].storage[0].allocatedBytes, 20);
+  assert.equal(snapshot.nodes[0].storage[0].thin, false);
+  assert.ok(snapshot.nodes[0].templates.includes("qemu:900000"));
+  assert.ok(snapshot.nodes[0].templates.includes("local:vztmpl/base.tar.zst"));
+  assert.ok(snapshot.nodes[0].timestamp >= before);
 });

@@ -21,6 +21,7 @@ function capacity(index, timestamp) {
       {
         id: "local",
         backend: "lvm",
+        contents: ["images", "rootdir"],
         thin: false,
         shared: false,
         available: true,

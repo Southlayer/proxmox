@@ -4,6 +4,8 @@ import type { StorageSize } from "../qemu/units.js";
 export interface StorageCapacity {
   /** Cluster storage ID. */ id: string;
   /** Native backend type. */ backend: string;
+  /** Native supported content categories; images for QEMU, rootdir for LXC. */ contents?:
+    readonly string[] | undefined;
   /** Native shared-storage flag. */ shared?: boolean | undefined;
   /** Explicit thin-provisioning evidence; unknown is not evidence of thick storage. */ thin?:
     boolean | undefined;
@@ -59,7 +61,13 @@ export interface CapacitySnapshot {
 export interface CapacityProvider {
   /** Collects bounded observations explicitly, honoring cancellation. */ snapshot(
     options?: ReadOptions,
+    evidence?: CapacityEvidenceRequest,
   ): Promise<CapacitySnapshot>;
+}
+/** Optional collection requirements, separate from planning/scoring callbacks. */
+export interface CapacityEvidenceRequest {
+  /** Candidate storage ID restriction. */ storageId?: string;
+  /** Required local template volume or qemu:VMID/lxc:VMID. */ template?: string;
 }
 /** Application-owned outstanding allocation, never remotely reserved by this SDK. */
 export interface PlacementReservation {
@@ -89,6 +97,8 @@ export type PlacementStrategy =
   "least-utilized" | "bin-packing" | "spread" | "weighted";
 /** Read-only placement request; memory is MiB and storage requires explicit units. */
 export interface PlacementRequest extends ReadOptions {
+  /** Target native guest storage capability; default qemu. */ guestType?:
+    "qemu" | "lxc";
   /** Requested virtual CPUs, positive integer. */ cores: number;
   /** Requested memory in MiB, positive integer. */ memory: number;
   /** Requested disk capacity with explicit units. */ storage: StorageSize;

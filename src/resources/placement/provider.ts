@@ -6,6 +6,7 @@ import type {
   CapacityProvider,
   CapacitySnapshot,
   NodeCapacity,
+  CapacityEvidenceRequest,
 } from "./types.js";
 
 /** Single-cluster provider with bounded node workers; no placement/execution side effects. */
@@ -16,13 +17,17 @@ export class PveCapacityProvider implements CapacityProvider {
     private readonly cluster = "local",
   ) {}
   /** Collects visible allocations, host status, maintenance and node storage with at most four active node workers. */
-  async snapshot(options: ReadOptions = {}): Promise<CapacitySnapshot> {
+  async snapshot(
+    options: ReadOptions = {},
+    evidence: CapacityEvidenceRequest = {},
+  ): Promise<CapacitySnapshot> {
+    const observedAt = Date.now();
     const nodes = await this.client.nodes.list(options);
     const guests = await this.client.cluster.guests(options);
     let maintenance: Record<string, unknown>[] = [];
     const warnings = [
       "allocations-are-ACL-filtered-not-guaranteed-complete",
-      "virtual-disk-allocation-and-guest-memory-not-inventoried",
+      "virtual-disk-allocation-is-ACL-filtered-guest-memory-is-unavailable",
     ];
     try {
       maintenance = await this.client.ha.status(options);
@@ -57,12 +62,19 @@ export class PveCapacityProvider implements CapacityProvider {
         const entry: NodeCapacity = {
           cluster: this.cluster,
           node: info.node,
-          timestamp: Date.now(),
+          timestamp: observedAt,
           online: info.status === "online",
           storage: [],
           guests: local.length,
           warnings: [],
         };
+        entry.templates = guests
+          .filter(
+            (guest) =>
+              guest.node === info.node &&
+              (guest.raw.template === true || guest.raw.template === 1),
+          )
+          .map((guest) => `${guest.type}:${guest.vmid}`);
         const lrm = maintenance.find(
           (item) => item.type === "lrm" && item.node === info.node,
         );
@@ -103,18 +115,56 @@ export class PveCapacityProvider implements CapacityProvider {
             entry.storage = storage.map((item) => ({
               id: item.id,
               backend: item.type,
+              contents: [...item.content],
+              thin: nativeThinEvidence(item.type),
               shared: item.shared,
               available: item.active === true && item.enabled !== false,
               totalBytes: item.totalBytes,
               availableBytes: item.availableBytes,
             }));
+            for (const backend of entry.storage) {
+              if (
+                evidence.storageId !== undefined &&
+                backend.id !== evidence.storageId
+              ) {
+                continue;
+              }
+              const volumes = new Map<string, number | undefined>();
+              for (const content of ["images", "rootdir"] as const) {
+                if (!backend.contents?.includes(content)) {
+                  continue;
+                }
+                for (const volume of await node.storage
+                  .get(backend.id)
+                  .content.list({ ...options, content })) {
+                  volumes.set(volume.volumeId, volume.sizeBytes);
+                }
+              }
+              if ([...volumes.values()].every((size) => size !== undefined)) {
+                backend.allocatedBytes = [...volumes.values()].reduce<number>(
+                  (total, size) => total + (size ?? 0),
+                  0,
+                );
+              }
+              if (
+                evidence.template?.startsWith(`${backend.id}:`) &&
+                backend.contents?.includes("vztmpl")
+              ) {
+                const templates = await node.storage
+                  .get(backend.id)
+                  .content.list({ ...options, content: "vztmpl" });
+                entry.templates = [
+                  ...(entry.templates ?? []),
+                  ...templates.map((volume) => volume.volumeId),
+                ];
+              }
+            }
             const networks = await node.network.list(options);
             entry.networks = networks
               .filter(
                 (item) => item.active === true && item.iface !== undefined,
               )
               .map((item) => item.iface ?? "");
-            entry.timestamp = Date.now();
           } catch (error) {
             if (
               options.signal?.aborted ||
@@ -134,4 +184,15 @@ export class PveCapacityProvider implements CapacityProvider {
     );
     return { nodes: observations, warnings };
   }
+}
+
+/** Uses only pinned plugin allocation semantics; other backend thickness remains unknown. */
+function nativeThinEvidence(type: string): boolean | undefined {
+  if (type === "lvm") {
+    return false;
+  }
+  if (type === "lvmthin") {
+    return true;
+  }
+  return undefined;
 }

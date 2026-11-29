@@ -12,6 +12,7 @@ export { PlacementPolicyBuilder, defaultPlacementPolicy } from "./policy.js";
 export { PveCapacityProvider } from "./provider.js";
 export type {
   CapacityProvider,
+  CapacityEvidenceRequest,
   CapacitySnapshot,
   NodeCapacity,
   StorageCapacity,
@@ -45,7 +46,14 @@ export class Placement {
       ...(signal ? { signal } : {}),
     };
     const snapshotPolicy = placementPolicy(policy);
-    const snapshot = await this.provider.snapshot(signal ? { signal } : {});
+    const snapshot = await this.provider.snapshot(signal ? { signal } : {}, {
+      ...(snapshotRequest.storageId === undefined
+        ? {}
+        : { storageId: snapshotRequest.storageId }),
+      ...(snapshotRequest.template === undefined
+        ? {}
+        : { template: snapshotRequest.template }),
+    });
     return evaluatePlacement(snapshot, snapshotRequest, snapshotPolicy);
   }
 }

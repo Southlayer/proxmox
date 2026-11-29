@@ -39,6 +39,11 @@ export function validatePlacementRequest(request: PlacementRequest): void {
     throwValidationError("parameters", "range");
   }
   storageBytes(request.storage);
+  operationParameters(
+    { guestType: request.guestType },
+    { guestType: ["qemu", "lxc"] },
+    false,
+  );
   for (const list of [
     request.allowedNodes,
     request.excludedNodes,
@@ -269,6 +274,10 @@ function selectStorage(
     /** Effective free bytes. */ free: number;
   }[] = [];
   for (const storage of candidate.observed.storage) {
+    const content = request.guestType === "lxc" ? "rootdir" : "images";
+    if (!storage.contents?.includes(content)) {
+      continue;
+    }
     if (
       (request.storageId && storage.id !== request.storageId) ||
       (request.storageBackend && storage.backend !== request.storageBackend) ||
@@ -305,7 +314,9 @@ function selectStorage(
   const selected = options[0];
   if (!selected) {
     reject(candidate, "storage-unavailable");
-    candidate.missing.push("compatible-storage-capacity-or-thin-policy");
+    candidate.missing.push(
+      "compatible-storage-content-capacity-or-thin-policy",
+    );
     return;
   }
   candidate.storage = selected.storage;
@@ -385,6 +396,7 @@ function validateRequestShape(value: unknown): void {
   requireRecord(value, "parameters");
   const allowed = new Set([
     "cores",
+    "guestType",
     "memory",
     "storage",
     "storageBackend",

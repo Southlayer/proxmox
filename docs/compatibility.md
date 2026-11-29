@@ -720,3 +720,12 @@ PUT config revert uses explicit native key list/digest and returns null. Typed
 network compounds use IPv4/IPv6 CIDR/modes, VLAN 1–4094, MTU 64–65535, native
 megabytes/sec rate. Root/mount typed allocations use whole binary GiB; raw native
 strings preserve other supported formats. Local validation and request tests only.
+
+Placement storage capability correction: pinned pve-storage status exposes native
+content categories; candidates require images (QEMU) or rootdir (LXC), never
+backup-only capacity. Exact image/rootdir volume sizes use existing native content
+listing and retain ACL/size gaps. Pinned LVMPlugin.pm lvcreate/alloc_image and
+LvmThinPlugin.pm alloc_image establish only LVM thick and LVM-thin thin evidence;
+other backends remain unknown. Local template identity comes from native template
+flags or requested native content inventory. No CPU model catalog is misrepresented
+as hardware/migration compatibility proof.

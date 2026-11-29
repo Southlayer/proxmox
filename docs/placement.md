@@ -43,8 +43,11 @@ node storage and networks. At most four node workers run concurrently, each with
 sequential requests. Partial node failures preserve safe missing-evidence warnings.
 Missing maintenance/capacity evidence rejects eligibility. Visibility may omit
 other users' allocations; the SDK cannot certify complete global capacity from an
-ACL-filtered response. Virtual disk allocation, guest memory, template, hardware
-and application-label inventories are not fabricated from unrelated native fields.
+ACL-filtered response. Virtual disk allocation uses exact native image/rootdir content sizes where
+visible, deduplicating volume IDs; missing sizes remain unknown. Local QEMU/LXC
+templates use qemu:VMID/lxc:VMID identities, and requested local template volumes
+are checked through native content listing. Guest memory, hardware and application
+labels are not fabricated from unrelated fields.
 Use an application-supplied CapacityProvider with explicit evidence when requiring
 these capabilities. CPU model text is not automatic live-migration compatibility
 certification. Network visibility alone does not prove end-to-end connectivity.
@@ -90,3 +93,12 @@ Malformed JavaScript requirement shapes and unknown request fields are rejected
 before provider collection; future Fleet fields are not silently ignored today.
 Local regression coverage also checks bounded default-provider workers and partial
 node observations rather than merely testing the pure engine.
+
+Storage admission requires native images support for the default QEMU workload,
+or rootdir with guestType="lxc". Backup-only storage is rejected regardless of
+free bytes. The provider inventories relevant exact virtual-volume sizes and
+requested template volumes with sequential bounded requests per node. Native LVM
+and LVM-thin plugin allocation semantics establish known thickness for those two
+backends; others remain unknown rather than guessed from free-space figures.
+Collection timestamps conservatively mark the start of the snapshot, preventing
+slow collection from presenting old components as newly measured.
