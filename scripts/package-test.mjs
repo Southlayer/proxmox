@@ -304,7 +304,7 @@ const installedRoot = join(directory, "node_modules/@southlayer/proxmox");
 const metadata = JSON.parse(
   readFileSync(join(installedRoot, "package.json"), "utf8"),
 );
-assert.equal(metadata.version, "0.1.0");
+assert.equal(metadata.version, "0.1.1");
 assert.notStrictEqual(metadata.private, true);
 assert.strictEqual(metadata.publishConfig?.access, "public");
 assert.strictEqual(metadata.name, "@southlayer/proxmox");
