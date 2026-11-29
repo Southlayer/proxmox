@@ -19,6 +19,23 @@ export type NodeInventory<T> = {
 export class FleetInventory {
   /** Saves the inert application registry. */
   constructor(private readonly fleet: ProxmoxFleet) {}
+  /** Lists compute templates through native aggregate flags, preserving outer cluster identities. */
+  templates(options: FleetOptions = {}) {
+    return this.fleet.observe(
+      (client, read) => client.templates.list(read),
+      options,
+    );
+  }
+  /** Lists native image content on an explicitly requested node/storage across selected clusters. */
+  images(
+    scope: Omit<import("../storage/catalog.js").ImageCatalogOptions, "signal">,
+    options: FleetOptions = {},
+  ) {
+    return this.fleet.observe(
+      (client, read) => client.images.list({ ...scope, ...read }),
+      options,
+    );
+  }
   /** Lists native resource pools per cluster. */
   pools(options: FleetOptions = {}) {
     return this.fleet.observe(

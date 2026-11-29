@@ -48,3 +48,13 @@ export type {
   FabricProtocol,
   FabricWriteOptions,
 } from "./fabric-types.js";
+
+export { SDNRouting, prefixPolicyEntry } from "./routing.js";
+export type {
+  RoutingWriteOptions,
+  PrefixPolicyEntry,
+  RoutePolicyEntry,
+} from "./routing.js";
+
+export { PrefixListEntries } from "./prefix-entries.js";
+export type { PrefixEntryUpdate } from "./prefix-entries.js";

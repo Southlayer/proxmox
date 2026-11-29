@@ -64,6 +64,42 @@ Re-exports [IPAMSettings](../type-aliases/IPAMSettings.md)
 
 ***
 
+### PrefixEntryUpdate
+
+Re-exports [PrefixEntryUpdate](../interfaces/PrefixEntryUpdate.md)
+
+***
+
+### PrefixListEntries
+
+Re-exports [PrefixListEntries](../classes/PrefixListEntries.md)
+
+***
+
+### prefixPolicyEntry
+
+Re-exports [prefixPolicyEntry](../functions/prefixPolicyEntry.md)
+
+***
+
+### PrefixPolicyEntry
+
+Re-exports [PrefixPolicyEntry](../interfaces/PrefixPolicyEntry.md)
+
+***
+
+### RoutePolicyEntry
+
+Re-exports [RoutePolicyEntry](../interfaces/RoutePolicyEntry.md)
+
+***
+
+### RoutingWriteOptions
+
+Re-exports [RoutingWriteOptions](../interfaces/RoutingWriteOptions.md)
+
+***
+
 ### SDN
 
 Re-exports [SDN](../classes/SDN.md)
@@ -181,6 +217,12 @@ Re-exports [SDNReadOptions](../interfaces/SDNReadOptions.md)
 ### SDNRecord
 
 Re-exports [SDNRecord](../interfaces/SDNRecord.md)
+
+***
+
+### SDNRouting
+
+Re-exports [SDNRouting](../classes/SDNRouting.md)
 
 ***
 

@@ -214,6 +214,52 @@ export async function discoverTopology(
       );
     });
   }
+  if (selected.has("storage")) {
+    await section("storage-config-relationships", async () => {
+      const definitions = await client.storage.list(read);
+      await mapBounded(
+        definitions,
+        async (definition) =>
+          section(`storage-config:${definition.id}`, async () => {
+            const config = await client.storage.get(definition.id).config(read);
+            const views = [...stores]
+              .filter(([key]) => key.endsWith(`/${definition.id}`))
+              .map(([, id]) => id);
+            if (config.type === "rbd" && typeof config.raw.pool === "string") {
+              for (const id of views) {
+                graph.link(
+                  id,
+                  graph.vertex(
+                    "ceph-pool-reference",
+                    `${definition.id}/${config.raw.pool}`,
+                    true,
+                  ),
+                  "native-rbd-pool-reference",
+                );
+              }
+            }
+            if (
+              config.type === "cephfs" &&
+              typeof config.raw["fs-name"] === "string"
+            ) {
+              for (const id of views) {
+                graph.link(
+                  id,
+                  graph.vertex(
+                    "ceph-filesystem-reference",
+                    `${definition.id}/${config.raw["fs-name"]}`,
+                    true,
+                  ),
+                  "native-cephfs-reference",
+                );
+              }
+            }
+          }),
+        4,
+        options.signal,
+      );
+    });
+  }
   if (selected.has("sdn")) {
     await section("sdn", async () => {
       const zones = await client.sdn.zones.list(read);
@@ -241,6 +287,54 @@ export async function discoverTopology(
             );
           }
         });
+      }
+    });
+  }
+  if (selected.has("sdn")) {
+    await section("routing-policy-relationships", async () => {
+      for (const policy of await client.sdn.prefixLists.list(read)) {
+        if (typeof policy.id === "string") {
+          graph.vertex("prefix-list", policy.id);
+        }
+      }
+      for (const policy of await client.sdn.routeMaps.list(read)) {
+        const name = policy.id;
+        if (typeof name !== "string") {
+          continue;
+        }
+        const id = graph.vertex("route-map", name);
+        const entries = await client.sdn.routeMaps.info(name, read);
+        if (!Array.isArray(entries)) {
+          continue;
+        }
+        for (const entry of entries) {
+          if (!entry || typeof entry !== "object") {
+            continue;
+          }
+          if ("call" in entry && typeof entry.call === "string") {
+            graph.link(
+              id,
+              graph.vertex("route-map", entry.call, true),
+              "calls-route-map",
+            );
+          }
+          if ("match" in entry && Array.isArray(entry.match)) {
+            for (const match of entry.match) {
+              if (typeof match !== "string") {
+                continue;
+              }
+              const key = compound(match, "key");
+              const value = compound(match, "value");
+              if (key?.endsWith("-prefix-list") && value) {
+                graph.link(
+                  id,
+                  graph.vertex("prefix-list", value, true),
+                  "matches-prefix-list",
+                );
+              }
+            }
+          }
+        }
       }
     });
   }
@@ -464,7 +558,24 @@ export async function discoverTopology(
             "id" in fabric &&
             typeof fabric.id === "string"
           ) {
-            graph.vertex("fabric", fabric.id);
+            const id = graph.vertex("fabric", fabric.id);
+            if (
+              "route_filter" in fabric &&
+              typeof fabric.route_filter === "string"
+            ) {
+              graph.link(
+                id,
+                graph.vertex("prefix-list", fabric.route_filter, true),
+                "filters-routes",
+              );
+            }
+            if ("zone" in fabric && typeof fabric.zone === "string") {
+              graph.link(
+                id,
+                graph.vertex("sdn-zone", fabric.zone, true),
+                "uses-vrf-zone",
+              );
+            }
           }
         }
       }

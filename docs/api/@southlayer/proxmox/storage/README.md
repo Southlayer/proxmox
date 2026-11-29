@@ -16,6 +16,24 @@ Re-exports [FileStorageSettings](../type-aliases/FileStorageSettings.md)
 
 ***
 
+### ImageCatalog
+
+Re-exports [ImageCatalog](../classes/ImageCatalog.md)
+
+***
+
+### ImageCatalogOptions
+
+Re-exports [ImageCatalogOptions](../interfaces/ImageCatalogOptions.md)
+
+***
+
+### ImageDescriptor
+
+Re-exports [ImageDescriptor](../interfaces/ImageDescriptor.md)
+
+***
+
 ### NodeStorageListOptions
 
 Re-exports [NodeStorageListOptions](../interfaces/NodeStorageListOptions.md)
@@ -157,6 +175,18 @@ Re-exports [StorageVolumeInfo](../interfaces/StorageVolumeInfo.md)
 ### StorageWriteOptions
 
 Re-exports [StorageWriteOptions](../interfaces/StorageWriteOptions.md)
+
+***
+
+### TemplateCatalog
+
+Re-exports [TemplateCatalog](../classes/TemplateCatalog.md)
+
+***
+
+### TemplateDescriptor
+
+Re-exports [TemplateDescriptor](../interfaces/TemplateDescriptor.md)
 
 ***
 

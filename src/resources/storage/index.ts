@@ -37,3 +37,10 @@ export type {
   StorageTransferOptions,
 } from "./transfer-types.js";
 export type { PartialBackendSettings } from "./types.js";
+
+export { ImageCatalog, TemplateCatalog } from "./catalog.js";
+export type {
+  ImageCatalogOptions,
+  ImageDescriptor,
+  TemplateDescriptor,
+} from "./catalog.js";

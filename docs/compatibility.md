@@ -821,3 +821,27 @@ pve-common `JSONSchema.pm::parse_property_string`. Disk `size` is explicitly
 informational in the pinned QEMU schema. Pending delete codes 1 (graceful) and
 2 (force) come from pve-guest-common 17c2695a747051d10641392c3608046046197d13,
 `GuestHelpers.pm::config_with_pending_array`; no restart inference is fabricated.
+
+## Feature-freeze catalog and routing contracts
+
+Verified from pinned pve-network 1.6.15 revision
+`024540f0a61c90d4a39045c1ebbb3e5883a30e84` (API2/Network/SDN/PrefixLists*,
+RouteMaps*, Network/SDN/{PrefixLists,RouteMaps}.pm), manager 9.3.1
+`e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3` (cluster resources), and storage
+`3ac027fd9fcd8fdfe6bb3acb1e4b58e8cd1cfde8` (content/storage plugin schemas).
+Local mocked contract tests pass; all live versions/interoperability await an
+explicitly authorized environment. No support claim for older routing APIs.
+
+| Public capability                        | HTTP/native path                                                 | Parameters, response and privileges                                                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| templates.list/find                      | GET /cluster/resources?type=vm                                   | Existing aggregate response; template=1/true only; native ACL-filtered guests                                               |
+| images.list                              | GET /nodes/{node}/storage and /{storage}/content                 | Optional content filter; existing byte-size/format metadata; Datastore.Audit/AllocateSpace as native permits                |
+| prefixLists.list                         | GET /cluster/sdn/prefix-lists                                    | running/pending mutually exclusive; array; SDN.Audit/Allocate filtered                                                      |
+| prefix list create/info/configure/delete | POST collection; GET/PUT/DELETE /{id}                            | entries[] compounds; null writes; digest on POST/PUT, not DELETE; lock-token; SDN.Allocate collection/item                  |
+| prefix list entries                      | GET/POST /{id}/entries; GET/PUT/DELETE /{url_seq}                | seq 1..4294967295, prefix CIDR, le/ge prefix lengths; null writes; digest on PUT only; SDN.Audit reads, SDN.Allocate writes |
+| routeMaps.list/info                      | GET /cluster/sdn/route-maps; /entries/{id}                       | list supports running only; id map identity; entry array; SDN.Audit/Allocate filtered                                       |
+| route map entry mutations                | POST /route-maps/entries; PUT/DELETE /entries/{id}/entry/{order} | order 0..65535; repeated set/match compounds, action, call, exit-action; null; digest on POST/PUT only; SDN.Allocate        |
+
+All policy changes affect native desired SDN configuration; apply and convergence
+are separate. Reserved built-ins cannot be mutated. Native reference validation
+remains authoritative; there is no SDK routing engine or shell fallback.

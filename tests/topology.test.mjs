@@ -142,3 +142,85 @@ test("detailed topology connects disks, local bridge instances and VNet definiti
   assert.ok(!JSON.stringify(graph).includes("private-password"));
   assert.ok(!JSON.stringify(graph).includes("private-error"));
 });
+
+test("routing and storage topology uses native IDs and projects only dependency references", async () => {
+  const { ProxmoxClient, auth } = await import("../dist/index.js");
+  const { discoverTopology } =
+    await import("../dist/resources/topology/index.js");
+  const data = new Map([
+    ["cluster/resources", [{ id: "node/pve01", type: "node", node: "pve01" }]],
+    [
+      "nodes/pve01/storage",
+      [{ storage: "rbd", type: "rbd", content: "images", shared: 1 }],
+    ],
+    ["storage", [{ storage: "rbd", type: "rbd" }]],
+    [
+      "storage/rbd",
+      {
+        storage: "rbd",
+        type: "rbd",
+        pool: "rbd-data",
+        keyring: "private-storage-key",
+      },
+    ],
+    ["cluster/sdn/zones", []],
+    ["cluster/sdn/vnets", []],
+    ["cluster/sdn/prefix-lists", [{ id: "public" }]],
+    ["cluster/sdn/route-maps", [{ id: "outbound" }]],
+    [
+      "cluster/sdn/route-maps/entries/outbound",
+      [
+        {
+          order: 10,
+          call: "downstream",
+          match: ["key=ip-address-prefix-list,value=public"],
+        },
+      ],
+    ],
+  ]);
+  const client = new ProxmoxClient({
+    endpoint: "https://pve.invalid",
+    auth: auth.token({ id: "sdk@pve!test", secret: "fixture" }),
+    transport: {
+      /** Enforces exact verified native read paths. */
+      async request(request) {
+        const key = request.path.join("/");
+        assert.ok(data.has(key), key);
+        return data.get(key);
+      },
+    },
+  });
+  try {
+    const graph = await discoverTopology(client, "fra", {
+      include: ["storage", "sdn"],
+      strict: true,
+    });
+    const json = graph.toJSON();
+    assert.ok(
+      !json.warnings.some((warning) => warning.startsWith("unavailable:")),
+    );
+    for (const relation of [
+      "native-rbd-pool-reference",
+      "matches-prefix-list",
+      "calls-route-map",
+    ]) {
+      assert.ok(
+        json.edges.some((edge) => edge.type === relation),
+        relation,
+      );
+    }
+    assert.ok(
+      graph
+        .impact({ cluster: "fra", type: "prefix-list", id: "public" })
+        .some((node) => node.resource === "outbound"),
+    );
+    assert.ok(!JSON.stringify(json).includes("private-storage-key"));
+    assert.ok(
+      json.nodes.some(
+        (node) => node.resource === "rbd/rbd-data" && node.data.referenceOnly,
+      ),
+    );
+  } finally {
+    await client.close();
+  }
+});

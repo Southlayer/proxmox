@@ -1,3 +1,4 @@
+import { ImageCatalog, TemplateCatalog } from "../resources/storage/catalog.js";
 import { validatePositiveInteger } from "./request.js";
 import { DEFAULT_CONCURRENCY } from "./limits.js";
 import { collectEventSnapshot } from "../resources/events/sources.js";
@@ -137,6 +138,15 @@ export class RawApi {
  * }
  */
 export class ProxmoxClient {
+  /** Unified native image discovery; construction performs no I/O. */
+  get images(): ImageCatalog {
+    return new ImageCatalog(this);
+  }
+  /** Unified native compute template discovery; archives remain image content. */
+  get templates(): TemplateCatalog {
+    return new TemplateCatalog(this);
+  }
+
   /** Safe automatic serialization without credentials, transport state or registered client objects. */
   toJSON() {
     return { type: "ProxmoxClient", closed: this.stop.signal.aborted };

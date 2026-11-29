@@ -1,3 +1,4 @@
+import { SDNRouting } from "./routing.js";
 import { SDNFabrics } from "./fabrics.js";
 import {
   responseArray,
@@ -32,6 +33,15 @@ export interface SDNPending {
 }
 /** Lazy cluster SDN configuration resources; every apply and rollback is explicit. */
 export class SDN {
+  /** Native pending prefix-list policies. */
+  get prefixLists(): SDNRouting {
+    return new SDNRouting(this.scope.raw, "prefix-lists");
+  }
+  /** Native pending ordered route maps. */
+  get routeMaps(): SDNRouting {
+    return new SDNRouting(this.scope.raw, "route-maps");
+  }
+
   /** Verified native Fabric configuration; never applies networking implicitly. */
   get fabrics(): SDNFabrics {
     return new SDNFabrics(this.scope.raw);

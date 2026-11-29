@@ -1,6 +1,6 @@
 # Interface: ClientOptions
 
-Defined in: [src/core/client.ts:49](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L49)
+Defined in: [src/core/client.ts:50](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L50)
 
 Cluster connection settings. Keep endpoint/CA configuration under application control.
 
@@ -14,7 +14,7 @@ Cluster connection settings. Keep endpoint/CA configuration under application co
 
 > **auth**: [`Authentication`](../type-aliases/Authentication.md)
 
-Defined in: [src/core/client.ts:53](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L53)
+Defined in: [src/core/client.ts:54](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L54)
 
 Credentials scoped to this cluster.
 
@@ -80,7 +80,7 @@ Maximum response bytes buffered per request; default 1 MiB.
 
 > `optional` **taskMonitoring?**: [`TaskMonitoringOptions`](TaskMonitoringOptions.md)
 
-Defined in: [src/core/client.ts:51](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L51)
+Defined in: [src/core/client.ts:52](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L52)
 
 Bounded task monitoring capacity; no background polling is started by configuration.
 
@@ -118,6 +118,6 @@ Owned transport TLS policy; never changes process-global trust.
 
 > `optional` **transport?**: [`Transport`](Transport.md)
 
-Defined in: [src/core/client.ts:55](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L55)
+Defined in: [src/core/client.ts:56](https://github.com/Southlayer/proxmox/blob/main/src/core/client.ts#L56)
 
 Optional caller-owned transport, never closed by this client.
