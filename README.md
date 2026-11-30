@@ -47,7 +47,7 @@ npm pack
 Repository access may be required. To install the resulting tarball locally:
 
 ```bash
-npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.2.tgz
+npm install /absolute/path/to/proxmox/southlayer-proxmox-0.1.3.tgz
 ```
 
 ## Quick start
@@ -374,10 +374,12 @@ before relying on a particular release, storage backend or operation.
 
 ## Roadmap
 
-M1–M8 cover the foundation through Ceph. Next: **M9** LXC, console, HA and
-replication; **M10** integration testing, benchmarks and stabilization; **M11**
-documentation and API reference improvements and public-release stabilization.
-M9, M9.1 and M10 implementation is in progress. See the [complete roadmap](docs/roadmap.md).
+M1–M8 cover the foundation through Ceph; M9–M9.2 add virtualization, advanced
+infrastructure, metrics and placement. The M10–M18 roadmap adds stabilization,
+release engineering, native extensions, declarative plans, provisioning, Fleet,
+advanced capacity, events, topology and stable API preparation. Local implementation
+is ready for feature freeze; live and release qualification remain pending. See
+the [complete roadmap](docs/roadmap.md) and [acceptance report](docs/feature-freeze-report.md).
 
 ## Contributing
 
@@ -442,8 +444,14 @@ are recorded in the [requirement matrix](docs/requirements-cycle.md).
 The primary package now includes Fleet, capacity, pools, declarative configuration,
 provisioning, bulk operations, inferred events and observed topology modules.
 These additions have explicitly bounded supported subsets; the complete roadmap
-is still in progress. See [current requirement tracking](docs/roadmap-next-checklist.md),
+has completed local feature-freeze acceptance. Live and release qualification remain pending. See [current requirement tracking](docs/roadmap-next-checklist.md),
 [Fleet](docs/fleet.md), [declarative configuration](docs/declarative.md),
 [provisioning](docs/provisioning.md), [bulk](docs/bulk.md), [events](docs/events.md),
 [topology](docs/topology.md) and [stability policy](docs/stability-and-release.md).
 CLI, MCP and independent PBS administration are outside the SDK roadmap.
+
+The unified `client.templates` and `client.images` catalogs and native
+`client.sdn.prefixLists` / `client.sdn.routeMaps` policy resources reuse existing
+resource semantics. See [catalog and routing guide](docs/catalog-routing.md),
+[complete public API inventory](docs/public-api-inventory.md) and the
+[feature-freeze report](docs/feature-freeze-report.md) for verified scope and limits.

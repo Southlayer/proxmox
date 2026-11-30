@@ -1,3 +1,15 @@
+# Current implementation status
+
+Version **0.1.3** is preserved. The local feature-freeze cycle closes the remaining
+catalog, verified native routing, routing/storage topology and acceptance gaps.
+See [requirement matrix](roadmap-next-checklist.md), [public API inventory](public-api-inventory.md)
+and [feature-freeze report](feature-freeze-report.md) for current evidence.
+No live infrastructure, publication or final production qualification is claimed.
+All earlier checkpoint results below are historical; their outstanding local-work
+lists are superseded by the current requirement matrix.
+
+## Historical implementation checkpoints
+
 > Current roadmap continuation: the owner advanced package metadata to **0.1.3**
 > in d7b0ec0. See [M10–M18 tracking](roadmap-next-checklist.md) for current work.
 > The earlier cycle results below remain historical evidence, not roadmap completion.

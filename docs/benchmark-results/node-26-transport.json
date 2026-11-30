@@ -13,82 +13,82 @@
     {
       "name": "owned-client-create-close-no-network",
       "count": 100,
-      "medianMs": 0.011084000000010974,
-      "p95Ms": 0.03554099999999494,
-      "p99Ms": 0.2494999999999834,
-      "operationsPerSecond": 58639.401690448445,
-      "heapDeltaBytes": 1291440,
-      "rssBytes": 98385920
+      "medianMs": 0.01329100000000949,
+      "p95Ms": 0.04187500000000455,
+      "p99Ms": 0.15716700000001538,
+      "operationsPerSecond": 50866.89912839727,
+      "heapDeltaBytes": 1293808,
+      "rssBytes": 99926016
     },
     {
       "name": "local-verified-HTTPS-keepalive",
       "count": 50,
-      "medianMs": 0.23166600000001836,
-      "p95Ms": 0.8125410000000102,
-      "p99Ms": 13.869541999999996,
-      "operationsPerSecond": 1699.883061644426,
-      "heapDeltaBytes": 4271856,
-      "rssBytes": 101548032
+      "medianMs": 0.15587499999998045,
+      "p95Ms": 0.40687500000001364,
+      "p99Ms": 8.736666999999983,
+      "operationsPerSecond": 2781.7960822185482,
+      "heapDeltaBytes": -5915040,
+      "rssBytes": 103317504
     },
     {
       "name": "local-HTTPS-concurrency-8",
       "count": 10,
-      "medianMs": 1.1223750000000337,
-      "p95Ms": 7.706332999999972,
-      "p99Ms": 7.706332999999972,
-      "operationsPerSecond": 583.1485238469869,
-      "heapDeltaBytes": -655136,
-      "rssBytes": 103038976
+      "medianMs": 0.782166999999987,
+      "p95Ms": 5.612707999999998,
+      "p99Ms": 5.612707999999998,
+      "operationsPerSecond": 751.5617829630886,
+      "heapDeltaBytes": 161464,
+      "rssBytes": 104742912
     },
     {
       "name": "storage-file-multipart-stream-8MiB",
       "count": 3,
-      "medianMs": 15.743249999999989,
-      "p95Ms": 23.321041000000037,
-      "p99Ms": 23.321041000000037,
-      "operationsPerSecond": 59.45151106023029,
-      "heapDeltaBytes": 793296,
-      "rssBytes": 145965056
+      "medianMs": 10.386124999999993,
+      "p95Ms": 12.404583000000002,
+      "p99Ms": 12.404583000000002,
+      "operationsPerSecond": 96.83784412619082,
+      "heapDeltaBytes": -305024,
+      "rssBytes": 141918208
     },
     {
       "name": "current-metrics-normalization-1000",
       "count": 10,
-      "medianMs": 1.1749580000000037,
-      "p95Ms": 1.8326660000000174,
-      "p99Ms": 1.8326660000000174,
-      "operationsPerSecond": 818.9673493278261,
-      "heapDeltaBytes": -750944,
-      "rssBytes": 146620416
+      "medianMs": 1.169792000000001,
+      "p95Ms": 1.7488749999999982,
+      "p99Ms": 1.7488749999999982,
+      "operationsPerSecond": 823.6299430665795,
+      "heapDeltaBytes": -923568,
+      "rssBytes": 150159360
     },
     {
       "name": "historical-normalization-1000",
       "count": 10,
-      "medianMs": 0.017875000000003638,
-      "p95Ms": 0.1985419999999749,
-      "p99Ms": 0.1985419999999749,
-      "operationsPerSecond": 19931.912586601593,
-      "heapDeltaBytes": 2240888,
-      "rssBytes": 146636800
+      "medianMs": 0.015625,
+      "p95Ms": 0.14074999999999704,
+      "p99Ms": 0.14074999999999704,
+      "operationsPerSecond": 31838.819161873576,
+      "heapDeltaBytes": 2004872,
+      "rssBytes": 150175744
     },
     {
       "name": "counter-deltas-100000",
       "count": 10,
-      "medianMs": 0.09350000000000591,
-      "p95Ms": 1.3164999999999623,
-      "p99Ms": 1.3164999999999623,
-      "operationsPerSecond": 4632.492767520821,
-      "heapDeltaBytes": 120896,
-      "rssBytes": 146636800
+      "medianMs": 0.0908330000000035,
+      "p95Ms": 0.6854999999999905,
+      "p99Ms": 0.6854999999999905,
+      "operationsPerSecond": 6625.631919644117,
+      "heapDeltaBytes": 161872,
+      "rssBytes": 150175744
     },
     {
       "name": "shared-task-waiters-16",
       "count": 1,
-      "medianMs": 5.66700000000003,
-      "p95Ms": 5.66700000000003,
-      "p99Ms": 5.66700000000003,
-      "operationsPerSecond": 176.46020822304476,
-      "heapDeltaBytes": 438936,
-      "rssBytes": 146751488
+      "medianMs": 3.7145830000000046,
+      "p95Ms": 3.7145830000000046,
+      "p99Ms": 3.7145830000000046,
+      "operationsPerSecond": 269.2092221387969,
+      "heapDeltaBytes": 659968,
+      "rssBytes": 150290432
     },
     {
       "name": "shared-task-native-read-count",
@@ -99,33 +99,33 @@
     {
       "name": "16-independent-metrics-watchers-10ms",
       "count": 10,
-      "medianMs": 11.303667000000019,
-      "p95Ms": 11.695708000000025,
-      "p99Ms": 11.695708000000025,
-      "operationsPerSecond": 98.62784114633008,
-      "heapDeltaBytes": -4495256,
-      "rssBytes": 146849792
+      "medianMs": 12.315541999999994,
+      "p95Ms": 12.441291000000007,
+      "p99Ms": 12.441291000000007,
+      "operationsPerSecond": 90.81095398777865,
+      "heapDeltaBytes": 1925000,
+      "rssBytes": 150355968
     },
     {
       "name": "sustained-client-lifecycle",
-      "durationMs": 60000.628874999995,
-      "cycles": 8476100,
+      "durationMs": 60000.363,
+      "cycles": 9034200,
       "retainedMemoryObservations": 61,
       "first": {
-        "elapsedMs": 1.326332999999977,
-        "rss": 146866176,
-        "heapTotal": 32047104,
-        "heapUsed": 15916824,
-        "external": 6227182,
-        "arrayBuffers": 1736435
+        "elapsedMs": 1.8157089999999698,
+        "rss": 150372352,
+        "heapTotal": 40960000,
+        "heapUsed": 20868264,
+        "external": 27379504,
+        "arrayBuffers": 4161203
       },
       "last": {
-        "elapsedMs": 60000.525416,
-        "rss": 164855808,
-        "heapTotal": 80052224,
-        "heapUsed": 36639768,
-        "external": 4889195,
-        "arrayBuffers": 409331
+        "elapsedMs": 60000.20525,
+        "rss": 120274944,
+        "heapTotal": 72744960,
+        "heapUsed": 23538472,
+        "external": 8651950,
+        "arrayBuffers": 4161203
       },
       "errors": 0
     }

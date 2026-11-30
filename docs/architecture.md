@@ -251,11 +251,27 @@ silently combined with task polling, whose subscription semantics differ.
 Placement separates a bounded read-only capacity provider from pure eligibility
 and ranking. Physical/logical CPU, configured vCPU, observed host consumption,
 allocated memory and storage content capabilities remain separate observations.
-Application reservations are inputs rather than persisted SDK state. A future
-Fleet provider can qualify identities and merge partial snapshots without copying
+Application reservations are inputs rather than persisted SDK state. Fleet providers qualify identities and merge partial snapshots without copying
 ranking algorithms. No placement result authorizes or reserves provisioning.
 
 Console descriptors own sensitive metadata references only. Callers own sockets,
 protocol framing and TLS/authentication, since native Node WebSocket does not
 provide the required authenticated custom handshake options. No mandatory
 WebSocket dependency or credential-in-browser workaround is introduced.
+
+## Feature-freeze resource additions
+
+Unified image/template catalogs compose existing cluster guest and storage content
+resources, with inert handles and bounded discovery. Native prefix policies and
+route maps use their verified separate views/sequence contracts and the established
+property serializer. Native acknowledgement validation preserves ambiguous write
+outcomes. Topology projects backend/routing references without retaining credentials
+or conflating external backend names with local Ceph identity. The public inventory
+is generated from explicit export barrels; it is not a wildcard export mechanism.
+See architecture-review-cycle.md and feature-freeze-report.md for acceptance evidence.
+
+Caller-verified global storage allocation identities are an optional provider
+input shared by capacity totals and the existing placement/simulation engine.
+They affect storage reservations only; CPU/RAM reservations stay node-qualified.
+Unknown cross-cluster backend identity is an explicit warning rather than a
+claim of unique physical capacity. No backend names are automatically equated.

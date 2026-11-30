@@ -1,3 +1,7 @@
+> Historical 0.1.2 handoff. The owner-selected current version is 0.1.3.
+> See [feature-freeze report](feature-freeze-report.md) and the
+> [current matrix](roadmap-next-checklist.md) for later implementation and verification.
+
 # M9, M9.1, M9.2 and M10 handoff
 
 ## Outcome and evidence

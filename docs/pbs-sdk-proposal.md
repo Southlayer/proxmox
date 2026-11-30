@@ -1,3 +1,7 @@
+> Historical research only. Separate PBS SDK development is excluded from the
+> official PVEKit roadmap. No package creation or publication is authorized.
+> Existing PVE-side PBS storage, backup and restore remain supported.
+
 # Separate Proxmox Backup SDK proposal
 
 Status: architecture proposal only. No package was created or published.

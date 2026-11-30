@@ -123,14 +123,14 @@ bounded state and honor consumer backpressure; these are not native push events.
 
 | Roadmap batch                            | Node 24 median / P95 / P99 ms | Node 26 median / P95 / P99 ms |
 | ---------------------------------------- | ----------------------------- | ----------------------------- |
-| topology-10000-resources                 | 19.7908 / 25.0424 / 25.0424   | 18.3118 / 23.9903 / 23.9903   |
-| fleet-capacity-1000-nodes                | 0.2520 / 0.8330 / 0.8330      | 0.1815 / 0.6621 / 0.6621      |
-| configuration-diff-1000                  | 1.1698 / 3.0495 / 3.0495      | 0.7005 / 1.7436 / 1.7436      |
-| bulk-1000-concurrency-4                  | 1.4427 / 7.7791 / 7.7791      | 1.4309 / 10.4559 / 10.4559    |
-| provisioning-1000-local-stages           | 0.5121 / 1.1985 / 1.1985      | 0.5238 / 2.1078 / 2.1078      |
-| fleet-30-cluster-reads-concurrency-4     | 0.1483 / 0.8875 / 0.8875      | 0.1302 / 0.6231 / 0.6231      |
-| event-subscription-1000-transition-batch | 11.6335 / 11.9364 / 11.9364   | 11.6955 / 15.7202 / 15.7202   |
-| 32-event-subscriptions-open-read-close   | 16.9498 / 20.8106 / 20.8106   | 19.2725 / 50.4046 / 50.4046   |
+| topology-10000-resources                 | 19.5244 / 25.8366 / 25.8366   | 17.6396 / 25.1496 / 25.1496   |
+| fleet-capacity-1000-nodes                | 0.2673 / 0.8636 / 0.8636      | 0.2009 / 0.7994 / 0.7994      |
+| configuration-diff-1000                  | 1.2025 / 2.2193 / 2.2193      | 0.6997 / 1.7029 / 1.7029      |
+| bulk-1000-concurrency-4                  | 1.3808 / 3.4367 / 3.4367      | 1.3920 / 9.4630 / 9.4630      |
+| provisioning-1000-local-stages           | 0.5145 / 2.4329 / 2.4329      | 0.5143 / 2.1073 / 2.1073      |
+| fleet-30-cluster-reads-concurrency-4     | 0.1392 / 0.5986 / 0.5986      | 0.1298 / 0.6170 / 0.6170      |
+| event-subscription-1000-transition-batch | 11.7725 / 12.7308 / 12.7308   | 11.7365 / 12.5793 / 12.5793   |
+| 32-event-subscriptions-open-read-close   | 18.9503 / 22.2704 / 22.2704   | 18.2250 / 21.1207 / 21.1207   |
 
 The controlled transport suite again used 133 localhost HTTPS requests over eight
 connections and three 8 MiB streamed uploads (25166769 multipart bytes). Sixteen

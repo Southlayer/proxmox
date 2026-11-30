@@ -35,8 +35,8 @@ Run `npm ci --ignore-scripts`, then `npm run docs:generate` from the repository
 root on Node.js 24 or 26. Generation fails on TypeDoc warnings, missing package
 entry points or broken local documentation links.
 
-TypeDoc replaces only `docs/api`. The accompanying script regenerates only
-`docs/SUMMARY.md`; authored guides and this landing page remain intact. Add a new
+TypeDoc replaces only `docs/api`. The accompanying script regenerates `docs/public-api-inventory.md` from explicit
+package barrels and `docs/SUMMARY.md`; authored guides and this landing page remain intact. Add a new
 Markdown guide anywhere under `docs` and it will appear in navigation automatically.
 Do not edit generated API pages or SUMMARY.md manually.
 
@@ -50,3 +50,7 @@ remains documented.
 
 Configuration follows the official [TypeDoc entry-point and visibility options](https://typedoc.org/documents/Options.Input.html)
 and [GitBook content configuration](https://gitbook.com/docs/docs-as-code/git-sync/content-configuration).
+
+Current local acceptance is recorded in the [feature-freeze report](feature-freeze-report.md)
+and [requirement matrix](roadmap-next-checklist.md). The [complete public inventory](public-api-inventory.md)
+lists all exported symbols and public class members.

@@ -8,7 +8,21 @@
 - Add read-only greedy batch simulation, weighted capacity totals and native pools.
 - Add managed configuration comparison and digest-bound single-attempt plans.
 - Add explicit provisioning stages, bounded bulk execution, inferred events and
-  observed topology traversal. Broader roadmap requirements remain in progress.
+  observed topology traversal with specialized native detail sources.
+
+- Complete unified template/image catalogs and native prefix-list/route-map policies,
+  including sequence edits, pending map entries, explicit removals and safe native acknowledgements.
+- Connect observed routing/storage dependencies without conflating external Ceph pools.
+- Bind BGP/EVPN route policies and Fabric underlays, support native IS-IS settings,
+  and project declared controller/interface/redistribution dependencies.
+- Deduplicate caller-verified shared storage across clusters and propagate storage-only
+  reservations through batch simulation without moving CPU/RAM reservations.
+- Fix shared response parsing so storage IDs cannot become array indices.
+- Report inferred cluster recovery, bound empty event baselines and encode explicit
+  empty-prefix removal instead of silently omitting form parameters.
+- Complete local API inventory/compatibility review, guarded integration profiles,
+  Fleet/event benchmarks and independently installed package verification.
+- Preserve live integration, documentation-tool audit and final release qualification gates.
 
 ## Earlier implementation cycle — package metadata 0.1.2
 

@@ -40,3 +40,7 @@ WireGuard key generation/ownership remains on Proxmox; the SDK accepts public ke
 and native peer/interface definitions and never modifies host kernel settings,
 VFIO, drivers or private key files. Applying Fabric changes can disrupt routing;
 no production or live routing convergence is certified by local contract tests.
+
+Native prefix-list and route-map resources are documented in
+[catalogs and routing policies](catalog-routing.md). Detailed topology projects
+verified Fabric filter/VRF and map/prefix references without implying convergence.

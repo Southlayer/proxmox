@@ -140,3 +140,22 @@ Automatic JSON and Node.js inspection of clients and Fleet registries now expose
 only lifecycle/identity summaries. They do not traverse retained authentication,
 transport internals or registered client objects. Explicit API configuration/output
 snapshots remain sensitive application-owned data; the SDK does not log them.
+
+### Feature-freeze audit evidence
+
+Independent clean installs/audits on Node 24.13.0 and 26.13.1 retain the same
+three moderate development findings and zero production findings:
+
+| Installed package              | Dependency path / scope                       | Available-fix boundary                                                                           |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| minimatch 10.2.6               | typedoc → minimatch; documentation globs only | GHSA-g3hv-75wg-m249 fixed in 11.0.1+, whose removed matchOne API breaks this TypeDoc adapter     |
+| typedoc 0.28.20                | direct development tool                       | Latest registry version still declares minimatch ^10.2.5; no compatible patched release observed |
+| typedoc-plugin-markdown 4.14.1 | direct development tool → typedoc             | Inherits the finding through TypeDoc, not an independent runtime vulnerability                   |
+
+The audit's suggested legacy TypeDoc/plugin downgrades are breaking tool changes,
+not compatible upgrades for the existing compiler/reference pipeline. The tested
+11.0.9 override failed documentation generation; the earliest patched 11.0.1 API
+has the same missing method. No forced update, lockfile exception or audit gate
+suppression is retained. Published SDK consumers receive no mandatory dependencies;
+the exposure is restricted to development/documentation processing. Continue to
+use trusted documentation inputs and revisit upstream releases before publication.

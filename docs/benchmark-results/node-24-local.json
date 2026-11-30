@@ -10,67 +10,67 @@
     {
       "name": "resource-handle",
       "iterations": 5000,
-      "opsPerSecond": 3584442.658595459,
+      "opsPerSecond": 3521436.746192435,
       "medianUs": 0.12500000000414957,
-      "p95Us": 0.3750000000053433,
+      "p95Us": 0.4170000000058849,
       "p99Us": 1.1670000000023606,
-      "heapDeltaBytes": 4131704,
-      "rssBytes": 78823424
+      "heapDeltaBytes": 4133336,
+      "rssBytes": 79282176
     },
     {
       "name": "qemu-builder",
       "iterations": 5000,
-      "opsPerSecond": 1035589.6968766821,
-      "medianUs": 0.7500000000035811,
-      "p95Us": 1.5000000000000568,
+      "opsPerSecond": 1017915.3094462529,
+      "medianUs": 0.7909999999995421,
+      "p95Us": 1.624999999997101,
       "p99Us": 2.0000000000024443,
-      "heapDeltaBytes": 5369512,
-      "rssBytes": 86294528
+      "heapDeltaBytes": 5270712,
+      "rssBytes": 86441984
     },
     {
       "name": "lxc-builder",
       "iterations": 5000,
-      "opsPerSecond": 980848.9247443648,
+      "opsPerSecond": 982487.1662613916,
       "medianUs": 0.999999999990564,
       "p95Us": 1.125000000001819,
-      "p99Us": 1.2920000000065102,
-      "heapDeltaBytes": 5472872,
-      "rssBytes": 86474752
+      "p99Us": 1.4579999999995152,
+      "heapDeltaBytes": 5360120,
+      "rssBytes": 86605824
     },
     {
       "name": "native-form-serialization",
       "iterations": 5000,
-      "opsPerSecond": 1774019.6944570357,
-      "medianUs": 0.5830000000059954,
-      "p95Us": 0.7090000000005148,
-      "p99Us": 0.7920000000041227,
-      "heapDeltaBytes": 1635600,
-      "rssBytes": 86654976
+      "opsPerSecond": 1291002.8975269042,
+      "medianUs": 0.6249999999994316,
+      "p95Us": 1.16599999999778,
+      "p99Us": 1.416000000006079,
+      "heapDeltaBytes": 2687232,
+      "rssBytes": 87310336
     },
     {
       "name": "json-response-parsing",
       "iterations": 5000,
-      "opsPerSecond": 4912194.522903157,
+      "opsPerSecond": 4605998.299465401,
       "medianUs": 0.16700000000469117,
       "p95Us": 0.20899999999812735,
       "p99Us": 0.24999999999408828,
-      "heapDeltaBytes": 520088,
-      "rssBytes": 86753280
+      "heapDeltaBytes": -7774296,
+      "rssBytes": 87326720
     },
     {
       "name": "client-create-close",
       "iterations": 5000,
-      "opsPerSecond": 153564.42219466597,
-      "medianUs": 5.49999999999784,
-      "p95Us": 7.1669999999954825,
-      "p99Us": 12.124999999997499,
-      "heapDeltaBytes": -3761048,
-      "rssBytes": 88457216
+      "opsPerSecond": 161256.7239619332,
+      "medianUs": 5.583000000001448,
+      "p95Us": 6.708000000003267,
+      "p99Us": 11.749999999992156,
+      "heapDeltaBytes": 6901200,
+      "rssBytes": 88408064
     },
     {
       "name": "injected-concurrent-dispatch",
       "requests": 1600,
-      "elapsedMs": 5.3428750000000065,
+      "elapsedMs": 5.73433399999999,
       "errorCount": 0
     }
   ]

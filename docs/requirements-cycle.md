@@ -1,3 +1,8 @@
+> Historical M9–M10 checkpoint. The current version is 0.1.3; Fleet and later
+> roadmap features are implemented. Use [current requirement matrix](roadmap-next-checklist.md)
+> and [feature-freeze report](feature-freeze-report.md) for acceptance, rather than
+> the superseded outstanding-work statements below.
+
 # Implementation cycle requirement evidence
 
 L = implemented and locally verified; U = verified against pinned upstream

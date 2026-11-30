@@ -59,8 +59,8 @@ breakdowns with component timestamps; absent region metadata is never guessed.
 `metrics.history({timeframe:"hour",aggregation:"average",region})` returns per-node
 native buckets and exact-timestamp network-rate aggregation only when collection
 and buckets are complete. MAX peaks are retained per series rather than summed as
-simultaneous rates. Historical CPU capacity is unavailable without verified native
-denominators, so weighted historical CPU is not fabricated. Summed interface traffic
+simultaneous rates. Historical CPU uses verified native `maxcpu` denominators only when available;
+missing denominators remain unavailable. Summed interface traffic
 can count intra-infrastructure traffic more than once; it is not unique external
 bandwidth. All inventories remain constrained by native ACL visibility.
 
@@ -70,3 +70,12 @@ estimate** and summed host-memory gauges. This is not an exact time-weighted CPU
 ratio when capacity changes within a bucket. Missing denominators stay unavailable;
 MAX peaks remain unaggregated. Original per-node data is preserved for application
 aggregation policies.
+
+Unified compute templates and node/storage images are also available through
+`inventory.templates(selectors)` and `inventory.images(scope, selectors)`. See
+[catalogs and routing](catalog-routing.md) and the guarded functions in
+`examples/feature-freeze.mjs` in the source checkout.
+
+Cross-cluster shared storage requires caller-verified `sharedIdentity` mappings
+on provider observations. Native names alone never establish a common allocation
+namespace. See [capacity identity boundaries](capacity.md).

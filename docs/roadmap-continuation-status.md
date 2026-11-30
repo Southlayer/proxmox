@@ -1,3 +1,7 @@
+> Historical intermediate checkpoint. The outstanding local features listed below
+> have since been implemented. See [feature-freeze report](feature-freeze-report.md)
+> and [current requirement matrix](roadmap-next-checklist.md) for final local status.
+
 # Roadmap continuation status
 
 The complete M10–M18 request is **not finished**. This document records verified
