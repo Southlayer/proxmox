@@ -412,7 +412,7 @@ for (const target of Object.values(metadata.exports)) {
     readFileSync(join(installedRoot, target.default), "utf8").length > 0,
   );
 }
-assert.equal(metadata.version, "0.1.3");
+assert.equal(metadata.version, "0.1.8");
 assert.notStrictEqual(metadata.private, true);
 assert.strictEqual(metadata.publishConfig?.access, "public");
 assert.strictEqual(metadata.name, "@southlayer/proxmox");

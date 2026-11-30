@@ -1,6 +1,6 @@
 {
   "name": "@southlayer/proxmox",
-  "version": "0.1.3",
+  "version": "0.1.8",
   "description": "The developer-first SDK for Proxmox VE",
   "author": "SOUTHLayer",
   "license": "MIT",
